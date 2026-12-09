@@ -12,7 +12,7 @@
 - **M8 Offline PWA + conditions**: done 10 Dec 2026, committed (`86e7307`).
 - **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed (`b7db8e2`).
 - **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed (`9aaddab`).
-- **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a0ce8c2`).
+- **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a7ae4bd`).
 
 ## M10: what works
 - **Export** (Overview → "Export and import", anyone on the trip): **KML** with 17 folders for Seoul, each in its day colour with numbered placemarks and the day's route; Plan B and later plans are subfolders ("Plan B: Indoor backup" with B1, B2…). **ICS** with Plan A's timed stops and the bookings in UTC (08:15 on Sat 9 Jan in Seoul is 23:15Z on the 8th), location and coordinates included. **PDF** (5 pages for Seoul): title, dates, bookings, then each day with colour swatch, numbered stops, times, addresses and notes, Korean set in Pretendard. **Print**: the itinerary as a list, without the map, tabs, graphs, menus or "Add a place".
