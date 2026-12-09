@@ -151,20 +151,29 @@ export function SkyRibbon({
         </div>
       </div>
       <div className="num relative mt-0.5 h-4 text-[11.5px] text-mute">
-        {[
-          [sun.rise, `↑ ${fmtHM(sun.rise)}`],
-          [sun.set, `↓ ${fmtHM(sun.set)}`],
-        ].map(([m, s]) => (
-          <span
-            key={s}
-            className="absolute -translate-x-1/2 whitespace-nowrap"
-            style={{ left: `${ribbonX(Number(m))}%` }}
-          >
-            {s}
-          </span>
-        ))}
-        <span className="absolute left-0">{fmtHM(RIBBON_START)}</span>
-        <span className="absolute right-0">{fmtHM(RIBBON_END)}</span>
+        {/* sunrise/sunset near an end take the end's place instead of overlapping it */}
+        {(() => {
+          const early = sun.rise - RIBBON_START < 75;
+          const late = RIBBON_END - sun.set < 75;
+          return (
+            <>
+              <span
+                className={early ? "absolute left-0" : "absolute -translate-x-1/2 whitespace-nowrap"}
+                style={early ? undefined : { left: `${ribbonX(sun.rise)}%` }}
+              >
+                ↑ {fmtHM(sun.rise)}
+              </span>
+              <span
+                className={late ? "absolute right-0" : "absolute -translate-x-1/2 whitespace-nowrap"}
+                style={late ? undefined : { left: `${ribbonX(sun.set)}%` }}
+              >
+                ↓ {fmtHM(sun.set)}
+              </span>
+              {!early && <span className="absolute left-0">{fmtHM(RIBBON_START)}</span>}
+              {!late && <span className="absolute right-0">{fmtHM(RIBBON_END)}</span>}
+            </>
+          );
+        })()}
       </div>
     </div>
   );

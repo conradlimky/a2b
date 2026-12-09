@@ -21,18 +21,18 @@ test("searching 'Cafe Onion' finds the Seongsu café; adding it to a day gives a
   await expect(page.getByRole("option", { name: /Cafe Onion Seongsu/ })).toBeVisible();
   await page.getByRole("option", { name: /Cafe Onion Seongsu/ }).click();
   const day2 = page.locator("section[id^=day-]").nth(1);
-  await expect(day2.getByRole("button", { name: "Cafe Onion Seongsu" })).toBeVisible();
+  await expect(day2.getByRole("button", { name: "Cafe Onion Seongsu", exact: true })).toBeVisible();
   const pin = page.locator(".a2b-pin button", { hasText: "1" });
   await expect(pin).toHaveCount(1, { timeout: 20_000 });
   await expect(pin).toHaveCSS("background-color", hexToRgb(PALETTE[1]));
   // details drawer: hours from the places provider; move it to the list
-  await day2.getByRole("button", { name: "Cafe Onion Seongsu" }).click();
+  await day2.getByRole("button", { name: "Cafe Onion Seongsu", exact: true }).click();
   const drawer = page.getByRole("dialog");
   await expect(drawer.getByText("Opening hours")).toBeVisible();
   await drawer.getByLabel("Move to").selectOption({ label: "Places to visit" });
   await expect(page.getByText("Moved to Places to visit.")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(day2.getByText("Nothing planned yet.")).toBeVisible();
+  await expect(day2.getByText(/^Nothing here yet/)).toBeVisible();
 });
 
 test("a pasted map link or 'lat, lng' adds a pin; dropping a pin on the map works too", async ({ page }) => {
@@ -45,8 +45,8 @@ test("a pasted map link or 'lat, lng' adds a pin; dropping a pin on the map work
   await box.fill("35.0975, 129.0106");
   await page.getByRole("option", { name: /Pin at 35.0975, 129.0106/ }).click();
   const day1 = page.locator("section[id^=day-]").first();
-  await expect(day1.getByRole("button", { name: "Haeundae Beach" })).toBeVisible();
-  await expect(day1.getByRole("button", { name: "Dropped pin" })).toBeVisible();
+  await expect(day1.getByRole("button", { name: "Haeundae Beach", exact: true })).toBeVisible();
+  await expect(day1.getByRole("button", { name: "Dropped pin", exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Drop a pin on the map" }).click();
   await expect(page.getByText(/Click the map to drop a pin into Day 1/)).toBeVisible();
@@ -57,7 +57,7 @@ test("a pasted map link or 'lat, lng' adds a pin; dropping a pin on the map work
   await drawer.getByLabel("Name").fill("Our guesthouse");
   await drawer.getByLabel("Name").blur();
   await page.keyboard.press("Escape");
-  await expect(day1.getByRole("button", { name: "Our guesthouse" })).toBeVisible();
+  await expect(day1.getByRole("button", { name: "Our guesthouse", exact: true })).toBeVisible();
   await expect(page.locator(".a2b-pin button")).toHaveCount(3);
 });
 

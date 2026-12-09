@@ -68,14 +68,30 @@
     "showPlan": "Plan",
     "resize": "Resize the plan and map panes",
     "dayOf": "day {n} of {total}",
-    "tripOver": "Trip finished"
+    "tripOver": "Trip finished",
+    "modeLabel": "Travel mode from {from} to the next stop",
+    "directionsKakao": "Kakao Map",
+    "directionsGoogle": "Google Maps",
+    "dropHere": "Nothing here yet. Drag a place here or add one below.",
+    "assumedLength": "Typical visit length for this kind of place",
+    "totals": {
+      "label": "Day totals",
+      "stops": "{count, plural, one {# stop} other {# stops}}",
+      "travel": "{time} travel · {distance}",
+      "fares": "{amount} fares",
+      "costs": "{amount} planned"
+    }
   },
   "map": {
     "label": "Trip map",
     "fallback": "Map tiles couldn't load, so this is the offline snowfield view.",
-    "legend": "Days on the map",
+    "legend": "Map legend",
     "dropHint": "Click the map to drop a pin into {target}.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "toggleDay": "Day {n}",
+    "saved": "Places to visit",
+    "bookingsLayer": "Bookings",
+    "fitDay": "Show day {n} on the map"
   },
   "kinds": {
     "food": "Food",
@@ -259,6 +275,58 @@
       "Thu",
       "Fri",
       "Sat"
-    ]
+    ],
+    "start": "Start",
+    "length": "Minutes there",
+    "lengthHint": "Typical: {minutes} min"
+  },
+  "modes": {
+    "transit": "Transit",
+    "walk": "Walk",
+    "drive": "Taxi or car",
+    "cycle": "Bike",
+    "flight": "Flight",
+    "none": "No travel"
+  },
+  "dnd": {
+    "handle": "Drag {name}",
+    "menu": "More for {name}",
+    "details": "Details",
+    "select": "Select",
+    "deselect": "Deselect",
+    "up": "Move up",
+    "down": "Move down",
+    "moveTo": "Move to day",
+    "moved": "{count, plural, one {Moved to {target}} other {Moved # places to {target}}}",
+    "undo": "Undo",
+    "selection": "Selected places",
+    "selected": "{count, plural, one {# selected} other {# selected}}",
+    "clear": "Clear selection",
+    "instructions": "To move a place, press Space, use the arrow keys, then press Space again to drop it, or Escape to cancel. The place's menu also has Move to day.",
+    "picked": "Picked up {name}.",
+    "over": "{name} is over {target}.",
+    "outside": "Not over a day or list.",
+    "dropped": "Dropped {name} on {target}.",
+    "cancelled": "Move cancelled."
+  },
+  "plans": {
+    "menu": "Plans for day {n}",
+    "add": "Add Plan {label}",
+    "rename": "Rename Plan {label}",
+    "titleHint": "Plan name",
+    "promote": "Make Plan {label} the main plan",
+    "promoted": "Plan {label} is now Plan A.",
+    "delete": "Delete Plan {label}",
+    "confirmDelete": "Delete Plan {label} and its {count, plural, one {# place} other {# places}}?",
+    "hide": "Hide Plan {label} on the map",
+    "show": "Show Plan {label} on the map",
+    "onMap": "On map"
+  },
+  "dayColour": {
+    "change": "Change day {n} colour",
+    "title": "Day {n} colour",
+    "swatches": "Colours",
+    "hex": "Hex",
+    "reset": "Reset to the default"
   }
 }

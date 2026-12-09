@@ -1,0 +1,155 @@
+"use client";
+/** Plan A/B for one day: tabs, map visibility, and (editors) add, rename, make main, delete. */
+import { Eye, EyeOff, MoreHorizontal, Pencil, Plus, Star, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { toast } from "sonner";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useAddPlan, useDeletePlan, usePromotePlan, useUpdatePlan } from "@/data/planner-hooks";
+import { nextPlanLabel } from "@/domain/plan-ops";
+import { cn } from "@/lib/utils";
+import type { DayView, PlanView } from "./derive";
+import { usePlannerUi } from "./ui-store";
+
+interface Props {
+  tripId: string;
+  view: DayView;
+  current: PlanView;
+  editable: boolean;
+}
+
+/** Plan actions for a day (editors): add the next plan, rename, make main, delete. */
+export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "editable"> & { onRename: () => void }) {
+  const t = useTranslations("plans");
+  const { day, n, plans } = view;
+  const plan = current.plan;
+  const { showPlan } = usePlannerUi.getState();
+  const add = useAddPlan(tripId);
+  const promote = usePromotePlan(tripId);
+  const del = useDeletePlan(tripId);
+  const onError = (e: Error) => toast.error(e.message);
+  const next = nextPlanLabel(plans.map((p) => p.plan));
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={t("menu", { n })}
+        className="grid size-8 place-items-center rounded-md text-mute outline-none hover:bg-sunk focus-visible:ring-2 focus-visible:ring-action"
+      >
+        <MoreHorizontal className="size-4" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60">
+        {next && (
+          <DropdownMenuItem onSelect={() => showPlan(day.id, add.add(day.id))}>
+            <Plus /> {t("add", { label: next })}
+          </DropdownMenuItem>
+        )}
+        {plans.length > 1 && (
+          <>
+            <DropdownMenuItem onSelect={onRename}>
+              <Pencil /> {t("rename", { label: plan.label })}
+            </DropdownMenuItem>
+            {!plan.isPrimary && (
+              <>
+                <DropdownMenuItem
+                  onSelect={() =>
+                    promote.mutate(plan.id, {
+                      onSuccess: () => toast.success(t("promoted", { label: plan.label })),
+                      onError,
+                    })
+                  }
+                >
+                  <Star /> {t("promote", { label: plan.label })}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  onSelect={() => {
+                    if (current.items.length && !window.confirm(t("confirmDelete", { label: plan.label, count: current.items.length }))) return;
+                    del.mutate(plan.id, { onError });
+                  }}
+                >
+                  <Trash2 /> {t("delete", { label: plan.label })}
+                </DropdownMenuItem>
+              </>
+            )}
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** Tabs for a day with more than one plan, the map eye toggle and the plan menu. */
+export function PlanBar({ tripId, view, current, editable }: Props) {
+  const t = useTranslations("plans");
+  const tp = useTranslations("planner");
+  const { day, n, colour, plans } = view;
+  const plan = current.plan;
+  const hidden = usePlannerUi((s) => s.hiddenPlans[plan.id] ?? plan.hiddenOnMap);
+  const { togglePlan, showPlan } = usePlannerUi.getState();
+  const rename = useUpdatePlan(tripId);
+  const [editing, setEditing] = useState(false);
+  const onError = (e: Error) => toast.error(e.message);
+  if (plans.length < 2) return null;
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div role="tablist" aria-label={tp("day", { n })} className="flex flex-wrap gap-1.5">
+        {plans.map((p) => {
+          const on = p.plan.id === plan.id;
+          return editing && on ? (
+            <input
+              key={p.plan.id}
+              autoFocus
+              aria-label={t("rename", { label: p.plan.label })}
+              defaultValue={p.plan.title}
+              placeholder={t("titleHint")}
+              onBlur={(e) => {
+                setEditing(false);
+                const title = e.target.value.trim();
+                if (title !== p.plan.title) rename.mutate({ id: p.plan.id, patch: { title } }, { onError });
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.currentTarget.blur();
+                if (e.key === "Escape") setEditing(false);
+              }}
+              className="h-8 w-48 rounded-full border border-action bg-surface px-3 text-[13px] outline-none"
+            />
+          ) : (
+            <button
+              key={p.plan.id}
+              role="tab"
+              type="button"
+              aria-selected={on}
+              onClick={() => showPlan(day.id, p.plan.id)}
+              className={cn(
+                "min-h-8 rounded-full border px-3 text-[13px] font-semibold",
+                on ? "border-transparent text-white" : "border-line text-mute hover:border-ink/40",
+              )}
+              style={on ? { background: colour } : undefined}
+            >
+              {tp("plan", { label: p.plan.label })}
+              {p.plan.title ? `: ${p.plan.title}` : ""}
+            </button>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        onClick={() => togglePlan(plan.id, !hidden)}
+        aria-pressed={!hidden}
+        aria-label={t(hidden ? "show" : "hide", { label: plan.label })}
+        className="ml-auto inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-[12.5px] text-mute hover:text-ink"
+      >
+        {hidden ? <EyeOff aria-hidden className="size-3.5" /> : <Eye aria-hidden className="size-3.5" />}
+        {hidden ? tp("planHidden") : t("onMap")}
+      </button>
+      {editable && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => setEditing(true)} />}
+    </div>
+  );
+}

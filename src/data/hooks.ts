@@ -162,7 +162,7 @@ export function useUpdateProfile() {
 }
 
 // ---------- items (optimistic: the trip in the cache changes first, then the backend) ----------
-function useItemMutation<V>(tripId: string, write: (v: V, b: TripBundle) => Promise<void>, apply: (b: TripBundle, v: V) => TripBundle) {
+export function useTripMutation<V>(tripId: string, write: (v: V, b: TripBundle) => Promise<void>, apply: (b: TripBundle, v: V) => TripBundle) {
   const qc = useQueryClient();
   const key = keys.trip(tripId);
   return useMutation({
@@ -181,7 +181,7 @@ function useItemMutation<V>(tripId: string, write: (v: V, b: TripBundle) => Prom
 /** Adds a place to the end of a day plan or list; `add` returns the new item's id at once. */
 export function useAddPlace(tripId: string) {
   const qc = useQueryClient();
-  const m = useItemMutation<Item>(
+  const m = useTripMutation<Item>(
     tripId,
     (item) => repository().addItem(item),
     (b, item) => ({ ...b, items: [...b.items, item] }),
@@ -197,7 +197,7 @@ export function useAddPlace(tripId: string) {
 }
 
 export function useUpdateItem(tripId: string) {
-  return useItemMutation<{ id: string; patch: ItemPatch }>(
+  return useTripMutation<{ id: string; patch: ItemPatch }>(
     tripId,
     (v) => repository().updateItem(tripId, v.id, v.patch),
     (b, v) => ({ ...b, items: b.items.map((i) => (i.id === v.id ? { ...i, ...v.patch } : i)) }),
@@ -215,7 +215,7 @@ export function useMoveItem(tripId: string) {
 }
 
 export function useDeleteItem(tripId: string) {
-  return useItemMutation<string>(
+  return useTripMutation<string>(
     tripId,
     (id) => repository().deleteItem(tripId, id),
     (b, id) => ({ ...b, items: b.items.filter((i) => i.id !== id) }),

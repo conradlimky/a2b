@@ -1,36 +1,22 @@
 "use client";
-import {
-  Bike,
-  Car,
-  Footprints,
-  Lock,
-  MapPin,
-  StickyNote,
-  TrainFront,
-  type LucideIcon,
-} from "lucide-react";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { Check, GripVertical, Lock, MapPin, StickyNote } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { Item, TravelMode } from "@/domain/types";
+import type { Target } from "@/domain/item-ops";
+import { visitSpan } from "@/domain/plan-ops";
+import type { Item } from "@/domain/types";
 import { textOn } from "@/lib/colour";
-import { fmtDuration, fmtHM, parseHM } from "@/lib/time";
-import { fmtKm, fmtMoney } from "@/lib/format";
+import { fmtMoney } from "@/lib/format";
 import { KIND_COLOUR } from "@/lib/kinds";
+import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
-import type { NamedPoint } from "@/providers/directions";
-import { providers } from "@/providers/registry";
-import type { Leg } from "./legs";
+import { useDropHint, type DropData } from "./dnd";
+import { RowMenu } from "./RowMenu";
 import { usePlannerUi } from "./ui-store";
 
 /** The numbered pin, identical to the one on the map. */
-export function StopBadge({
-  label,
-  colour,
-  dim = false,
-}: {
-  label: string;
-  colour: string;
-  dim?: boolean;
-}) {
+export function StopBadge({ label, colour, dim = false }: { label: string; colour: string; dim?: boolean }) {
   return (
     <span
       className={cn(
@@ -50,38 +36,67 @@ interface RowProps {
   colour: string;
   currency: string;
   closed: boolean;
+  target: Target;
+  /** position in its plan or list, for "Move up/down" */
+  index: number;
+  count: number;
+  editable: boolean;
 }
 
-export function ItemRow({ item, label, colour, currency, closed }: RowProps) {
+export function ItemRow({ item, label, colour, currency, closed, target, index, count, editable }: RowProps) {
   const t = useTranslations();
   const hovered = usePlannerUi((s) => s.hoveredId === item.id);
   const selected = usePlannerUi((s) => s.selectedId === item.id);
-  const { hover, openDetails } = usePlannerUi.getState();
-  const start = parseHM(item.startTime);
+  const picked = usePlannerUi((s) => s.multi.includes(item.id));
+  const { hover, openDetails, toggleMulti } = usePlannerUi.getState();
+  const { setNodeRef, setActivatorNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({ id: item.id, data: { kind: "item", target } satisfies DropData, disabled: !editable });
+  const hint = useDropHint();
+  const line = hint?.cross && hint.overId === item.id ? (hint.below ? "after" : "before") : null;
+  const span = visitSpan(item);
   const isNote = item.type === "note";
   return (
     <li
+      ref={setNodeRef}
+      style={{ transform: CSS.Translate.toString(transform), transition }}
       data-item={item.id}
       onMouseEnter={() => hover(item.id)}
       onMouseLeave={() => hover(null)}
       className={cn(
-        "group relative flex gap-3 rounded-[10px] border border-transparent px-2 py-2 transition-colors",
+        "group relative flex gap-2 rounded-[10px] border border-transparent py-2 pr-1 pl-0.5 transition-colors",
         hovered && "bg-sunk",
         selected && "border-action bg-sunk",
+        picked && "border-action/60 bg-action/10",
+        isDragging && "opacity-40",
+        line === "before" && "before:absolute before:inset-x-2 before:-top-px before:h-0.5 before:rounded before:bg-action",
+        line === "after" && "after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded after:bg-action",
       )}
     >
+      {editable ? (
+        <button
+          type="button"
+          ref={setActivatorNodeRef}
+          {...attributes}
+          {...listeners}
+          aria-label={t("dnd.handle", { name: item.name })}
+          className="-my-1 grid w-6 shrink-0 cursor-grab touch-none place-items-center rounded text-mute opacity-40 outline-none group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-action active:cursor-grabbing"
+        >
+          {picked ? <Check className="size-4 text-action" /> : <GripVertical className="size-4" />}
+        </button>
+      ) : (
+        <span aria-hidden className="w-1" />
+      )}
       {label ? (
         <StopBadge label={label} colour={colour} />
       ) : (
-        <StickyNote
-          aria-hidden
-          className="mt-0.5 size-[18px] shrink-0 text-mute"
-        />
+        <StickyNote aria-hidden className="mt-0.5 size-[18px] shrink-0 text-mute" />
       )}
       <div className="min-w-0 flex-1">
         <button
           type="button"
-          onClick={() => openDetails(item.id)}
+          onClick={(e) => {
+            if (editable && (e.metaKey || e.ctrlKey || e.shiftKey)) toggleMulti(item.id);
+            else openDetails(item.id);
+          }}
           aria-haspopup="dialog"
           className={cn(
             "text-left leading-snug font-semibold outline-none hover:underline focus-visible:underline",
@@ -91,111 +106,33 @@ export function ItemRow({ item, label, colour, currency, closed }: RowProps) {
           {item.name}
         </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-mute">
-          {start != null && (
-            <span className="num font-medium text-ink">
-              {fmtHM(start)}
-              {item.durationMinutes
-                ? `–${fmtHM(start + item.durationMinutes)}`
-                : ""}
+          {span && (
+            <span className="num font-medium text-ink" title={span.assumed ? t("planner.assumedLength") : undefined}>
+              {fmtHM(span.start)}
+              {span.end != null ? `–${span.assumed ? "~" : ""}${fmtHM(span.end)}` : ""}
             </span>
           )}
-          {start == null && item.durationMinutes ? (
-            <span>{fmtDuration(item.durationMinutes)}</span>
-          ) : null}
+          {!span && item.durationMinutes ? <span>{fmtDuration(item.durationMinutes)}</span> : null}
           {item.type === "place" && (
             <span className="inline-flex items-center gap-1">
-              <i
-                aria-hidden
-                className="size-2 rounded-full"
-                style={{ background: KIND_COLOUR[item.kind] }}
-              />
+              <i aria-hidden className="size-2 rounded-full" style={{ background: KIND_COLOUR[item.kind] }} />
               {t(`kinds.${item.kind}`)}
             </span>
           )}
-          {item.cost ? (
-            <span className="num">
-              {fmtMoney(item.cost, item.costCurrency ?? currency)}
-            </span>
-          ) : null}
+          {item.cost ? <span className="num">{fmtMoney(item.cost, item.costCurrency ?? currency)}</span> : null}
           {item.bookingStatus === "todo" && (
-            <span className="rounded bg-warnbg px-1.5 font-semibold text-warn">
-              {t("planner.toBook")}
-            </span>
+            <span className="rounded bg-warnbg px-1.5 font-semibold text-warn">{t("planner.toBook")}</span>
           )}
           {item.bookingStatus === "booked" && (
-            <span className="font-semibold text-[#2b8a3e]">
-              ✓ {t("planner.booked")}
-            </span>
+            <span className="font-semibold text-[#2b8a3e]">✓ {t("planner.booked")}</span>
           )}
-          {item.locked && (
-            <Lock aria-label={t("planner.locked")} className="size-3.5" />
-          )}
-          {item.approx && (
-            <MapPin aria-hidden className="size-3.5 opacity-60" />
-          )}
-          {closed && (
-            <span className="font-semibold text-warn">
-              {t("planner.closedThatDay")}
-            </span>
-          )}
+          {item.locked && <Lock aria-label={t("planner.locked")} className="size-3.5" />}
+          {item.approx && <MapPin aria-hidden className="size-3.5 opacity-60" />}
+          {closed && <span className="font-semibold text-warn">{t("planner.closedThatDay")}</span>}
         </div>
-        {item.notes && !isNote && (
-          <p className="mt-1 text-[13px] text-mute line-clamp-2">
-            {item.notes}
-          </p>
-        )}
+        {item.notes && !isNote && <p className="mt-1 line-clamp-2 text-[13px] text-mute">{item.notes}</p>}
       </div>
-    </li>
-  );
-}
-
-const MODE_ICON: Partial<Record<TravelMode, LucideIcon>> = {
-  walk: Footprints,
-  drive: Car,
-  transit: TrainFront,
-  cycle: Bike,
-};
-
-export function LegRow({
-  leg,
-  from,
-  to,
-  directions,
-  currency,
-}: {
-  leg: Leg;
-  from: NamedPoint;
-  to: NamedPoint;
-  directions: "google" | "kakao";
-  currency: string;
-}) {
-  const t = useTranslations("planner");
-  const Icon = MODE_ICON[leg.mode] ?? Footprints;
-  const minutes = Math.max(1, Math.round(leg.route.seconds / 60));
-  const url = providers().directions(directions).url(from, to, leg.mode);
-  return (
-    <li className="flex items-center gap-2 py-0.5 pl-[19px] text-[12.5px] text-mute">
-      <span aria-hidden className="h-5 border-l-2 border-dotted border-line" />
-      <Icon aria-hidden className="size-3.5" />
-      <span
-        className="num"
-        title={leg.route.quality === "known" ? t("known") : t("estimate")}
-      >
-        {leg.route.quality === "known" ? "" : "≈ "}
-        {t("leg", {
-          minutes: fmtDuration(minutes),
-          distance: fmtKm(leg.route.meters),
-        })}
-        {leg.route.fare ? ` · ${fmtMoney(leg.route.fare, currency)}` : ""}
-      </span>
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        className="ml-auto font-semibold text-action hover:underline"
-      >
-        {t("directions")}
-      </a>
+      {editable && <RowMenu item={item} target={target} index={index} count={count} picked={picked} />}
     </li>
   );
 }

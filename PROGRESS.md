@@ -3,8 +3,28 @@
 ## Status
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
-- **M2 Places + map**: done 9 Dec 2026, committed.
-- **M3 Itinerary core**: next.
+- **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).
+- **M3 Itinerary core**: done 10 Dec 2026, committed.
+- **M4 Trip Log, reservations, attachments**: next.
+
+## M3: what works
+- **Drag and drop** (dnd-kit): grab a stop by its handle to reorder it, move it to another plan, day or list, or drop it on a **day chip** (the chip strip is now sticky) to add it to the end of that day. Dragging a selected stop moves the whole selection. One write per drop, optimistic, toast with **Undo**. Keyboard: Space / arrows / Space, with screen-reader announcements by name.
+- **Multi-select**: Ctrl/⌘/Shift-click a stop's name or use "Select" in its ⋯ menu; a bar shows "n selected · Move to day · ✕" (Escape clears).
+- **Row menu ⋯** (the non-drag alternative): Details, Select, Move up, Move down, **Move to day ▸** (every day, plan and list, with dates and colours).
+- **Times**: start time and minutes in the drawer for day stops; with no length the kind's typical length is used and shown as "–~end" (`visitSpan`).
+- **Connectors**: mode picker per leg (transit, walk, taxi/car, bike, none), time, distance, fare, "≈" for estimates, and a **Kakao Map** link in Korea (Google Maps elsewhere). **Day totals** under each plan: stops, travel time and distance, fares, planned costs.
+- **Plan A/B**: add Plan B/C… from the day's ⋯ menu, rename inline, hide on the map (eye), **make Plan B the main plan** (letters and positions swap atomically, D37), delete a non-main plan.
+- **Day colour popover** on the header dot: 12 palette swatches, hex field, reset to default. Header dot, chip, pins, route, legend and sky-ribbon bars change at once; pin glyphs flip white/dark by luminance.
+- **Map legend toggles**: one per day (hide/show its pins and route) plus places-to-visit and bookings. Unscheduled list places **cluster** (count shown when the style has glyphs); day stops never cluster. Hovering a stop dims the other days' pins and routes.
+- **Both backends**: `updateItems`, `updateDay`, `addPlan`, `updatePlan`, `promotePlan`, `deletePlan`. Supabase uses the `move_items` and `promote_plan` RPCs (migration `20261212000000_planner_ops.sql`); `supabase/tests/planner_check.sql` checks editor swaps/promotion and viewer refusal. Clicked through on local Supabase as Ken: recolour, add + promote a plan, move two stops; rows checked in Postgres.
+- **Checks**: 93 Vitest tests (+10 plan ops incl. ₩1,650 for 12 km and the #E11D48 glyph test, +2 fixture planner writes, +2 map content: legend filters and the colour override reaching pins and routes) and 18 Playwright tests (+6: drag Tosokchon from Maybe into Sat 9 Jan → number, pin and connector; §4.9 colour within 1 s; Plan B pins, hide, promote; add a plan and the Kakao leg; move two selected stops; viewer has no handles).
+
+## M3: stubbed or not yet built
+- §4.9's "calendar block" waits for the calendar view (M7); the collaborator half waits for Realtime (M5).
+- Plan/day map visibility toggles are personal and not saved (D36); the stored `hidden_on_map` flags are only defaults.
+- Times don't cascade: changing one stop's time doesn't shift the next ones (the optimiser and warnings come in M7).
+- Routing is still the mock (stored Kakao routes or straight line × 1.3, D24); routes are straight segments.
+- Day titles and notes can't be edited in the UI yet (the API is there: `updateDay`).
 
 ## M2: what works
 - **Add a place** box at the end of every day (per plan) and every list: debounced search (250 ms, one session token per search, ranked near the day's first stop or the trip centre), keyboard combobox, Enter to add, toast with Undo. Mock gazetteer covers both seed trips plus extra Seoul and Busan places (Cafe Onion Seongsu/Anguk, Haeundae, Gamcheon, Jagalchi…).
@@ -62,4 +82,5 @@
 - The itinerary Doc lists the Ttukseom market under 26 Dec in "Planned visits" but 27 Dec in the day plan; the seed follows the day plan (27 Dec).
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.
 - The Supabase CLI suggests opting into an experimental stack; `supabase/config.jsonc` is left as generated.
+- Dragging on touch screens uses the handle (no long-press yet); the phone layout shows the plan and map one at a time, so drops onto the map aren't possible.
 - Fixture data lives in one browser's localStorage, so two demo users only "share" a trip inside the same browser.

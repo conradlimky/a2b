@@ -35,4 +35,5 @@ export interface MapRoute {
   colour: string;
   path: [number, number][];
   dashed?: boolean;
+  dayId?: string;
 }

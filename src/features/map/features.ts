@@ -21,15 +21,21 @@ const ICON: Record<string, MapPin["icon"]> = {
   car_rental: "car",
 };
 
-export function mapContent(
-  view: TripView,
-  hiddenPlans: Record<string, boolean>,
-): MapContent {
+/** What the reader has switched off (legend toggles, plan eye buttons). */
+export interface MapFilters {
+  hiddenPlans: Record<string, boolean>;
+  hiddenDays: Record<string, boolean>;
+  hideSaved: boolean;
+  hideBookings: boolean;
+}
+
+export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): MapContent {
+  const { hiddenPlans = {}, hiddenDays = {}, hideSaved = false, hideBookings = false } = filters;
   const stops: MapPin[] = [];
   const routes: MapRoute[] = [];
   const dayPoints: Record<string, LatLng[]> = {};
   for (const d of view.days) {
-    if (d.day.hiddenOnMap) continue;
+    if (hiddenDays[d.day.id] ?? d.day.hiddenOnMap) continue;
     for (const p of d.plans) {
       if (hiddenPlans[p.plan.id] ?? p.plan.hiddenOnMap) continue;
       const path: [number, number][] = [];
@@ -54,10 +60,11 @@ export function mapContent(
           colour: d.colour,
           path,
           dashed: !p.plan.isPrimary,
+          dayId: d.day.id,
         });
     }
   }
-  const saved: MapPin[] = view.lists.flatMap((l) =>
+  const saved: MapPin[] = hideSaved ? [] : view.lists.flatMap((l) =>
     l.items
       .filter((it) => it.lat != null && it.lng != null)
       .map((it) => ({
@@ -70,7 +77,7 @@ export function mapContent(
         label: it.name,
       })),
   );
-  const bookings: MapPin[] = view.reservations
+  const bookings: MapPin[] = hideBookings ? [] : view.reservations
     .filter((r) => r.lat != null && r.lng != null)
     .map((r) => ({
       id: r.id,
@@ -89,7 +96,7 @@ export function routesGeoJson(routes: MapRoute[]): GeoJSON.FeatureCollection {
     type: "FeatureCollection",
     features: routes.map((r) => ({
       type: "Feature",
-      properties: { id: r.id, colour: r.colour, dashed: r.dashed ? 1 : 0 },
+      properties: { id: r.id, colour: r.colour, dashed: r.dashed ? 1 : 0, dayId: r.dayId ?? "" },
       geometry: {
         type: "LineString",
         coordinates: r.path.map(([lat, lng]) => [lng, lat]),

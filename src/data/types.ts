@@ -1,6 +1,8 @@
 import type { ItemPatch } from "@/domain/item-ops";
+import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
 import type { NewTripInput, TripChangeSet } from "@/domain/trip-ops";
 import type {
+  DayPlan,
   Item,
   Role,
   TravelMode,
@@ -78,6 +80,16 @@ export interface TripRepository {
   addItem(item: Item): Promise<void>;
   updateItem(tripId: string, itemId: string, patch: ItemPatch): Promise<void>;
   deleteItem(tripId: string, itemId: string): Promise<void>;
+  /** several item patches at once (drag and drop of a selection, "Move to") */
+  updateItems(tripId: string, updates: ItemUpdate[]): Promise<void>;
+  updateDay(tripId: string, dayId: string, patch: DayPatch): Promise<void>;
+  /** plans are built client-side (`buildPlan` in `src/domain/plan-ops.ts`) */
+  addPlan(plan: DayPlan): Promise<void>;
+  updatePlan(tripId: string, planId: string, patch: PlanPatch): Promise<void>;
+  /** make a plan the day's Plan A (`promotePlan`) */
+  promotePlan(tripId: string, planId: string): Promise<void>;
+  /** delete a non-primary plan and its items */
+  deletePlan(tripId: string, planId: string): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }

@@ -464,6 +464,12 @@ isOneToOne: false
 "is_member":
 { Args: { "min_role"?: Database["public"]['Enums']["member_role"],"p_trip": string }; Returns: boolean
                            },
+"move_items":
+{ Args: { "p": Json,"p_trip": string }; Returns: undefined
+                           },
+"promote_plan":
+{ Args: { "p_plan": string }; Returns: undefined
+                           },
 "role_rank":
 { Args: { "r": Database["public"]['Enums']["member_role"] }; Returns: number
                            }

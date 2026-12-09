@@ -1,0 +1,89 @@
+"use client";
+/** The ⋯ menu on an item row: details, select, move up/down, "Move to day ▸" (keyboard-friendly moves). */
+import { ArrowDown, ArrowUp, CheckSquare, Info, MoreHorizontal, Square } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { usePlaceItems } from "@/data/planner-hooks";
+import type { Target } from "@/domain/item-ops";
+import type { Item } from "@/domain/types";
+import { usePlannerView } from "./dnd";
+import { targetKey, type MoveTarget } from "./targets";
+import { usePlannerUi } from "./ui-store";
+
+/** Move-to choices as menu items, grouped by day. */
+export function MoveToItems({ current, onPick }: { current: string | null; onPick: (t: MoveTarget) => void }) {
+  const { targets } = usePlannerView();
+  return targets.map((x) => (
+    <DropdownMenuItem key={x.key} disabled={x.key === current} onSelect={() => onPick(x)} className="min-h-9 gap-2">
+      <i aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: x.colour }} />
+      <span className="font-semibold">{x.label}</span>
+      {x.detail && <span className="ml-auto pl-3 text-[12px] text-mute">{x.detail}</span>}
+    </DropdownMenuItem>
+  ));
+}
+
+interface Props {
+  item: Item;
+  target: Target;
+  index: number;
+  count: number;
+  picked: boolean;
+}
+
+export function RowMenu({ item, target, index, count, picked }: Props) {
+  const t = useTranslations("dnd");
+  const { view } = usePlannerView();
+  const placer = usePlaceItems(view.bundle.trip.id);
+  const { openDetails, toggleMulti } = usePlannerUi.getState();
+  const onError = (e: Error) => toast.error(e.message);
+  const step = (to: number) => placer.place([item.id], target, to, { onError });
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={t("menu", { name: item.name })}
+        className="-my-1 grid size-8 shrink-0 place-items-center self-start rounded-md text-mute opacity-60 outline-none group-hover:opacity-100 hover:bg-sunk focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-action data-[state=open]:opacity-100"
+      >
+        <MoreHorizontal className="size-4" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuItem onSelect={() => openDetails(item.id)}>
+          <Info /> {t("details")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => toggleMulti(item.id)}>
+          {picked ? <CheckSquare /> : <Square />} {picked ? t("deselect") : t("select")}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem disabled={index === 0} onSelect={() => step(index - 1)}>
+          <ArrowUp /> {t("up")}
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={index >= count - 1} onSelect={() => step(index + 1)}>
+          <ArrowDown /> {t("down")}
+        </DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>{t("moveTo")}</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className="max-h-[min(70vh,480px)] w-64 overflow-y-auto">
+            <MoveToItems
+              current={targetKey(target)}
+              onPick={(x) =>
+                placer.append([item.id], x.target, {
+                  onSuccess: () => toast.success(t("moved", { count: 1, target: x.label })),
+                  onError,
+                })
+              }
+            />
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

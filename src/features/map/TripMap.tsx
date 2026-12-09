@@ -12,6 +12,7 @@ import {
   Marker,
   NavigationControl,
   setWorkerUrl,
+  type ExpressionSpecification,
   type GeoJSONSource,
 } from "maplibre-gl";
 import { Crosshair } from "lucide-react";
@@ -21,81 +22,19 @@ import { useAddPlace } from "@/data/hooks";
 import { useSun } from "@/design/sun-store";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
-import { textOn } from "@/lib/colour";
 import type { LatLng } from "@/lib/geo";
 import { snowfield } from "@/providers/map/styles";
 import type { MapTheme } from "@/providers/map/types";
 import { providers } from "@/providers/registry";
-import {
-  mapContent,
-  routesGeoJson,
-  savedGeoJson,
-  type MapContent,
-} from "./features";
+import { mapContent } from "./features";
+import { Legend } from "./Legend";
+import { addOverlay } from "./overlay";
 import { bookingMarkerEl, stopMarkerEl } from "./markers";
 
 const TILE_TIMEOUT_MS = 8000;
 
 // served from public/ (see scripts/copy-maplibre-worker.mjs)
 setWorkerUrl(`/maplibre/maplibre-gl-worker.mjs?v=${getVersion()}`);
-
-function addOverlay(map: MLMap, c: MapContent) {
-  if (!map.getSource("a2b-routes")) {
-    map.addSource("a2b-routes", {
-      type: "geojson",
-      data: routesGeoJson(c.routes),
-    });
-    map.addSource("a2b-saved", {
-      type: "geojson",
-      data: savedGeoJson(c.saved),
-    });
-    map.addLayer({
-      id: "a2b-route-casing",
-      type: "line",
-      source: "a2b-routes",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": "#ffffff", "line-width": 7, "line-opacity": 0.9 },
-    });
-    map.addLayer({
-      id: "a2b-route",
-      type: "line",
-      source: "a2b-routes",
-      filter: ["==", ["get", "dashed"], 0],
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "colour"], "line-width": 4 },
-    });
-    map.addLayer({
-      id: "a2b-route-alt",
-      type: "line",
-      source: "a2b-routes",
-      filter: ["==", ["get", "dashed"], 1],
-      layout: { "line-join": "round" },
-      paint: {
-        "line-color": ["get", "colour"],
-        "line-width": 4,
-        "line-dasharray": [1.5, 1.2],
-      },
-    });
-    map.addLayer({
-      id: "a2b-saved",
-      type: "circle",
-      source: "a2b-saved",
-      paint: {
-        "circle-radius": 6,
-        "circle-color": ["get", "kindColour"],
-        "circle-stroke-color": ["get", "colour"],
-        "circle-stroke-width": 2.5,
-      },
-    });
-  } else {
-    (map.getSource("a2b-routes") as GeoJSONSource).setData(
-      routesGeoJson(c.routes),
-    );
-    (map.getSource("a2b-saved") as GeoJSONSource).setData(
-      savedGeoJson(c.saved),
-    );
-  }
-}
 
 function fit(map: MLMap, pts: LatLng[]) {
   if (!pts.length) return;
@@ -113,10 +52,13 @@ export function TripMap({ view }: { view: TripView }) {
   const [ready, setReady] = useState(false);
   const theme: MapTheme = useSun().altitude > -1 ? "light" : "dark";
   const hiddenPlans = usePlannerUi((s) => s.hiddenPlans);
+  const hiddenDays = usePlannerUi((s) => s.hiddenDays);
+  const hideSaved = usePlannerUi((s) => s.hideSaved);
+  const hideBookings = usePlannerUi((s) => s.hideBookings);
   const focusDayId = usePlannerUi((s) => s.focusDayId);
   const content = useMemo(
-    () => mapContent(view, hiddenPlans),
-    [view, hiddenPlans],
+    () => mapContent(view, { hiddenPlans, hiddenDays, hideSaved, hideBookings }),
+    [view, hiddenPlans, hiddenDays, hideSaved, hideBookings],
   );
   const pinDrop = usePlannerUi((s) => s.pinDrop);
   const addPlace = useAddPlace(view.bundle.trip.id);
@@ -171,8 +113,17 @@ export function TripMap({ view }: { view: TripView }) {
       const id = e.features?.[0]?.properties?.id;
       if (id && !usePlannerUi.getState().pinDrop) usePlannerUi.getState().openDetails(String(id));
     });
-    map.on("mouseenter", "a2b-saved", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "a2b-saved", () => (map.getCanvas().style.cursor = ""));
+    map.on("click", "a2b-saved-cluster", async (e) => {
+      const f = e.features?.[0];
+      if (!f || usePlannerUi.getState().pinDrop) return;
+      const src = map.getSource("a2b-saved") as GeoJSONSource;
+      const zoom = await src.getClusterExpansionZoom(Number(f.properties?.cluster_id));
+      map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
+    });
+    for (const layer of ["a2b-saved", "a2b-saved-cluster"]) {
+      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+    }
     map.on("click", (e) => onMapClick.current?.(e.lngLat.lat, e.lngLat.lng));
     map.on("style.load", () => {
       addOverlay(map, contentRef.current);
@@ -223,6 +174,7 @@ export function TripMap({ view }: { view: TripView }) {
     for (const pin of [...content.stops, ...content.bookings]) {
       const el =
         pin.variant === "stop" ? stopMarkerEl(pin) : bookingMarkerEl(pin);
+      if (pin.dayId) el.dataset.day = pin.dayId;
       el.addEventListener("mouseenter", () => hover(pin.id));
       el.addEventListener("mouseleave", () => hover(null));
       el.addEventListener("click", () => {
@@ -241,14 +193,22 @@ export function TripMap({ view }: { view: TripView }) {
   }, [content, ready]);
 
   // hover/select highlight, kept outside React renders for 300+ pins
+  // hovering a day stop dims the other days' pins and routes
   useEffect(
     () =>
       usePlannerUi.subscribe((s) => {
+        const hoverDay = s.hoveredId ? markers.current.get(s.hoveredId)?.getElement().dataset.day : undefined;
         markers.current.forEach((m, id) => {
           const el = m.getElement();
           el.classList.toggle("is-hover", s.hoveredId === id);
           el.classList.toggle("is-selected", s.selectedId === id);
+          el.classList.toggle("is-dim", !!hoverDay && !!el.dataset.day && el.dataset.day !== hoverDay);
         });
+        const map = mapRef.current;
+        if (!map?.getLayer("a2b-route")) return;
+        const opacity = hoverDay ? ["case", ["==", ["get", "dayId"], hoverDay], 1, 0.25] : 1;
+        for (const layer of ["a2b-route", "a2b-route-alt"])
+          map.setPaintProperty(layer, "line-opacity", opacity as ExpressionSpecification);
       }),
     [],
   );
@@ -283,23 +243,7 @@ export function TripMap({ view }: { view: TripView }) {
           {t("fallback")}
         </p>
       )}
-      <nav
-        aria-label={t("legend")}
-        className="absolute top-3 left-3 flex max-w-[calc(100%-70px)] flex-wrap gap-1 rounded-lg bg-surface/90 p-1.5 shadow"
-      >
-        {view.days.map((d) => (
-          <button
-            key={d.day.id}
-            type="button"
-            title={d.date ?? undefined}
-            onClick={() => usePlannerUi.getState().focusDay(d.day.id)}
-            className="num grid size-6 place-items-center rounded-full text-[11px] font-extrabold"
-            style={{ background: d.colour, color: textOn(d.colour) }}
-          >
-            {d.n}
-          </button>
-        ))}
-      </nav>
+      <Legend view={view} />
     </div>
   );
 }

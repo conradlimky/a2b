@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D34) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D39) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -17,7 +17,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS smoke check | `psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -f supabase/tests/rls_check.sql` |
+| RLS / planner RPC checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/tests/rls_check.sql` (also `planner_check.sql`) |
 
 Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
 
@@ -40,6 +40,9 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - i18n: client components `useTranslations`; server code `serverT` from `src/i18n` (no next-intl plugin yet).
 - Theme: the sun slider (`src/design/sun-store.ts`) is the only theme control; `data-theme` on `<html>` is `light`/`dark`.
 - MapLibre: client-only (`next/dynamic`), worker served from `public/maplibre/` (copied by `predev`/`prebuild`). MapLibre's CSS sets `position: relative` on the map container, so size it with inline styles.
+- Planner moves and plans are pure in `src/domain/plan-ops.ts` (`placeItems`, `promotePlan`, `buildPlan`, `visitSpan`); hooks in `src/data/planner-hooks.ts` (`usePlaceItems`, `useUpdateDay`, `useAddPlan`, `usePromotePlan`…). Drag and drop lives in `src/features/planner/dnd.tsx` (`PlannerDnd` provides the trip view and "Move to" targets via `usePlannerView()`); every drag action also exists in the row menu (`RowMenu.tsx`).
+- Fixture backend: access rules in `src/data/fixture/access.ts`, planner writes in `planner.ts`; Supabase: client helpers in `src/data/supabase/client.ts`, planner writes in `planner.ts` (RPCs `move_items`, `promote_plan`). Check them with `supabase/tests/planner_check.sql`.
+- E2E: buttons inside item rows include the place name ("Drag X", "More for X"), so match place names with `exact: true`.
 - Edit rights in the planner: `useRole(bundle)` / `canEdit()` from `src/features/planner/role.ts`; hide controls for viewers (the backend refuses anyway).
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 

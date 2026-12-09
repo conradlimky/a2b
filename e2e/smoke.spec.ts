@@ -59,13 +59,13 @@ test("Seoul trip: hero, 17 days, Plan B on 5 Jan, pins on the map", async ({
   await day11
     .getByRole("tab", { name: /Plan B: Skip class: Seoraksan/ })
     .click();
-  await expect(day11.getByText("Ulsanbawi")).toBeVisible();
+  await expect(day11.getByRole("button", { name: /^Ulsanbawi/ })).toBeVisible();
   await expect(page.locator(".a2b-pin").first()).toBeAttached({
     timeout: 20_000,
   });
   expect(await page.locator(".a2b-pin").count()).toBeGreaterThan(50);
   await expect(
-    page.getByRole("link", { name: "Directions" }).first(),
+    page.getByRole("link", { name: "Kakao Map" }).first(),
   ).toHaveAttribute("href", /^https:\/\/map\.kakao\.com\/link\/by\//);
 });
 

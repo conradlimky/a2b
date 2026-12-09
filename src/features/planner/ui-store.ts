@@ -30,6 +30,19 @@ interface PlannerUi {
   /** waiting for a click on the map to drop a pin into this day plan or list */
   pinDrop: { target: Target; label: string } | null;
   setPinDrop(p: { target: Target; label: string } | null): void;
+  /** multi-selection for moving several items at once */
+  multi: string[];
+  toggleMulti(id: string): void;
+  setMulti(ids: string[]): void;
+  /** plan shown in each day card (day id → plan id); default is Plan A */
+  activePlan: Record<string, string>;
+  showPlan(dayId: string, planId: string): void;
+  /** legend toggles (personal view, not saved to the trip) */
+  hiddenDays: Record<string, boolean>;
+  toggleDay(dayId: string): void;
+  hideSaved: boolean;
+  hideBookings: boolean;
+  toggleLayer(layer: "saved" | "bookings"): void;
 }
 
 export const PANE_MIN = 28;
@@ -74,4 +87,16 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   openDetails: (detailsId) => set(detailsId ? { detailsId, selectedId: detailsId } : { detailsId }),
   pinDrop: null,
   setPinDrop: (pinDrop) => set(pinDrop ? { pinDrop, mobileView: "map" } : { pinDrop }),
+  multi: [],
+  toggleMulti: (id) =>
+    set((s) => ({ multi: s.multi.includes(id) ? s.multi.filter((x) => x !== id) : [...s.multi, id] })),
+  setMulti: (multi) => set({ multi }),
+  activePlan: {},
+  showPlan: (dayId, planId) => set((s) => ({ activePlan: { ...s.activePlan, [dayId]: planId } })),
+  hiddenDays: {},
+  toggleDay: (dayId) => set((s) => ({ hiddenDays: { ...s.hiddenDays, [dayId]: !s.hiddenDays[dayId] } })),
+  hideSaved: false,
+  hideBookings: false,
+  toggleLayer: (layer) =>
+    set((s) => (layer === "saved" ? { hideSaved: !s.hideSaved } : { hideBookings: !s.hideBookings })),
 }));

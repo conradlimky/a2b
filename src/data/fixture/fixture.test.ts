@@ -101,3 +101,39 @@ describe("fixture membership rules (mirror RLS)", () => {
     expect((await repo.getProfile())?.homeCurrency).toBe("KRW");
   });
 });
+
+describe("fixture planner writes", () => {
+  it("moves items in a batch, recolours a day, and adds/promotes/deletes plans", async () => {
+    await as("ken@a2b.test");
+    const b = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    const [d0, d1] = b.days;
+    const planOf = (dayId: string) => b.plans.find((p) => p.dayId === dayId && p.isPrimary)!;
+    const moving = b.items.filter((i) => i.dayPlanId === planOf(d0.id).id).slice(0, 2);
+    await repo.updateItems(JAPAN_TRIP_ID, moving.map((i, k) => ({ id: i.id, patch: { dayPlanId: planOf(d1.id).id, listId: null, sortKey: `Zz${k}` } })));
+    await repo.updateDay(JAPAN_TRIP_ID, d1.id, { colour: "#E11D48" });
+    expect(await code(repo.updateDay(JAPAN_TRIP_ID, d1.id, { colour: "red" }))).toBe("invalid");
+    const planB = { ...planOf(d1.id), id: crypto.randomUUID(), label: "B", isPrimary: false, sortKey: "b9" };
+    await repo.addPlan(planB);
+    expect(await code(repo.addPlan({ ...planB, id: crypto.randomUUID() }))).toBe("invalid");
+    await repo.updatePlan(JAPAN_TRIP_ID, planB.id, { title: "Rainy day" });
+    await repo.promotePlan(JAPAN_TRIP_ID, planB.id);
+    let after = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    expect(after.items.filter((i) => moving.some((m) => m.id === i.id)).every((i) => i.dayPlanId === planOf(d1.id).id)).toBe(true);
+    expect(after.days.find((d) => d.id === d1.id)!.colour).toBe("#E11D48");
+    const promoted = after.plans.find((p) => p.id === planB.id)!;
+    expect(promoted).toMatchObject({ label: "A", isPrimary: true, title: "Rainy day" });
+    expect(await code(repo.deletePlan(JAPAN_TRIP_ID, planB.id))).toBe("invalid");
+    await repo.deletePlan(JAPAN_TRIP_ID, planOf(d1.id).id);
+    after = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    expect(after.plans.filter((p) => p.dayId === d1.id).map((p) => p.id)).toEqual([planB.id]);
+    expect(after.items.some((i) => moving.some((m) => m.id === i.id))).toBe(false);
+  });
+  it("viewers can't move, recolour or add plans", async () => {
+    await as("priya@a2b.test");
+    const b = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    const it = b.items[0];
+    expect(await code(repo.updateItems(JAPAN_TRIP_ID, [{ id: it.id, patch: { sortKey: "a5" } }]))).toBe("forbidden");
+    expect(await code(repo.updateDay(JAPAN_TRIP_ID, b.days[0].id, { colour: "#E11D48" }))).toBe("forbidden");
+    expect(await code(repo.promotePlan(JAPAN_TRIP_ID, b.plans[0].id))).toBe("forbidden");
+  });
+});

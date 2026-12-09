@@ -8,26 +8,17 @@ import { Field, NativeSelect, TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useDeleteItem, useMoveItem, useUpdateItem } from "@/data/hooks";
-import type { Target } from "@/domain/item-ops";
 import type { Item, ItemKind } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
 import { canEdit, useRole } from "@/features/planner/role";
+import { moveTargets } from "@/features/planner/targets";
 import { usePlannerUi } from "@/features/planner/ui-store";
+import { TimeFields } from "./TimeFields";
 import { KIND_COLOUR } from "@/lib/kinds";
 import { providers } from "@/providers/registry";
 
 const KINDS: ItemKind[] = ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"];
 const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-
-/** Every day plan and list as a "Move to" choice. */
-function targets(view: TripView, t: ReturnType<typeof useTranslations<"places">>) {
-  const out: { value: string; label: string; target: Target }[] = [];
-  for (const d of view.days)
-    for (const p of d.plans)
-      out.push({ value: `p:${p.plan.id}`, label: d.plans.length > 1 ? t("dayPlanTarget", { n: d.n, label: p.plan.label }) : t("dayTarget", { n: d.n }), target: { dayPlanId: p.plan.id } });
-  for (const l of view.lists) out.push({ value: `l:${l.list.id}`, label: l.list.title, target: { listId: l.list.id } });
-  return out;
-}
 
 function Body({ item, view, editable }: { item: Item; view: TripView; editable: boolean }) {
   const t = useTranslations("places");
@@ -45,7 +36,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
     enabled: !!item.placeRef && item.placeRef.startsWith(`${providers().places.id}:`),
     staleTime: Infinity,
   }).data;
-  const opts = targets(view, t);
+  const opts = moveTargets(view, (n, plan) => (plan ? t("dayPlanTarget", { n, label: plan }) : t("dayTarget", { n })));
   const current = item.dayPlanId ? `p:${item.dayPlanId}` : `l:${item.listId}`;
   const located = item.lat != null && item.lng != null;
   const dir = providers().directions(view.city?.directions ?? "google");
@@ -132,6 +123,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
       </div>
 
       <fieldset disabled={!editable} className="grid gap-3">
+        {item.dayPlanId && <TimeFields key={`${item.id}:${item.startTime}:${item.durationMinutes}`} item={item} save={save} />}
         <Field label={t("notes")}>
           {(id) => (
             <textarea
@@ -152,13 +144,13 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
               id={id}
               value={current}
               onChange={(e) => {
-                const o = opts.find((x) => x.value === e.target.value);
+                const o = opts.find((x) => x.key === e.target.value);
                 if (o) move.move(item.id, o.target, { onSuccess: () => toast.success(t("moved", { target: o.label })), onError: (err) => toast.error(err.message) });
               }}
             >
               {opts.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
+                <option key={o.key} value={o.key}>
+                  {o.detail ? `${o.label} · ${o.detail}` : o.label}
                 </option>
               ))}
             </NativeSelect>

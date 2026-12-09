@@ -63,9 +63,25 @@ describe("map content", () => {
   it("hides a plan's pins and route when it is hidden", () => {
     const planB = seoul.days.find((d) => d.date === "2027-01-05")!.plans[1]
       .plan;
-    const c = mapContent(seoul, { [planB.id]: true });
+    const c = mapContent(seoul, { hiddenPlans: { [planB.id]: true } });
     expect(c.stops.some((s) => s.glyph.startsWith("B"))).toBe(false);
     expect(c.routes.some((r) => r.id === planB.id)).toBe(false);
+  });
+  it("legend toggles hide a day's pins and route, saved places and bookings", () => {
+    const d2 = seoul.days[1].day.id;
+    const c = mapContent(seoul, { hiddenDays: { [d2]: true }, hideSaved: true, hideBookings: true });
+    expect(c.stops.some((s) => s.dayId === d2)).toBe(false);
+    expect(c.routes.some((r) => r.dayId === d2)).toBe(false);
+    expect(c.saved).toEqual([]);
+    expect(c.bookings).toEqual([]);
+  });
+  it("a day colour override reaches the pins and route at once (§4.9)", () => {
+    const d2 = seoulBundle.days.find((d) => d.dayIndex === 1)!;
+    const v = deriveTrip({ ...seoulBundle, days: seoulBundle.days.map((d) => (d.id === d2.id ? { ...d, colour: "#E11D48" } : d)) });
+    const c = mapContent(v);
+    expect(v.days[1].colour).toBe("#E11D48");
+    expect(c.stops.filter((s) => s.dayId === d2.id).every((s) => s.colour === "#E11D48")).toBe(true);
+    expect(c.routes.filter((r) => r.dayId === d2.id).every((r) => r.colour === "#E11D48")).toBe(true);
   });
   it("puts list places on the map as dots", () => {
     expect(

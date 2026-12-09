@@ -284,7 +284,7 @@ export const itemRow = (i: Item) => ({
 
 const ITEM_COLUMNS: Record<string, string> = {
   dayPlanId: "day_plan_id", listId: "list_id", startTime: "start_time", durationMinutes: "duration_minutes",
-  costCurrency: "cost_currency", bookingStatus: "booking_status", sortKey: "sort_key",
+  costCurrency: "cost_currency", bookingStatus: "booking_status", sortKey: "sort_key", travelModeToNext: "travel_mode_to_next",
 };
 /** ItemPatch → update row; unknown keys are dropped by the type. */
 export const itemPatchRow = (p: ItemPatch) =>

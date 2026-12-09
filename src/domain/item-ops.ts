@@ -21,7 +21,7 @@ export interface NewPlace {
 }
 
 export type ItemPatch = Partial<
-  Pick<Item, "name" | "kind" | "notes" | "address" | "lat" | "lng" | "approx" | "startTime" | "durationMinutes" | "cost" | "costCurrency" | "urls" | "bookingStatus" | "visited" | "locked" | "dayPlanId" | "listId" | "sortKey">
+  Pick<Item, "name" | "kind" | "notes" | "address" | "lat" | "lng" | "approx" | "startTime" | "durationMinutes" | "cost" | "costCurrency" | "urls" | "bookingStatus" | "visited" | "locked" | "dayPlanId" | "listId" | "sortKey" | "travelModeToNext">
 >;
 
 const inTarget = (t: Target) => (i: Item) => ("dayPlanId" in t ? i.dayPlanId === t.dayPlanId : i.listId === t.listId);
