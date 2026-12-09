@@ -24,30 +24,61 @@ export function DayCard({ view, city, currency }: Props) {
   const { day, n, date, colour, sun, plans } = view;
   const [planIdx, setPlanIdx] = useState(0);
   const current = plans[Math.min(planIdx, plans.length - 1)];
-  const hidden = usePlannerUi((s) => s.hiddenPlans[current.plan.id] ?? current.plan.hiddenOnMap);
+  const hidden = usePlannerUi(
+    (s) => s.hiddenPlans[current.plan.id] ?? current.plan.hiddenOnMap,
+  );
   const { togglePlan, focusDay } = usePlannerUi.getState();
-  const legs = useLegs(current.plan.id, current.items, city?.defaultMode === "transit" ? "transit" : "walk").data;
+  const legs = useLegs(
+    current.plan.id,
+    current.items,
+    city?.defaultMode === "transit" ? "transit" : "walk",
+  ).data;
   const directions = city?.directions ?? "google";
   const byId = new Map(current.items.map((i) => [i.id, i]));
   return (
-    <section id={`day-${day.id}`} aria-labelledby={`dayh-${day.id}`} className="relative mt-7 scroll-mt-14 rounded-xl border border-line bg-surface p-3.5 sm:p-4">
+    <section
+      id={`day-${day.id}`}
+      aria-labelledby={`dayh-${day.id}`}
+      className="relative mt-7 scroll-mt-14 rounded-xl border border-line bg-surface p-3.5 sm:p-4"
+    >
       <SnowCap seed={day.id} />
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <button type="button" onClick={() => focusDay(day.id)} className="flex items-center gap-2 text-left outline-none focus-visible:underline">
-          <i aria-hidden className="size-3.5 shrink-0 rounded-full ring-2 ring-white" style={{ background: colour }} />
+        <button
+          type="button"
+          onClick={() => focusDay(day.id)}
+          className="flex items-center gap-2 text-left outline-none focus-visible:underline"
+        >
+          <i
+            aria-hidden
+            className="size-3.5 shrink-0 rounded-full ring-2 ring-white"
+            style={{ background: colour }}
+          />
           <h3 id={`dayh-${day.id}`} className="a2b-title text-[19px]">
             {t("day", { n })}
-            {date && <span className="ml-2 font-semibold tracking-normal text-mute">{fmtDay(date)}</span>}
+            {date && (
+              <span className="ml-2 font-semibold tracking-normal text-mute">
+                {fmtDay(date)}
+              </span>
+            )}
           </h3>
         </button>
-        {view.holiday && <span className="rounded bg-sunk px-1.5 text-[12px] font-semibold text-violet">{view.holiday}</span>}
+        {view.holiday && (
+          <span className="rounded bg-sunk px-1.5 text-[12px] font-semibold text-violet">
+            {view.holiday}
+          </span>
+        )}
         {view.normal && (
-          <span className="ml-auto inline-flex items-center gap-1.5 text-[12.5px] text-mute" title={`${view.normal.source} normals`}>
+          <span
+            className="ml-auto inline-flex items-center gap-1.5 text-[12.5px] text-mute"
+            title={`${view.normal.source} normals`}
+          >
             <Thermo lo={view.normal.lo} hi={view.normal.hi} />
             <b className="num font-semibold text-ink">
               {fmtDeg(view.normal.lo)} / {fmtDeg(view.normal.hi)}
             </b>
-            {view.snowChance != null && <span>❄ {Math.round(view.snowChance * 100)}%</span>}
+            {view.snowChance != null && (
+              <span>❄ {Math.round(view.snowChance * 100)}%</span>
+            )}
             <span>{t("typical")}</span>
           </span>
         )}
@@ -55,7 +86,11 @@ export function DayCard({ view, city, currency }: Props) {
       {day.title && <p className="mt-0.5 text-[14px] text-mute">{day.title}</p>}
 
       {plans.length > 1 && (
-        <div role="tablist" aria-label={t("day", { n })} className="mt-3 flex flex-wrap gap-1.5">
+        <div
+          role="tablist"
+          aria-label={t("day", { n })}
+          className="mt-3 flex flex-wrap gap-1.5"
+        >
           {plans.map((p, k) => (
             <button
               key={p.plan.id}
@@ -65,7 +100,9 @@ export function DayCard({ view, city, currency }: Props) {
               onClick={() => setPlanIdx(k)}
               className={cn(
                 "rounded-full border px-3 py-1 text-[13px] font-semibold",
-                k === planIdx ? "border-transparent text-white" : "border-line text-mute hover:border-ink/40",
+                k === planIdx
+                  ? "border-transparent text-white"
+                  : "border-line text-mute hover:border-ink/40",
               )}
               style={k === planIdx ? { background: colour } : undefined}
             >
@@ -79,14 +116,29 @@ export function DayCard({ view, city, currency }: Props) {
             aria-pressed={hidden}
             className="ml-auto inline-flex items-center gap-1 text-[12.5px] text-mute hover:text-ink"
           >
-            {hidden ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-            {hidden ? t("planHidden") : t("plan", { label: current.plan.label })}
+            {hidden ? (
+              <EyeOff className="size-3.5" />
+            ) : (
+              <Eye className="size-3.5" />
+            )}
+            {hidden
+              ? t("planHidden")
+              : t("plan", { label: current.plan.label })}
           </button>
         </div>
       )}
 
       {sun && date && (
-        <SkyRibbon id={current.plan.id} sun={sun} date={date} colour={colour} items={current.items} labels={current.labels} city={city} holiday={!!view.holiday} />
+        <SkyRibbon
+          id={current.plan.id}
+          sun={sun}
+          date={date}
+          colour={colour}
+          items={current.items}
+          labels={current.labels}
+          city={city}
+          holiday={!!view.holiday}
+        />
       )}
 
       {current.items.length === 0 ? (
@@ -97,8 +149,20 @@ export function DayCard({ view, city, currency }: Props) {
             const leg = legs?.get(it.id);
             const next = leg && byId.get(leg.toId);
             return [
-              <ItemRow key={it.id} item={it} label={current.labels.get(it.id)} colour={colour} currency={currency} closed={closedOn(it, date)} />,
-              leg && next && it.lat != null && it.lng != null && next.lat != null && next.lng != null ? (
+              <ItemRow
+                key={it.id}
+                item={it}
+                label={current.labels.get(it.id)}
+                colour={colour}
+                currency={currency}
+                closed={closedOn(it, date)}
+              />,
+              leg &&
+              next &&
+              it.lat != null &&
+              it.lng != null &&
+              next.lat != null &&
+              next.lng != null ? (
                 <LegRow
                   key={`${it.id}-leg`}
                   leg={leg}

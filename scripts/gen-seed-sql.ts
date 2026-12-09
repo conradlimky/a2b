@@ -8,7 +8,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildSeeds } from "../src/seed";
-import { seedUuid } from "../src/seed/ids";
+import { DEMO_USERS } from "../src/seed/users";
 import type { TripBundle } from "../src/domain/types";
 
 export const DEMO_PASSWORD = "a2b-demo-pass";
@@ -25,18 +25,12 @@ const arr = (v: string[] | number[], type: "text" | "int") => (v.length ? q(v) :
 const row = (table: string, cols: Record<string, string>, conflict = "") =>
   `insert into public.${table} (${Object.keys(cols).join(", ")}) values (${Object.values(cols).join(", ")})${conflict};`;
 
-const USERS = [
-  { key: "you", email: "you@a2b.test", name: "You" },
-  { key: "maya", email: "maya@a2b.test", name: "Maya" },
-  { key: "ken", email: "ken@a2b.test", name: "Ken" },
-  { key: "priya", email: "priya@a2b.test", name: "Priya" },
-].map((u) => ({ ...u, id: seedUuid(`user:${u.key}`) }));
-const userByName = (name: string) => USERS.find((u) => u.name === name)?.id ?? null;
+const USERS = DEMO_USERS;
 
 function users(): string[] {
   return USERS.flatMap((u) => [
     `insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change)
-values ('00000000-0000-0000-0000-000000000000', ${q(u.id)}, 'authenticated', 'authenticated', ${q(u.email)}, extensions.crypt(${q(DEMO_PASSWORD)}, extensions.gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', ${q(JSON.stringify({ name: u.name }))}, now(), now(), '', '', '', '');`,
+values ('00000000-0000-0000-0000-000000000000', ${q(u.id)}, 'authenticated', 'authenticated', ${q(u.email)}, extensions.crypt(${q(DEMO_PASSWORD)}, extensions.gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', ${q(JSON.stringify({ name: u.name, home_currency: u.homeCurrency }))}, now(), now(), '', '', '', '');`,
     `insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
 values (${q(u.id)}, ${q(u.id)}, ${q(u.id)}, 'email', ${q(JSON.stringify({ sub: u.id, email: u.email, email_verified: true }))}, now(), now(), now());`,
   ]);
@@ -44,8 +38,7 @@ values (${q(u.id)}, ${q(u.id)}, ${q(u.id)}, 'email', ${q(JSON.stringify({ sub: u
 
 function trip(b: TripBundle): string[] {
   const t = b.trip;
-  const ownerName = b.members.find((m) => m.role === "owner")!.displayName;
-  const owner = userByName(ownerName)!;
+  const owner = b.members.find((m) => m.role === "owner")!.userId!;
   const out: string[] = [`-- ${t.title}`];
   out.push(row("trips", {
     id: q(t.id), owner_id: q(owner), title: q(t.title), description: q(t.description), destination_label: q(t.destinationLabel),
@@ -57,7 +50,7 @@ function trip(b: TripBundle): string[] {
   // the trips trigger already added the owner; give that row the seed id and name
   for (const m of b.members)
     out.push(row("trip_members", {
-      id: q(m.id), trip_id: q(t.id), user_id: q(userByName(m.displayName)), display_name: q(m.displayName),
+      id: q(m.id), trip_id: q(t.id), user_id: q(m.userId), display_name: q(m.displayName),
       invite_email: q(m.inviteEmail), role: q(m.role), status: q(m.status),
     }, " on conflict (trip_id, user_id) do update set id = excluded.id, display_name = excluded.display_name, role = excluded.role"));
   for (const d of b.days)

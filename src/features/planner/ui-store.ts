@@ -1,7 +1,8 @@
 "use client";
 import { create } from "zustand";
 
-export type PlannerTab = "itinerary" | "log" | "budget" | "checklists" | "conditions";
+export type PlannerTab =
+  "overview" | "itinerary" | "log" | "budget" | "checklists" | "conditions";
 
 interface PlannerUi {
   tab: PlannerTab;
@@ -59,6 +60,7 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   },
   hover: (hoveredId) => set({ hoveredId }),
   select: (selectedId) => set({ selectedId }),
-  togglePlan: (planId, hidden) => set((s) => ({ hiddenPlans: { ...s.hiddenPlans, [planId]: hidden } })),
+  togglePlan: (planId, hidden) =>
+    set((s) => ({ hiddenPlans: { ...s.hiddenPlans, [planId]: hidden } })),
   focusDay: (focusDayId) => set({ focusDayId }),
 }));

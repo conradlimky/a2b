@@ -80,6 +80,11 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D23 | *(M0)* Item-kind colours are A2B's own (`src/lib/kinds.ts`; the prototype had none) and only appear as a small chip; **pins and routes always use the day colour**. | Keeps §4 colour meaning unambiguous. |
 | D24 | *(M0)* Until a routing provider with geometry is on (M3), legs use stored Kakao routes (Seoul) or straight line × 1.3, and the map draws straight segments. Estimates are marked “≈”. | Honest about precision. |
 | D25 | *(M0)* npm, not pnpm (D5's fallback): corepack isn't shipped with Node 26. Local Supabase mail goes to **Mailpit** (:54324), which replaced Inbucket in the CLI (D16). | Tooling as installed. |
+| D26 | *(M1)* **Client-side auth only for now**: the browser Supabase client (`@supabase/ssr`) holds the session; pages are guarded by `<RequireAuth>` (redirect to `/sign-in?next=`). No `proxy.ts` session refresh or server-side data reads yet. | Every page is client-rendered data anyway; RLS is the real gate. Revisit with server rendering/sharing (M7). |
+| D27 | *(M1)* **Fixture backend has auth too**: demo users (You, Maya, Ken, Priya) and local accounts in localStorage, no passwords, with membership/role checks that mirror RLS (`not_found` for non-members, `forbidden` for too-low roles). | The zero-key app behaves like the real one, including two-user isolation. |
+| D28 | *(M1)* Multi-table writes go through **security-invoker RPCs** (`create_trip`, `apply_trip_changes`) so they're atomic and still subject to RLS; ids are generated client-side by the same pure functions the fixture uses (`src/domain/trip-ops.ts`). | One code path builds trips and date changes for both backends; tested once. |
+| D29 | *(M1)* Home reads the `trip_summaries` view (security invoker) with stop/member counts and the caller's role (`my_role`), which decides the card's rename/delete actions. | One query for the list; actions match permissions. |
+| D30 | *(M1)* New-trip destinations come from a built-in city list (`src/lib/cities.ts`: zone, currency, centre) or free text, until the places provider is wired into the wizard (M2). Invites are stored as pending members; invite emails and accept links arrive with sharing (M7). | No external calls in M1. |
 
 ---
 

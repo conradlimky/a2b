@@ -1,5 +1,12 @@
 "use client";
-import { BedDouble, Car, Plane, Ticket, TrainFront, type LucideIcon } from "lucide-react";
+import {
+  BedDouble,
+  Car,
+  Plane,
+  Ticket,
+  TrainFront,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SnowCap } from "@/design/SnowCap";
 import type { ReservationType } from "@/domain/types";
@@ -24,14 +31,29 @@ export const RES_ICON: Record<ReservationType, LucideIcon> = {
 function DayChips({ view }: { view: TripView }) {
   const t = useTranslations("planner");
   return (
-    <nav aria-label={t("dayChips")} className="flex gap-1.5 overflow-x-auto pt-3 pb-1">
+    <nav
+      aria-label={t("dayChips")}
+      className="flex gap-1.5 overflow-x-auto pt-3 pb-1"
+    >
       {view.days.map((d) => (
-        <a key={d.day.id} href={`#day-${d.day.id}`} className="grid min-w-[62px] shrink-0 rounded-lg border border-line bg-surface px-2 py-1 text-[12px] hover:border-action">
+        <a
+          key={d.day.id}
+          href={`#day-${d.day.id}`}
+          className="grid min-w-[62px] shrink-0 rounded-lg border border-line bg-surface px-2 py-1 text-[12px] hover:border-action"
+        >
           <span className="flex items-center gap-1 font-bold">
-            <i aria-hidden className="size-2.5 rounded-full" style={{ background: d.colour }} />
+            <i
+              aria-hidden
+              className="size-2.5 rounded-full"
+              style={{ background: d.colour }}
+            />
             {d.n}
           </span>
-          <span className="text-mute">{d.date ? fmtDay(d.date).split(" ").slice(1).join(" ") : t("day", { n: d.n })}</span>
+          <span className="text-mute">
+            {d.date
+              ? fmtDay(d.date).split(" ").slice(1).join(" ")
+              : t("day", { n: d.n })}
+          </span>
         </a>
       ))}
     </nav>
@@ -42,7 +64,10 @@ function Bookings({ view }: { view: TripView }) {
   const t = useTranslations("planner");
   if (!view.reservations.length) return null;
   return (
-    <section aria-labelledby="bookings-h" className="relative mt-7 rounded-xl border border-line bg-surface p-4">
+    <section
+      aria-labelledby="bookings-h"
+      className="relative mt-7 rounded-xl border border-line bg-surface p-4"
+    >
       <SnowCap seed="bookings" />
       <h2 id="bookings-h" className="a2b-title text-[19px]">
         {t("bookings")}
@@ -52,12 +77,21 @@ function Bookings({ view }: { view: TripView }) {
           const Icon = RES_ICON[r.type];
           return (
             <li key={r.id} className="flex items-baseline gap-2.5 text-[14px]">
-              <Icon aria-hidden className="size-4 shrink-0 translate-y-0.5 text-violet" />
+              <Icon
+                aria-hidden
+                className="size-4 shrink-0 translate-y-0.5 text-violet"
+              />
               <span className="min-w-0 flex-1">
                 <b className="font-semibold">{r.title}</b>
-                {r.startAt && <span className="num ml-2 text-mute">{`${fmtDay(r.startAt.slice(0, 10))} ${r.startAt.slice(11, 16)}`}</span>}
+                {r.startAt && (
+                  <span className="num ml-2 text-mute">{`${fmtDay(r.startAt.slice(0, 10))} ${r.startAt.slice(11, 16)}`}</span>
+                )}
               </span>
-              {r.cost ? <span className="num text-mute">{fmtMoney(r.cost, r.currency ?? view.bundle.trip.currency)}</span> : null}
+              {r.cost ? (
+                <span className="num text-mute">
+                  {fmtMoney(r.cost, r.currency ?? view.bundle.trip.currency)}
+                </span>
+              ) : null}
             </li>
           );
         })}
@@ -75,16 +109,32 @@ function Lists({ view }: { view: TripView }) {
         {t("lists")}
       </h2>
       {view.lists.map((l) => (
-        <div key={l.list.id} className="relative mt-5 rounded-xl border border-line bg-surface p-4">
+        <div
+          key={l.list.id}
+          className="relative mt-5 rounded-xl border border-line bg-surface p-4"
+        >
           <SnowCap seed={l.list.id} />
           <h3 className="flex items-center gap-2 text-[16px] font-bold">
-            <i aria-hidden className="size-3 rounded-full" style={{ background: l.colour }} />
+            <i
+              aria-hidden
+              className="size-3 rounded-full"
+              style={{ background: l.colour }}
+            />
             {l.list.title}
-            <span className="text-[13px] font-medium text-mute">{l.items.length}</span>
+            <span className="text-[13px] font-medium text-mute">
+              {l.items.length}
+            </span>
           </h3>
           <ul className="mt-1 grid">
             {l.items.map((it) => (
-              <ItemRow key={it.id} item={it} label={undefined} colour={l.colour} currency={view.bundle.trip.currency} closed={false} />
+              <ItemRow
+                key={it.id}
+                item={it}
+                label={undefined}
+                colour={l.colour}
+                currency={view.bundle.trip.currency}
+                closed={false}
+              />
             ))}
           </ul>
         </div>
@@ -99,7 +149,12 @@ export function Itinerary({ view }: { view: TripView }) {
       <DayChips view={view} />
       <Bookings view={view} />
       {view.days.map((d) => (
-        <DayCard key={d.day.id} view={d} city={view.city} currency={view.bundle.trip.currency} />
+        <DayCard
+          key={d.day.id}
+          view={d}
+          city={view.city}
+          currency={view.bundle.trip.currency}
+        />
       ))}
       <Lists view={view} />
     </div>

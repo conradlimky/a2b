@@ -210,4 +210,6 @@ export interface TripSummary {
   numDays: number;
   stopCount: number;
   memberCount: number;
+  /** the signed-in user's role on this trip */
+  myRole: Role;
 }

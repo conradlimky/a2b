@@ -1,34 +1,91 @@
 import { expect, test } from "@playwright/test";
+import { JAPAN, SEOUL, signIn } from "./helpers";
 
-const SEOUL = "/trips/5b38e009-0b96-47a3-98b2-7a05a96006e7";
-
-test("home lists both seed trips with no keys or backend", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: /Winter School @ Hanyang University/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /5 days in Japan/ })).toBeVisible();
+test("signed-out visitors go to sign in, then back where they were", async ({
+  page,
+}) => {
+  await page.goto(SEOUL);
+  await expect(page).toHaveURL(/\/sign-in\?next=/);
+  await page.getByRole("button", { name: /^You\b/ }).click();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Winter School @ Hanyang University",
+    }),
+  ).toBeVisible();
 });
 
-test("Seoul trip: hero, 17 days, Plan B on 5 Jan, pins on the map", async ({ page }) => {
+test("each demo user sees only their own trips (no keys or backend)", async ({
+  page,
+}) => {
+  await signIn(page, "You");
+  await expect(
+    page.getByRole("link", { name: /Winter School @ Hanyang University/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /5 days in Japan/ })).toHaveCount(
+    0,
+  );
+  await signIn(page, "Maya");
+  await expect(
+    page.getByRole("link", { name: /5 days in Japan/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Winter School/ })).toHaveCount(
+    0,
+  );
   await page.goto(SEOUL);
-  await expect(page.getByRole("heading", { level: 1, name: "Winter School @ Hanyang University" })).toBeVisible();
+  await expect(
+    page.getByText(/doesn't exist or you don't have access/),
+  ).toBeVisible();
+  await page.goto(JAPAN);
+  await expect(
+    page.getByRole("heading", { level: 1, name: /5 days in Japan/ }),
+  ).toBeVisible();
+});
+
+test("Seoul trip: hero, 17 days, Plan B on 5 Jan, pins on the map", async ({
+  page,
+}) => {
+  await signIn(page, "You", SEOUL);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Winter School @ Hanyang University",
+    }),
+  ).toBeVisible();
   await expect(page.locator("section[id^=day-]")).toHaveCount(17);
-  const day11 = page.locator("section", { has: page.getByRole("heading", { name: /Day 11/ }) });
-  await day11.getByRole("tab", { name: /Plan B: Skip class: Seoraksan/ }).click();
+  const day11 = page.locator("section", {
+    has: page.getByRole("heading", { name: /Day 11/ }),
+  });
+  await day11
+    .getByRole("tab", { name: /Plan B: Skip class: Seoraksan/ })
+    .click();
   await expect(day11.getByText("Ulsanbawi")).toBeVisible();
-  await expect(page.locator(".a2b-pin").first()).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator(".a2b-pin").first()).toBeAttached({
+    timeout: 20_000,
+  });
   expect(await page.locator(".a2b-pin").count()).toBeGreaterThan(50);
-  await expect(page.getByRole("link", { name: "Directions" }).first()).toHaveAttribute("href", /^https:\/\/map\.kakao\.com\/link\/by\//);
+  await expect(
+    page.getByRole("link", { name: "Directions" }).first(),
+  ).toHaveAttribute("href", /^https:\/\/map\.kakao\.com\/link\/by\//);
 });
 
-test("map falls back to the snowfield when tiles can't load", async ({ page }) => {
+test("map falls back to the snowfield when tiles can't load", async ({
+  page,
+}) => {
   await page.route(/tiles\.openfreemap\.org/, (r) => r.abort());
-  await page.goto(SEOUL);
-  await expect(page.getByText(/offline snowfield view/)).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator(".a2b-pin").first()).toBeAttached({ timeout: 20_000 });
+  await signIn(page, "You", SEOUL);
+  await expect(page.getByText(/offline snowfield view/)).toBeVisible({
+    timeout: 20_000,
+  });
+  await expect(page.locator(".a2b-pin").first()).toBeAttached({
+    timeout: 20_000,
+  });
 });
 
-test("the sun in the logo switches the theme and remembers it", async ({ page }) => {
-  await page.goto("/");
+test("the sun in the logo switches the theme and remembers it", async ({
+  page,
+}) => {
+  await page.goto("/sign-in");
   const sun = page.getByRole("slider", { name: /Theme: drag the sun/ });
   await sun.focus();
   await page.keyboard.press("End");

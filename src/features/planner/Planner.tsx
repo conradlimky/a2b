@@ -7,15 +7,20 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
 import { deriveTrip } from "./derive";
+import { Overview } from "@/features/overview/Overview";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
 import { usePlannerUi, type PlannerTab } from "./ui-store";
 
 // MapLibre touches window and WebGL: client only
-const TripMap = dynamic(() => import("@/features/map/TripMap").then((m) => m.TripMap), { ssr: false, loading: () => <div className="h-full bg-field" /> });
+const TripMap = dynamic(
+  () => import("@/features/map/TripMap").then((m) => m.TripMap),
+  { ssr: false, loading: () => <div className="h-full bg-field" /> },
+);
 
 const TABS: { id: PlannerTab; milestone?: string }[] = [
+  { id: "overview" },
   { id: "itinerary" },
   { id: "log", milestone: "M6" },
   { id: "budget", milestone: "M5" },
@@ -46,7 +51,10 @@ export function Planner({ tripId }: { tripId: string }) {
       <main className="grid min-h-dvh place-items-center p-8 text-center">
         <div>
           <p className="text-[17px]">{t("notFound")}</p>
-          <Link href="/" className="mt-3 inline-block font-semibold text-action hover:underline">
+          <Link
+            href="/"
+            className="mt-3 inline-block font-semibold text-action hover:underline"
+          >
             {t("backHome")}
           </Link>
         </div>
@@ -59,7 +67,11 @@ export function Planner({ tripId }: { tripId: string }) {
       plan={
         <>
           <TripHero view={view} />
-          <div role="tablist" aria-label={view.bundle.trip.title} className="sticky top-0 z-10 flex gap-0.5 overflow-x-auto border-b border-line bg-bg px-[max(3vw,10px)]">
+          <div
+            role="tablist"
+            aria-label={view.bundle.trip.title}
+            className="sticky top-0 z-10 flex gap-0.5 overflow-x-auto border-b border-line bg-bg px-[max(3vw,10px)]"
+          >
             {TABS.map((x) => (
               <button
                 key={x.id}
@@ -79,8 +91,12 @@ export function Planner({ tripId }: { tripId: string }) {
           <div role="tabpanel">
             {tab === "itinerary" ? (
               <Itinerary view={view} />
+            ) : tab === "overview" ? (
+              <Overview bundle={view.bundle} />
             ) : (
-              <p className="px-[max(3vw,14px)] py-10 text-mute">{t("comingIn", { milestone: current.milestone ?? "" })}</p>
+              <p className="px-[max(3vw,14px)] py-10 text-mute">
+                {t("comingIn", { milestone: current.milestone ?? "" })}
+              </p>
             )}
           </div>
         </>

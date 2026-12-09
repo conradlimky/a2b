@@ -12,9 +12,18 @@ export interface MapContent {
   dayPoints: Record<string, LatLng[]>;
 }
 
-const ICON: Record<string, MapPin["icon"]> = { lodging: "bed", flight: "plane", train: "train", bus: "train", car_rental: "car" };
+const ICON: Record<string, MapPin["icon"]> = {
+  lodging: "bed",
+  flight: "plane",
+  train: "train",
+  bus: "train",
+  car_rental: "car",
+};
 
-export function mapContent(view: TripView, hiddenPlans: Record<string, boolean>): MapContent {
+export function mapContent(
+  view: TripView,
+  hiddenPlans: Record<string, boolean>,
+): MapContent {
   const stops: MapPin[] = [];
   const routes: MapRoute[] = [];
   const dayPoints: Record<string, LatLng[]> = {};
@@ -26,21 +35,50 @@ export function mapContent(view: TripView, hiddenPlans: Record<string, boolean>)
       for (const it of p.items) {
         if (it.type !== "place" || it.lat == null || it.lng == null) continue;
         const location = { lat: it.lat, lng: it.lng };
-        stops.push({ id: it.id, location, variant: "stop", colour: d.colour, glyph: p.labels.get(it.id) ?? "", label: it.name, dayId: d.day.id });
+        stops.push({
+          id: it.id,
+          location,
+          variant: "stop",
+          colour: d.colour,
+          glyph: p.labels.get(it.id) ?? "",
+          label: it.name,
+          dayId: d.day.id,
+        });
         path.push([it.lat, it.lng]);
         (dayPoints[d.day.id] ??= []).push(location);
       }
-      if (path.length > 1) routes.push({ id: p.plan.id, colour: d.colour, path, dashed: !p.plan.isPrimary });
+      if (path.length > 1)
+        routes.push({
+          id: p.plan.id,
+          colour: d.colour,
+          path,
+          dashed: !p.plan.isPrimary,
+        });
     }
   }
   const saved: MapPin[] = view.lists.flatMap((l) =>
     l.items
       .filter((it) => it.lat != null && it.lng != null)
-      .map((it) => ({ id: it.id, location: { lat: it.lat!, lng: it.lng! }, variant: "saved" as const, colour: l.colour, glyph: "", label: it.name })),
+      .map((it) => ({
+        id: it.id,
+        location: { lat: it.lat!, lng: it.lng! },
+        variant: "saved" as const,
+        colour: l.colour,
+        glyph: "",
+        label: it.name,
+      })),
   );
   const bookings: MapPin[] = view.reservations
     .filter((r) => r.lat != null && r.lng != null)
-    .map((r) => ({ id: r.id, location: { lat: r.lat!, lng: r.lng! }, variant: "booking" as const, colour: "#5f3dc4", glyph: "", label: r.title, icon: ICON[r.type] ?? "ticket" }));
+    .map((r) => ({
+      id: r.id,
+      location: { lat: r.lat!, lng: r.lng! },
+      variant: "booking" as const,
+      colour: "#5f3dc4",
+      glyph: "",
+      label: r.title,
+      icon: ICON[r.type] ?? "ticket",
+    }));
   return { stops, saved, bookings, routes, dayPoints };
 }
 
@@ -50,7 +88,10 @@ export function routesGeoJson(routes: MapRoute[]): GeoJSON.FeatureCollection {
     features: routes.map((r) => ({
       type: "Feature",
       properties: { id: r.id, colour: r.colour, dashed: r.dashed ? 1 : 0 },
-      geometry: { type: "LineString", coordinates: r.path.map(([lat, lng]) => [lng, lat]) },
+      geometry: {
+        type: "LineString",
+        coordinates: r.path.map(([lat, lng]) => [lng, lat]),
+      },
     })),
   };
 }
@@ -61,7 +102,10 @@ export function savedGeoJson(pins: MapPin[]): GeoJSON.FeatureCollection {
     features: pins.map((p) => ({
       type: "Feature",
       properties: { id: p.id, colour: p.colour, label: p.label },
-      geometry: { type: "Point", coordinates: [p.location.lng, p.location.lat] },
+      geometry: {
+        type: "Point",
+        coordinates: [p.location.lng, p.location.lat],
+      },
     })),
   };
 }

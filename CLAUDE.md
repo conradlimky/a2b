@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D25) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D30) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -13,9 +13,10 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Dev server | `npm run dev` (http://localhost:3000) |
 | Lint / typecheck / unit tests | `npm run lint` · `npm run typecheck` · `npm test` |
 | All checks | `npm run check` |
-| E2E (builds and serves on :3100; `E2E_BASE_URL=http://localhost:3000` reuses a running server) | `npm run e2e` |
+| E2E (builds and serves on :3100 in fixture mode; `E2E_BASE_URL=http://localhost:3000` reuses a running server) | `npm run e2e` |
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
+| Regenerate DB types after a migration | `npm run db:types` |
 | RLS smoke check | `psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -f supabase/tests/rls_check.sql` |
 
 Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
@@ -24,8 +25,11 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - TypeScript strict. Files under ~300 lines. Colocate components with their logic in `src/features/<feature>/`.
 - `src/app/` holds routes only (thin). Pure logic in `src/lib/` with unit tests next to it (`*.test.ts`).
 - **Every external service goes through `src/providers/<kind>/types.ts`** with a `mock.ts` that needs no keys. Pick implementations in `src/providers/registry.ts`. Never import a provider implementation directly from UI code.
-- **Data access goes through `src/data/`** (`TripRepository`). Components never call `supabase-js` directly.
-- Data source: `NEXT_PUBLIC_DATA_SOURCE=fixture` (default, in-memory seed, no backend) or `supabase` (from M1).
+- **Data access goes through `src/data/`**: `backend()` returns `{ auth, repo }` (`src/data/types.ts`); components use the TanStack Query hooks in `src/data/hooks.ts`, never `supabase-js`. Two backends implement the same interface: `src/data/fixture/` (localStorage, demo users, emulates RLS) and `src/data/supabase/` (browser client, RPCs, `trip_summaries` view). A new repository method needs both, plus a fixture test in `src/data/fixture/fixture.test.ts`.
+- Data source: `NEXT_PUBLIC_DATA_SOURCE=fixture` (default, demo backend in the browser, no keys) or `supabase` (local stack via `.env.local`). Demo users: you/maya/ken/priya `@a2b.test`; the Supabase seed password is in `scripts/gen-seed-sql.ts`.
+- Trip-shaping logic (new trip, date changes) is pure in `src/domain/trip-ops.ts` and shared by both backends; Supabase applies it through the `create_trip` / `apply_trip_changes` RPCs. After changing the schema: new migration → `npx supabase db reset` → `npm run db:types`.
+- Pages that need a user wrap their content in `<RequireAuth>` (`src/features/account/`); inside, `useUser()` gives the signed-in user. Render props can't cross from server pages into client components.
+- Forms: `Field`, `TextInput`, `NativeSelect`, `Segmented` from `src/components/form.tsx` (44 px targets). Decorative initials/avatars inside buttons get `aria-hidden` so accessible names start with the person's name.
 - Secrets only in `.env.local`; document every variable in `.env.example`. Ask before adding paid services or anything that needs an account.
 - All user-facing text in `messages/en.json` (next-intl). Dates, money and units via `Intl`.
 - Design tokens are A2B's: CSS variables in `src/design/tokens.css`, mapped to Tailwind and shadcn in `src/app/globals.css`. Use the variables (`var(--action)`, `bg-surface`; A2B's accent is `--action` because shadcn owns `--accent`), not raw hex, except day colours and the sky ramp.

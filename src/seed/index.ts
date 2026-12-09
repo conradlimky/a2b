@@ -1,9 +1,20 @@
 import type { TripBundle } from "@/domain/types";
 import { buildJapanSeed } from "./japan";
 import { buildSeoulSeed } from "./seoul";
+import { demoUserByName } from "./users";
 
 export { SEOUL_TRIP_ID } from "./seoul";
 export { JAPAN_TRIP_ID } from "./japan";
+export { DEMO_USERS, type DemoUser } from "./users";
+
+/** Seed members are the demo accounts of the same name (active), so membership rules apply to seeds too. */
+function linkMembers(b: TripBundle): TripBundle {
+  for (const m of b.members) {
+    const u = demoUserByName(m.displayName);
+    if (u) Object.assign(m, { userId: u.id, status: "active" });
+  }
+  return b;
+}
 
 /** All seed trips, Seoul first. Fresh objects on every call so callers can mutate safely. */
-export const buildSeeds = (): TripBundle[] => [buildSeoulSeed(), buildJapanSeed()];
+export const buildSeeds = (): TripBundle[] => [buildSeoulSeed(), buildJapanSeed()].map(linkMembers);

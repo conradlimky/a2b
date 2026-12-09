@@ -1,8 +1,29 @@
 # Progress
 
 ## Status
-- **M0 Scaffold**: done 9 Dec 2026, awaiting review. Not committed yet.
-- **M1 Auth + trips**: not started (waits for approval of M0).
+- **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
+- **M1 Auth + trips**: done 9 Dec 2026, committed.
+- **M2 Places + map**: next.
+
+## M1: what works
+- **Two backends behind one interface** (`src/data/`): the default fixture backend runs in the browser with demo accounts and the seed trips saved in localStorage; `NEXT_PUBLIC_DATA_SOURCE=supabase` uses the local Supabase stack (Auth, RLS, RPCs). Both were clicked through.
+- **Sign-in**: `/sign-in` with demo-account buttons and local accounts (fixture), or email + password, sign-up with name, and magic link (Supabase; emails land in Mailpit). `/auth/callback` finishes magic links. Signed-out visitors go to sign-in and come back to the page they asked for. Account menu with Settings and Sign out. Query cache resets when the user changes.
+- **Settings** (`/settings`): name (renames you on every trip), home currency, km/mi, 24/12-hour clock, usual travel mode; "Reset demo data" in fixture mode.
+- **New trip** (3 steps): destinations (built-in city list with keyboard combobox, or any free text; several allowed) → dates or "I don't know yet" + N days → trip name (defaults to "4 days in Busan" style) and invites with roles. Creates days with automatic palette colours, a Plan A per day and a "Places to visit" list; trip zone, currency and map centre come from the first city.
+- **Home**: trip cards from the `trip_summaries` view with dates ("Dates not set" when undated), days, stops, people; rename (editors) and delete with confirmation (owner only).
+- **Overview tab**: name, description, trip and home currency, budget; dates editor (dated ↔ undated, longer or shorter). Shortening a trip that has stops on the removed days asks: delete them with the days, or move them to "Places to visit". People: members with roles, pending invites, invite/remove (owner). Viewers see everything read-only with a note.
+- **Hero**: days to go before the trip, "3/5 day of the trip, today" during it; shows active members only.
+- **Database**: migration `20261210000000_trip_ops.sql` (profile from sign-up metadata, `trip_summaries` view with `my_role`, `create_trip` and `apply_trip_changes` RPCs, both security invoker). Generated types in `src/data/supabase/database.types.ts`.
+- **Checks**: lint, typecheck, 63 Vitest tests (+10 trip-ops: day generation, titles, date changes both ways, move vs delete; +6 fixture backend: sign-in, per-user visibility, viewer/editor/owner rules, rename propagation), 9 Playwright tests (sign-in redirect, per-user trips, "4 days in Busan" → Day 1–4 in palette[0..3] and "Dates not set", shrink prompt moving 7 stops to Places to visit, second user can't open the first user's trip, viewer is read-only, plus the M0 planner/map/theme/phone tests).
+- **Checked against local Supabase**: sign-in as maya@a2b.test sees only Japan; created "4 days in Busan" with an invite (rows checked in Postgres); extended to 6 days and shortened to 4, with a stop on day 6 moved to "Places to visit"; settings rename updated profile, members and auth metadata.
+
+## M1: stubbed or not yet built
+- Invites are stored as pending members only: no email, no accept link, so invitees can't join yet (sharing, M7).
+- Auth is client-side only (D26): no server-side session refresh; fine while every page reads data in the browser.
+- The destination picker uses the built-in city list (about 40 cities) plus free text; free-text places get no map centre or zone. Places search arrives in M2.
+- Removing a member doesn't yet re-assign their expenses or checklist items (M5/M6).
+- Units, clock and travel-mode settings are saved but not yet applied everywhere (distances and times still use km / 24-hour).
+- Still read-only itinerary: adding and moving places is M2–M3.
 
 ## M0: what works
 - **Runs with zero keys and no backend.** `npm run dev` → home with both seed trips → planner for each.
@@ -16,9 +37,8 @@
 
 ## M0: stubbed or not yet built
 - Read-only: no editing, drag and drop or adding places yet (M2–M3).
-- `NEXT_PUBLIC_DATA_SOURCE=supabase` only logs a warning and still uses the in-memory seed (real repository in M1).
 - Tabs Trip Log, Budget, Checklists, Conditions show "arrives in Mx".
-- New trip button disabled (M1). Map routes are straight segments (D24).
+- Map routes are straight segments (D24).
 - Google provider set, real flight status, Claude AI, email parsing via AI: interfaces only.
 - CI workflow written but not yet run on GitHub (no remote configured).
 
@@ -26,3 +46,4 @@
 - The itinerary Doc lists the Ttukseom market under 26 Dec in "Planned visits" but 27 Dec in the day plan; the seed follows the day plan (27 Dec).
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.
 - The Supabase CLI suggests opting into an experimental stack; `supabase/config.jsonc` is left as generated.
+- Fixture data lives in one browser's localStorage, so two demo users only "share" a trip inside the same browser.

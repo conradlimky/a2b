@@ -7,7 +7,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LOCALE, messages } from "@/i18n";
 
 export function Providers({ children }: { children: ReactNode }) {
-  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } }));
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+      }),
+  );
   return (
     // dates in A2B are calendar dates or wall-clock times in a named zone; formatting passes the zone explicitly
     <NextIntlClientProvider locale={LOCALE} messages={messages} timeZone="UTC">

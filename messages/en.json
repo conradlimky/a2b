@@ -7,11 +7,19 @@
   "home": {
     "yourTrips": "Your trips",
     "newTrip": "New trip",
-    "newTripSoon": "Creating trips arrives with sign-in (M1).",
     "days": "{count, plural, one {# day} other {# days}}",
     "stops": "{count, plural, one {# stop} other {# stops}}",
     "people": "{count, plural, one {# person} other {# people}}",
-    "demoData": "Demo data: everything runs on the built-in seed, with no account or keys."
+    "demoData": "Demo data: everything runs on the built-in seed, with no account or keys.",
+    "empty": "No trips yet. Start one: pick where you're going and for how long.",
+    "rename": "Rename",
+    "delete": "Delete trip",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteBody": "This removes the trip, its days, places, bookings and costs for everyone on it. It can't be undone.",
+    "deleted": "Trip deleted.",
+    "renamed": "Trip renamed.",
+    "tripActions": "Actions for {title}",
+    "undated": "Dates not set"
   },
   "planner": {
     "allTrips": "A2B: all trips",
@@ -23,7 +31,8 @@
       "log": "Trip Log",
       "budget": "Budget",
       "checklists": "Checklists",
-      "conditions": "Conditions"
+      "conditions": "Conditions",
+      "overview": "Overview"
     },
     "comingIn": "This tab arrives in {milestone}.",
     "glance": {
@@ -31,7 +40,8 @@
       "stops": "stops",
       "daylight": "of daylight a day",
       "coldest": "coldest typical night",
-      "toGo": "{count, plural, one {day to go} other {days to go}}"
+      "toGo": "{count, plural, one {day to go} other {days to go}}",
+      "today": "day of the trip, today"
     },
     "day": "Day {n}",
     "dayChips": "Jump to a day",
@@ -56,7 +66,9 @@
     "locked": "Locked in place",
     "showMap": "Map",
     "showPlan": "Plan",
-    "resize": "Resize the plan and map panes"
+    "resize": "Resize the plan and map panes",
+    "dayOf": "day {n} of {total}",
+    "tripOver": "Trip finished"
   },
   "map": {
     "label": "Trip map",
@@ -75,5 +87,129 @@
     "lodging": "Lodging",
     "transit": "Getting around",
     "other": "Other"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Saved.",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "remove": "Remove",
+    "error": "Something went wrong: {message}",
+    "loading": "Loading…",
+    "optional": "optional"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "magicLink": "Email me a link",
+    "email": "Email",
+    "password": "Password",
+    "name": "Your name",
+    "title": "Plan the days. Share the route.",
+    "demoTitle": "Demo accounts",
+    "demoHint": "Demo mode: no passwords, nothing leaves this browser. Pick who you are.",
+    "localTitle": "Or make a local account",
+    "localHint": "Stays in this browser only.",
+    "linkSent": "Check {email} for a sign-in link.",
+    "localMail": "Running locally? Emails land in Mailpit at http://127.0.0.1:54324.",
+    "confirmSent": "Almost there: confirm your email from the message we sent to {email}.",
+    "finishing": "Signing you in…",
+    "passwordHint": "At least 8 characters.",
+    "account": "Account menu",
+    "settings": "Settings",
+    "demo": {
+      "you": "Owns the Seoul winter school trip",
+      "maya": "Owns the Japan trip",
+      "ken": "Editor on the Japan trip",
+      "priya": "Viewer on the Japan trip",
+      "other": "Local account"
+    },
+    "create": "Create and sign in",
+    "or": "or"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "displayName": "Name shown to tripmates",
+    "homeCurrency": "Home currency",
+    "homeCurrencyHint": "Costs can be shown in this currency too.",
+    "units": "Distances",
+    "km": "Kilometres",
+    "mi": "Miles",
+    "timeFormat": "Clock",
+    "h24": "24-hour",
+    "h12": "12-hour",
+    "travelMode": "Usual way of getting around",
+    "modes": {
+      "transit": "Public transport",
+      "walk": "Walking",
+      "drive": "Driving",
+      "cycle": "Cycling"
+    },
+    "demoData": "Demo data",
+    "reset": "Reset demo data",
+    "resetBody": "Puts the two sample trips back as shipped and removes trips you created in this browser.",
+    "resetDone": "Demo data reset."
+  },
+  "newTrip": {
+    "title": "New trip",
+    "where": "Where to?",
+    "wherePlaceholder": "Search a city, or type any place",
+    "addFree": "Add “{name}”",
+    "whereHint": "Add one or more places. You can change this later.",
+    "when": "When?",
+    "start": "Start",
+    "end": "End",
+    "dontKnow": "I don't know yet",
+    "howMany": "How many days?",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "who": "Who's coming?",
+    "whoHint": "They show as invited for now. Invite emails and links come with sharing.",
+    "inviteEmail": "friend@example.com",
+    "role": "Role",
+    "editor": "Can edit",
+    "viewer": "Can view",
+    "add": "Add",
+    "name": "Trip name",
+    "create": "Create trip",
+    "creating": "Creating…",
+    "created": "Trip created.",
+    "step": "Step {n} of 3",
+    "removeDest": "Remove {name}",
+    "endBeforeStart": "The end date is before the start.",
+    "pickDates": "Pick dates"
+  },
+  "overview": {
+    "tab": "Overview",
+    "about": "About this trip",
+    "titleLabel": "Trip name",
+    "description": "Description",
+    "dates": "Dates",
+    "datesUndated": "No dates yet: {count, plural, one {# day} other {# days}}",
+    "changeDates": "Change dates",
+    "apply": "Apply",
+    "setDates": "Set dates",
+    "shrinkTitle": "{count, plural, one {# day} other {# days}} will go",
+    "shrinkBody": "{items, plural, one {# thing is} other {# things are}} planned on {count, plural, one {that day} other {those days}}.",
+    "shrinkMove": "Move them to Places to visit",
+    "shrinkDelete": "Delete them with the days",
+    "money": "Money",
+    "currency": "Trip currency",
+    "budget": "Budget",
+    "people": "People",
+    "invite": "Invite",
+    "pending": "invited",
+    "roles": {
+      "owner": "Owner",
+      "editor": "Editor",
+      "viewer": "Viewer"
+    },
+    "you": "you",
+    "datesChanged": "Dates updated.",
+    "viewerNote": "You can view this trip. Ask the owner to make you an editor to change it.",
+    "homeCurrency": "Home currency"
   }
 }
