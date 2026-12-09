@@ -67,7 +67,7 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
     setText("");
     setActive(0);
     const name = place.name || t("pinAt", { lat: round(place.lat ?? 0), lng: round(place.lng ?? 0) });
-    toast.success(t("added", { name, target: targetLabel }), { action: { label: t("undo"), onClick: () => del.mutate(id) } });
+    toast.success(t("added", { name, target: targetLabel }), { id: "a2b-undo", action: { label: t("undo"), onClick: () => del.mutate(id) } });
   }
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {

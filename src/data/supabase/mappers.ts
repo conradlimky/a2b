@@ -2,16 +2,13 @@
 import type { ItemPatch } from "@/domain/item-ops";
 import type { TripChangeSet } from "@/domain/trip-ops";
 import type {
-  Checklist,
   Day,
   DayPlan,
-  Expense,
   Item,
   List,
   Member,
   Reservation,
   ReservationDetails,
-  Settlement,
   Trip,
   TripBundle,
 } from "@/domain/types";
@@ -147,58 +144,6 @@ export const toReservation = (r: Row<"reservations">): Reservation => ({
   details: (r.details ?? {}) as ReservationDetails,
 });
 
-export const toExpense = (
-  r: Row<"expenses">,
-  shares: Row<"expense_shares">[],
-): Expense => ({
-  id: r.id,
-  tripId: r.trip_id,
-  description: r.description,
-  amount: r.amount,
-  currency: r.currency,
-  fxRate: r.fx_rate,
-  category: r.category,
-  date: r.date,
-  paidBy: r.paid_by,
-  splitType: r.split_type,
-  shares: shares
-    .filter((s) => s.expense_id === r.id)
-    .map((s) => ({ memberId: s.member_id, value: s.value })),
-  itemId: r.item_id,
-  reservationId: r.reservation_id,
-});
-
-export const toSettlement = (r: Row<"settlements">): Settlement => ({
-  id: r.id,
-  tripId: r.trip_id,
-  fromMember: r.from_member,
-  toMember: r.to_member,
-  amount: r.amount,
-  currency: r.currency,
-  settledAt: r.settled_at,
-});
-
-export const toChecklist = (
-  r: Row<"checklists">,
-  items: Row<"checklist_items">[],
-): Checklist => ({
-  id: r.id,
-  tripId: r.trip_id,
-  dayId: r.day_id,
-  title: r.title,
-  kind: r.kind,
-  sortKey: r.sort_key,
-  items: items
-    .filter((i) => i.checklist_id === r.id)
-    .map((i) => ({
-      id: i.id,
-      text: i.text,
-      done: i.done,
-      assigneeId: i.assignee_id,
-      sortKey: i.sort_key,
-    })),
-});
-
 export const toProfile = (r: Row<"profiles">): Profile => ({
   id: r.id,
   name: r.name,
@@ -319,3 +264,4 @@ export const reservationRow = (r: Reservation) => ({
 });
 
 export { toActivity, toAttachment, toComment } from "./mappers-collab";
+export { toChecklist, toExpense, toSettlement } from "./mappers-money";

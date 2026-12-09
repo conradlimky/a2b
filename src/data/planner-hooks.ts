@@ -24,6 +24,7 @@ export function usePlaceItems(tripId: string) {
     tripId,
     (us) => repository().updateItems(tripId, us),
     applyItemUpdates,
+    (us) => ({ key: "move", values: { count: us.length }, toast: true }),
   );
   type Opts = Parameters<typeof m.mutate>[1];
   const place = (ids: string[], target: Target, index: number, opts?: Opts) => {

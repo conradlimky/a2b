@@ -11,6 +11,8 @@ import { Overview } from "@/features/overview/Overview";
 import { ItemDrawer } from "@/features/places/ItemDrawer";
 import { Budget } from "@/features/budget/Budget";
 import { ExpenseSheet } from "@/features/budget/ExpenseForm";
+import { UndoBar } from "@/features/undo/Undo";
+import { Checklists } from "@/features/checklists/Checklists";
 import { TripLog } from "@/features/triplog/TripLog";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
@@ -31,7 +33,7 @@ const TABS: { id: PlannerTab; milestone?: string }[] = [
   { id: "itinerary" },
   { id: "log" },
   { id: "budget" },
-  { id: "checklists", milestone: "M7" },
+  { id: "checklists" },
   { id: "conditions", milestone: "M8" },
 ];
 
@@ -85,18 +87,18 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
         plan={
           <>
             <TripHero view={view} shared={shared} />
-            <div
-              role="tablist"
-              aria-label={view.bundle.trip.title}
-              className="sticky top-0 z-10 flex gap-0.5 overflow-x-auto border-b border-line bg-bg px-[max(3vw,10px)]"
-            >
+            <div className="sticky top-0 z-10 flex items-center border-b border-line bg-bg px-[max(3vw,10px)]">
+            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto">
               {tabs.map((x) => (
                 <button
                   key={x.id}
                   role="tab"
                   type="button"
                   aria-selected={tab === x.id}
-                  onClick={() => setTab(x.id)}
+                  onClick={(e) => {
+                    setTab(x.id);
+                    e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+                  }}
                   className={cn(
                     "min-h-11 shrink-0 border-b-[3px] border-transparent px-2.5 pt-3 pb-2.5 font-semibold whitespace-nowrap text-mute",
                     tab === x.id && "border-action text-action",
@@ -105,6 +107,8 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
                   {t(`tabs.${x.id}`)}
                 </button>
               ))}
+            </div>
+            {!shared && <UndoBar tripId={view.bundle.trip.id} />}
             </div>
             <ItemDrawer view={view} />
             {!shared && <ExpenseSheet bundle={view.bundle} />}
@@ -117,6 +121,8 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
                 <TripLog view={view} />
               ) : tab === "budget" ? (
                 <Budget bundle={view.bundle} />
+              ) : tab === "checklists" ? (
+                <Checklists bundle={view.bundle} />
               ) : (
                 <p className="px-[max(3vw,14px)] py-10 text-mute">
                   {t("comingIn", { milestone: current.milestone ?? "" })}

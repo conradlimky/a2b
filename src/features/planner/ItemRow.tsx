@@ -1,4 +1,6 @@
 "use client";
+import type { Warning } from "@/domain/warnings";
+import { WarningChips } from "./Warnings";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Check, GripVertical, Lock, MapPin, StickyNote } from "lucide-react";
@@ -38,7 +40,7 @@ interface RowProps {
   label: string | undefined;
   colour: string;
   currency: string;
-  closed: boolean;
+  warnings?: Warning[];
   target: Target;
   /** position in its plan or list, for "Move up/down" */
   index: number;
@@ -46,7 +48,7 @@ interface RowProps {
   editable: boolean;
 }
 
-export function ItemRow({ item, label, colour, currency, closed, target, index, count, editable }: RowProps) {
+export function ItemRow({ item, label, colour, currency, warnings, target, index, count, editable }: RowProps) {
   const t = useTranslations();
   const hovered = usePlannerUi((s) => s.hoveredId === item.id);
   const selected = usePlannerUi((s) => s.selectedId === item.id);
@@ -145,7 +147,7 @@ export function ItemRow({ item, label, colour, currency, closed, target, index, 
           )}
           {item.locked && <Lock aria-label={t("planner.locked")} className="size-3.5" />}
           {item.approx && <MapPin aria-hidden className="size-3.5 opacity-60" />}
-          {closed && <span className="font-semibold text-warn">{t("planner.closedThatDay")}</span>}
+          <WarningChips warnings={warnings} />
         </div>
         {item.notes && !isNote && <p className="mt-1 line-clamp-2 text-[13px] text-mute">{item.notes}</p>}
       </div>

@@ -52,7 +52,8 @@ describe("Seoul seed (itinerary Doc, via the A2B prototype)", () => {
   it("has the flights, JULI302 and the To buy/book list", () => {
     expect(seoul.reservations.map((r) => r.flightNo).filter(Boolean)).toEqual(["MU8603", "MU580"]);
     expect(seoul.reservations.find((r) => r.type === "lodging")?.title).toMatch(/JULI302/);
-    expect(seoul.checklists[0].items.map((i) => i.text)).toContain("Flight ticket (MU-580), $495");
+    expect(seoul.checklists[0].items).toContainEqual(expect.objectContaining({ text: "Flight ticket (MU-580)", amount: 495, currency: "USD" }));
+    expect(seoul.checklists[0].items).toContainEqual(expect.objectContaining({ text: "Crampons (aijen)", amount: 20000, currency: "KRW" }));
   });
   it("orders every container by strictly increasing sort keys", () => {
     for (const p of seoul.plans) {

@@ -3803,7 +3803,7 @@
         "notes": "Winter trail entry closes 12:00. About 4 h; steep steel stairs at the top.",
         "cost": 0,
         "link": "",
-        "openingHours": "",
+        "openingHours": "Entry until 12:00 (winter)",
         "closedDays": [],
         "travelModeToNext": "walk",
         "locked": false,

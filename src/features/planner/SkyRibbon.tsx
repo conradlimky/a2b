@@ -3,6 +3,7 @@
  * The day's sky from 05:00 to 23:00: colour = the real sky at each minute, the white curve =
  * sun altitude, bars below = scheduled stops in the day colour, hatching = weekday rush hours.
  */
+import { rushWindows } from "@/lib/rush";
 import { useTranslations } from "next-intl";
 import type { CityPack } from "@/city-packs";
 import type { Item } from "@/domain/types";
@@ -12,22 +13,6 @@ import { altitudeAt, type SunDay } from "@/lib/sun";
 import { fmtHM, parseHM, weekday } from "@/lib/time";
 
 const Y = (a: number) => Math.min(49, Math.max(1, 50 - ((a + 24) / 60) * 50));
-
-/** Consensus weekday rush windows: the span most sources agree on. */
-function rushWindows(city: CityPack | null): [number, number][] {
-  if (!city?.rush.length) return [];
-  const med = (xs: number[]) =>
-    [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
-  const out: [number, number][] = [];
-  for (const k of ["am", "pm"] as const) {
-    const ws = city.rush
-      .map((r) => r[k])
-      .filter((w): w is [number, number] => !!w);
-    if (ws.length)
-      out.push([med(ws.map((w) => w[0])), med(ws.map((w) => w[1]))]);
-  }
-  return out;
-}
 
 interface Props {
   id: string;

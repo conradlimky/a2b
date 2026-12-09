@@ -7,8 +7,24 @@
 - **M3 Itinerary core**: done 10 Dec 2026, committed (`59466d6`).
 - **M4 Trip Log, reservations, attachments**: done 10 Dec 2026, committed (`817e368`).
 - **M5 Collaboration**: done 10 Dec 2026, committed (`9b0a113`).
-- **M6 Budget**: done 10 Dec 2026, committed.
-- **M7 Optimise, warnings, calendar, undo, checklists**: next.
+- **M6 Budget**: done 10 Dec 2026, committed (`5f4d2b0`).
+- **M7 Optimise, warnings, calendar, undo, checklists**: done 10 Dec 2026, committed.
+- **M8 Offline PWA + conditions**: next.
+
+## M7: what works
+- **Warnings** on each stop and day (D56): "Closed on this weekday", "Outside hours (08:00–22:00)", "Outside hours: entry closes 12:00" (Ulsanbawi on Plan B after 12:00), "Overlaps Myeongdong street food by 20 min", "Outdoors after dark (sunset 17:21)", "Leaves in rush hour (17:30)", "After the last trains", "4 h 55 min of travel this day". Times without a set start flow from the previous stop plus travel.
+- **Optimise route** on each day plan (D57): dialog with "Start and end at JULI302", "Keep stops with a set time where they are", the new order (anchors marked "stays put") and "Saves 22 min of travel (1 h 31 min → 1 h 9 min)" or "already the quickest"; "Use this order" is undoable.
+- **Undo / Redo** (D55): buttons beside the tabs, ⌘/Ctrl+Z and ⇧⌘Z / Ctrl+Y, "Deleted Narita… · Undo" and "Optimised the route · Undo" toasts; 50 steps per trip.
+- **Calendar** (D58): Itinerary → Calendar; day columns in day colours, dashed blocks for estimated times, "2 stops without a time"; drag to move (snaps to 15 min, across days), drag the bottom edge to resize, keyboard ↑/↓, Shift+↑/↓, ←/→; Enter or click opens the stop.
+- **Checklists tab** (D59): lists with progress ("1 of 5 done"), "Still to buy: US$495.00 · ₩193,900", tick, edit text / price / who's on it, remove, add with a price, new list (packing or to-do), delete list; viewers read only. Migration `20261216000000_checklists.sql` (amount + currency, same-trip guards).
+- **Checks**: 150 Vitest tests (+ warnings, optimise incl. 40 random instances where 2-opt never ends worse than nearest-neighbour and locked stops never move, undo diff/restore, calendar placement, checklists); pgTAP 66 (+6 checklists); Playwright +5 (Ulsanbawi warning, optimise + undo/redo, delete + Ctrl+Z, checklists + viewer, calendar keyboard).
+
+## M7: stubbed or not yet built
+- Undo history lives in the tab's memory and covers items only (not days, plans, bookings, budget or checklists).
+- "After the last trains" uses one rough time per city (Seoul ≈ 23:30), not per line; real timetables would need a transit provider.
+- Travel times are straight-line estimates unless the city pack knows the route, so the optimiser's savings are estimates too.
+- The calendar shows each day's current plan only, has no week/zoom controls, and doesn't drag stops in from the lists (use the list view or "Move to").
+- Opening hours come from free text ("08:00–22:00", "Entry until 12:00"); the places provider's structured hours aren't read by the warnings yet.
 
 ## M6: what works
 - **Budget tab**: spent, planned and budget with a meter (a marker where the budget ends when over), "¥24,818 over budget" / "left"; bars by category (ranked, figure on each, D53); bars by day with tooltips and a table view; legend everywhere.
@@ -24,7 +40,7 @@
 - FX rates come from the mock provider (fixed table); a real FX provider needs a key decision (free ECB feed is the likely pick, asked before adding).
 - No receipts on expenses yet (attachments exist for bookings; reuse in M8/M10).
 - Settle-up is per trip currency only; repayments in another currency are entered as the trip-currency amount.
-- Checklists' optional amounts (Seoul "To buy" ₩20,000) don't count in the budget until the Checklists tab (M7).
+- Checklists' prices show on the Checklists tab and don't count in the budget (D59).
 
 ## M5: what works
 - **Presence**: avatars of everyone else on the trip ("Ken is looking at this trip"), and a coloured ring with the person's name on the stop they have open. Colours are stable per person.

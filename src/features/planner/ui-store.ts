@@ -18,6 +18,9 @@ interface PlannerUi {
   /** day to fit the map to */
   focusDayId: string | null;
   setTab(tab: PlannerTab): void;
+  /** the Itinerary tab as day cards or as a calendar */
+  itineraryView: "list" | "calendar";
+  setItineraryView(v: "list" | "calendar"): void;
   setMobileView(v: "plan" | "map"): void;
   setPaneWidth(w: number): void;
   hover(id: string | null): void;
@@ -68,6 +71,8 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   hiddenPlans: {},
   focusDayId: null,
   setTab: (tab) => set({ tab }),
+  itineraryView: "list",
+  setItineraryView: (itineraryView) => set({ itineraryView }),
   setMobileView: (mobileView) => set({ mobileView }),
   setPaneWidth: (w) => {
     const paneWidth = Math.min(PANE_MAX, Math.max(PANE_MIN, w));

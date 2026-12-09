@@ -1,8 +1,10 @@
+import type { ChecklistHead } from "@/domain/checklist-ops";
 import type { ItemPatch } from "@/domain/item-ops";
 import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
 import type { BookingSync } from "@/domain/reservations";
 import type { NewTripInput, TripChangeSet } from "@/domain/trip-ops";
 import type {
+  ChecklistItem,
   ActivityEntry,
   Attachment,
   Comment,
@@ -135,6 +137,11 @@ export interface TripRepository {
   /** editors record a repayment between two people on the trip */
   addSettlement(s: Settlement): Promise<void>;
   deleteSettlement(tripId: string, id: string): Promise<void>;
+  // checklists (M7)
+  saveChecklist(c: ChecklistHead): Promise<void>;
+  deleteChecklist(tripId: string, id: string): Promise<void>;
+  saveChecklistItem(tripId: string, checklistId: string, item: ChecklistItem): Promise<void>;
+  deleteChecklistItem(tripId: string, id: string): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }

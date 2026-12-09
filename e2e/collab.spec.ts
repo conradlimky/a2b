@@ -145,7 +145,7 @@ test.describe("collaboration", () => {
     await page.getByRole("button", { name: "Invite" }).click();
     await expect(page.getByRole("button", { name: "Copy invite link for nia@example.com" })).toBeVisible();
     const token = await page.evaluate(() => {
-      const s = JSON.parse(localStorage.getItem("a2b.fixture.v4")!);
+      const s = JSON.parse(localStorage.getItem("a2b.fixture.v5")!);
       const t = s.trips.find((x: { trip: { id: string } }) => x.trip.id.startsWith("5a36"));
       return t.members.find((m: { inviteEmail: string }) => m.inviteEmail === "nia@example.com").inviteToken as string;
     });

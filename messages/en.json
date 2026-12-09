@@ -81,7 +81,12 @@
       "fares": "{amount} fares",
       "costs": "{amount} planned"
     },
-    "sharedView": "Shared view · read-only"
+    "sharedView": "Shared view · read-only",
+    "viewAs": "Show the itinerary as",
+    "asList": "List",
+    "asCalendar": "Calendar",
+    "calendarHint": "Drag a stop to change its time or day, or drag its bottom edge to change how long. With the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ moves a day. Dashed stops have no set time yet.",
+    "calendarHintReadOnly": "Dashed stops have no set time yet."
   },
   "map": {
     "label": "Trip map",
@@ -665,5 +670,79 @@
       "delete": "Delete expense"
     },
     "linked": "Expense: {amount}"
+  },
+  "warnings": {
+    "closed": "Closed on this weekday",
+    "hours": "Outside hours ({open}–{close})",
+    "entry": "Outside hours: entry closes {close}",
+    "overlap": "Overlaps {name} by {minutes} min",
+    "afterDark": "Outdoors after dark (sunset {sunset})",
+    "rush": "Leaves in rush hour ({at})",
+    "lastTransit": "After the last trains (from about {at})",
+    "travel": "{time} of travel this day"
+  },
+  "undo": {
+    "undo": "Undo",
+    "redo": "Redo",
+    "undoHint": "Undo (Ctrl/⌘+Z)",
+    "redoHint": "Redo (Ctrl/⌘+Shift+Z)",
+    "undone": "Undone: {what}",
+    "redone": "Redone: {what}",
+    "failed": "Couldn't undo that: {message}",
+    "labels": {
+      "add": "Added {name}",
+      "edit": "Edited {name}",
+      "move": "Moved {count, plural, one {# stop} other {# stops}}",
+      "delete": "Deleted {name}",
+      "optimise": "Optimised the route"
+    }
+  },
+  "optimise": {
+    "button": "Optimise route",
+    "title": "Optimise {day}",
+    "description": "Finds a quicker order for the stops with a pin. Locked stops, bookings and lodging stay where they are. Times you've set don't move with the stops, so check the warnings after.",
+    "fromTo": "Start at {start}, end at {end}",
+    "fromAndBack": "Start and end at {name}",
+    "working": "Working out the quickest order…",
+    "saves": "Saves {saved} of travel ({before} → {after})",
+    "already": "This is already the quickest order we found.",
+    "newOrder": "New order",
+    "stays": "stays put",
+    "cancel": "Cancel",
+    "apply": "Use this order",
+    "keepTimed": "Keep stops with a set time where they are"
+  },
+  "checklists": {
+    "none": "No checklists yet.",
+    "kind": {
+      "packing": "Packing / to buy",
+      "todo": "To-do"
+    },
+    "progress": "{done} of {total} done",
+    "stillToBuy": "Still to buy: {amount}",
+    "deleteList": "Delete {name}",
+    "deleteTitle": "Delete “{name}”?",
+    "deleteBody": "{count, plural, =0 {It's empty.} one {Its # item goes too.} other {Its # items go too.}}",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "edit": "Edit {name}",
+    "remove": "Remove {name}",
+    "text": "Item",
+    "price": "Price",
+    "currency": "Currency",
+    "who": "Who's on it",
+    "nobody": "Nobody yet",
+    "addTo": "Add to {name}",
+    "addHint": "Add an item (a price after a comma is kept: “Sunscreen, ₩12,000”)",
+    "newName": "New list name",
+    "newKind": "Kind of list",
+    "newList": "Add list"
+  },
+  "calendar": {
+    "day": "Day {n}",
+    "plan": "Plan {label}",
+    "unscheduled": "{count, plural, one {# stop} other {# stops}} without a time",
+    "block": "{name}, {from} to {to}"
   }
 }

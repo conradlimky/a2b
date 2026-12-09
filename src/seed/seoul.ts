@@ -2,6 +2,7 @@
  * Seoul seed: "Winter School @ Hanyang University", converted from the A2B prototype's sample
  * (`data/seoul-a2b.json`, extracted from `../a2b trip planner.html`), which follows the itinerary Doc.
  */
+import { parsePriced } from "@/domain/checklist-ops";
 import raw from "./data/seoul-a2b.json";
 import { initialKeys } from "@/lib/order";
 import { addDays } from "@/lib/time";
@@ -242,6 +243,7 @@ export function buildSeoulSeed(): TripBundle {
     itemId: null,
     reservationId: null,
   }));
+  const priced = (text: string) => parsePriced(text, S.currency);
   const ckKeys = initialKeys(S.checklists.length);
   const checklists: Checklist[] = S.checklists.map((c, k) => {
     const keys = initialKeys(c.items.length);
@@ -252,7 +254,7 @@ export function buildSeoulSeed(): TripBundle {
       title: c.title,
       kind: /buy|pack/i.test(c.title) ? "packing" : "todo",
       sortKey: ckKeys[k],
-      items: c.items.map((x, j) => ({ id: id(x.id), text: x.text, done: x.done, assigneeId: null, sortKey: keys[j] })),
+      items: c.items.map((x, j) => ({ id: id(x.id), ...priced(x.text), done: x.done, assigneeId: null, sortKey: keys[j] })),
     };
   });
   return {

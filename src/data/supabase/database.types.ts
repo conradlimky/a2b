@@ -89,14 +89,14 @@ isOneToOne: false
                   ]
                 },"checklist_items": {
                   Row: {
-                    "assignee_id": string | null,"checklist_id": string,"created_at": string,"done": boolean,"id": string,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                    "amount": number | null,"assignee_id": string | null,"checklist_id": string,"created_at": string,"currency": string | null,"done": boolean,"id": string,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"done"?: boolean,"id"?: string,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"done"?: boolean,"id"?: string,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {

@@ -78,6 +78,8 @@ export const seoul: CityPack = {
   events,
   routes,
   routesCheckedOn: C.routeDate,
+  // Seoul Metro: the last trains leave their terminals from about 23:30; varies by line
+  lastTransit: 23 * 60 + 30,
   fares: {
     transit: seoulTransitFare,
     taxi: seoulTaxiFare,

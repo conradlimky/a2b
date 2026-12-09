@@ -12,6 +12,9 @@ import { PlannerDnd, useDropTarget } from "./dnd";
 import { ItemRow } from "./ItemRow";
 import { canEdit, useRole } from "./role";
 import { SelectionBar } from "./SelectionBar";
+import { Calendar } from "./Calendar";
+import { usePlannerUi } from "./ui-store";
+import { Segmented } from "@/components/form";
 
 /** A day chip: jump to the day; while dragging, drop here to add to the end of its Plan A. */
 function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
@@ -62,7 +65,6 @@ function ListCard({ l, view, editable, bias }: { l: ListView; view: TripView; ed
                 label={undefined}
                 colour={l.colour}
                 currency={view.bundle.trip.currency}
-                closed={false}
                 target={target}
                 index={k}
                 count={l.items.length}
@@ -83,9 +85,26 @@ export function Itinerary({ view }: { view: TripView }) {
   const t = useTranslations("planner");
   const editable = canEdit(useRole(view.bundle));
   const bias = view.city?.center ?? view.bundle.trip.center;
+  const mode = usePlannerUi((s) => s.itineraryView);
+  const setMode = usePlannerUi((s) => s.setItineraryView);
+  const toggle = (
+    <div className="flex justify-end pt-3">
+      <Segmented label={t("viewAs")} value={mode} onChange={setMode}
+        options={[{ value: "list", label: t("asList") }, { value: "calendar", label: t("asCalendar") }]} />
+    </div>
+  );
+  if (mode === "calendar")
+    return (
+      <div className="px-[max(3vw,14px)] pb-24">
+        {toggle}
+        <Calendar view={view} editable={editable} />
+        <p className="mt-2 text-[13px] text-mute">{t(editable ? "calendarHint" : "calendarHintReadOnly")}</p>
+      </div>
+    );
   return (
     <PlannerDnd view={view}>
       <div className="px-[max(3vw,14px)] pb-24">
+        {toggle}
         <nav
           aria-label={t("dayChips")}
           className="sticky top-[45px] z-[5] -mx-[max(3vw,14px)] flex gap-1.5 overflow-x-auto bg-bg/95 px-[max(3vw,14px)] pt-3 pb-2 backdrop-blur"

@@ -98,7 +98,7 @@ function trip(b: TripBundle): string[] {
     out.push(row("checklists", { id: q(c.id), trip_id: q(t.id), day_id: q(c.dayId), title: q(c.title), kind: q(c.kind), sort_key: q(c.sortKey) }));
     for (const i of c.items)
       out.push(row("checklist_items", {
-        id: q(i.id), trip_id: q(t.id), checklist_id: q(c.id), text: q(i.text), done: q(i.done), assignee_id: q(i.assigneeId), sort_key: q(i.sortKey),
+        id: q(i.id), trip_id: q(t.id), checklist_id: q(c.id), text: q(i.text), done: q(i.done), assignee_id: q(i.assigneeId), sort_key: q(i.sortKey), amount: q(i.amount), currency: q(i.currency),
       }));
   }
   return out;

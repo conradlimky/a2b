@@ -1,4 +1,6 @@
 "use client";
+import { diffItems } from "@/domain/undo";
+import { useUndoStore, type UndoLabel } from "./undo-store";
 import { buildPlaceItem, moveTo, type ItemPatch, type NewPlace, type Target } from "@/domain/item-ops";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
@@ -162,7 +164,13 @@ export function useUpdateProfile() {
 }
 
 // ---------- items (optimistic: the trip in the cache changes first, then the backend) ----------
-export function useTripMutation<V>(tripId: string, write: (v: V, b: TripBundle) => Promise<void>, apply: (b: TripBundle, v: V) => TripBundle) {
+export function useTripMutation<V>(
+  tripId: string,
+  write: (v: V, b: TripBundle) => Promise<void>,
+  apply: (b: TripBundle, v: V) => TripBundle,
+  /** record the item changes for undo, with this label */
+  undo?: (v: V, b: TripBundle) => UndoLabel,
+) {
   const qc = useQueryClient();
   const key = keys.trip(tripId);
   return useMutation({
@@ -170,10 +178,22 @@ export function useTripMutation<V>(tripId: string, write: (v: V, b: TripBundle) 
     onMutate: async (v) => {
       await qc.cancelQueries({ queryKey: key });
       const prev = qc.getQueryData<TripBundle>(key);
-      if (prev) qc.setQueryData(key, apply(prev, v));
-      return { prev };
+      let undoId: string | null = null;
+      if (prev) {
+        const next = apply(prev, v);
+        qc.setQueryData(key, next);
+        const changes = undo ? diffItems(prev.items, next.items) : [];
+        if (undo && changes.length) {
+          undoId = crypto.randomUUID();
+          useUndoStore.getState().push({ id: undoId, tripId, label: undo(v, prev), changes });
+        }
+      }
+      return { prev, undoId };
     },
-    onError: (_e, _v, ctx) => ctx?.prev && qc.setQueryData(key, ctx.prev),
+    onError: (_e, _v, ctx) => {
+      if (ctx?.prev) qc.setQueryData(key, ctx.prev);
+      if (ctx?.undoId) useUndoStore.getState().drop(ctx.undoId);
+    },
     onSettled: () => qc.invalidateQueries({ queryKey: keys.trips }),
   });
 }
@@ -185,6 +205,7 @@ export function useAddPlace(tripId: string) {
     tripId,
     (item) => repository().addItem(item),
     (b, item) => ({ ...b, items: [...b.items, item] }),
+    (item) => ({ key: "add", values: { name: item.name } }),
   );
   return {
     ...m,
@@ -201,6 +222,10 @@ export function useUpdateItem(tripId: string) {
     tripId,
     (v) => repository().updateItem(tripId, v.id, v.patch),
     (b, v) => ({ ...b, items: b.items.map((i) => (i.id === v.id ? { ...i, ...v.patch } : i)) }),
+    (v, b): UndoLabel =>
+      "sortKey" in v.patch
+        ? { key: "move", values: { count: 1 }, toast: true }
+        : { key: "edit", values: { name: b.items.find((i) => i.id === v.id)?.name ?? "" } },
   );
 }
 
@@ -219,5 +244,6 @@ export function useDeleteItem(tripId: string) {
     tripId,
     (id) => repository().deleteItem(tripId, id),
     (b, id) => ({ ...b, items: b.items.filter((i) => i.id !== id) }),
+    (id, b) => ({ key: "delete", values: { name: b.items.find((i) => i.id === id)?.name ?? "" }, toast: true }),
   );
 }

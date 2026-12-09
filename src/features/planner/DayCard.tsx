@@ -12,7 +12,7 @@ import { BedDouble } from "lucide-react";
 import { DayNotes } from "@/features/collab/DayNotes";
 import { cn } from "@/lib/utils";
 import { DayColour } from "./DayColour";
-import { closedOn, type DayView } from "./derive";
+import type { DayView } from "./derive";
 import { useDropTarget } from "./dnd";
 import { ItemRow } from "./ItemRow";
 import { LegRow } from "./Leg";
@@ -21,6 +21,8 @@ import { PlanBar, PlanMenu } from "./PlanBar";
 import { SkyRibbon } from "./SkyRibbon";
 import { dayTotals } from "./totals";
 import { usePlannerUi } from "./ui-store";
+import { OptimiseButton } from "./Optimise";
+import { useWarnings, WarningChips } from "./Warnings";
 
 interface Props {
   view: DayView;
@@ -41,11 +43,14 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const { focusDay } = usePlannerUi.getState();
   const target = { dayPlanId: current.plan.id };
   const { setNodeRef: dropRef, isOver } = useDropTarget(target, !editable);
-  const legs = useLegs(current.plan.id, current.items, city?.defaultMode === "transit" ? "transit" : "walk").data;
+  const mode = city?.defaultMode === "transit" ? "transit" : "walk";
+  const legs = useLegs(current.plan.id, current.items, mode).data;
   const directions = city?.directions ?? "google";
   const stops = current.items.filter(located);
   const nextStop = new Map(stops.slice(0, -1).map((s, k) => [s.id, stops[k + 1]]));
+  const warnings = useWarnings(view, current.items, legs, city);
   const totals = dayTotals(current.items, legs?.values() ?? [], currency);
+  const planLabel = plans.length > 1 ? `${t("day", { n })}, ${t("plan", { label: current.plan.label })}` : t("day", { n });
   const first = stops[0];
   const firstPoint = first ? { lat: first.lat!, lng: first.lng! } : null;
   return (
@@ -119,7 +124,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
                   label={current.labels.get(it.id)}
                   colour={colour}
                   currency={currency}
-                  closed={closedOn(it, date)}
+                  warnings={warnings.byItem.get(it.id)}
                   target={target}
                   index={k}
                   count={current.items.length}
@@ -145,6 +150,11 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         )}
       </SortableContext>
 
+      {editable && (
+        <div className="mt-2 flex justify-end">
+          <OptimiseButton tripId={tripId} view={view} plan={current} mode={mode} label={planLabel} />
+        </div>
+      )}
       {totals.stops > 0 && (
         <p className="num mt-2 flex flex-wrap gap-x-3 border-t border-line pt-2 text-[12.5px] text-mute">
           <span>
@@ -159,6 +169,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           )}
           {totals.fares > 0 && <span>{t("totals.fares", { amount: fmtMoney(totals.fares, currency) })}</span>}
           {totals.costs > 0 && <span>{t("totals.costs", { amount: fmtMoney(totals.costs, currency) })}</span>}
+          <WarningChips warnings={warnings.day} />
         </p>
       )}
 
@@ -167,7 +178,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           key={current.plan.id}
           tripId={tripId}
           target={target}
-          targetLabel={plans.length > 1 ? `${t("day", { n })}, ${t("plan", { label: current.plan.label })}` : t("day", { n })}
+          targetLabel={planLabel}
           bias={firstPoint ?? bias}
         />
       )}

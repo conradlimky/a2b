@@ -12,7 +12,7 @@ import { dayColour, listColour } from "@/lib/colour";
 import { stopLabels } from "@/lib/labels";
 import { bySortKey } from "@/lib/order";
 import { sunTimes, type SunDay } from "@/lib/sun";
-import { addDays, weekday } from "@/lib/time";
+import { addDays } from "@/lib/time";
 import { staysOn } from "@/domain/reservations";
 
 export interface PlanView {
@@ -117,7 +117,3 @@ export function deriveTrip(bundle: TripBundle): TripView {
     coldestNight: lows.length ? Math.min(...lows) : null,
   };
 }
-
-/** Is a place closed on this day's weekday? */
-export const closedOn = (item: Item, date: string | null) =>
-  !!date && item.closedWeekdays.includes(weekday(date));

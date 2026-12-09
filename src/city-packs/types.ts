@@ -69,4 +69,6 @@ export interface CityPack {
   /** which deep-link directions provider suits the country */
   directions: "kakao" | "google";
   defaultMode: TravelMode;
+  /** minutes after midnight when the last trains start leaving (a rough city-wide hook; lines differ) */
+  lastTransit: number | null;
 }

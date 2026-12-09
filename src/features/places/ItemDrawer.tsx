@@ -179,7 +179,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
             className="h-11 w-fit text-destructive"
             onClick={() => {
               usePlannerUi.getState().openDetails(null);
-              del.mutate(item.id, { onSuccess: () => toast.success(t("deleted", { name: item.name })), onError: (e) => toast.error(e.message) });
+              del.mutate(item.id, { onError: (e) => toast.error(e.message) });
             }}
           >
             <Trash2 /> {t("delete")}

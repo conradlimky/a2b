@@ -228,6 +228,9 @@ export interface ChecklistItem {
   text: string;
   done: boolean;
   assigneeId: string | null;
+  /** optional price, e.g. what it costs to buy or book */
+  amount: number | null;
+  currency: string | null;
   sortKey: SortKey;
 }
 

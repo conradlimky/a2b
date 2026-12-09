@@ -17,6 +17,7 @@ import { plannerMethods } from "./planner";
 import { tripLogMethods } from "./triplog";
 import { collabMethods } from "./collab";
 import { budgetMethods } from "./budget";
+import { checklistMethods } from "./checklists";
 import { fixtureRealtime } from "./realtime";
 import { defaultProfile, load, save, type FixtureState } from "./store";
 
@@ -85,6 +86,7 @@ const repo: TripRepository = {
   ...tripLogMethods,
   ...collabMethods,
   ...budgetMethods,
+  ...checklistMethods,
   source: "fixture",
   async listTrips() {
     const s = load();

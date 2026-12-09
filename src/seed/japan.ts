@@ -147,7 +147,7 @@ export function buildJapanSeed(): TripBundle {
   const pk = initialKeys(packing.length);
   const checklists: Checklist[] = [{
     id: id("c1"), tripId: T, dayId: null, title: "Packing", kind: "packing", sortKey: "a0",
-    items: packing.map((text, k) => ({ id: id(`c1i${k}`), text, done: k === 0, assigneeId: k === 1 ? ken : null, sortKey: pk[k] })),
+    items: packing.map((text, k) => ({ id: id(`c1i${k}`), text, done: k === 0, assigneeId: k === 1 ? ken : null, amount: null, currency: null, sortKey: pk[k] })),
   }];
   return {
     trip: {
