@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { buildSeeds } from "@/seed";
+import { mockPlaces } from "@/providers/places/mock";
+import { bySortKey } from "@/lib/order";
+import { buildPlaceItem, closedDays, hoursText, moveTo, placeFromDetails } from "./item-ops";
+
+const seoul = buildSeeds()[0];
+const plan = seoul.plans.find((p) => p.isPrimary)!;
+const list = seoul.lists[0];
+
+describe("item ops", () => {
+  it("appends a new place at the end of a day plan", () => {
+    const it = buildPlaceItem(seoul, { dayPlanId: plan.id }, { name: "X", lat: 1, lng: 2 }, "new");
+    const keys = bySortKey(seoul.items.filter((i) => i.dayPlanId === plan.id));
+    expect(it.dayPlanId).toBe(plan.id);
+    expect(it.listId).toBeNull();
+    if (keys.length) expect(it.sortKey > keys.at(-1)!.sortKey).toBe(true);
+  });
+  it("names an unnamed pin and defaults the kind", () => {
+    const it = buildPlaceItem(seoul, { listId: list.id }, { name: " ", lat: 1, lng: 2 }, "new");
+    expect(it).toMatchObject({ name: "Dropped pin", kind: "other", listId: list.id, dayPlanId: null });
+  });
+  it("moves an item to the end of a list", () => {
+    const item = seoul.items.find((i) => i.dayPlanId === plan.id)!;
+    const patch = moveTo(seoul, item.id, { listId: list.id });
+    expect(patch.dayPlanId).toBeNull();
+    expect(patch.listId).toBe(list.id);
+    const last = bySortKey(seoul.items.filter((i) => i.listId === list.id)).at(-1);
+    if (last) expect(patch.sortKey! > last.sortKey).toBe(true);
+  });
+  it("turns provider details into an item with a place ref, hours and links", async () => {
+    const [s] = await mockPlaces.autocomplete({ query: "Cafe Onion", sessionToken: "t", bias: { lat: 37.54, lng: 127.05 } });
+    expect(s.name).toBe("Cafe Onion Seongsu");
+    const p = placeFromDetails((await mockPlaces.details(s.providerPlaceId))!);
+    expect(p).toMatchObject({ kind: "cafe", placeRef: "mock:cafe-onion-seongsu", openingHoursText: "08:00–22:00", closedWeekdays: [] });
+    expect(p.urls).toHaveLength(1);
+  });
+  it("summarises hours and closed days", () => {
+    const h = { timezone: "Asia/Seoul", periods: [1, 2, 3, 4, 5].map((day) => ({ day, open: 540, close: 1080 })) };
+    expect(hoursText(h)).toBe("09:00–18:00");
+    expect(closedDays(h)).toEqual([0, 6]);
+    expect(hoursText({ timezone: "x", periods: [{ day: 1, open: 540, close: 600 }, { day: 2, open: 600, close: 700 }] })).toBe("");
+  });
+});

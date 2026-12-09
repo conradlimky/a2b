@@ -56,7 +56,7 @@ export function ItemRow({ item, label, colour, currency, closed }: RowProps) {
   const t = useTranslations();
   const hovered = usePlannerUi((s) => s.hoveredId === item.id);
   const selected = usePlannerUi((s) => s.selectedId === item.id);
-  const { hover, select } = usePlannerUi.getState();
+  const { hover, openDetails } = usePlannerUi.getState();
   const start = parseHM(item.startTime);
   const isNote = item.type === "note";
   return (
@@ -81,8 +81,8 @@ export function ItemRow({ item, label, colour, currency, closed }: RowProps) {
       <div className="min-w-0 flex-1">
         <button
           type="button"
-          onClick={() => select(selected ? null : item.id)}
-          aria-pressed={selected}
+          onClick={() => openDetails(item.id)}
+          aria-haspopup="dialog"
           className={cn(
             "text-left leading-snug font-semibold outline-none hover:underline focus-visible:underline",
             isNote && "font-normal text-mute",

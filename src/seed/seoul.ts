@@ -110,6 +110,7 @@ function toItem(r: RawItem, sortKey: string, owner: { dayPlanId?: string; listId
     type: r.type === "note" ? "note" : "place",
     kind: KINDS.includes(r.kind as ItemKind) ? (r.kind as ItemKind) : "other",
     placeId: null,
+    placeRef: null,
     name: r.name,
     lat: r.lat,
     lng: r.lng,

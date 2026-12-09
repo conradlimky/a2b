@@ -2,8 +2,24 @@
 
 ## Status
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
-- **M1 Auth + trips**: done 9 Dec 2026, committed.
-- **M2 Places + map**: next.
+- **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
+- **M2 Places + map**: done 9 Dec 2026, committed.
+- **M3 Itinerary core**: next.
+
+## M2: what works
+- **Add a place** box at the end of every day (per plan) and every list: debounced search (250 ms, one session token per search, ranked near the day's first stop or the trip centre), keyboard combobox, Enter to add, toast with Undo. Mock gazetteer covers both seed trips plus extra Seoul and Busan places (Cafe Onion Seongsu/Anguk, Haeundae, Gamcheon, Jagalchi…).
+- **Paste a link or coordinates**: Google Maps place/search links (uses the place pin, not the viewport), Kakao Map `link/map|to|by` links, and "lat, lng". Kakao place ids and Google links without coordinates are looked up by name; short links get an explanation (D33).
+- **Drop a pin**: map shows a crosshair and a banner; a click adds "Dropped pin" to that day or list and opens its drawer to rename (D34).
+- **Details drawer** (click a stop or list place, or a saved dot on the map): name, kind, address, coordinates, rating, weekly opening hours from the provider (D31), "open in Kakao Map / Google Maps", website, notes, **Move to** any day plan or list, remove. Read-only for viewers.
+- **Map**: new stops get numbered pins in the day colour at once (optimistic); saved places are dots filled by kind with a list-colour ring (D32).
+- **Both backends**: `addItem` / `updateItem` / `deleteItem` in fixture and Supabase (migration `20261211000000_item_place_ref.sql`); RLS checked with a script: editor insert/update/delete OK, viewer refused.
+- **Checks**: 79 Vitest tests (+11 link/coords parser and debounce incl. the fake-timer "≤1 request per 250 ms pause" test, +5 item ops) and 12 Playwright tests (+3: Cafe Onion → pin 1 in palette[1] on Day 2, drawer hours and Move to; Google link, "lat, lng" and map pin drop; viewer has no controls).
+
+## M2: stubbed or not yet built
+- Only the mock places provider is wired; Google/Kakao place search needs keys and a server-side proxy (later, with the places cache, D31).
+- No photos (mock has none); no "nearby" suggestions UI yet.
+- Times, durations, reordering and drag and drop are M3; new stops have no start time.
+- Free-text destinations from M1 still have no map centre.
 
 ## M1: what works
 - **Two backends behind one interface** (`src/data/`): the default fixture backend runs in the browser with demo accounts and the seed trips saved in localStorage; `NEXT_PUBLIC_DATA_SOURCE=supabase` uses the local Supabase stack (Auth, RLS, RPCs). Both were clicked through.

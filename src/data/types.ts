@@ -1,5 +1,7 @@
+import type { ItemPatch } from "@/domain/item-ops";
 import type { NewTripInput, TripChangeSet } from "@/domain/trip-ops";
 import type {
+  Item,
   Role,
   TravelMode,
   Trip,
@@ -72,6 +74,10 @@ export interface TripRepository {
     role: Exclude<Role, "owner">,
   ): Promise<void>;
   removeMember(tripId: string, memberId: string): Promise<void>;
+  /** items are built client-side (`src/domain/item-ops.ts`) so both backends store the same thing */
+  addItem(item: Item): Promise<void>;
+  updateItem(tripId: string, itemId: string, patch: ItemPatch): Promise<void>;
+  deleteItem(tripId: string, itemId: string): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }

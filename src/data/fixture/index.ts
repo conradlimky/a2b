@@ -2,6 +2,7 @@
  * Fixture backend: auth and trips in the browser, no server. Enforces the same rules as the
  * database's RLS (members see a trip; editors change it; owners delete it and manage people).
  */
+import { targetExists } from "@/domain/item-ops";
 import { applyChangeSet, buildNewTrip } from "@/domain/trip-ops";
 import type { Member, Role, TripBundle } from "@/domain/types";
 import {
@@ -201,6 +202,29 @@ const repo: TripRepository = {
     if (b.members.find((m) => m.id === memberId)?.role === "owner")
       throw new RepoError("invalid", "The owner can't be removed.");
     write(s, i, { ...b, members: b.members.filter((m) => m.id !== memberId) });
+  },
+  async addItem(item) {
+    const s = load();
+    const { b, i } = tripFor(s, item.tripId, "editor");
+    const target = item.dayPlanId ? { dayPlanId: item.dayPlanId } : item.listId ? { listId: item.listId } : null;
+    if (!target || !targetExists(b, target)) throw new RepoError("invalid", "That day or list isn't on this trip.");
+    if (b.items.some((x) => x.id === item.id)) throw new RepoError("invalid", "That item already exists.");
+    write(s, i, { ...b, items: [...b.items, item] });
+  },
+  async updateItem(tripId, itemId, patch) {
+    const s = load();
+    const { b, i } = tripFor(s, tripId, "editor");
+    const item = b.items.find((x) => x.id === itemId);
+    if (!item) throw new RepoError("not_found", "That item is gone.");
+    const next = { ...item, ...patch };
+    const target = next.dayPlanId ? { dayPlanId: next.dayPlanId } : next.listId ? { listId: next.listId } : null;
+    if (!target || (next.dayPlanId && next.listId) || !targetExists(b, target)) throw new RepoError("invalid", "An item belongs to exactly one day or list.");
+    write(s, i, { ...b, items: b.items.map((x) => (x.id === itemId ? next : x)) });
+  },
+  async deleteItem(tripId, itemId) {
+    const s = load();
+    const { b, i } = tripFor(s, tripId, "editor");
+    write(s, i, { ...b, items: b.items.filter((x) => x.id !== itemId) });
   },
   async getProfile() {
     const s = load();

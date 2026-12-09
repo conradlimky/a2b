@@ -1,4 +1,7 @@
 "use client";
+import { AddPlace } from "@/features/places/AddPlace";
+import type { LatLng } from "@/lib/geo";
+import { canEdit, useRole } from "./role";
 import {
   BedDouble,
   Car,
@@ -100,7 +103,7 @@ function Bookings({ view }: { view: TripView }) {
   );
 }
 
-function Lists({ view }: { view: TripView }) {
+function Lists({ view, editable, bias }: { view: TripView; editable: boolean; bias: LatLng | null }) {
   const t = useTranslations("planner");
   if (!view.lists.length) return null;
   return (
@@ -137,6 +140,7 @@ function Lists({ view }: { view: TripView }) {
               />
             ))}
           </ul>
+          {editable && <AddPlace tripId={view.bundle.trip.id} target={{ listId: l.list.id }} targetLabel={l.list.title} bias={bias} />}
         </div>
       ))}
     </section>
@@ -144,6 +148,8 @@ function Lists({ view }: { view: TripView }) {
 }
 
 export function Itinerary({ view }: { view: TripView }) {
+  const editable = canEdit(useRole(view.bundle));
+  const bias = view.city?.center ?? view.bundle.trip.center;
   return (
     <div className="px-[max(3vw,14px)] pb-24">
       <DayChips view={view} />
@@ -154,9 +160,12 @@ export function Itinerary({ view }: { view: TripView }) {
           view={d}
           city={view.city}
           currency={view.bundle.trip.currency}
+          tripId={view.bundle.trip.id}
+          editable={editable}
+          bias={bias}
         />
       ))}
-      <Lists view={view} />
+      <Lists view={view} editable={editable} bias={bias} />
     </div>
   );
 }

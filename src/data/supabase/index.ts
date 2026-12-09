@@ -271,6 +271,17 @@ const repo: TripRepository = {
         "Only the owner can remove people, and the owner can't be removed.",
       );
   },
+  async addItem(item) {
+    fail((await db().from("items").insert(M.itemRow(item))).error);
+  },
+  async updateItem(tripId, itemId, patch) {
+    const done = rows(await db().from("items").update(M.itemPatchRow(patch)).eq("trip_id", tripId).eq("id", itemId).select("id"));
+    if (!done.length) throw new RepoError("forbidden", "Only editors can change this trip.");
+  },
+  async deleteItem(tripId, itemId) {
+    const done = rows(await db().from("items").delete().eq("trip_id", tripId).eq("id", itemId).select("id"));
+    if (!done.length) throw new RepoError("forbidden", "Only editors can change this trip.");
+  },
   async getProfile() {
     const { data } = await db().auth.getUser();
     if (!data.user) return null;

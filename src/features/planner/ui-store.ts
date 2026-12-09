@@ -1,5 +1,6 @@
 "use client";
 import { create } from "zustand";
+import type { Target } from "@/domain/item-ops";
 
 export type PlannerTab =
   "overview" | "itinerary" | "log" | "budget" | "checklists" | "conditions";
@@ -23,6 +24,12 @@ interface PlannerUi {
   select(id: string | null): void;
   togglePlan(planId: string, hidden: boolean): void;
   focusDay(dayId: string | null): void;
+  /** item shown in the details drawer */
+  detailsId: string | null;
+  openDetails(id: string | null): void;
+  /** waiting for a click on the map to drop a pin into this day plan or list */
+  pinDrop: { target: Target; label: string } | null;
+  setPinDrop(p: { target: Target; label: string } | null): void;
 }
 
 export const PANE_MIN = 28;
@@ -63,4 +70,8 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   togglePlan: (planId, hidden) =>
     set((s) => ({ hiddenPlans: { ...s.hiddenPlans, [planId]: hidden } })),
   focusDay: (focusDayId) => set({ focusDayId }),
+  detailsId: null,
+  openDetails: (detailsId) => set(detailsId ? { detailsId, selectedId: detailsId } : { detailsId }),
+  pinDrop: null,
+  setPinDrop: (pinDrop) => set(pinDrop ? { pinDrop, mobileView: "map" } : { pinDrop }),
 }));

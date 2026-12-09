@@ -11,6 +11,8 @@ export interface DirectionsLinkProvider {
   url(from: NamedPoint, to: NamedPoint, mode: TravelMode): string;
   /** multi-stop route for a whole day; null when the provider can't do it */
   routeUrl(points: NamedPoint[], mode: TravelMode): string | null;
+  /** the place itself in the maps app */
+  placeUrl(p: NamedPoint): string;
 }
 
 const GMODE: Partial<Record<TravelMode, string>> = { walk: "walking", drive: "driving", transit: "transit", cycle: "bicycling" };
@@ -20,6 +22,12 @@ const ll = (p: LatLng) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
 export const GOOGLE_MAX_WAYPOINTS = 9;
 export const googleDirections: DirectionsLinkProvider = {
   id: "google",
+  placeUrl(p) {
+    const u = new URL("https://www.google.com/maps/search/");
+    u.searchParams.set("api", "1");
+    u.searchParams.set("query", ll(p));
+    return u.toString();
+  },
   url(from, to, mode) {
     const u = new URL("https://www.google.com/maps/dir/");
     u.searchParams.set("api", "1");
@@ -44,6 +52,9 @@ const KMODE: Partial<Record<TravelMode, string>> = { walk: "foot", drive: "car",
 const kname = (s: string) => encodeURIComponent(s.replace(/[,/]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim());
 export const kakaoDirections: DirectionsLinkProvider = {
   id: "kakao",
+  placeUrl(p) {
+    return `https://map.kakao.com/link/map/${kname(p.name)},${ll(p)}`;
+  },
   url(from, to, mode) {
     return `https://map.kakao.com/link/by/${KMODE[mode] ?? "traffic"}/${kname(from.name)},${ll(from)}/${kname(to.name)},${ll(to)}`;
   },

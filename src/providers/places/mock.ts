@@ -15,7 +15,21 @@ const EXTRAS: [string, number, number, ItemKind, string][] = [
   ["Ikseon-dong Hanok Street", 37.5745, 126.9897, "sight", "Jongno-gu, Seoul"],
   ["Mangwon Market", 37.5559, 126.9064, "food", "Mapo-gu, Seoul"],
   ["Fushimi Inari Taisha", 34.9671, 135.7727, "sight", "Fushimi Ward, Kyoto"],
+  ["Cafe Onion Seongsu", 37.5447, 127.0583, "cafe", "8 Achasan-ro 9-gil, Seongdong-gu, Seoul"],
+  ["Cafe Onion Anguk", 37.5779, 126.9866, "cafe", "5 Gyedong-gil, Jongno-gu, Seoul"],
+  ["Haeundae Beach", 35.1587, 129.1604, "outdoor", "Haeundae-gu, Busan"],
+  ["Gamcheon Culture Village", 35.0975, 129.0106, "sight", "Saha-gu, Busan"],
+  ["Jagalchi Fish Market", 35.0966, 129.0306, "food", "Jung-gu, Busan"],
+  ["Haedong Yonggungsa Temple", 35.1884, 129.2233, "sight", "Gijang-gun, Busan"],
 ];
+
+/** A little extra detail for a few places, so the details drawer has something to show offline. */
+const DAILY = (open: number, close: number) => [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, open: open * 60, close: close * 60 }));
+const EXTRA_DETAIL: Record<string, Partial<PlaceDetails>> = {
+  "Cafe Onion Seongsu": { openingHours: { timezone: "Asia/Seoul", periods: DAILY(8, 22) }, rating: 4.4, ratingCount: 9800, priceLevel: 2, website: "https://www.instagram.com/cafe.onion/" },
+  "Gyeongbokgung Palace": { openingHours: { timezone: "Asia/Seoul", periods: [0, 1, 3, 4, 5, 6].map((day) => ({ day, open: 540, close: 1080 })) }, rating: 4.6, ratingCount: 41000 },
+  "Jagalchi Fish Market": { openingHours: { timezone: "Asia/Seoul", periods: DAILY(5, 22) }, rating: 4.1, ratingCount: 12000 },
+};
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -42,6 +56,7 @@ function buildGazetteer(): PlaceDetails[] {
       website: null,
       photoRefs: [],
       mapsUrl: null,
+      ...EXTRA_DETAIL[name],
     });
   };
   for (const b of buildSeeds())
@@ -75,7 +90,8 @@ export const mockPlaces: PlacesProvider = {
       .map(({ p }) => ({ providerPlaceId: p.providerPlaceId, name: p.name, secondary: p.address, location: p.location }));
   },
   async details(id) {
-    return gazetteer().find((p) => p.providerPlaceId === id) ?? null;
+    const full = id.startsWith("mock:") ? id : `mock:${id}`;
+    return gazetteer().find((p) => p.providerPlaceId === full) ?? null;
   },
   photoUrl() {
     return null;

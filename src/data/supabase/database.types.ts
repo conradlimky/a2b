@@ -1,1311 +1,595 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[];
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  graphql_public: {
-    Tables: {
-      [_ in never]: never;
-    };
-    Views: {
-      [_ in never]: never;
-    };
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json;
-          operationName?: string;
-          query?: string;
-          variables?: Json;
-        };
-        Returns: Json;
-      };
-    };
-    Enums: {
-      [_ in never]: never;
-    };
-    CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-  public: {
-    Tables: {
-      checklist_items: {
-        Row: {
-          assignee_id: string | null;
-          checklist_id: string;
-          created_at: string;
-          done: boolean;
-          id: string;
-          sort_key: string;
-          text: string;
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          assignee_id?: string | null;
-          checklist_id: string;
-          created_at?: string;
-          done?: boolean;
-          id?: string;
-          sort_key: string;
-          text?: string;
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          assignee_id?: string | null;
-          checklist_id?: string;
-          created_at?: string;
-          done?: boolean;
-          id?: string;
-          sort_key?: string;
-          text?: string;
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "checklist_items_assignee_id_fkey";
-            columns: ["assignee_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_members";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "checklist_items_checklist_id_fkey";
-            columns: ["checklist_id"];
-            isOneToOne: false;
-            referencedRelation: "checklists";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "checklist_items_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "checklist_items_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      checklists: {
-        Row: {
-          created_at: string;
-          day_id: string | null;
-          id: string;
-          kind: Database["public"]["Enums"]["checklist_kind"];
-          sort_key: string;
-          title: string;
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string;
-          day_id?: string | null;
-          id?: string;
-          kind?: Database["public"]["Enums"]["checklist_kind"];
-          sort_key: string;
-          title?: string;
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          created_at?: string;
-          day_id?: string | null;
-          id?: string;
-          kind?: Database["public"]["Enums"]["checklist_kind"];
-          sort_key?: string;
-          title?: string;
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "checklists_day_id_fkey";
-            columns: ["day_id"];
-            isOneToOne: false;
-            referencedRelation: "days";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "checklists_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "checklists_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      day_plans: {
-        Row: {
-          created_at: string;
-          day_id: string;
-          hidden_on_map: boolean;
-          id: string;
-          is_primary: boolean;
-          label: string;
-          sort_key: string;
-          title: string;
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string;
-          day_id: string;
-          hidden_on_map?: boolean;
-          id?: string;
-          is_primary?: boolean;
-          label: string;
-          sort_key: string;
-          title?: string;
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          created_at?: string;
-          day_id?: string;
-          hidden_on_map?: boolean;
-          id?: string;
-          is_primary?: boolean;
-          label?: string;
-          sort_key?: string;
-          title?: string;
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "day_plans_day_id_fkey";
-            columns: ["day_id"];
-            isOneToOne: false;
-            referencedRelation: "days";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "day_plans_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "day_plans_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      days: {
-        Row: {
-          collapsed: boolean;
-          colour: string | null;
-          created_at: string;
-          date: string | null;
-          day_index: number;
-          hidden_on_map: boolean;
-          id: string;
-          notes: string;
-          sort_key: string;
-          timezone: string | null;
-          title: string;
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          collapsed?: boolean;
-          colour?: string | null;
-          created_at?: string;
-          date?: string | null;
-          day_index: number;
-          hidden_on_map?: boolean;
-          id?: string;
-          notes?: string;
-          sort_key: string;
-          timezone?: string | null;
-          title?: string;
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          collapsed?: boolean;
-          colour?: string | null;
-          created_at?: string;
-          date?: string | null;
-          day_index?: number;
-          hidden_on_map?: boolean;
-          id?: string;
-          notes?: string;
-          sort_key?: string;
-          timezone?: string | null;
-          title?: string;
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "days_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "days_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      expense_shares: {
-        Row: {
-          expense_id: string;
-          member_id: string;
-          trip_id: string;
-          value: number;
-        };
-        ComputedFields: never;
-        Insert: {
-          expense_id: string;
-          member_id: string;
-          trip_id: string;
-          value: number;
-        };
-        Update: {
-          expense_id?: string;
-          member_id?: string;
-          trip_id?: string;
-          value?: number;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "expense_shares_expense_id_fkey";
-            columns: ["expense_id"];
-            isOneToOne: false;
-            referencedRelation: "expenses";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expense_shares_member_id_fkey";
-            columns: ["member_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_members";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expense_shares_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expense_shares_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      expenses: {
-        Row: {
-          amount: number;
-          category: Database["public"]["Enums"]["expense_category"];
-          created_at: string;
-          currency: string;
-          date: string;
-          description: string;
-          fx_rate: number;
-          id: string;
-          item_id: string | null;
-          paid_by: string;
-          reservation_id: string | null;
-          split_type: Database["public"]["Enums"]["split_type"];
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          amount: number;
-          category?: Database["public"]["Enums"]["expense_category"];
-          created_at?: string;
-          currency: string;
-          date: string;
-          description?: string;
-          fx_rate?: number;
-          id?: string;
-          item_id?: string | null;
-          paid_by: string;
-          reservation_id?: string | null;
-          split_type?: Database["public"]["Enums"]["split_type"];
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          amount?: number;
-          category?: Database["public"]["Enums"]["expense_category"];
-          created_at?: string;
-          currency?: string;
-          date?: string;
-          description?: string;
-          fx_rate?: number;
-          id?: string;
-          item_id?: string | null;
-          paid_by?: string;
-          reservation_id?: string | null;
-          split_type?: Database["public"]["Enums"]["split_type"];
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "expenses_item_id_fkey";
-            columns: ["item_id"];
-            isOneToOne: false;
-            referencedRelation: "items";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expenses_paid_by_fkey";
-            columns: ["paid_by"];
-            isOneToOne: false;
-            referencedRelation: "trip_members";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expenses_reservation_id_fkey";
-            columns: ["reservation_id"];
-            isOneToOne: false;
-            referencedRelation: "reservations";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expenses_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "expenses_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      items: {
-        Row: {
-          address: string;
-          approx: boolean;
-          booking_status: Database["public"]["Enums"]["booking_status"];
-          closed_weekdays: number[];
-          cost: number | null;
-          cost_currency: string | null;
-          created_at: string;
-          day_plan_id: string | null;
-          duration_minutes: number | null;
-          id: string;
-          kind: Database["public"]["Enums"]["item_kind"];
-          lat: number | null;
-          list_id: string | null;
-          lng: number | null;
-          locked: boolean;
-          name: string;
-          notes: string;
-          opening_hours_text: string;
-          place_id: string | null;
-          sort_key: string;
-          start_time: string | null;
-          travel_mode_to_next: Database["public"]["Enums"]["travel_mode"];
-          trip_id: string;
-          type: Database["public"]["Enums"]["item_type"];
-          updated_at: string;
-          updated_by: string | null;
-          urls: string[];
-          visited: boolean;
-        };
-        ComputedFields: never;
-        Insert: {
-          address?: string;
-          approx?: boolean;
-          booking_status?: Database["public"]["Enums"]["booking_status"];
-          closed_weekdays?: number[];
-          cost?: number | null;
-          cost_currency?: string | null;
-          created_at?: string;
-          day_plan_id?: string | null;
-          duration_minutes?: number | null;
-          id?: string;
-          kind?: Database["public"]["Enums"]["item_kind"];
-          lat?: number | null;
-          list_id?: string | null;
-          lng?: number | null;
-          locked?: boolean;
-          name?: string;
-          notes?: string;
-          opening_hours_text?: string;
-          place_id?: string | null;
-          sort_key: string;
-          start_time?: string | null;
-          travel_mode_to_next?: Database["public"]["Enums"]["travel_mode"];
-          trip_id: string;
-          type?: Database["public"]["Enums"]["item_type"];
-          updated_at?: string;
-          updated_by?: string | null;
-          urls?: string[];
-          visited?: boolean;
-        };
-        Update: {
-          address?: string;
-          approx?: boolean;
-          booking_status?: Database["public"]["Enums"]["booking_status"];
-          closed_weekdays?: number[];
-          cost?: number | null;
-          cost_currency?: string | null;
-          created_at?: string;
-          day_plan_id?: string | null;
-          duration_minutes?: number | null;
-          id?: string;
-          kind?: Database["public"]["Enums"]["item_kind"];
-          lat?: number | null;
-          list_id?: string | null;
-          lng?: number | null;
-          locked?: boolean;
-          name?: string;
-          notes?: string;
-          opening_hours_text?: string;
-          place_id?: string | null;
-          sort_key?: string;
-          start_time?: string | null;
-          travel_mode_to_next?: Database["public"]["Enums"]["travel_mode"];
-          trip_id?: string;
-          type?: Database["public"]["Enums"]["item_type"];
-          updated_at?: string;
-          updated_by?: string | null;
-          urls?: string[];
-          visited?: boolean;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "items_day_plan_id_fkey";
-            columns: ["day_plan_id"];
-            isOneToOne: false;
-            referencedRelation: "day_plans";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "items_list_id_fkey";
-            columns: ["list_id"];
-            isOneToOne: false;
-            referencedRelation: "lists";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "items_place_id_fkey";
-            columns: ["place_id"];
-            isOneToOne: false;
-            referencedRelation: "places";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "items_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "items_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      lists: {
-        Row: {
-          collapsed: boolean;
-          colour: string | null;
-          created_at: string;
-          icon: string | null;
-          id: string;
-          sort_key: string;
-          title: string;
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          collapsed?: boolean;
-          colour?: string | null;
-          created_at?: string;
-          icon?: string | null;
-          id?: string;
-          sort_key: string;
-          title?: string;
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          collapsed?: boolean;
-          colour?: string | null;
-          created_at?: string;
-          icon?: string | null;
-          id?: string;
-          sort_key?: string;
-          title?: string;
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "lists_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "lists_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      places: {
-        Row: {
-          address: string;
-          created_at: string;
-          fetched_at: string;
-          id: string;
-          lat: number;
-          lng: number;
-          maps_url: string | null;
-          name: string;
-          name_local: string | null;
-          opening_hours: Json | null;
-          phone: string | null;
-          photo_refs: NonNullable<Json>;
-          price_level: number | null;
-          provider: string;
-          provider_place_id: string;
-          rating: number | null;
-          rating_count: number | null;
-          stale_after: string;
-          types: string[];
-          updated_at: string;
-          updated_by: string | null;
-          website: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          address?: string;
-          created_at?: string;
-          fetched_at?: string;
-          id?: string;
-          lat: number;
-          lng: number;
-          maps_url?: string | null;
-          name: string;
-          name_local?: string | null;
-          opening_hours?: Json | null;
-          phone?: string | null;
-          photo_refs?: NonNullable<Json>;
-          price_level?: number | null;
-          provider: string;
-          provider_place_id: string;
-          rating?: number | null;
-          rating_count?: number | null;
-          stale_after?: string;
-          types?: string[];
-          updated_at?: string;
-          updated_by?: string | null;
-          website?: string | null;
-        };
-        Update: {
-          address?: string;
-          created_at?: string;
-          fetched_at?: string;
-          id?: string;
-          lat?: number;
-          lng?: number;
-          maps_url?: string | null;
-          name?: string;
-          name_local?: string | null;
-          opening_hours?: Json | null;
-          phone?: string | null;
-          photo_refs?: NonNullable<Json>;
-          price_level?: number | null;
-          provider?: string;
-          provider_place_id?: string;
-          rating?: number | null;
-          rating_count?: number | null;
-          stale_after?: string;
-          types?: string[];
-          updated_at?: string;
-          updated_by?: string | null;
-          website?: string | null;
-        };
-        Relationships: [];
-      };
-      profiles: {
-        Row: {
-          avatar_path: string | null;
-          created_at: string;
-          date_format: string;
-          default_travel_mode: Database["public"]["Enums"]["travel_mode"];
-          home_currency: string;
-          id: string;
-          name: string;
-          settings: NonNullable<Json>;
-          theme: string;
-          time_format: string;
-          units: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          avatar_path?: string | null;
-          created_at?: string;
-          date_format?: string;
-          default_travel_mode?: Database["public"]["Enums"]["travel_mode"];
-          home_currency?: string;
-          id: string;
-          name?: string;
-          settings?: NonNullable<Json>;
-          theme?: string;
-          time_format?: string;
-          units?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          avatar_path?: string | null;
-          created_at?: string;
-          date_format?: string;
-          default_travel_mode?: Database["public"]["Enums"]["travel_mode"];
-          home_currency?: string;
-          id?: string;
-          name?: string;
-          settings?: NonNullable<Json>;
-          theme?: string;
-          time_format?: string;
-          units?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [];
-      };
-      reservations: {
-        Row: {
-          confirmation_no: string;
-          cost: number | null;
-          created_at: string;
-          currency: string | null;
-          details: NonNullable<Json>;
-          end_at: string | null;
-          end_tz: string | null;
-          flight_no: string | null;
-          id: string;
-          lat: number | null;
-          lng: number | null;
-          notes: string;
-          provider_name: string;
-          start_at: string | null;
-          start_tz: string | null;
-          status: Database["public"]["Enums"]["reservation_status"];
-          title: string;
-          trip_id: string;
-          type: Database["public"]["Enums"]["reservation_type"];
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          confirmation_no?: string;
-          cost?: number | null;
-          created_at?: string;
-          currency?: string | null;
-          details?: NonNullable<Json>;
-          end_at?: string | null;
-          end_tz?: string | null;
-          flight_no?: string | null;
-          id?: string;
-          lat?: number | null;
-          lng?: number | null;
-          notes?: string;
-          provider_name?: string;
-          start_at?: string | null;
-          start_tz?: string | null;
-          status?: Database["public"]["Enums"]["reservation_status"];
-          title?: string;
-          trip_id: string;
-          type: Database["public"]["Enums"]["reservation_type"];
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          confirmation_no?: string;
-          cost?: number | null;
-          created_at?: string;
-          currency?: string | null;
-          details?: NonNullable<Json>;
-          end_at?: string | null;
-          end_tz?: string | null;
-          flight_no?: string | null;
-          id?: string;
-          lat?: number | null;
-          lng?: number | null;
-          notes?: string;
-          provider_name?: string;
-          start_at?: string | null;
-          start_tz?: string | null;
-          status?: Database["public"]["Enums"]["reservation_status"];
-          title?: string;
-          trip_id?: string;
-          type?: Database["public"]["Enums"]["reservation_type"];
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "reservations_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "reservations_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      settlements: {
-        Row: {
-          amount: number;
-          created_at: string;
-          currency: string;
-          from_member: string;
-          id: string;
-          settled_at: string;
-          to_member: string;
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          amount: number;
-          created_at?: string;
-          currency: string;
-          from_member: string;
-          id?: string;
-          settled_at?: string;
-          to_member: string;
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          amount?: number;
-          created_at?: string;
-          currency?: string;
-          from_member?: string;
-          id?: string;
-          settled_at?: string;
-          to_member?: string;
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "settlements_from_member_fkey";
-            columns: ["from_member"];
-            isOneToOne: false;
-            referencedRelation: "trip_members";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "settlements_to_member_fkey";
-            columns: ["to_member"];
-            isOneToOne: false;
-            referencedRelation: "trip_members";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "settlements_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "settlements_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      trip_members: {
-        Row: {
-          created_at: string;
-          display_name: string;
-          id: string;
-          invite_email: string | null;
-          invite_token: string | null;
-          role: Database["public"]["Enums"]["member_role"];
-          status: Database["public"]["Enums"]["member_status"];
-          trip_id: string;
-          updated_at: string;
-          updated_by: string | null;
-          user_id: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string;
-          display_name?: string;
-          id?: string;
-          invite_email?: string | null;
-          invite_token?: string | null;
-          role?: Database["public"]["Enums"]["member_role"];
-          status?: Database["public"]["Enums"]["member_status"];
-          trip_id: string;
-          updated_at?: string;
-          updated_by?: string | null;
-          user_id?: string | null;
-        };
-        Update: {
-          created_at?: string;
-          display_name?: string;
-          id?: string;
-          invite_email?: string | null;
-          invite_token?: string | null;
-          role?: Database["public"]["Enums"]["member_role"];
-          status?: Database["public"]["Enums"]["member_status"];
-          trip_id?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-          user_id?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "trip_members_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trip_summaries";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "trip_members_trip_id_fkey";
-            columns: ["trip_id"];
-            isOneToOne: false;
-            referencedRelation: "trips";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
-      trips: {
-        Row: {
-          budget_amount: number | null;
-          center_lat: number | null;
-          center_lng: number | null;
-          city_pack: string | null;
-          cover_path: string | null;
-          created_at: string;
-          currency: string;
-          description: string;
-          destination_label: string;
-          end_date: string | null;
-          home_currency: string | null;
-          home_rate: number | null;
-          home_rate_date: string | null;
-          id: string;
-          notes: string;
-          num_days: number;
-          owner_id: string;
-          share_token: string | null;
-          start_date: string | null;
-          timezone: string;
-          title: string;
-          updated_at: string;
-          updated_by: string | null;
-          visibility: Database["public"]["Enums"]["trip_visibility"];
-        };
-        ComputedFields: never;
-        Insert: {
-          budget_amount?: number | null;
-          center_lat?: number | null;
-          center_lng?: number | null;
-          city_pack?: string | null;
-          cover_path?: string | null;
-          created_at?: string;
-          currency?: string;
-          description?: string;
-          destination_label?: string;
-          end_date?: string | null;
-          home_currency?: string | null;
-          home_rate?: number | null;
-          home_rate_date?: string | null;
-          id?: string;
-          notes?: string;
-          num_days?: number;
-          owner_id: string;
-          share_token?: string | null;
-          start_date?: string | null;
-          timezone?: string;
-          title: string;
-          updated_at?: string;
-          updated_by?: string | null;
-          visibility?: Database["public"]["Enums"]["trip_visibility"];
-        };
-        Update: {
-          budget_amount?: number | null;
-          center_lat?: number | null;
-          center_lng?: number | null;
-          city_pack?: string | null;
-          cover_path?: string | null;
-          created_at?: string;
-          currency?: string;
-          description?: string;
-          destination_label?: string;
-          end_date?: string | null;
-          home_currency?: string | null;
-          home_rate?: number | null;
-          home_rate_date?: string | null;
-          id?: string;
-          notes?: string;
-          num_days?: number;
-          owner_id?: string;
-          share_token?: string | null;
-          start_date?: string | null;
-          timezone?: string;
-          title?: string;
-          updated_at?: string;
-          updated_by?: string | null;
-          visibility?: Database["public"]["Enums"]["trip_visibility"];
-        };
-        Relationships: [];
-      };
-    };
-    Views: {
-      trip_summaries: {
-        Row: {
-          destination_label: string;
-          end_date: string | null;
-          id: string;
-          member_count: number | null;
-          my_role: Database["public"]["Enums"]["member_role"] | null;
-          num_days: number;
-          start_date: string | null;
-          stop_count: number | null;
-          title: string;
-          updated_at: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          destination_label?: string | null;
-          end_date?: string | null;
-          id?: string | null;
-          member_count?: never;
-          my_role?: never;
-          num_days?: number | null;
-          start_date?: string | null;
-          stop_count?: never;
-          title?: string | null;
-          updated_at?: string | null;
-        };
-        Update: {
-          destination_label?: string | null;
-          end_date?: string | null;
-          id?: string | null;
-          member_count?: never;
-          my_role?: never;
-          num_days?: number | null;
-          start_date?: string | null;
-          stop_count?: never;
-          title?: string | null;
-          updated_at?: string | null;
-        };
-        Relationships: [];
-      };
-    };
-    Functions: {
-      apply_trip_changes: { Args: { p: Json }; Returns: undefined };
-      create_trip: { Args: { p: Json }; Returns: string };
-      is_member: {
-        Args: {
-          min_role?: Database["public"]["Enums"]["member_role"];
-          p_trip: string;
-        };
-        Returns: boolean;
-      };
-      role_rank: {
-        Args: { r: Database["public"]["Enums"]["member_role"] };
-        Returns: number;
-      };
-    };
-    Enums: {
-      booking_status: "none" | "todo" | "booked";
-      checklist_kind: "packing" | "todo";
-      expense_category:
-        "lodging" | "food" | "transport" | "activities" | "shopping" | "other";
-      item_kind:
-        | "food"
-        | "cafe"
-        | "sight"
-        | "outdoor"
-        | "activity"
-        | "event"
-        | "shop"
-        | "night"
-        | "lodging"
-        | "transit"
-        | "other";
-      item_type: "place" | "note" | "checklist" | "reservation_ref";
-      member_role: "owner" | "editor" | "viewer";
-      member_status: "pending" | "active";
-      reservation_status: "confirmed" | "needs_review";
-      reservation_type:
-        | "flight"
-        | "lodging"
-        | "car_rental"
-        | "restaurant"
-        | "train"
-        | "bus"
-        | "ferry"
-        | "activity"
-        | "other";
-      split_type: "equal" | "exact" | "percent" | "shares";
-      travel_mode: "walk" | "drive" | "transit" | "cycle" | "flight" | "none";
-      trip_visibility: "private" | "link" | "public_guide";
-    };
-    CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-};
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "checklist_items": {
+                  Row: {
+                    "assignee_id": string | null,"checklist_id": string,"created_at": string,"done": boolean,"id": string,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"done"?: boolean,"id"?: string,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"done"?: boolean,"id"?: string,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checklist_items_assignee_id_fkey"
+      columns: ["assignee_id"]
+isOneToOne: false
+      referencedRelation: "trip_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklist_items_checklist_id_fkey"
+      columns: ["checklist_id"]
+isOneToOne: false
+      referencedRelation: "checklists"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklist_items_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklist_items_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checklists": {
+                  Row: {
+                    "created_at": string,"day_id": string | null,"id": string,"kind": Database["public"]['Enums']["checklist_kind"],"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"day_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["checklist_kind"],"sort_key": string,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"day_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["checklist_kind"],"sort_key"?: string,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "checklists_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklists_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklists_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"day_plans": {
+                  Row: {
+                    "created_at": string,"day_id": string,"hidden_on_map": boolean,"id": string,"is_primary": boolean,"label": string,"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"day_id": string,"hidden_on_map"?: boolean,"id"?: string,"is_primary"?: boolean,"label": string,"sort_key": string,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"day_id"?: string,"hidden_on_map"?: boolean,"id"?: string,"is_primary"?: boolean,"label"?: string,"sort_key"?: string,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "day_plans_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "day_plans_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "day_plans_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"days": {
+                  Row: {
+                    "collapsed": boolean,"colour": string | null,"created_at": string,"date": string | null,"day_index": number,"hidden_on_map": boolean,"id": string,"notes": string,"sort_key": string,"timezone": string | null,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index": number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"sort_key": string,"timezone"?: string | null,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index"?: number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"sort_key"?: string,"timezone"?: string | null,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "days_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "days_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"expense_shares": {
+                  Row: {
+                    "expense_id": string,"member_id": string,"trip_id": string,"value": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "expense_id": string,"member_id": string,"trip_id": string,"value": number
+                  }
+                  Update: {
+                    "expense_id"?: string,"member_id"?: string,"trip_id"?: string,"value"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expense_shares_expense_id_fkey"
+      columns: ["expense_id"]
+isOneToOne: false
+      referencedRelation: "expenses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_shares_member_id_fkey"
+      columns: ["member_id"]
+isOneToOne: false
+      referencedRelation: "trip_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_shares_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_shares_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"expenses": {
+                  Row: {
+                    "amount": number,"category": Database["public"]['Enums']["expense_category"],"created_at": string,"currency": string,"date": string,"description": string,"fx_rate": number,"id": string,"item_id": string | null,"paid_by": string,"reservation_id": string | null,"split_type": Database["public"]['Enums']["split_type"],"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"category"?: Database["public"]['Enums']["expense_category"],"created_at"?: string,"currency": string,"date": string,"description"?: string,"fx_rate"?: number,"id"?: string,"item_id"?: string | null,"paid_by": string,"reservation_id"?: string | null,"split_type"?: Database["public"]['Enums']["split_type"],"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "amount"?: number,"category"?: Database["public"]['Enums']["expense_category"],"created_at"?: string,"currency"?: string,"date"?: string,"description"?: string,"fx_rate"?: number,"id"?: string,"item_id"?: string | null,"paid_by"?: string,"reservation_id"?: string | null,"split_type"?: Database["public"]['Enums']["split_type"],"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expenses_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_paid_by_fkey"
+      columns: ["paid_by"]
+isOneToOne: false
+      referencedRelation: "trip_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_reservation_id_fkey"
+      columns: ["reservation_id"]
+isOneToOne: false
+      referencedRelation: "reservations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"items": {
+                  Row: {
+                    "address": string,"approx": boolean,"booking_status": Database["public"]['Enums']["booking_status"],"closed_weekdays": (number)[],"cost": number | null,"cost_currency": string | null,"created_at": string,"day_plan_id": string | null,"duration_minutes": number | null,"id": string,"kind": Database["public"]['Enums']["item_kind"],"lat": number | null,"list_id": string | null,"lng": number | null,"locked": boolean,"name": string,"notes": string,"opening_hours_text": string,"place_id": string | null,"place_ref": string | null,"sort_key": string,"start_time": string | null,"travel_mode_to_next": Database["public"]['Enums']["travel_mode"],"trip_id": string,"type": Database["public"]['Enums']["item_type"],"updated_at": string,"updated_by": string | null,"urls": (string)[],"visited": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"sort_key": string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id": string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
+                  }
+                  Update: {
+                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"sort_key"?: string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id"?: string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "items_day_plan_id_fkey"
+      columns: ["day_plan_id"]
+isOneToOne: false
+      referencedRelation: "day_plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "items_list_id_fkey"
+      columns: ["list_id"]
+isOneToOne: false
+      referencedRelation: "lists"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "items_place_id_fkey"
+      columns: ["place_id"]
+isOneToOne: false
+      referencedRelation: "places"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "items_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "items_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lists": {
+                  Row: {
+                    "collapsed": boolean,"colour": string | null,"created_at": string,"icon": string | null,"id": string,"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"icon"?: string | null,"id"?: string,"sort_key": string,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"icon"?: string | null,"id"?: string,"sort_key"?: string,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lists_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lists_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"places": {
+                  Row: {
+                    "address": string,"created_at": string,"fetched_at": string,"id": string,"lat": number,"lng": number,"maps_url": string | null,"name": string,"name_local": string | null,"opening_hours": Json | null,"phone": string | null,"photo_refs": NonNullable<Json>,"price_level": number | null,"provider": string,"provider_place_id": string,"rating": number | null,"rating_count": number | null,"stale_after": string,"types": (string)[],"updated_at": string,"updated_by": string | null,"website": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string,"created_at"?: string,"fetched_at"?: string,"id"?: string,"lat": number,"lng": number,"maps_url"?: string | null,"name": string,"name_local"?: string | null,"opening_hours"?: Json | null,"phone"?: string | null,"photo_refs"?: NonNullable<Json>,"price_level"?: number | null,"provider": string,"provider_place_id": string,"rating"?: number | null,"rating_count"?: number | null,"stale_after"?: string,"types"?: (string)[],"updated_at"?: string,"updated_by"?: string | null,"website"?: string | null
+                  }
+                  Update: {
+                    "address"?: string,"created_at"?: string,"fetched_at"?: string,"id"?: string,"lat"?: number,"lng"?: number,"maps_url"?: string | null,"name"?: string,"name_local"?: string | null,"opening_hours"?: Json | null,"phone"?: string | null,"photo_refs"?: NonNullable<Json>,"price_level"?: number | null,"provider"?: string,"provider_place_id"?: string,"rating"?: number | null,"rating_count"?: number | null,"stale_after"?: string,"types"?: (string)[],"updated_at"?: string,"updated_by"?: string | null,"website"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"profiles": {
+                  Row: {
+                    "avatar_path": string | null,"created_at": string,"date_format": string,"default_travel_mode": Database["public"]['Enums']["travel_mode"],"home_currency": string,"id": string,"name": string,"settings": NonNullable<Json>,"theme": string,"time_format": string,"units": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id": string,"name"?: string,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id"?: string,"name"?: string,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reservations": {
+                  Row: {
+                    "confirmation_no": string,"cost": number | null,"created_at": string,"currency": string | null,"details": NonNullable<Json>,"end_at": string | null,"end_tz": string | null,"flight_no": string | null,"id": string,"lat": number | null,"lng": number | null,"notes": string,"provider_name": string,"start_at": string | null,"start_tz": string | null,"status": Database["public"]['Enums']["reservation_status"],"title": string,"trip_id": string,"type": Database["public"]['Enums']["reservation_type"],"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmation_no"?: string,"cost"?: number | null,"created_at"?: string,"currency"?: string | null,"details"?: NonNullable<Json>,"end_at"?: string | null,"end_tz"?: string | null,"flight_no"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"notes"?: string,"provider_name"?: string,"start_at"?: string | null,"start_tz"?: string | null,"status"?: Database["public"]['Enums']["reservation_status"],"title"?: string,"trip_id": string,"type": Database["public"]['Enums']["reservation_type"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "confirmation_no"?: string,"cost"?: number | null,"created_at"?: string,"currency"?: string | null,"details"?: NonNullable<Json>,"end_at"?: string | null,"end_tz"?: string | null,"flight_no"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"notes"?: string,"provider_name"?: string,"start_at"?: string | null,"start_tz"?: string | null,"status"?: Database["public"]['Enums']["reservation_status"],"title"?: string,"trip_id"?: string,"type"?: Database["public"]['Enums']["reservation_type"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reservations_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reservations_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"settlements": {
+                  Row: {
+                    "amount": number,"created_at": string,"currency": string,"from_member": string,"id": string,"settled_at": string,"to_member": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"currency": string,"from_member": string,"id"?: string,"settled_at"?: string,"to_member": string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"currency"?: string,"from_member"?: string,"id"?: string,"settled_at"?: string,"to_member"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "settlements_from_member_fkey"
+      columns: ["from_member"]
+isOneToOne: false
+      referencedRelation: "trip_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "settlements_to_member_fkey"
+      columns: ["to_member"]
+isOneToOne: false
+      referencedRelation: "trip_members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "settlements_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "settlements_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"trip_members": {
+                  Row: {
+                    "created_at": string,"display_name": string,"id": string,"invite_email": string | null,"invite_token": string | null,"role": Database["public"]['Enums']["member_role"],"status": Database["public"]['Enums']["member_status"],"trip_id": string,"updated_at": string,"updated_by": string | null,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"display_name"?: string,"id"?: string,"invite_email"?: string | null,"invite_token"?: string | null,"role"?: Database["public"]['Enums']["member_role"],"status"?: Database["public"]['Enums']["member_status"],"trip_id": string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"display_name"?: string,"id"?: string,"invite_email"?: string | null,"invite_token"?: string | null,"role"?: Database["public"]['Enums']["member_role"],"status"?: Database["public"]['Enums']["member_status"],"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trip_members_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "trip_members_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"trips": {
+                  Row: {
+                    "budget_amount": number | null,"center_lat": number | null,"center_lng": number | null,"city_pack": string | null,"cover_path": string | null,"created_at": string,"currency": string,"description": string,"destination_label": string,"end_date": string | null,"home_currency": string | null,"home_rate": number | null,"home_rate_date": string | null,"id": string,"notes": string,"num_days": number,"owner_id": string,"share_token": string | null,"start_date": string | null,"timezone": string,"title": string,"updated_at": string,"updated_by": string | null,"visibility": Database["public"]['Enums']["trip_visibility"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "budget_amount"?: number | null,"center_lat"?: number | null,"center_lng"?: number | null,"city_pack"?: string | null,"cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"destination_label"?: string,"end_date"?: string | null,"home_currency"?: string | null,"home_rate"?: number | null,"home_rate_date"?: string | null,"id"?: string,"notes"?: string,"num_days"?: number,"owner_id": string,"share_token"?: string | null,"start_date"?: string | null,"timezone"?: string,"title": string,"updated_at"?: string,"updated_by"?: string | null,"visibility"?: Database["public"]['Enums']["trip_visibility"]
+                  }
+                  Update: {
+                    "budget_amount"?: number | null,"center_lat"?: number | null,"center_lng"?: number | null,"city_pack"?: string | null,"cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"destination_label"?: string,"end_date"?: string | null,"home_currency"?: string | null,"home_rate"?: number | null,"home_rate_date"?: string | null,"id"?: string,"notes"?: string,"num_days"?: number,"owner_id"?: string,"share_token"?: string | null,"start_date"?: string | null,"timezone"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"visibility"?: Database["public"]['Enums']["trip_visibility"]
+                  }
+                  Relationships: [
+                    
+                  ]
+                }
+          }
+          Views: {
+            "trip_summaries": {
+                  Row: {
+                    "destination_label": string,"end_date": string | null,"id": string,"member_count": number | null,"my_role": Database["public"]['Enums']["member_role"] | null,"num_days": number,"start_date": string | null,"stop_count": number | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "destination_label"?: string | null,"end_date"?: string | null,"id"?: string | null,"member_count"?: never,"my_role"?: never,"num_days"?: number | null,"start_date"?: string | null,"stop_count"?: never,"title"?: string | null,"updated_at"?: string | null
+                         }
+                        Update: {
+                           "destination_label"?: string | null,"end_date"?: string | null,"id"?: string | null,"member_count"?: never,"my_role"?: never,"num_days"?: number | null,"start_date"?: string | null,"stop_count"?: never,"title"?: string | null,"updated_at"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
+          }
+          Functions: {
+            "apply_trip_changes":
+{ Args: { "p": Json }; Returns: undefined
+                           },
+"create_trip":
+{ Args: { "p": Json }; Returns: string
+                           },
+"is_member":
+{ Args: { "min_role"?: Database["public"]['Enums']["member_role"],"p_trip": string }; Returns: boolean
+                           },
+"role_rank":
+{ Args: { "r": Database["public"]['Enums']["member_role"] }; Returns: number
+                           }
+          }
+          Enums: {
+            "booking_status": "none"|"todo"|"booked","checklist_kind": "packing"|"todo","expense_category": "lodging"|"food"|"transport"|"activities"|"shopping"|"other","item_kind": "food"|"cafe"|"sight"|"outdoor"|"activity"|"event"|"shop"|"night"|"lodging"|"transit"|"other","item_type": "place"|"note"|"checklist"|"reservation_ref","member_role": "owner"|"editor"|"viewer","member_status": "pending"|"active","reservation_status": "confirmed"|"needs_review","reservation_type": "flight"|"lodging"|"car_rental"|"restaurant"|"train"|"bus"|"ferry"|"activity"|"other","split_type": "equal"|"exact"|"percent"|"shares","travel_mode": "walk"|"drive"|"transit"|"cycle"|"flight"|"none","trip_visibility": "private"|"link"|"public_guide"
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<
-  keyof Database,
-  "public"
->];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R;
+      Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R;
-      }
-      ? R
-      : never
-    : never;
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I;
+      Insert: infer I
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I;
-      }
-      ? I
-      : never
-    : never;
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U;
+      Update: infer U
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U;
-      }
-      ? U
-      : never
-    : never;
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
-    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never;
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
-    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never;
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
-  public: {
-    Enums: {
-      booking_status: ["none", "todo", "booked"],
-      checklist_kind: ["packing", "todo"],
-      expense_category: [
-        "lodging",
-        "food",
-        "transport",
-        "activities",
-        "shopping",
-        "other",
-      ],
-      item_kind: [
-        "food",
-        "cafe",
-        "sight",
-        "outdoor",
-        "activity",
-        "event",
-        "shop",
-        "night",
-        "lodging",
-        "transit",
-        "other",
-      ],
-      item_type: ["place", "note", "checklist", "reservation_ref"],
-      member_role: ["owner", "editor", "viewer"],
-      member_status: ["pending", "active"],
-      reservation_status: ["confirmed", "needs_review"],
-      reservation_type: [
-        "flight",
-        "lodging",
-        "car_rental",
-        "restaurant",
-        "train",
-        "bus",
-        "ferry",
-        "activity",
-        "other",
-      ],
-      split_type: ["equal", "exact", "percent", "shares"],
-      travel_mode: ["walk", "drive", "transit", "cycle", "flight", "none"],
-      trip_visibility: ["private", "link", "public_guide"],
-    },
-  },
-} as const;
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            "booking_status": ["none", "todo", "booked"],"checklist_kind": ["packing", "todo"],"expense_category": ["lodging", "food", "transport", "activities", "shopping", "other"],"item_kind": ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"],"item_type": ["place", "note", "checklist", "reservation_ref"],"member_role": ["owner", "editor", "viewer"],"member_status": ["pending", "active"],"reservation_status": ["confirmed", "needs_review"],"reservation_type": ["flight", "lodging", "car_rental", "restaurant", "train", "bus", "ferry", "activity", "other"],"split_type": ["equal", "exact", "percent", "shares"],"travel_mode": ["walk", "drive", "transit", "cycle", "flight", "none"],"trip_visibility": ["private", "link", "public_guide"]
+          }
+        }
+} as const

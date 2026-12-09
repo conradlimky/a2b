@@ -1,4 +1,5 @@
 /** Postgres rows (snake_case) ↔ domain objects (camelCase). */
+import type { ItemPatch } from "@/domain/item-ops";
 import type { TripChangeSet } from "@/domain/trip-ops";
 import type {
   Checklist,
@@ -97,7 +98,7 @@ export const toItem = (r: Row<"items">): Item => ({
   listId: r.list_id,
   type: r.type,
   kind: r.kind,
-  placeId: r.place_id,
+  placeId: r.place_id, placeRef: r.place_ref,
   name: r.name,
   lat: r.lat,
   lng: r.lng,
@@ -271,3 +272,20 @@ export const changePayload = (c: TripChangeSet) => ({
     sort_key: m.sortKey,
   })),
 });
+
+/** Item → insert row (snake_case). */
+export const itemRow = (i: Item) => ({
+  id: i.id, trip_id: i.tripId, day_plan_id: i.dayPlanId, list_id: i.listId, type: i.type, kind: i.kind, place_ref: i.placeRef,
+  name: i.name, lat: i.lat, lng: i.lng, address: i.address, approx: i.approx, sort_key: i.sortKey, start_time: i.startTime,
+  duration_minutes: i.durationMinutes, notes: i.notes, cost: i.cost, cost_currency: i.costCurrency, urls: i.urls,
+  booking_status: i.bookingStatus, travel_mode_to_next: i.travelModeToNext, opening_hours_text: i.openingHoursText,
+  closed_weekdays: i.closedWeekdays, locked: i.locked, visited: i.visited,
+});
+
+const ITEM_COLUMNS: Record<string, string> = {
+  dayPlanId: "day_plan_id", listId: "list_id", startTime: "start_time", durationMinutes: "duration_minutes",
+  costCurrency: "cost_currency", bookingStatus: "booking_status", sortKey: "sort_key",
+};
+/** ItemPatch → update row; unknown keys are dropped by the type. */
+export const itemPatchRow = (p: ItemPatch) =>
+  Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined).map(([k, v]) => [ITEM_COLUMNS[k] ?? k, v])) as Tables["items"]["Update"];

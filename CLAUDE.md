@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D30) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D34) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -27,6 +27,7 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - **Every external service goes through `src/providers/<kind>/types.ts`** with a `mock.ts` that needs no keys. Pick implementations in `src/providers/registry.ts`. Never import a provider implementation directly from UI code.
 - **Data access goes through `src/data/`**: `backend()` returns `{ auth, repo }` (`src/data/types.ts`); components use the TanStack Query hooks in `src/data/hooks.ts`, never `supabase-js`. Two backends implement the same interface: `src/data/fixture/` (localStorage, demo users, emulates RLS) and `src/data/supabase/` (browser client, RPCs, `trip_summaries` view). A new repository method needs both, plus a fixture test in `src/data/fixture/fixture.test.ts`.
 - Data source: `NEXT_PUBLIC_DATA_SOURCE=fixture` (default, demo backend in the browser, no keys) or `supabase` (local stack via `.env.local`). Demo users: you/maya/ken/priya `@a2b.test`; the Supabase seed password is in `scripts/gen-seed-sql.ts`.
+- Item logic (new place item, move, hours text) is pure in `src/domain/item-ops.ts`; item writes are optimistic via `useAddPlace` / `useUpdateItem` / `useMoveItem` / `useDeleteItem` (cache first, rollback on error). Places UI lives in `src/features/places/` (search hook with 250 ms debounce + session tokens, link/coords parser, Add box, details drawer).
 - Trip-shaping logic (new trip, date changes) is pure in `src/domain/trip-ops.ts` and shared by both backends; Supabase applies it through the `create_trip` / `apply_trip_changes` RPCs. After changing the schema: new migration → `npx supabase db reset` → `npm run db:types`.
 - Pages that need a user wrap their content in `<RequireAuth>` (`src/features/account/`); inside, `useUser()` gives the signed-in user. Render props can't cross from server pages into client components.
 - Forms: `Field`, `TextInput`, `NativeSelect`, `Segmented` from `src/components/form.tsx` (44 px targets). Decorative initials/avatars inside buttons get `aria-hidden` so accessible names start with the person's name.
@@ -39,6 +40,7 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - i18n: client components `useTranslations`; server code `serverT` from `src/i18n` (no next-intl plugin yet).
 - Theme: the sun slider (`src/design/sun-store.ts`) is the only theme control; `data-theme` on `<html>` is `light`/`dark`.
 - MapLibre: client-only (`next/dynamic`), worker served from `public/maplibre/` (copied by `predev`/`prebuild`). MapLibre's CSS sets `position: relative` on the map container, so size it with inline styles.
+- Edit rights in the planner: `useRole(bundle)` / `canEdit()` from `src/features/planner/role.ts`; hide controls for viewers (the backend refuses anyway).
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 
 ## Key decisions (details in PLAN.md §2)

@@ -1,4 +1,5 @@
 "use client";
+import { buildPlaceItem, moveTo, type ItemPatch, type NewPlace, type Target } from "@/domain/item-ops";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
 import type {
@@ -7,7 +8,7 @@ import type {
   ShrinkStrategy,
 } from "@/domain/trip-ops";
 import { changeDates } from "@/domain/trip-ops";
-import type { Role, TripBundle } from "@/domain/types";
+import type { Item, Role, TripBundle } from "@/domain/types";
 import { auth, repository } from ".";
 import type { AuthUser, ProfilePatch, TripPatch } from "./types";
 
@@ -158,4 +159,65 @@ export function useUpdateProfile() {
     mutationFn: (patch: ProfilePatch) => repository().updateProfile(patch),
     onSuccess: () => qc.invalidateQueries(),
   });
+}
+
+// ---------- items (optimistic: the trip in the cache changes first, then the backend) ----------
+function useItemMutation<V>(tripId: string, write: (v: V, b: TripBundle) => Promise<void>, apply: (b: TripBundle, v: V) => TripBundle) {
+  const qc = useQueryClient();
+  const key = keys.trip(tripId);
+  return useMutation({
+    mutationFn: (v: V) => write(v, qc.getQueryData<TripBundle>(key)!),
+    onMutate: async (v) => {
+      await qc.cancelQueries({ queryKey: key });
+      const prev = qc.getQueryData<TripBundle>(key);
+      if (prev) qc.setQueryData(key, apply(prev, v));
+      return { prev };
+    },
+    onError: (_e, _v, ctx) => ctx?.prev && qc.setQueryData(key, ctx.prev),
+    onSettled: () => qc.invalidateQueries({ queryKey: keys.trips }),
+  });
+}
+
+/** Adds a place to the end of a day plan or list; `add` returns the new item's id at once. */
+export function useAddPlace(tripId: string) {
+  const qc = useQueryClient();
+  const m = useItemMutation<Item>(
+    tripId,
+    (item) => repository().addItem(item),
+    (b, item) => ({ ...b, items: [...b.items, item] }),
+  );
+  return {
+    ...m,
+    add(target: Target, place: NewPlace, opts?: Parameters<typeof m.mutate>[1]) {
+      const item = buildPlaceItem(qc.getQueryData<TripBundle>(keys.trip(tripId))!, target, place, crypto.randomUUID());
+      m.mutate(item, opts);
+      return item.id;
+    },
+  };
+}
+
+export function useUpdateItem(tripId: string) {
+  return useItemMutation<{ id: string; patch: ItemPatch }>(
+    tripId,
+    (v) => repository().updateItem(tripId, v.id, v.patch),
+    (b, v) => ({ ...b, items: b.items.map((i) => (i.id === v.id ? { ...i, ...v.patch } : i)) }),
+  );
+}
+
+export function useMoveItem(tripId: string) {
+  const update = useUpdateItem(tripId);
+  const qc = useQueryClient();
+  return {
+    ...update,
+    move: (id: string, target: Target, opts?: Parameters<typeof update.mutate>[1]) =>
+      update.mutate({ id, patch: moveTo(qc.getQueryData<TripBundle>(keys.trip(tripId))!, id, target) }, opts),
+  };
+}
+
+export function useDeleteItem(tripId: string) {
+  return useItemMutation<string>(
+    tripId,
+    (id) => repository().deleteItem(tripId, id),
+    (b, id) => ({ ...b, items: b.items.filter((i) => i.id !== id) }),
+  );
 }

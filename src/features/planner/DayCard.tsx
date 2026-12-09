@@ -3,6 +3,8 @@ import { Eye, EyeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { SnowCap } from "@/design/SnowCap";
+import { AddPlace } from "@/features/places/AddPlace";
+import type { LatLng } from "@/lib/geo";
 import { Thermo } from "@/design/Thermo";
 import type { CityPack } from "@/city-packs";
 import { fmtDay, fmtDeg } from "@/lib/format";
@@ -17,9 +19,12 @@ interface Props {
   view: DayView;
   city: CityPack | null;
   currency: string;
+  tripId: string;
+  editable: boolean;
+  bias: LatLng | null;
 }
 
-export function DayCard({ view, city, currency }: Props) {
+export function DayCard({ view, city, currency, tripId, editable, bias }: Props) {
   const t = useTranslations("planner");
   const { day, n, date, colour, sun, plans } = view;
   const [planIdx, setPlanIdx] = useState(0);
@@ -35,6 +40,9 @@ export function DayCard({ view, city, currency }: Props) {
   ).data;
   const directions = city?.directions ?? "google";
   const byId = new Map(current.items.map((i) => [i.id, i]));
+  // search near the day's first stop, else near the trip
+  const first = current.items.find((i) => i.lat != null && i.lng != null);
+  const firstPoint = first ? { lat: first.lat!, lng: first.lng! } : null;
   return (
     <section
       id={`day-${day.id}`}
@@ -175,6 +183,15 @@ export function DayCard({ view, city, currency }: Props) {
             ];
           })}
         </ol>
+      )}
+      {editable && (
+        <AddPlace
+          key={current.plan.id}
+          tripId={tripId}
+          target={{ dayPlanId: current.plan.id }}
+          targetLabel={plans.length > 1 ? `${t("day", { n })}, ${t("plan", { label: current.plan.label })}` : t("day", { n })}
+          bias={firstPoint ?? bias}
+        />
       )}
     </section>
   );

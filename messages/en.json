@@ -73,7 +73,9 @@
   "map": {
     "label": "Trip map",
     "fallback": "Map tiles couldn't load, so this is the offline snowfield view.",
-    "legend": "Days on the map"
+    "legend": "Days on the map",
+    "dropHint": "Click the map to drop a pin into {target}.",
+    "cancel": "Cancel"
   },
   "kinds": {
     "food": "Food",
@@ -211,5 +213,52 @@
     "datesChanged": "Dates updated.",
     "viewerNote": "You can view this trip. Ask the owner to make you an editor to change it.",
     "homeCurrency": "Home currency"
+  },
+  "places": {
+    "add": "Add a place",
+    "addTo": "Add a place to {target}",
+    "search": "Search places, paste a Google or Kakao Maps link, or type lat, lng",
+    "searching": "Searching…",
+    "noResults": "Nothing found. Try another name, paste a map link, or drop a pin.",
+    "dropPin": "Drop a pin on the map",
+    "pinAt": "Pin at {lat}, {lng}",
+    "fromLink": "{name} (from the {provider} link)",
+    "linkPin": "Pin from the {provider} link",
+    "shortLink": "Short links can't be opened here yet. Open it, then copy the full address from the browser bar.",
+    "added": "Added {name} to {target}.",
+    "undo": "Undo",
+    "nearby": "Near {place}",
+    "details": "Place details",
+    "name": "Name",
+    "kind": "Kind",
+    "notes": "Notes",
+    "notesHint": "Tips, what to order, who's going…",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "rating": "{rating} ({count} reviews)",
+    "website": "Website",
+    "directions": "Directions",
+    "address": "Address",
+    "coords": "Coordinates",
+    "approx": "Approximate location",
+    "moveTo": "Move to",
+    "delete": "Remove from trip",
+    "deleted": "Removed {name}.",
+    "moved": "Moved to {target}.",
+    "dayTarget": "Day {n}",
+    "dayPlanTarget": "Day {n}, Plan {label}",
+    "openDetails": "Details for {name}",
+    "google": "Google Maps",
+    "kakao": "Kakao Map",
+    "readOnly": "You can view this trip but not change it.",
+    "weekdays": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ]
   }
 }

@@ -109,6 +109,8 @@ export interface Item {
   type: ItemType;
   kind: ItemKind;
   placeId: string | null;
+  /** provider place reference, "<provider>:<id>", for refetching details */
+  placeRef: string | null;
   name: string;
   lat: number | null;
   lng: number | null;

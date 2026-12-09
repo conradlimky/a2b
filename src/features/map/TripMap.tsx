@@ -14,8 +14,10 @@ import {
   setWorkerUrl,
   type GeoJSONSource,
 } from "maplibre-gl";
+import { Crosshair } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useAddPlace } from "@/data/hooks";
 import { useSun } from "@/design/sun-store";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
@@ -79,10 +81,10 @@ function addOverlay(map: MLMap, c: MapContent) {
       type: "circle",
       source: "a2b-saved",
       paint: {
-        "circle-radius": 5,
-        "circle-color": ["get", "colour"],
-        "circle-stroke-color": "#ffffff",
-        "circle-stroke-width": 1.5,
+        "circle-radius": 6,
+        "circle-color": ["get", "kindColour"],
+        "circle-stroke-color": ["get", "colour"],
+        "circle-stroke-width": 2.5,
       },
     });
   } else {
@@ -116,6 +118,20 @@ export function TripMap({ view }: { view: TripView }) {
     () => mapContent(view, hiddenPlans),
     [view, hiddenPlans],
   );
+  const pinDrop = usePlannerUi((s) => s.pinDrop);
+  const addPlace = useAddPlace(view.bundle.trip.id);
+  const onMapClick = useRef<((lat: number, lng: number) => void) | null>(null);
+  useEffect(() => {
+    onMapClick.current = pinDrop
+      ? (lat, lng) => {
+          const ui = usePlannerUi.getState();
+          ui.setPinDrop(null);
+          const id = addPlace.add(pinDrop.target, { name: "", lat, lng, kind: "other" });
+          ui.setMobileView("plan");
+          ui.openDetails(id);
+        }
+      : null;
+  }, [pinDrop, addPlace]);
   const contentRef = useRef(content);
   useEffect(() => {
     contentRef.current = content;
@@ -150,6 +166,14 @@ export function TripMap({ view }: { view: TripView }) {
       )
         toSnow();
     });
+    // list places open their details; in pin-drop mode a click anywhere adds a pin
+    map.on("click", "a2b-saved", (e) => {
+      const id = e.features?.[0]?.properties?.id;
+      if (id && !usePlannerUi.getState().pinDrop) usePlannerUi.getState().openDetails(String(id));
+    });
+    map.on("mouseenter", "a2b-saved", () => (map.getCanvas().style.cursor = "pointer"));
+    map.on("mouseleave", "a2b-saved", () => (map.getCanvas().style.cursor = ""));
+    map.on("click", (e) => onMapClick.current?.(e.lngLat.lat, e.lngLat.lng));
     map.on("style.load", () => {
       addOverlay(map, contentRef.current);
       setReady(true);
@@ -239,10 +263,21 @@ export function TripMap({ view }: { view: TripView }) {
       {/* maplibre sets position: relative on its container, so size it explicitly */}
       <div
         ref={box}
+        data-pin-drop={pinDrop ? "" : undefined}
+        className="data-pin-drop:[&_canvas]:cursor-crosshair!"
         role="region"
         aria-label={t("label")}
         style={{ width: "100%", height: "100%" }}
       />
+      {pinDrop && (
+        <div role="status" className="absolute inset-x-3 bottom-10 mx-auto flex max-w-md items-center gap-3 rounded-lg bg-ink px-3 py-2 text-[14px] text-bg shadow-lg">
+          <Crosshair aria-hidden className="size-4 shrink-0" />
+          <span className="flex-1">{t("dropHint", { target: pinDrop.label })}</span>
+          <button type="button" className="min-h-9 rounded-md px-2 font-semibold underline" onClick={() => usePlannerUi.getState().setPinDrop(null)}>
+            {t("cancel")}
+          </button>
+        </div>
+      )}
       {fallback && (
         <p className="absolute bottom-3 left-3 max-w-[70%] rounded-md bg-surface/90 px-2.5 py-1.5 text-[12.5px] text-mute shadow">
           {t("fallback")}

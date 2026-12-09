@@ -1,0 +1,152 @@
+"use client";
+import { Crosshair, Link2, Loader2, MapPin, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useId, useState, type KeyboardEvent } from "react";
+import { toast } from "sonner";
+import { inputClass } from "@/components/form";
+import { useAddPlace, useDeleteItem } from "@/data/hooks";
+import { placeFromDetails, type NewPlace, type Target } from "@/domain/item-ops";
+import { usePlannerUi } from "@/features/planner/ui-store";
+import type { LatLng } from "@/lib/geo";
+import { cn } from "@/lib/utils";
+import { usePlaceSearch } from "./usePlaceSearch";
+
+interface Option {
+  key: string;
+  icon: "pin" | "link" | "place";
+  title: string;
+  secondary?: string;
+  run: () => Promise<NewPlace | null>;
+}
+
+const round = (n: number) => n.toFixed(5).replace(/0+$/, "").replace(/\.$/, "");
+
+/** "Add a place" box for one day plan or list: search, paste a map link, type lat, lng, or drop a pin. */
+export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string; target: Target; targetLabel: string; bias: LatLng | null }) {
+  const t = useTranslations("places");
+  const tc = useTranslations("common");
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [active, setActive] = useState(0);
+  const listId = useId();
+  const search = usePlaceSearch(text, bias);
+  const add = useAddPlace(tripId);
+  const del = useDeleteItem(tripId);
+
+  const options: Option[] = [];
+  const p = search.parsed;
+  if (p?.kind === "coords")
+    options.push({ key: "coords", icon: "pin", title: t("pinAt", { lat: round(p.location.lat), lng: round(p.location.lng) }), run: async () => ({ name: "", ...p.location }) });
+  if (p?.kind === "link" && p.location) {
+    const provider = t(p.provider);
+    const loc = p.location;
+    options.push({
+      key: "link",
+      icon: "link",
+      title: p.name ? t("fromLink", { name: p.name, provider }) : t("linkPin", { provider }),
+      secondary: `${round(loc.lat)}, ${round(loc.lng)}`,
+      run: async () => ({ name: p.name ?? "", ...loc, urls: [text.trim()] }),
+    });
+  }
+  for (const s of search.suggestions)
+    options.push({
+      key: s.providerPlaceId,
+      icon: "place",
+      title: s.name,
+      secondary: s.secondary,
+      run: async () => {
+        const d = await search.pick(s.providerPlaceId);
+        return d ? placeFromDetails(d) : { name: s.name, ...s.location };
+      },
+    });
+
+  async function choose(o: Option) {
+    const place = await o.run();
+    if (!place) return;
+    const id = add.add(target, place, { onError: (e) => toast.error(e.message) });
+    setText("");
+    setActive(0);
+    const name = place.name || t("pinAt", { lat: round(place.lat ?? 0), lng: round(place.lng ?? 0) });
+    toast.success(t("added", { name, target: targetLabel }), { action: { label: t("undo"), onClick: () => del.mutate(id) } });
+  }
+
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") setActive((a) => Math.min(options.length - 1, a + 1));
+    else if (e.key === "ArrowUp") setActive((a) => Math.max(0, a - 1));
+    else if (e.key === "Enter" && options[active]) void choose(options[active]);
+    else if (e.key === "Escape") {
+      setOpen(false);
+      setText("");
+    }
+    else return;
+    e.preventDefault();
+  };
+
+  if (!open)
+    return (
+      <button type="button" onClick={() => setOpen(true)} aria-label={t("addTo", { target: targetLabel })} className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[14px] font-semibold text-action hover:bg-sunk">
+        <Plus className="size-4" /> {t("add")}
+      </button>
+    );
+
+  const showEmpty = text.trim().length >= 2 && !search.pending && !search.loading && !options.length && p?.kind !== "unresolved";
+  return (
+    <div className="mt-2 grid gap-1.5">
+      <div className="relative">
+        <input
+          role="combobox"
+          aria-expanded={options.length > 0}
+          aria-controls={listId}
+          aria-activedescendant={options[active] ? `${listId}-${active}` : undefined}
+          aria-label={t("addTo", { target: targetLabel })}
+          placeholder={t("search")}
+          autoFocus
+          value={text}
+          onChange={(e) => (setText(e.target.value), setActive(0))}
+          onKeyDown={onKey}
+          className={cn(inputClass, "w-full pr-9")}
+        />
+        {search.loading && <Loader2 aria-label={t("searching")} className="absolute top-3.5 right-3 size-4 animate-spin text-mute" />}
+        {options.length > 0 && (
+          <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-auto rounded-lg border border-line bg-surface shadow-lg">
+            {options.map((o, k) => {
+              const Icon = o.icon === "link" ? Link2 : o.icon === "pin" ? Crosshair : MapPin;
+              return (
+                <li
+                  key={o.key}
+                  id={`${listId}-${k}`}
+                  role="option"
+                  aria-selected={k === active}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => void choose(o)}
+                  onMouseEnter={() => setActive(k)}
+                  className={cn("flex cursor-pointer items-start gap-2 px-3 py-2.5 text-[14.5px]", k === active && "bg-sunk")}
+                >
+                  <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-mute" />
+                  <span className="grid">
+                    <b className="font-semibold">{o.title}</b>
+                    {o.secondary && <span className="text-[13px] text-mute">{o.secondary}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+      {p?.kind === "unresolved" && <p className="text-[13px] text-warn">{t("shortLink")}</p>}
+      {showEmpty && <p className="text-[13px] text-mute">{t("noResults")}</p>}
+      <div className="flex flex-wrap gap-1">
+        <button
+          type="button"
+          onClick={() => usePlannerUi.getState().setPinDrop({ target, label: targetLabel })}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-[13.5px] font-semibold text-mute hover:bg-sunk hover:text-ink"
+        >
+          <Crosshair className="size-4" /> {t("dropPin")}
+        </button>
+        <button type="button" onClick={() => (setOpen(false), setText(""))} className="min-h-10 rounded-lg px-2 text-[13.5px] text-mute hover:bg-sunk">
+          {tc("close")}
+        </button>
+      </div>
+    </div>
+  );
+}

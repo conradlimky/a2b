@@ -1,0 +1,108 @@
+/** Pure item operations shared by both backends: build a new place item, move it, hours text. */
+import type { OpeningHours, PlaceDetails } from "@/providers/places/types";
+import { bySortKey, keyBetween } from "@/lib/order";
+import type { Item, ItemKind, TripBundle } from "./types";
+
+/** Where an item lives: a day's plan, or a list. */
+export type Target = { dayPlanId: string } | { listId: string };
+
+export interface NewPlace {
+  name: string;
+  lat: number | null;
+  lng: number | null;
+  address?: string;
+  kind?: ItemKind;
+  placeRef?: string | null;
+  approx?: boolean;
+  urls?: string[];
+  openingHoursText?: string;
+  closedWeekdays?: number[];
+  notes?: string;
+}
+
+export type ItemPatch = Partial<
+  Pick<Item, "name" | "kind" | "notes" | "address" | "lat" | "lng" | "approx" | "startTime" | "durationMinutes" | "cost" | "costCurrency" | "urls" | "bookingStatus" | "visited" | "locked" | "dayPlanId" | "listId" | "sortKey">
+>;
+
+const inTarget = (t: Target) => (i: Item) => ("dayPlanId" in t ? i.dayPlanId === t.dayPlanId : i.listId === t.listId);
+
+/** Sort key that puts a new item at the end of a day plan or list. */
+export function endKey(b: TripBundle, t: Target, except?: string): string {
+  const last = bySortKey(b.items.filter((i) => inTarget(t)(i) && i.id !== except)).at(-1);
+  return keyBetween(last?.sortKey ?? null, null);
+}
+
+export function targetExists(b: TripBundle, t: Target): boolean {
+  return "dayPlanId" in t ? b.plans.some((p) => p.id === t.dayPlanId) : b.lists.some((l) => l.id === t.listId);
+}
+
+export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string): Item {
+  return {
+    id,
+    tripId: b.trip.id,
+    dayPlanId: "dayPlanId" in t ? t.dayPlanId : null,
+    listId: "listId" in t ? t.listId : null,
+    type: "place",
+    kind: p.kind ?? "other",
+    placeId: null,
+    placeRef: p.placeRef ?? null,
+    name: p.name.trim() || "Dropped pin",
+    lat: p.lat,
+    lng: p.lng,
+    address: p.address ?? "",
+    approx: p.approx ?? false,
+    sortKey: endKey(b, t),
+    startTime: null,
+    durationMinutes: null,
+    notes: p.notes ?? "",
+    cost: null,
+    costCurrency: null,
+    urls: p.urls ?? [],
+    bookingStatus: "none",
+    travelModeToNext: "transit",
+    openingHoursText: p.openingHoursText ?? "",
+    closedWeekdays: p.closedWeekdays ?? [],
+    locked: false,
+    visited: false,
+  };
+}
+
+/** The patch that moves an item to the end of another day plan or list. */
+export function moveTo(b: TripBundle, itemId: string, t: Target): ItemPatch {
+  return {
+    dayPlanId: "dayPlanId" in t ? t.dayPlanId : null,
+    listId: "listId" in t ? t.listId : null,
+    sortKey: endKey(b, t, itemId),
+  };
+}
+
+const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+/** "08:00–22:00" when every open day has the same hours, else "" (the drawer shows the full table). */
+export function hoursText(h: OpeningHours | null): string {
+  if (!h?.periods.length) return "";
+  const spans = new Set(h.periods.map((p) => `${hhmm(p.open)}–${hhmm(p.close)}`));
+  return spans.size === 1 ? [...spans][0] : "";
+}
+
+/** Weekdays (0 = Sunday) with no opening period. */
+export function closedDays(h: OpeningHours | null): number[] {
+  if (!h?.periods.length) return [];
+  const open = new Set(h.periods.map((p) => p.day));
+  return [0, 1, 2, 3, 4, 5, 6].filter((d) => !open.has(d));
+}
+
+/** A new item from provider details. */
+export function placeFromDetails(d: PlaceDetails): NewPlace {
+  return {
+    name: d.name,
+    lat: d.location.lat,
+    lng: d.location.lng,
+    address: d.address,
+    kind: d.kind,
+    placeRef: `${d.provider}:${d.providerPlaceId.replace(new RegExp(`^${d.provider}:`), "")}`,
+    urls: [d.website, d.mapsUrl].filter((u): u is string => !!u),
+    openingHoursText: hoursText(d.openingHours),
+    closedWeekdays: closedDays(d.openingHours),
+  };
+}

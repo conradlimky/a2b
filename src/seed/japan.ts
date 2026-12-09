@@ -73,7 +73,7 @@ function place(p: P, key: string, sortKey: string, owner: { dayPlanId?: string; 
   const [name, lat, lng, kind, start, minutes, notes] = p;
   return {
     id: id(key), tripId: T, dayPlanId: owner.dayPlanId ?? null, listId: owner.listId ?? null,
-    type: "place", kind, placeId: null, name, lat, lng, address: "", approx: false, sortKey,
+    type: "place", kind, placeId: null, placeRef: null, name, lat, lng, address: "", approx: false, sortKey,
     startTime: start, durationMinutes: minutes, notes: notes ?? "", cost: null, costCurrency: null, urls: [],
     bookingStatus: "none", travelModeToNext: "transit", openingHoursText: "", closedWeekdays: [], locked: false, visited: false,
   };

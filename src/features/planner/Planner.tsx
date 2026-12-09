@@ -8,6 +8,7 @@ import { useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
 import { deriveTrip } from "./derive";
 import { Overview } from "@/features/overview/Overview";
+import { ItemDrawer } from "@/features/places/ItemDrawer";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
@@ -88,6 +89,7 @@ export function Planner({ tripId }: { tripId: string }) {
               </button>
             ))}
           </div>
+          <ItemDrawer view={view} />
           <div role="tabpanel">
             {tab === "itinerary" ? (
               <Itinerary view={view} />

@@ -26,6 +26,8 @@ export interface MapPin {
   label: string;
   dayId?: string;
   icon?: "bed" | "plane" | "train" | "car" | "ticket";
+  /** saved places are coloured by kind (stops always use the day colour, D23) */
+  kindColour?: string;
 }
 
 export interface MapRoute {

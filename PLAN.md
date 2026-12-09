@@ -85,6 +85,10 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D28 | *(M1)* Multi-table writes go through **security-invoker RPCs** (`create_trip`, `apply_trip_changes`) so they're atomic and still subject to RLS; ids are generated client-side by the same pure functions the fixture uses (`src/domain/trip-ops.ts`). | One code path builds trips and date changes for both backends; tested once. |
 | D29 | *(M1)* Home reads the `trip_summaries` view (security invoker) with stop/member counts and the caller's role (`my_role`), which decides the card's rename/delete actions. | One query for the list; actions match permissions. |
 | D30 | *(M1)* New-trip destinations come from a built-in city list (`src/lib/cities.ts`: zone, currency, centre) or free text, until the places provider is wired into the wizard (M2). Invites are stored as pending members; invite emails and accept links arrive with sharing (M7). | No external calls in M1. |
+| D31 | *(M2)* Items keep a provider reference (`items.place_ref`, e.g. `mock:cafe-onion-seongsu`, `google:ChIJ…`) and a snapshot (name, location, address, kind, hours text, links). The drawer refetches live details from the ref. The shared `places` cache is written only server-side (Edge Function, with the real providers), never from the browser. | No cache poisoning; provider ids may be stored indefinitely. |
+| D32 | *(M2)* Saved (list) places on the map: fill = kind colour, ring = list colour, so "pins by type" is visible; numbered day stops keep the day colour (D23). | Types are readable without competing with day colours. |
+| D33 | *(M2)* Pasted links are parsed in the browser (Google `place/…/@…!3d!4d`, `?q=`/`query=`; Kakao `link/map|to|by`, `place.map.kakao.com/<id>`). Short links (`maps.app.goo.gl`, `kko.to`) need a redirect lookup, which browsers can't do cross-origin; the box explains this until a server resolver exists. | No proxying third-party URLs from the client. |
+| D34 | *(M2)* "Drop a pin" adds the place at once as "Dropped pin" and opens its drawer to rename it (no reverse geocoding in the mock set). | One click on the map, undo via the toast. |
 
 ---
 

@@ -1,3 +1,4 @@
+import { KIND_COLOUR } from "@/lib/kinds";
 /** Pure: turn the trip view into what the map draws (pins, route lines, list dots, booking pins). */
 import type { TripView } from "@/features/planner/derive";
 import type { LatLng } from "@/lib/geo";
@@ -64,6 +65,7 @@ export function mapContent(
         location: { lat: it.lat!, lng: it.lng! },
         variant: "saved" as const,
         colour: l.colour,
+        kindColour: KIND_COLOUR[it.kind],
         glyph: "",
         label: it.name,
       })),
@@ -101,7 +103,7 @@ export function savedGeoJson(pins: MapPin[]): GeoJSON.FeatureCollection {
     type: "FeatureCollection",
     features: pins.map((p) => ({
       type: "Feature",
-      properties: { id: p.id, colour: p.colour, label: p.label },
+      properties: { id: p.id, colour: p.colour, kindColour: p.kindColour ?? p.colour, label: p.label },
       geometry: {
         type: "Point",
         coordinates: [p.location.lng, p.location.lat],

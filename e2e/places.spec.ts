@@ -1,0 +1,71 @@
+import { expect, test } from "@playwright/test";
+import { PALETTE } from "../src/lib/colour";
+import { hexToRgb, signIn } from "./helpers";
+
+const BUSAN_TRIP = async (page: import("@playwright/test").Page) => {
+  await page.getByRole("button", { name: "New trip" }).click();
+  await page.getByRole("combobox", { name: "Where to?" }).fill("Busan");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("radio", { name: "I don't know yet" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Create trip" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "3 days in Busan" })).toBeVisible();
+};
+
+test("searching 'Cafe Onion' finds the Seongsu café; adding it to a day gives a numbered pin in the day colour", async ({ page }) => {
+  await signIn(page, "You");
+  await BUSAN_TRIP(page);
+  await page.getByRole("button", { name: "Add a place to Day 2" }).click();
+  await page.getByRole("combobox", { name: "Add a place to Day 2" }).fill("Cafe Onion");
+  await expect(page.getByRole("option", { name: /Cafe Onion Seongsu/ })).toBeVisible();
+  await page.getByRole("option", { name: /Cafe Onion Seongsu/ }).click();
+  const day2 = page.locator("section[id^=day-]").nth(1);
+  await expect(day2.getByRole("button", { name: "Cafe Onion Seongsu" })).toBeVisible();
+  const pin = page.locator(".a2b-pin button", { hasText: "1" });
+  await expect(pin).toHaveCount(1, { timeout: 20_000 });
+  await expect(pin).toHaveCSS("background-color", hexToRgb(PALETTE[1]));
+  // details drawer: hours from the places provider; move it to the list
+  await day2.getByRole("button", { name: "Cafe Onion Seongsu" }).click();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer.getByText("Opening hours")).toBeVisible();
+  await drawer.getByLabel("Move to").selectOption({ label: "Places to visit" });
+  await expect(page.getByText("Moved to Places to visit.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(day2.getByText("Nothing planned yet.")).toBeVisible();
+});
+
+test("a pasted map link or 'lat, lng' adds a pin; dropping a pin on the map works too", async ({ page }) => {
+  await signIn(page, "You");
+  await BUSAN_TRIP(page);
+  await page.getByRole("button", { name: "Add a place to Day 1" }).click();
+  const box = page.getByRole("combobox", { name: "Add a place to Day 1" });
+  await box.fill("https://www.google.com/maps/place/Haeundae+Beach/@35.15,129.15,15z/data=!3d35.1587!4d129.1604");
+  await page.getByRole("option", { name: /Haeundae Beach \(from the Google Maps link\)/ }).click();
+  await box.fill("35.0975, 129.0106");
+  await page.getByRole("option", { name: /Pin at 35.0975, 129.0106/ }).click();
+  const day1 = page.locator("section[id^=day-]").first();
+  await expect(day1.getByRole("button", { name: "Haeundae Beach" })).toBeVisible();
+  await expect(day1.getByRole("button", { name: "Dropped pin" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Drop a pin on the map" }).click();
+  await expect(page.getByText(/Click the map to drop a pin into Day 1/)).toBeVisible();
+  const map = page.getByRole("region", { name: "Trip map" });
+  await map.click({ position: { x: 200, y: 200 } });
+  const drawer = page.getByRole("dialog");
+  await expect(drawer.getByLabel("Name")).toHaveValue("Dropped pin");
+  await drawer.getByLabel("Name").fill("Our guesthouse");
+  await drawer.getByLabel("Name").blur();
+  await page.keyboard.press("Escape");
+  await expect(day1.getByRole("button", { name: "Our guesthouse" })).toBeVisible();
+  await expect(page.locator(".a2b-pin button")).toHaveCount(3);
+});
+
+test("viewers get no add or edit controls", async ({ page }) => {
+  await signIn(page, "Priya", "/trips/5a368685-8938-4b47-9378-e23925aa85f3");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Add a place to/ })).toHaveCount(0);
+  await page.locator("section[id^=day-]").first().getByRole("button", { name: "Senso-ji" }).click();
+  await expect(page.getByRole("dialog").getByText(/can view this trip but not change it/)).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "Remove from trip" })).toHaveCount(0);
+});
