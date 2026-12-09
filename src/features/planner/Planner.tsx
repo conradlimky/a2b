@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { deriveTrip } from "./derive";
 import { Overview } from "@/features/overview/Overview";
 import { ItemDrawer } from "@/features/places/ItemDrawer";
+import { Budget } from "@/features/budget/Budget";
+import { ExpenseSheet } from "@/features/budget/ExpenseForm";
 import { TripLog } from "@/features/triplog/TripLog";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
@@ -28,8 +30,8 @@ const TABS: { id: PlannerTab; milestone?: string }[] = [
   { id: "overview" },
   { id: "itinerary" },
   { id: "log" },
-  { id: "budget", milestone: "M5" },
-  { id: "checklists", milestone: "M6" },
+  { id: "budget" },
+  { id: "checklists", milestone: "M7" },
   { id: "conditions", milestone: "M8" },
 ];
 
@@ -105,6 +107,7 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
               ))}
             </div>
             <ItemDrawer view={view} />
+            {!shared && <ExpenseSheet bundle={view.bundle} />}
             <div role="tabpanel">
               {tab === "itinerary" ? (
                 <Itinerary view={view} />
@@ -112,6 +115,8 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
                 <Overview bundle={view.bundle} />
               ) : tab === "log" ? (
                 <TripLog view={view} />
+              ) : tab === "budget" ? (
+                <Budget bundle={view.bundle} />
               ) : (
                 <p className="px-[max(3vw,14px)] py-10 text-mute">
                   {t("comingIn", { milestone: current.milestone ?? "" })}

@@ -11,6 +11,7 @@ import type {
   Member,
   Reservation,
   ReservationDetails,
+  Settlement,
   Trip,
   TripBundle,
 } from "@/domain/types";
@@ -163,6 +164,18 @@ export const toExpense = (
   shares: shares
     .filter((s) => s.expense_id === r.id)
     .map((s) => ({ memberId: s.member_id, value: s.value })),
+  itemId: r.item_id,
+  reservationId: r.reservation_id,
+});
+
+export const toSettlement = (r: Row<"settlements">): Settlement => ({
+  id: r.id,
+  tripId: r.trip_id,
+  fromMember: r.from_member,
+  toMember: r.to_member,
+  amount: r.amount,
+  currency: r.currency,
+  settledAt: r.settled_at,
 });
 
 export const toChecklist = (

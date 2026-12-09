@@ -15,6 +15,7 @@ import { check, db, defined, fail, rows, signedInId, userId } from "./client";
 import { plannerMethods } from "./planner";
 import { tripLogMethods } from "./triplog";
 import { collabMethods } from "./collab";
+import { budgetMethods } from "./budget";
 import { supabaseRealtime } from "./realtime";
 import * as M from "./mappers";
 
@@ -88,6 +89,7 @@ const repo: TripRepository = {
   ...plannerMethods,
   ...tripLogMethods,
   ...collabMethods,
+  ...budgetMethods,
   source: "supabase",
   async listTrips() {
     await userId();
@@ -128,6 +130,7 @@ const repo: TripRepository = {
       shares,
       checklists,
       clItems,
+      settlements,
     ] = await Promise.all([
       c.from("trips").select("*").eq("id", id).maybeSingle(),
       c.from("trip_members").select("*").eq("trip_id", id),
@@ -142,6 +145,7 @@ const repo: TripRepository = {
       c.from("expense_shares").select("*").eq("trip_id", id),
       c.from("checklists").select("*").eq("trip_id", id),
       c.from("checklist_items").select("*").eq("trip_id", id),
+      c.from("settlements").select("*").eq("trip_id", id).order("settled_at"),
     ]);
     const trip = check(tripRes);
     if (!trip) return null;
@@ -158,6 +162,7 @@ const repo: TripRepository = {
       attachments: rows(attachments).map(M.toAttachment),
       comments: rows(comments).map(M.toComment),
       expenses: rows(expenses).map((e) => M.toExpense(e, sh)),
+      settlements: rows(settlements).map(M.toSettlement),
       checklists: rows(checklists).map((cl) => M.toChecklist(cl, ci)),
     };
   },
@@ -178,6 +183,8 @@ const repo: TripRepository = {
       destination_label: patch.destinationLabel,
       currency: patch.currency,
       home_currency: patch.homeCurrency,
+      home_rate: patch.homeRate,
+      home_rate_date: patch.homeRateDate,
       budget_amount: patch.budgetAmount,
       notes: patch.notes,
       timezone: patch.timezone,

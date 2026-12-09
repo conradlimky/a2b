@@ -18,6 +18,7 @@ export function redactForShare(b: TripBundle): TripBundle {
     attachments: [],
     comments: [],
     expenses: [],
+    settlements: [],
     checklists: [],
   };
 }

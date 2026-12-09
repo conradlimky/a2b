@@ -205,7 +205,22 @@ export interface Expense {
   date: string;
   paidBy: string;
   splitType: SplitType;
+  /** equal: value > 0 marks who shares; exact: amounts in `currency`; percent: 0–100; shares: weights */
   shares: ExpenseShare[];
+  /** the stop or booking this was paid for, if any (so its planned cost isn't counted twice) */
+  itemId: string | null;
+  reservationId: string | null;
+}
+
+/** A repayment between two people, in the trip currency. */
+export interface Settlement {
+  id: string;
+  tripId: string;
+  fromMember: string;
+  toMember: string;
+  amount: number;
+  currency: string;
+  settledAt: string;
 }
 
 export interface ChecklistItem {
@@ -238,6 +253,7 @@ export interface TripBundle {
   attachments: Attachment[];
   comments: Comment[];
   expenses: Expense[];
+  settlements: Settlement[];
   checklists: Checklist[];
 }
 

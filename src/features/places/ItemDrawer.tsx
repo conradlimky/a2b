@@ -12,6 +12,7 @@ import type { Item, ItemKind } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
 import { canEdit, useReadOnly, useRole } from "@/features/planner/role";
 import { Comments } from "@/features/collab/Comments";
+import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import { moveTargets } from "@/features/planner/targets";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { TimeFields } from "./TimeFields";
@@ -171,6 +172,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
             </NativeSelect>
           )}
         </Field>
+        {editable && <ExpenseLink bundle={view.bundle} itemId={item.id} />}
         {editable && (
           <Button
             variant="outline"

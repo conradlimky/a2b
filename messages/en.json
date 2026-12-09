@@ -502,7 +502,9 @@
         "attachments": "attached {label}",
         "comments": "commented: “{label}”",
         "trip_members": "invited {label}",
-        "trips": "changed the trip"
+        "trips": "changed the trip",
+        "expenses": "added the expense {label}",
+        "settlements": "recorded a repayment"
       },
       "update": {
         "items": "edited {label}",
@@ -513,7 +515,9 @@
         "attachments": "changed {label}",
         "comments": "edited a comment",
         "trip_members": "changed {label}'s role",
-        "trips": "edited the trip details"
+        "trips": "edited the trip details",
+        "expenses": "edited the expense {label}",
+        "settlements": "changed a repayment"
       },
       "move": {
         "items": "moved {label}"
@@ -527,7 +531,9 @@
         "attachments": "removed {label}",
         "comments": "deleted a comment",
         "trip_members": "removed {label}",
-        "trips": "changed the trip"
+        "trips": "changed the trip",
+        "expenses": "removed the expense {label}",
+        "settlements": "removed a repayment"
       }
     },
     "joined": "joined the trip"
@@ -565,5 +571,99 @@
     "show": "Notes",
     "saved": "Saved",
     "editing": "{names} also typing"
+  },
+  "budget": {
+    "title": "Budget",
+    "add": "Add expense",
+    "addFor": "Add as expense",
+    "csv": "Export CSV",
+    "showIn": "Show amounts in",
+    "byCategory": "By category",
+    "byDay": "By day",
+    "settle": "Settle up",
+    "expenses": "Expenses",
+    "spent": "Spent",
+    "planned": "Planned",
+    "budget": "Budget",
+    "spentOf": "spent · {planned} more planned",
+    "budgetOf": "of {budget}",
+    "meterLabel": "Spent {spent}, planned {planned}, budget {budget}",
+    "over": "{amount} over budget",
+    "left": "{amount} left",
+    "nothingYet": "No costs yet. Add an expense, or a cost on a stop or booking.",
+    "ofWhichPlanned": "{amount} planned",
+    "dayN": "Day {n}",
+    "otherDates": "Other",
+    "otherDatesLong": "Before or after the trip, or no day",
+    "asTable": "Show as a table",
+    "day": "Day",
+    "noExpenses": "No expenses yet.",
+    "paidBySplit": "{name} paid · {split}, {n, plural, one {# person} other {# people}}",
+    "edit": "Edit {name}",
+    "balances": "Balances",
+    "getsBack": "gets back {amount}",
+    "owes": "owes {amount}",
+    "even": "all square",
+    "toSettle": "To settle everyone up",
+    "allSettled": "Everyone is settled up.",
+    "pays": "pays",
+    "markSettled": "Mark as paid",
+    "repaid": "Repayments made",
+    "repaidLine": "{from} paid {to} {amount}",
+    "undoRepaid": "Undo {from} paying {to}",
+    "homeRate": "1 {from} = {rate} {to}, rate from {date}. Home-currency amounts are approximate.",
+    "noHomeRate": "No rate to {to} yet.",
+    "refreshRate": "Use today's rate",
+    "cat": {
+      "lodging": "Lodging",
+      "food": "Food and drink",
+      "transport": "Transport",
+      "activities": "Activities",
+      "shopping": "Shopping",
+      "other": "Other"
+    },
+    "split": {
+      "equal": "Equally",
+      "exact": "Exact amounts",
+      "percent": "Percentages",
+      "shares": "Shares"
+    },
+    "form": {
+      "newTitle": "Add an expense",
+      "editTitle": "Edit expense",
+      "description": "Amounts in other currencies are converted to {currency} at the rate you see, and that rate is kept with the expense.",
+      "rateFrom": "Rate from {source} for {date}. You can change it.",
+      "rateUnknown": "No rate found for this pair. Type the rate from your receipt or card statement.",
+      "rateHint": "The rate is saved with this expense, so later rate changes don't affect it.",
+      "saved": "Expense saved.",
+      "addsUp": "The split adds up.",
+      "leftAmount": "{amount} still to assign",
+      "leftPercent": "{n}% still to assign",
+      "need": {
+        "description": "Say what it was for.",
+        "amount": "Enter an amount above zero.",
+        "rate": "Enter the exchange rate.",
+        "nobody": "Pick who shares it."
+      },
+      "what": "What was it?",
+      "amount": "Amount",
+      "currency": "Currency",
+      "rate": "1 {from} in {to}",
+      "date": "Date",
+      "category": "Category",
+      "paidBy": "Paid by",
+      "split": "Split",
+      "people": "Who shares it",
+      "includes": "{name} shares this",
+      "valueFor": {
+        "exact": "Amount for {name}",
+        "percent": "Percent for {name}",
+        "shares": "Shares for {name}"
+      },
+      "for": "For: {name}",
+      "unlink": "Unlink",
+      "delete": "Delete expense"
+    },
+    "linked": "Expense: {amount}"
   }
 }

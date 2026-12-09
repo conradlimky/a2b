@@ -89,6 +89,7 @@ function trip(b: TripBundle): string[] {
     out.push(row("expenses", {
       id: q(e.id), trip_id: q(t.id), description: q(e.description), amount: q(e.amount), currency: q(e.currency),
       fx_rate: q(e.fxRate), category: q(e.category), date: q(e.date), paid_by: q(e.paidBy), split_type: q(e.splitType),
+      item_id: q(e.itemId), reservation_id: q(e.reservationId),
     }));
     for (const s of e.shares)
       out.push(row("expense_shares", { expense_id: q(e.id), trip_id: q(t.id), member_id: q(s.memberId), value: q(s.value) }));

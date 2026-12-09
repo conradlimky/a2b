@@ -9,13 +9,13 @@ import { buildSeeds, DEMO_USERS } from "@/seed";
 import type { AuthUser, Profile } from "../types";
 
 /** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
-export const STORE_KEY = "a2b.fixture.v3";
+export const STORE_KEY = "a2b.fixture.v4";
 /** this tab's signed-in user ("" = signed out); new tabs start from the last sign-in */
 const TAB_KEY = "a2b.fixture.tab-user";
 const BUS = "a2b-fixture";
 
 export interface FixtureState {
-  version: 3;
+  version: 4;
   users: AuthUser[];
   profiles: Record<string, Profile>;
   trips: TripBundle[];
@@ -37,7 +37,7 @@ export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
 export function freshState(): FixtureState {
   const users = DEMO_USERS.map(({ id, email, name }) => ({ id, email, name }));
   return {
-    version: 3,
+    version: 4,
     users,
     profiles: Object.fromEntries(
       DEMO_USERS.map((u) => [u.id, defaultProfile(u, u.homeCurrency)]),
@@ -75,7 +75,7 @@ export function load(): FixtureState {
   let s: FixtureState | null = null;
   try {
     const parsed = raw ? (JSON.parse(raw) as FixtureState) : null;
-    if (parsed?.version === 3) s = parsed;
+    if (parsed?.version === 4) s = parsed;
   } catch {
     /* corrupt: start again */
   }

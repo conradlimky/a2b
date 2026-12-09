@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D49) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D54) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -17,7 +17,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS + collaboration guards (pgTAP, 51 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
+| RLS, collaboration and budget guards (pgTAP, 60 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
 | Collaboration e2e on the local Supabase stack (opt-in, builds on :3200) | `npm run e2e:supabase` |
 | RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
@@ -51,6 +51,7 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Collaboration: hooks in `src/data/collab-hooks.ts`; domain helpers `src/domain/{activity,share,mentions}.ts`; UI in `src/features/collab/` (comments, invite page, shared trip, Yjs day notes in `ynote.ts`/`DayNotes.tsx`) and `src/features/overview/{People,Sharing,Activity}.tsx`. Live layer in `src/features/live/`: `TripLive` joins the trip channel (`realtime().join`), reads the trip back on row changes or a peer's "changed" ping (every successful mutation sends one via the `MutationCache` in `src/app/providers.tsx`), and tracks presence (`detailsId`/`focusDayId`). Zustand selectors that build arrays need `useShallow`.
 - Demo mode: each tab is its own signed-in person (sessionStorage `a2b.fixture.tab-user`); tabs hear each other's saves (`onFixtureChange`). E2E for two people: two pages of one context; bring the watching page to front before timing (Chromium slows timers in hidden tabs). Two-person specs go in `e2e/collab.spec.ts` (own Playwright project, runs last, one at a time).
 - Read-only mode: `ReadOnly` context in `src/features/planner/role.ts` (share view); `useRole` returns "viewer" inside it.
+- Budget: pure money logic in `src/domain/budget.ts` (minor units, `splitMinor`, `balances`, `settleUp`, `plannedCosts`, `summarise`), `budget-ops.ts`, `budget-csv.ts`; hooks in `src/data/budget-hooks.ts`; UI in `src/features/budget/` (form state in `expense-draft.ts`, display money in `money.ts`). Open the expense sheet from anywhere with `useExpenseSheet().show({ prefill })` or `({ expense })`; `ExpenseLink` is the stop/booking button. Expenses are saved through the `save_expense` RPC (expense + shares together). Chart colours: `--chart-spent` / `--chart-planned`.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 
 ## Key decisions (details in PLAN.md §2)

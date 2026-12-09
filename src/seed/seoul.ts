@@ -239,6 +239,8 @@ export function buildSeoulSeed(): TripBundle {
     paidBy: id(e.paidBy),
     splitType: "equal",
     shares: members.map((m) => ({ memberId: m.id, value: 1 })),
+    itemId: null,
+    reservationId: null,
   }));
   const ckKeys = initialKeys(S.checklists.length);
   const checklists: Checklist[] = S.checklists.map((c, k) => {
@@ -284,6 +286,7 @@ export function buildSeoulSeed(): TripBundle {
     attachments: [],
     comments: [],
     expenses,
+    settlements: [],
     checklists,
   };
 }

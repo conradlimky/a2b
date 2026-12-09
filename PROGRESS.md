@@ -6,8 +6,25 @@
 - **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).
 - **M3 Itinerary core**: done 10 Dec 2026, committed (`59466d6`).
 - **M4 Trip Log, reservations, attachments**: done 10 Dec 2026, committed (`817e368`).
-- **M5 Collaboration**: done 10 Dec 2026, committed.
-- **M6 Budget**: next.
+- **M5 Collaboration**: done 10 Dec 2026, committed (`9b0a113`).
+- **M6 Budget**: done 10 Dec 2026, committed.
+- **M7 Optimise, warnings, calendar, undo, checklists**: next.
+
+## M6: what works
+- **Budget tab**: spent, planned and budget with a meter (a marker where the budget ends when over), "¥24,818 over budget" / "left"; bars by category (ranked, figure on each, D53); bars by day with tooltips and a table view; legend everywhere.
+- **Expenses**: add, edit, delete in a sheet; any currency with the rate fetched for its date (mock FX provider) and editable; the rate is stored with the expense (D50). Paid by anyone on the trip; split equally, by exact amounts, percentages or shares, with each person's part shown live and "¥1,000 still to assign" until it adds up (D51). List grouped by day, newest first, with the original amount and rate.
+- **Expenses from anywhere**: "Add as expense" on a stop (drawer) and a booking (Trip Log) starts one prefilled with name, cost, currency, category and day, linked to it; once linked the button shows the expense ("Expense: ¥30,000") and the cost moves from planned to spent (D54).
+- **Home currency**: "Show amounts in JPY | SGD" when the trip has a home rate; "≈ SGD 5,660.51"; the rate and its date are shown, "Use today's rate" refreshes it.
+- **Settle up**: balances (gets back / owes / all square), the fewest repayments (D52), "Mark as paid" and undo; viewers see it all read-only.
+- **CSV export** of all expenses (RFC 4180, formula cells defused).
+- **Backend**: migration `20261215000000_budget.sql`: `settlements`, `item_id`/`reservation_id` on expenses, `home_rate`/`home_rate_date` on trips, a same-trip guard on payer, shares and settlements, `save_expense` RPC (expense + shares in one transaction, refuses a split that leaves nobody), activity entries for expenses and repayments, settlements in Realtime.
+- **Checks**: Japan settle-up matches the hand-checked result (Priya → Maya ¥137,097, Ken → Maya ¥97,607); split rounding always sums exactly; a stored rate doesn't change history; Seoul ski costs total ₩190,000 (₩189,900 + rounding in the source); pgTAP 60 tests (+9 budget); Playwright +4 (settle-up and undo, a foreign exact split, booking ↔ expense, viewer + CSV).
+
+## M6: stubbed or not yet built
+- FX rates come from the mock provider (fixed table); a real FX provider needs a key decision (free ECB feed is the likely pick, asked before adding).
+- No receipts on expenses yet (attachments exist for bookings; reuse in M8/M10).
+- Settle-up is per trip currency only; repayments in another currency are entered as the trip-currency amount.
+- Checklists' optional amounts (Seoul "To buy" ₩20,000) don't count in the budget until the Checklists tab (M7).
 
 ## M5: what works
 - **Presence**: avatars of everyone else on the trip ("Ken is looking at this trip"), and a coloured ring with the person's name on the stop they have open. Colours are stable per person.

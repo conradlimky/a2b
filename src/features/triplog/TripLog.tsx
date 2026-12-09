@@ -1,5 +1,6 @@
 "use client";
 /** Trip Log tab: what's still to book, then every booking in time order with its files. */
+import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import { Check, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -101,6 +102,7 @@ export function TripLog({ view }: { view: TripView }) {
                 currency={b.trip.currency}
                 files={b.attachments.filter((a) => a.reservationId === r.id)}
                 editable={editable}
+                extra={editable ? <ExpenseLink bundle={b} reservationId={r.id} /> : undefined}
                 onEdit={() => setForm({
                   reservation: r,
                   fromItem: null,

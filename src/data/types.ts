@@ -7,9 +7,11 @@ import type {
   Attachment,
   Comment,
   DayPlan,
+  Expense,
   Item,
   Reservation,
   Role,
+  Settlement,
   TravelMode,
   Trip,
   TripBundle,
@@ -40,6 +42,8 @@ export type TripPatch = Partial<
     | "destinationLabel"
     | "currency"
     | "homeCurrency"
+    | "homeRate"
+    | "homeRateDate"
     | "budgetAmount"
     | "notes"
     | "timezone"
@@ -124,6 +128,13 @@ export interface TripRepository {
   setSharing(tripId: string, on: boolean): Promise<string | null>;
   /** read-only, redacted copy for anyone with the link (no sign-in) */
   getSharedTrip(token: string): Promise<TripBundle | null>;
+  // ---- budget (M6) ----
+  /** editors; insert or replace, shares included; the split must add up (`splitProblem`) */
+  saveExpense(e: Expense): Promise<void>;
+  deleteExpense(tripId: string, id: string): Promise<void>;
+  /** editors record a repayment between two people on the trip */
+  addSettlement(s: Settlement): Promise<void>;
+  deleteSettlement(tripId: string, id: string): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }

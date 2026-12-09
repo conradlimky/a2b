@@ -22,6 +22,9 @@
   --violet: light-dark(#5b3fc4, #a996ff);
   --warn: light-dark(#c4320a, #ff9a6b);
   --warnbg: light-dark(#fff0e8, #3a1a10);
+  /* budget charts: two series, validated for colour-blind separation on both surfaces */
+  --chart-spent: light-dark(#257de0, #338ced);
+  --chart-planned: light-dark(#f47230, #e76624);
   --info: light-dark(#4b4f86, #c0c4ee);
   --light: light-dark(#ffe3a3, #5a4a22);
   --night: light-dark(#151a4a, #05071a);

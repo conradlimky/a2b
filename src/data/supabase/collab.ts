@@ -69,6 +69,7 @@ export const collabMethods: CollabMethods = {
       attachments: [],
       comments: [],
       expenses: [],
+      settlements: [],
       checklists: [],
     };
     return bundle;

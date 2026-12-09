@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -21,8 +22,10 @@ import { Attachments } from "./Attachments";
 import { describeBooking } from "./describe";
 import { RES_ICON } from "./icons";
 
-export function BookingCard({ r, tripTz, currency, files, editable, onEdit }: {
+export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extra }: {
   r: Reservation; tripTz: string; currency: string; files: Attachment[]; editable: boolean; onEdit: () => void;
+  /** e.g. the expense button */
+  extra?: ReactNode;
 }) {
   const t = useTranslations("triplog");
   const del = useDeleteReservation(r.tripId);
@@ -82,6 +85,7 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit }: {
         </p>
         {r.notes && <p className="mt-1 line-clamp-3 text-[13px] text-mute">{r.notes}</p>}
         <Attachments tripId={r.tripId} reservationId={r.id} title={r.title} files={files} editable={editable} />
+        {extra && <div className="mt-2">{extra}</div>}
       </div>
     </li>
   );

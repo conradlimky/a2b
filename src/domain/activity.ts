@@ -14,11 +14,13 @@ const COLLECTIONS: [keyof TripBundle, string][] = [
   ["reservations", "reservations"],
   ["attachments", "attachments"],
   ["comments", "comments"],
+  ["expenses", "expenses"],
+  ["settlements", "settlements"],
 ];
 const MOVE = new Set(["dayPlanId", "listId", "sortKey"]);
 
 export function labelOf(r: Record<string, unknown>, entity: string): string {
-  const v = r.name ?? r.title ?? r.displayName ?? (typeof r.body === "string" ? r.body.slice(0, 80) : undefined);
+  const v = r.name ?? r.title ?? r.displayName ?? r.description ?? (typeof r.body === "string" ? r.body.slice(0, 80) : undefined);
   if ((v === "" || v == null) && entity === "days" && typeof r.dayIndex === "number") return `Day ${r.dayIndex + 1}`;
   return typeof v === "string" ? v : "";
 }

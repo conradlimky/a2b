@@ -127,13 +127,15 @@ export function buildJapanSeed(): TripBundle {
   const equal = members.map((m) => ({ memberId: m.id, value: 1 }));
   const e = (k: string, description: string, amount: number, currency: string, fxRate: number, category: Expense["category"], date: string, paidBy: string,
     splitType: Expense["splitType"] = "equal", shares = equal): Expense =>
-    ({ id: id(k), tripId: T, description, amount, currency, fxRate, category, date, paidBy, splitType, shares });
+    ({ id: id(k), tripId: T, description, amount, currency, fxRate, category, date, paidBy, splitType, shares, itemId: null, reservationId: null });
+  // paid bookings point at their booking, so its cost isn't also counted as planned
+  const paidFor = (e: Expense, k: string): Expense => ({ ...e, reservationId: id(k) });
   const expenses: Expense[] = [
-    e("e1", "Flights, 3 people", 3720, "SGD", 112.4, "transport", "2027-01-15", maya),
-    e("e2", "Hotel Gracery, 2 nights", 64000, "JPY", 1, "lodging", "2027-04-03", ken),
-    e("e3", "Kyoto machiya, 2 nights", 58000, "JPY", 1, "lodging", "2027-04-05", priya),
-    e("e4", "Cross Hotel Osaka", 21000, "JPY", 1, "lodging", "2027-04-07", maya),
-    e("e5", "Shinkansen × 3", 41790, "JPY", 1, "transport", "2027-04-05", ken),
+    paidFor(e("e1", "Flights, 3 people", 3720, "SGD", 112.4, "transport", "2027-01-15", maya), "f1"),
+    paidFor(e("e2", "Hotel Gracery, 2 nights", 64000, "JPY", 1, "lodging", "2027-04-03", ken), "h1"),
+    paidFor(e("e3", "Kyoto machiya, 2 nights", 58000, "JPY", 1, "lodging", "2027-04-05", priya), "h2"),
+    paidFor(e("e4", "Cross Hotel Osaka", 21000, "JPY", 1, "lodging", "2027-04-07", maya), "h3"),
+    paidFor(e("e5", "Shinkansen × 3", 41790, "JPY", 1, "transport", "2027-04-05", ken), "r1"),
     e("e6", "Omoide Yokocho dinner", 9600, "JPY", 1, "food", "2027-04-03", priya, "exact",
       [{ memberId: maya, value: 3800 }, { memberId: ken, value: 3200 }, { memberId: priya, value: 2600 }]),
     e("e7", "Shibuya Sky tickets", 7800, "JPY", 1, "activities", "2027-04-04", maya, "shares",
@@ -154,6 +156,6 @@ export function buildJapanSeed(): TripBundle {
       visibility: "private", shareToken: null, currency: "JPY", homeCurrency: "SGD", homeRate: 0.0089, homeRateDate: "2027-01-15", budgetAmount: 600000,
       notes: "", cityPack: null,
     },
-    members, days, plans, lists, items, reservations, attachments: [], comments: [], expenses, checklists,
+    members, days, plans, lists, items, reservations, attachments: [], comments: [], expenses, settlements: [], checklists,
   };
 }

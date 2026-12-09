@@ -593,6 +593,9 @@ isOneToOne: false
 "role_rank":
 { Args: { "r": Database["public"]['Enums']["member_role"] }; Returns: number
                            },
+"save_expense":
+{ Args: { "p": Json }; Returns: undefined
+                           },
 "set_trip_sharing":
 { Args: { "p_on": boolean,"p_trip": string }; Returns: string
                            },
