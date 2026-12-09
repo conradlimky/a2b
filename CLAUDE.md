@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D39) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D43) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -17,7 +17,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS / planner RPC checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/tests/rls_check.sql` (also `planner_check.sql`) |
+| RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/tests/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
 Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
 
@@ -44,6 +44,8 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Fixture backend: access rules in `src/data/fixture/access.ts`, planner writes in `planner.ts`; Supabase: client helpers in `src/data/supabase/client.ts`, planner writes in `planner.ts` (RPCs `move_items`, `promote_plan`). Check them with `supabase/tests/planner_check.sql`.
 - E2E: buttons inside item rows include the place name ("Drag X", "More for X"), so match place names with `exact: true`.
 - Edit rights in the planner: `useRole(bundle)` / `canEdit()` from `src/features/planner/role.ts`; hide controls for viewers (the backend refuses anyway).
+- Bookings: pure logic in `src/domain/reservations.ts` (`zoneSpan`, `nights`/`staysOn`, `syncBookingItems` keeps a booking's itinerary items in step); times are wall clock + IANA zone per end (D40). Hooks in `src/data/triplog-hooks.ts`; UI in `src/features/triplog/` (form state in `draft.ts`, wording in `describe.ts`). Saving a booking always goes through `useSaveReservation().save(r, onItinerary)`, never a raw item write.
+- Attachments: rules in `src/domain/attachments.ts`; Supabase files live in the private `attachments` bucket under `<trip id>/` and open via signed URLs (`openAttachment`). The fixture keeps files under `a2b.fixture.files.v2`. Bump `STORE_KEY` in `src/data/fixture/store.ts` when the bundle shape changes.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 
 ## Key decisions (details in PLAN.md §2)

@@ -77,7 +77,7 @@ export function buildNewTrip(input: NewTripInput, newId: NewId): TripBundle {
   ];
   return {
     trip, members, days: made.map((m) => m.day), plans: made.map((m) => m.plan), lists: [list],
-    items: [], reservations: [], expenses: [], checklists: [],
+    items: [], reservations: [], attachments: [], expenses: [], checklists: [],
   };
 }
 

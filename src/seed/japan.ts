@@ -75,7 +75,7 @@ function place(p: P, key: string, sortKey: string, owner: { dayPlanId?: string; 
     id: id(key), tripId: T, dayPlanId: owner.dayPlanId ?? null, listId: owner.listId ?? null,
     type: "place", kind, placeId: null, placeRef: null, name, lat, lng, address: "", approx: false, sortKey,
     startTime: start, durationMinutes: minutes, notes: notes ?? "", cost: null, costCurrency: null, urls: [],
-    bookingStatus: "none", travelModeToNext: "transit", openingHoursText: "", closedWeekdays: [], locked: false, visited: false,
+    bookingStatus: "none", travelModeToNext: "transit", openingHoursText: "", closedWeekdays: [], locked: false, visited: false, reservationId: null, reservationRole: null,
   };
 }
 
@@ -108,17 +108,20 @@ export function buildJapanSeed(): TripBundle {
   const reservations: Reservation[] = [
     { id: id("f1"), tripId: T, type: "flight", title: "SQ 638 Singapore → Tokyo Narita", confirmationNo: "K7Q2ZP", providerName: "Singapore Airlines",
       startAt: "2027-04-02T23:40", startTz: "Asia/Singapore", endAt: "2027-04-03T07:15", endTz: "Asia/Tokyo", lat: 35.7647, lng: 140.3864,
-      flightNo: "SQ638", cost: 1240, currency: "SGD", status: "confirmed", notes: "" },
+      flightNo: "SQ638", cost: 1240, currency: "SGD", status: "confirmed", notes: "",
+      details: { fromCode: "SIN", fromName: "Singapore Changi", toCode: "NRT", toName: "Tokyo Narita" } },
     { id: id("f2"), tripId: T, type: "flight", title: "SQ 619 Osaka Kansai → Singapore", confirmationNo: "K7Q2ZP", providerName: "Singapore Airlines",
       startAt: "2027-04-07T23:55", startTz: "Asia/Tokyo", endAt: "2027-04-08T05:50", endTz: "Asia/Singapore", lat: 34.4347, lng: 135.244,
-      flightNo: "SQ619", cost: null, currency: null, status: "confirmed", notes: "" },
+      flightNo: "SQ619", cost: null, currency: null, status: "confirmed", notes: "",
+      details: { fromCode: "KIX", fromName: "Osaka Kansai", toCode: "SIN", toName: "Singapore Changi" } },
     ...HOTELS.map((h, k): Reservation => ({
       id: id(h.k), tripId: T, type: "lodging", title: h.title, confirmationNo: `HX${4410 + k}`, providerName: "",
       startAt: h.in, startTz: "Asia/Tokyo", endAt: h.out, endTz: "Asia/Tokyo", lat: h.lat, lng: h.lng,
-      flightNo: null, cost: [64000, 58000, 21000][k], currency: "JPY", status: "confirmed", notes: "" })),
+      flightNo: null, cost: [64000, 58000, 21000][k], currency: "JPY", status: "confirmed", notes: "", details: { guests: 3 } })),
     { id: id("r1"), tripId: T, type: "train", title: "Shinkansen Nozomi, Tokyo → Kyoto", confirmationNo: "", providerName: "JR Central",
       startAt: "2027-04-05T08:30", startTz: "Asia/Tokyo", endAt: "2027-04-05T10:45", endTz: "Asia/Tokyo", lat: null, lng: null,
-      flightNo: null, cost: 41790, currency: "JPY", status: "confirmed", notes: "3 reserved seats" },
+      flightNo: null, cost: 41790, currency: "JPY", status: "confirmed", notes: "3 reserved seats",
+      details: { fromName: "Tokyo", toName: "Kyoto", seats: "Car 7, 12A–C" } },
   ];
   const [maya, ken, priya] = members.map((m) => m.id);
   const equal = members.map((m) => ({ memberId: m.id, value: 1 }));
@@ -151,6 +154,6 @@ export function buildJapanSeed(): TripBundle {
       visibility: "private", currency: "JPY", homeCurrency: "SGD", homeRate: 0.0089, homeRateDate: "2027-01-15", budgetAmount: 600000,
       notes: "", cityPack: null,
     },
-    members, days, plans, lists, items, reservations, expenses, checklists,
+    members, days, plans, lists, items, reservations, attachments: [], expenses, checklists,
   };
 }

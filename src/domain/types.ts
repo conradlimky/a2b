@@ -131,6 +131,21 @@ export interface Item {
   closedWeekdays: number[];
   locked: boolean;
   visited: boolean;
+  /** set on items made from a booking: "start" = check-in / departure, "end" = check-out / arrival */
+  reservationId: string | null;
+  reservationRole: "start" | "end" | null;
+}
+
+/** Type-specific booking fields (stored as `reservations.details` jsonb). */
+export interface ReservationDetails {
+  /** airport or station code, e.g. "SIN" */
+  fromCode?: string;
+  toCode?: string;
+  fromName?: string;
+  toName?: string;
+  address?: string;
+  guests?: number;
+  seats?: string;
 }
 
 export interface Reservation {
@@ -151,6 +166,21 @@ export interface Reservation {
   currency: string | null;
   status: "confirmed" | "needs_review";
   notes: string;
+  details: ReservationDetails;
+}
+
+/** A file kept with a booking or a stop (private Storage; opened through short-lived signed URLs). */
+export interface Attachment {
+  id: string;
+  tripId: string;
+  reservationId: string | null;
+  itemId: string | null;
+  name: string;
+  /** "<trip id>/<uuid>-<file name>" in the attachments bucket */
+  path: string;
+  mime: string;
+  size: number;
+  createdAt: string;
 }
 
 export interface ExpenseShare {
@@ -199,6 +229,7 @@ export interface TripBundle {
   lists: List[];
   items: Item[];
   reservations: Reservation[];
+  attachments: Attachment[];
   expenses: Expense[];
   checklists: Checklist[];
 }

@@ -129,6 +129,8 @@ function toItem(r: RawItem, sortKey: string, owner: { dayPlanId?: string; listId
     closedWeekdays: r.closedDays ?? [],
     locked: !!r.locked,
     visited: false,
+    reservationId: null,
+    reservationRole: null,
   };
 }
 
@@ -202,7 +204,9 @@ export function buildSeoulSeed(): TripBundle {
     role: k === 0 ? "owner" : "editor",
     status: "active",
   }));
-  const reservations: Reservation[] = S.reservations.map((r) => ({
+  // the prototype keeps MU-8603's landing time as its start; it is an arrival (departure unknown)
+  const arrivalOnly = (r: (typeof S.reservations)[number]) => r.type === "flight" && /\blands\b/i.test(r.title);
+  const reservations: Reservation[] = S.reservations.map((r) => arrivalOnly(r) ? { ...r, end: r.start, endTz: r.startTz ?? "", start: "", startTz: undefined } : r).map((r) => ({
     id: id(r.id),
     tripId: SEOUL_TRIP_ID,
     type: r.type === "car" ? "car_rental" : (r.type as Reservation["type"]),
@@ -220,6 +224,7 @@ export function buildSeoulSeed(): TripBundle {
     currency: r.cost ? S.currency : null,
     status: "confirmed",
     notes: r.notes,
+    details: r.type !== "flight" ? {} : r.start ? { fromCode: "ICN", fromName: "Incheon" } : { toCode: "ICN", toName: "Incheon" },
   }));
   const expenses: Expense[] = S.expenses.map((e) => ({
     id: id(e.id),
@@ -274,6 +279,7 @@ export function buildSeoulSeed(): TripBundle {
     lists,
     items: [...dayItems, ...listItems],
     reservations,
+    attachments: [],
     expenses,
     checklists,
   };

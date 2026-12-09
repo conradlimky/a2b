@@ -68,6 +68,13 @@ function trip(b: TripBundle): string[] {
     out.push(row("lists", {
       id: q(l.id), trip_id: q(t.id), title: q(l.title), colour: q(l.colour), icon: q(l.icon), collapsed: q(l.collapsed), sort_key: q(l.sortKey),
     }));
+  for (const r of b.reservations)
+    out.push(row("reservations", {
+      id: q(r.id), trip_id: q(t.id), type: q(r.type), title: q(r.title), confirmation_no: q(r.confirmationNo),
+      provider_name: q(r.providerName), start_at: q(r.startAt), start_tz: q(r.startTz), end_at: q(r.endAt), end_tz: q(r.endTz),
+      lat: q(r.lat), lng: q(r.lng), flight_no: q(r.flightNo), cost: q(r.cost), currency: q(r.currency), status: q(r.status), notes: q(r.notes),
+      details: `${q(JSON.stringify(r.details))}::jsonb`,
+    }));
   for (const i of b.items)
     out.push(row("items", {
       id: q(i.id), trip_id: q(t.id), day_plan_id: q(i.dayPlanId), list_id: q(i.listId), type: q(i.type), kind: q(i.kind),
@@ -76,12 +83,7 @@ function trip(b: TripBundle): string[] {
       cost_currency: q(i.costCurrency), urls: arr(i.urls, "text"), booking_status: q(i.bookingStatus),
       travel_mode_to_next: q(i.travelModeToNext), opening_hours_text: q(i.openingHoursText),
       closed_weekdays: arr(i.closedWeekdays, "int"), locked: q(i.locked), visited: q(i.visited),
-    }));
-  for (const r of b.reservations)
-    out.push(row("reservations", {
-      id: q(r.id), trip_id: q(t.id), type: q(r.type), title: q(r.title), confirmation_no: q(r.confirmationNo),
-      provider_name: q(r.providerName), start_at: q(r.startAt), start_tz: q(r.startTz), end_at: q(r.endAt), end_tz: q(r.endTz),
-      lat: q(r.lat), lng: q(r.lng), flight_no: q(r.flightNo), cost: q(r.cost), currency: q(r.currency), status: q(r.status), notes: q(r.notes),
+      reservation_id: q(i.reservationId), reservation_role: q(i.reservationRole),
     }));
   for (const e of b.expenses) {
     out.push(row("expenses", {

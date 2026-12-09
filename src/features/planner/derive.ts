@@ -13,6 +13,7 @@ import { stopLabels } from "@/lib/labels";
 import { bySortKey } from "@/lib/order";
 import { sunTimes, type SunDay } from "@/lib/sun";
 import { addDays, weekday } from "@/lib/time";
+import { staysOn } from "@/domain/reservations";
 
 export interface PlanView {
   plan: DayPlan;
@@ -31,6 +32,8 @@ export interface DayView {
   holiday: string | null;
   normal: { hi: number; lo: number; source: string } | null;
   snowChance: number | null;
+  /** stays that night (with night n of m) and stays checking out that morning */
+  stays: ReturnType<typeof staysOn>;
 }
 
 export interface ListView {
@@ -86,6 +89,7 @@ export function deriveTrip(bundle: TripBundle): TripView {
       holiday: (date && city?.holidays[date]) || null,
       normal: n ? { hi: n.hi, lo: n.lo, source: n.source } : null,
       snowChance: date && snow != null ? snow / daysInMonth(date) : null,
+      stays: date ? staysOn(bundle.reservations, date) : { sleeping: [], checkOut: [] },
     };
   });
   const lists = bySortKey(bundle.lists).map((list) => ({

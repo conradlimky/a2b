@@ -124,6 +124,19 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
 
       <fieldset disabled={!editable} className="grid gap-3">
         {item.dayPlanId && <TimeFields key={`${item.id}:${item.startTime}:${item.durationMinutes}`} item={item} save={save} />}
+        {!item.reservationId && item.type !== "note" && (
+          <Field label={t("bookingStatus")}>
+            {(id) => (
+              <NativeSelect id={id} value={item.bookingStatus} onChange={(e) => save({ bookingStatus: e.target.value as Item["bookingStatus"] })} className="w-48">
+                {(["none", "todo", "booked"] as const).map((k) => (
+                  <option key={k} value={k}>
+                    {t(`bookingStatuses.${k}`)}
+                  </option>
+                ))}
+              </NativeSelect>
+            )}
+          </Field>
+        )}
         <Field label={t("notes")}>
           {(id) => (
             <textarea

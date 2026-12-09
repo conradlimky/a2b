@@ -11,7 +11,8 @@ import { fmtMoney } from "@/lib/format";
 import { KIND_COLOUR } from "@/lib/kinds";
 import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
-import { useDropHint, type DropData } from "./dnd";
+import { endWords } from "@/features/triplog/describe";
+import { useDropHint, usePlannerView, type DropData } from "./dnd";
 import { RowMenu } from "./RowMenu";
 import { usePlannerUi } from "./ui-store";
 
@@ -54,6 +55,9 @@ export function ItemRow({ item, label, colour, currency, closed, target, index, 
   const line = hint?.cross && hint.overId === item.id ? (hint.below ? "after" : "before") : null;
   const span = visitSpan(item);
   const isNote = item.type === "note";
+  const { view } = usePlannerView();
+  const booking = item.reservationId ? view.bundle.reservations.find((r) => r.id === item.reservationId) : null;
+  const role = booking && item.reservationRole ? endWords(booking.type)[item.reservationRole === "start" ? 0 : 1] : null;
   return (
     <li
       ref={setNodeRef}
@@ -106,6 +110,7 @@ export function ItemRow({ item, label, colour, currency, closed, target, index, 
           {item.name}
         </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-mute">
+          {role && <span className="font-semibold text-violet">{t(`triplog.role.${role}`)}</span>}
           {span && (
             <span className="num font-medium text-ink" title={span.assumed ? t("planner.assumedLength") : undefined}>
               {fmtHM(span.start)}

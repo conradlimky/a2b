@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { deriveTrip } from "./derive";
 import { Overview } from "@/features/overview/Overview";
 import { ItemDrawer } from "@/features/places/ItemDrawer";
+import { TripLog } from "@/features/triplog/TripLog";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
@@ -23,7 +24,7 @@ const TripMap = dynamic(
 const TABS: { id: PlannerTab; milestone?: string }[] = [
   { id: "overview" },
   { id: "itinerary" },
-  { id: "log", milestone: "M6" },
+  { id: "log" },
   { id: "budget", milestone: "M5" },
   { id: "checklists", milestone: "M6" },
   { id: "conditions", milestone: "M8" },
@@ -95,6 +96,8 @@ export function Planner({ tripId }: { tripId: string }) {
               <Itinerary view={view} />
             ) : tab === "overview" ? (
               <Overview bundle={view.bundle} />
+            ) : tab === "log" ? (
+              <TripLog view={view} />
             ) : (
               <p className="px-[max(3vw,14px)] py-10 text-mute">
                 {t("comingIn", { milestone: current.milestone ?? "" })}

@@ -1,11 +1,9 @@
 "use client";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { BedDouble, Car, Plane, Ticket, TrainFront, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SnowCap } from "@/design/SnowCap";
-import type { ReservationType } from "@/domain/types";
 import { AddPlace } from "@/features/places/AddPlace";
-import { fmtDay, fmtMoney } from "@/lib/format";
+import { fmtDay } from "@/lib/format";
 import type { LatLng } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 import { DayCard } from "./DayCard";
@@ -14,18 +12,6 @@ import { PlannerDnd, useDropTarget } from "./dnd";
 import { ItemRow } from "./ItemRow";
 import { canEdit, useRole } from "./role";
 import { SelectionBar } from "./SelectionBar";
-
-export const RES_ICON: Record<ReservationType, LucideIcon> = {
-  flight: Plane,
-  lodging: BedDouble,
-  car_rental: Car,
-  train: TrainFront,
-  bus: TrainFront,
-  ferry: Ticket,
-  restaurant: Ticket,
-  activity: Ticket,
-  other: Ticket,
-};
 
 /** A day chip: jump to the day; while dragging, drop here to add to the end of its Plan A. */
 function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
@@ -47,36 +33,6 @@ function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
       </span>
       <span className="text-mute">{d.date ? fmtDay(d.date).split(" ").slice(1).join(" ") : t("day", { n: d.n })}</span>
     </a>
-  );
-}
-
-function Bookings({ view }: { view: TripView }) {
-  const t = useTranslations("planner");
-  if (!view.reservations.length) return null;
-  return (
-    <section aria-labelledby="bookings-h" className="relative mt-7 rounded-xl border border-line bg-surface p-4">
-      <SnowCap seed="bookings" />
-      <h2 id="bookings-h" className="a2b-title text-[19px]">
-        {t("bookings")}
-      </h2>
-      <ul className="mt-2 grid gap-1.5">
-        {view.reservations.map((r) => {
-          const Icon = RES_ICON[r.type];
-          return (
-            <li key={r.id} className="flex items-baseline gap-2.5 text-[14px]">
-              <Icon aria-hidden className="size-4 shrink-0 translate-y-0.5 text-violet" />
-              <span className="min-w-0 flex-1">
-                <b className="font-semibold">{r.title}</b>
-                {r.startAt && (
-                  <span className="num ml-2 text-mute">{`${fmtDay(r.startAt.slice(0, 10))} ${r.startAt.slice(11, 16)}`}</span>
-                )}
-              </span>
-              {r.cost ? <span className="num text-mute">{fmtMoney(r.cost, r.currency ?? view.bundle.trip.currency)}</span> : null}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }
 
@@ -138,7 +94,6 @@ export function Itinerary({ view }: { view: TripView }) {
             <DayChip key={d.day.id} d={d} editable={editable} />
           ))}
         </nav>
-        <Bookings view={view} />
         {view.days.map((d) => (
           <DayCard
             key={d.day.id}

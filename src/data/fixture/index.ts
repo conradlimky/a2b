@@ -14,6 +14,7 @@ import {
 } from "../types";
 import { me, membership, tripFor, write } from "./access";
 import { plannerMethods } from "./planner";
+import { tripLogMethods } from "./triplog";
 import { defaultProfile, load, save, type FixtureState } from "./store";
 
 const uuid = () => crypto.randomUUID();
@@ -78,6 +79,7 @@ const auth: AuthApi = {
 
 const repo: TripRepository = {
   ...plannerMethods,
+  ...tripLogMethods,
   source: "fixture",
   async listTrips() {
     const s = load();

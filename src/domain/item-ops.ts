@@ -64,6 +64,8 @@ export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string
     closedWeekdays: p.closedWeekdays ?? [],
     locked: false,
     visited: false,
+    reservationId: null,
+    reservationRole: null,
   };
 }
 

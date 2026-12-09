@@ -8,6 +8,7 @@ import { AddPlace } from "@/features/places/AddPlace";
 import { fmtDay, fmtDeg, fmtKm, fmtMoney } from "@/lib/format";
 import type { LatLng } from "@/lib/geo";
 import { fmtDuration } from "@/lib/time";
+import { BedDouble } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DayColour } from "./DayColour";
 import { closedOn, type DayView } from "./derive";
@@ -83,6 +84,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         </span>
       </header>
       {day.title && <p className="mt-0.5 text-[14px] text-mute">{day.title}</p>}
+      <Stays view={view} />
 
       <PlanBar tripId={tripId} view={view} current={current} editable={editable} />
 
@@ -168,5 +170,34 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         />
       )}
     </section>
+  );
+}
+
+/** Where everyone sleeps tonight (night n of m, or check-in), and any check-out this morning. */
+function Stays({ view }: { view: DayView }) {
+  const t = useTranslations("triplog.stay");
+  const { sleeping, checkOut } = view.stays;
+  if (!sleeping.length && !checkOut.length) return null;
+  const hm = (wall: string | null) => (wall && wall.length >= 16 ? wall.slice(11, 16) : "");
+  return (
+    <ul aria-label={t("label")} data-stays className="mt-1.5 grid gap-0.5 text-[13px]">
+      {checkOut.map((r) => (
+        <li key={`out-${r.id}`} className="flex items-center gap-1.5 text-mute">
+          <BedDouble aria-hidden className="size-3.5 text-violet" />
+          <span className="font-semibold text-ink">{r.title}</span>
+          <span className="num">{hm(r.endAt) ? t("checkOutAt", { time: hm(r.endAt) }) : t("checkOutAt", { time: "" }).trim()}</span>
+        </li>
+      ))}
+      {sleeping.map((s) => (
+        <li key={s.reservation.id} className="flex items-center gap-1.5 text-mute">
+          <BedDouble aria-hidden className="size-3.5 text-violet" />
+          <span className="font-semibold text-ink">{s.reservation.title}</span>
+          <span className="num">
+            {s.checkIn && hm(s.reservation.startAt) ? `${t("checkInAt", { time: hm(s.reservation.startAt) })} · ` : ""}
+            {t("night", { night: s.night, of: s.of })}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

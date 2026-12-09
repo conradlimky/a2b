@@ -23,7 +23,45 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "checklist_items": {
+            "attachments": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"item_id": string | null,"mime": string,"name": string,"path": string,"reservation_id": string | null,"size": number,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string | null,"mime": string,"name": string,"path": string,"reservation_id"?: string | null,"size": number,"trip_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string | null,"mime"?: string,"name"?: string,"path"?: string,"reservation_id"?: string | null,"size"?: number,"trip_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "attachments_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attachments_reservation_id_fkey"
+      columns: ["reservation_id"]
+isOneToOne: false
+      referencedRelation: "reservations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attachments_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attachments_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"checklist_items": {
                   Row: {
                     "assignee_id": string | null,"checklist_id": string,"created_at": string,"done": boolean,"id": string,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
@@ -235,14 +273,14 @@ isOneToOne: false
                   ]
                 },"items": {
                   Row: {
-                    "address": string,"approx": boolean,"booking_status": Database["public"]['Enums']["booking_status"],"closed_weekdays": (number)[],"cost": number | null,"cost_currency": string | null,"created_at": string,"day_plan_id": string | null,"duration_minutes": number | null,"id": string,"kind": Database["public"]['Enums']["item_kind"],"lat": number | null,"list_id": string | null,"lng": number | null,"locked": boolean,"name": string,"notes": string,"opening_hours_text": string,"place_id": string | null,"place_ref": string | null,"sort_key": string,"start_time": string | null,"travel_mode_to_next": Database["public"]['Enums']["travel_mode"],"trip_id": string,"type": Database["public"]['Enums']["item_type"],"updated_at": string,"updated_by": string | null,"urls": (string)[],"visited": boolean
+                    "address": string,"approx": boolean,"booking_status": Database["public"]['Enums']["booking_status"],"closed_weekdays": (number)[],"cost": number | null,"cost_currency": string | null,"created_at": string,"day_plan_id": string | null,"duration_minutes": number | null,"id": string,"kind": Database["public"]['Enums']["item_kind"],"lat": number | null,"list_id": string | null,"lng": number | null,"locked": boolean,"name": string,"notes": string,"opening_hours_text": string,"place_id": string | null,"place_ref": string | null,"reservation_id": string | null,"reservation_role": string | null,"sort_key": string,"start_time": string | null,"travel_mode_to_next": Database["public"]['Enums']["travel_mode"],"trip_id": string,"type": Database["public"]['Enums']["item_type"],"updated_at": string,"updated_by": string | null,"urls": (string)[],"visited": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"sort_key": string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id": string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
+                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"reservation_id"?: string | null,"reservation_role"?: string | null,"sort_key": string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id": string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
                   }
                   Update: {
-                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"sort_key"?: string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id"?: string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
+                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"reservation_id"?: string | null,"reservation_role"?: string | null,"sort_key"?: string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id"?: string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
                   }
                   Relationships: [
                     {
@@ -262,6 +300,12 @@ isOneToOne: false
       columns: ["place_id"]
 isOneToOne: false
       referencedRelation: "places"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "items_reservation_id_fkey"
+      columns: ["reservation_id"]
+isOneToOne: false
+      referencedRelation: "reservations"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "items_trip_id_fkey"
@@ -472,6 +516,9 @@ isOneToOne: false
                            },
 "role_rank":
 { Args: { "r": Database["public"]['Enums']["member_role"] }; Returns: number
+                           },
+"storage_trip":
+{ Args: { "p_name": string }; Returns: string
                            }
           }
           Enums: {

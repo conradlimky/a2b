@@ -1,9 +1,12 @@
 import type { ItemPatch } from "@/domain/item-ops";
 import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
+import type { BookingSync } from "@/domain/reservations";
 import type { NewTripInput, TripChangeSet } from "@/domain/trip-ops";
 import type {
+  Attachment,
   DayPlan,
   Item,
+  Reservation,
   Role,
   TravelMode,
   Trip,
@@ -90,6 +93,14 @@ export interface TripRepository {
   promotePlan(tripId: string, planId: string): Promise<void>;
   /** delete a non-primary plan and its items */
   deletePlan(tripId: string, planId: string): Promise<void>;
+  /** create or update a booking with its itinerary entries (`syncBookingItems`) */
+  saveReservation(r: Reservation, sync: BookingSync): Promise<void>;
+  /** removes its itinerary entries and attachments too */
+  deleteReservation(tripId: string, id: string): Promise<void>;
+  addAttachment(tripId: string, owner: { reservationId?: string | null; itemId?: string | null }, file: File): Promise<Attachment>;
+  /** a short-lived link to open the file */
+  attachmentUrl(a: Attachment): Promise<string>;
+  deleteAttachment(tripId: string, id: string): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }

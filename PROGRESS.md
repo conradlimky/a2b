@@ -4,8 +4,25 @@
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
 - **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).
-- **M3 Itinerary core**: done 10 Dec 2026, committed.
-- **M4 Trip Log, reservations, attachments**: next.
+- **M3 Itinerary core**: done 10 Dec 2026, committed (`59466d6`).
+- **M4 Trip Log, reservations, attachments**: done 10 Dec 2026, committed.
+- **M5 Collaboration**: next.
+
+## M4: what works
+- **Trip Log tab**: "To book" lists every item marked to book (day or list), with **Add details** (opens the booking form prefilled from the item and marks it booked) and **Booked**. Below, every booking in real-time order with its type icon, times, nights, reference, cost, "Needs review" and notes.
+- **Booking form** (sheet) for flights, stays, trains, buses, ferries, car rentals, restaurants, activities and other: wording per type (Departure/Arrival, Check-in/Check-out, Pick-up/Drop-off, Start/End), a date, time and **time zone per end** (all IANA zones offered), codes and names for transport, address for the rest (looked up on the map), guests or seats, cost, status, notes. Refuses unknown zones and an end that comes before the start in real time.
+- **Cross-zone display**: "Departs 23:40 SIN → arrives 07:15 NRT +1 · Fri 2 Apr · 6 h 35 min · Times are local: Singapore → Tokyo". Arrival-only flights read "Arrives 17:25 ICN".
+- **On the itinerary**: "Show on the itinerary" adds Check-in/Check-out (Departs/Arrives…) entries to the right days at the right place by time, moves them when dates change and removes them with the booking. Rows say which end they are and show ✓ Booked. Each day card lists where everyone sleeps: "JULI302, Jayang-dong · Night 5 of 16", "Check-in 21:00 · Night 1 of 16", "Check-out 07:45".
+- **Booking status on any stop** in the place drawer (not needed / to book / booked).
+- **Attachments**: attach PDFs, images or text to a booking, open them through a short-lived link, remove them. Supabase: private bucket, Storage policies per trip folder, 5-minute signed URLs (checked with a script: Ken uploads and opens, Priya can open but not upload, an outsider gets "not found", no public URL, .exe refused). Demo: files kept in this browser, 2 MB each.
+- **Both backends**: `saveReservation`, `deleteReservation`, `addAttachment`, `attachmentUrl`, `deleteAttachment`. Migration `20261213000000_trip_log.sql` (item links, `attachments`, bucket and policies); `supabase/tests/triplog_check.sql` checks editors, viewers, outsiders, the one-entry-per-end rule and cascades. The Supabase save path (upsert, linked items, move, delete) was run against the local stack.
+- **Checks**: 110 Vitest tests (+9 booking logic: SQ 638 +1 and 6 h 35, Auckland → Honolulu across the date line, New York DST nights, JULI302's 16 nights, entries added/moved/removed, Konjiam ×2 + Everland to book; +6 wording and form round-trip; +2 fixture Trip Log) and 22 Playwright tests (+4: JULI302 on every night and check-out on 11 Jan, to-book list and booking Everland; SQ 638 cross-zone line; Ken adds a stay with entries, files and delete; viewer read-only).
+
+## M4: stubbed or not yet built
+- No flight lookup by number yet (the flights provider is still a mock; M8), and no email import of bookings.
+- Booking costs don't flow into the budget yet (M6 Budget).
+- Attachments on stops (not bookings) are supported by the data layer but not shown in the place drawer.
+- Booking addresses resolve through the mock places provider in demo mode, so unknown addresses get no pin.
 
 ## M3: what works
 - **Drag and drop** (dnd-kit): grab a stop by its handle to reorder it, move it to another plan, day or list, or drop it on a **day chip** (the chip strip is now sticky) to add it to the end of that day. Dragging a selected stop moves the whole selection. One write per drop, optimistic, toast with **Undo**. Keyboard: Space / arrows / Space, with screen-reader announcements by name.
@@ -84,3 +101,4 @@
 - The Supabase CLI suggests opting into an experimental stack; `supabase/config.jsonc` is left as generated.
 - Dragging on touch screens uses the handle (no long-press yet); the phone layout shows the plan and map one at a time, so drops onto the map aren't possible.
 - Fixture data lives in one browser's localStorage, so two demo users only "share" a trip inside the same browser.
+- The fixture store moved to `a2b.fixture.v2` in M4; demo data saved under v1 is replaced by the seed (sign in again).

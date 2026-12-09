@@ -1,0 +1,75 @@
+"use client";
+/** Trip Log writes: bookings (optimistic, with their itinerary entries) and attachments. */
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { applyBooking, syncBookingItems, withoutBooking, type BookingSync } from "@/domain/reservations";
+import type { Attachment, Reservation, TripBundle } from "@/domain/types";
+import { keys, useTripMutation } from "./hooks";
+import { repository } from "./index";
+
+export function useSaveReservation(tripId: string) {
+  const qc = useQueryClient();
+  const m = useTripMutation<{ r: Reservation; sync: BookingSync }>(
+    tripId,
+    (v) => repository().saveReservation(v.r, v.sync),
+    (b, v) => applyBooking(b, v.r, v.sync),
+  );
+  return {
+    ...m,
+    /** `onItinerary` keeps check-in/out (departure/arrival…) entries on the trip's days */
+    save(r: Reservation, onItinerary: boolean, opts?: Parameters<typeof m.mutate>[1]) {
+      const b = qc.getQueryData<TripBundle>(keys.trip(tripId));
+      if (!b) return;
+      m.mutate({ r, sync: syncBookingItems(b, r, () => crypto.randomUUID(), onItinerary) }, opts);
+    },
+  };
+}
+
+export function useDeleteReservation(tripId: string) {
+  return useTripMutation<string>(
+    tripId,
+    (id) => repository().deleteReservation(tripId, id),
+    withoutBooking,
+  );
+}
+
+export function useAddAttachment(tripId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (v: { owner: { reservationId?: string; itemId?: string }; file: File }) =>
+      repository().addAttachment(tripId, v.owner, v.file),
+    onSuccess: (a: Attachment) =>
+      qc.setQueryData<TripBundle>(keys.trip(tripId), (b) =>
+        b && !b.attachments.some((x) => x.id === a.id) ? { ...b, attachments: [...b.attachments, a] } : b,
+      ),
+    onSettled: () => qc.invalidateQueries({ queryKey: keys.trip(tripId) }),
+  });
+}
+
+export function useDeleteAttachment(tripId: string) {
+  return useTripMutation<string>(
+    tripId,
+    (id) => repository().deleteAttachment(tripId, id),
+    (b, id) => ({ ...b, attachments: b.attachments.filter((a) => a.id !== id) }),
+  );
+}
+
+/** Opens a file in a new tab through a short-lived link. */
+export async function openAttachment(a: Attachment) {
+  // open the tab synchronously (popup blockers), then point it at the signed URL
+  const w = window.open("", "_blank");
+  try {
+    const url = await repository().attachmentUrl(a);
+    if (url.startsWith("data:")) {
+      // browsers block top-level data: URLs; hand the bytes over as a blob instead
+      const blob = await (await fetch(url)).blob();
+      const href = URL.createObjectURL(blob);
+      if (w) w.location.href = href;
+      else window.open(href, "_blank");
+      setTimeout(() => URL.revokeObjectURL(href), 60_000);
+    } else if (w) w.location.href = url;
+    else window.open(url, "_blank", "noopener");
+  } catch (e) {
+    w?.close();
+    throw e;
+  }
+}

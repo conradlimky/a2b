@@ -13,6 +13,7 @@ import {
 } from "../types";
 import { check, db, defined, fail, rows, userId } from "./client";
 import { plannerMethods } from "./planner";
+import { tripLogMethods } from "./triplog";
 import * as M from "./mappers";
 
 const toAuthUser = (
@@ -83,6 +84,7 @@ const auth: AuthApi = {
 
 const repo: TripRepository = {
   ...plannerMethods,
+  ...tripLogMethods,
   source: "supabase",
   async listTrips() {
     await userId();
@@ -118,6 +120,7 @@ const repo: TripRepository = {
       lists,
       items,
       reservations,
+      attachments,
       expenses,
       shares,
       checklists,
@@ -129,6 +132,7 @@ const repo: TripRepository = {
       c.from("lists").select("*").eq("trip_id", id),
       c.from("items").select("*").eq("trip_id", id),
       c.from("reservations").select("*").eq("trip_id", id),
+      c.from("attachments").select("*").eq("trip_id", id),
       c.from("expenses").select("*").eq("trip_id", id),
       c.from("expense_shares").select("*").eq("trip_id", id),
       c.from("checklists").select("*").eq("trip_id", id),
@@ -144,6 +148,7 @@ const repo: TripRepository = {
       lists: rows(lists).map(M.toList),
       items: rows(items).map(M.toItem),
       reservations: rows(reservations).map(M.toReservation),
+      attachments: rows(attachments).map(M.toAttachment),
       expenses: rows(expenses).map((e) => M.toExpense(e, sh)),
       checklists: rows(checklists).map((cl) => M.toChecklist(cl, ci)),
     };

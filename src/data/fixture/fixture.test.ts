@@ -137,3 +137,35 @@ describe("fixture planner writes", () => {
     expect(await code(repo.promotePlan(JAPAN_TRIP_ID, b.plans[0].id))).toBe("forbidden");
   });
 });
+
+describe("fixture Trip Log", () => {
+  it("saves a booking with its itinerary entries, attaches a file, and deletes both", async () => {
+    const { syncBookingItems } = await import("@/domain/reservations");
+    await as("ken@a2b.test");
+    const b = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    const r = {
+      ...b.reservations[0], id: crypto.randomUUID(), type: "restaurant" as const, title: "Sushi Dai",
+      startAt: "2027-04-04T19:00", startTz: "Asia/Tokyo", endAt: null, endTz: null, details: {},
+    };
+    await repo.saveReservation(r, syncBookingItems(b, r, () => crypto.randomUUID()));
+    let after = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    expect(after.items.filter((i) => i.reservationId === r.id)).toHaveLength(1);
+    const pdf = new File([new Uint8Array([37, 80, 68, 70])], "ticket.pdf", { type: "application/pdf" });
+    const a = await repo.addAttachment(JAPAN_TRIP_ID, { reservationId: r.id }, pdf);
+    expect(a.path.startsWith(`${JAPAN_TRIP_ID}/`)).toBe(true);
+    expect(await repo.attachmentUrl(a)).toMatch(/^data:application\/pdf;base64,JVBERg==/);
+    expect(await code(repo.addAttachment(JAPAN_TRIP_ID, {}, new File(["x"], "a.exe", { type: "application/x-msdownload" })))).toBe("invalid");
+    await repo.deleteReservation(JAPAN_TRIP_ID, r.id);
+    after = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    expect(after.reservations.some((x) => x.id === r.id)).toBe(false);
+    expect(after.items.some((i) => i.reservationId === r.id)).toBe(false);
+    expect(after.attachments).toEqual([]);
+    expect(await code(repo.attachmentUrl(a))).toBe("not_found");
+  });
+  it("viewers can't add bookings or files", async () => {
+    await as("priya@a2b.test");
+    const b = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    expect(await code(repo.saveReservation(b.reservations[0], { add: [], update: [], remove: [] }))).toBe("forbidden");
+    expect(await code(repo.addAttachment(JAPAN_TRIP_ID, {}, new File(["x"], "a.txt", { type: "text/plain" })))).toBe("forbidden");
+  });
+});

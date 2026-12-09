@@ -2,6 +2,7 @@
 import type { ItemPatch } from "@/domain/item-ops";
 import type { TripChangeSet } from "@/domain/trip-ops";
 import type {
+  Attachment,
   Checklist,
   Day,
   DayPlan,
@@ -10,6 +11,7 @@ import type {
   List,
   Member,
   Reservation,
+  ReservationDetails,
   Trip,
   TripBundle,
 } from "@/domain/types";
@@ -117,6 +119,8 @@ export const toItem = (r: Row<"items">): Item => ({
   closedWeekdays: r.closed_weekdays,
   locked: r.locked,
   visited: r.visited,
+  reservationId: r.reservation_id,
+  reservationRole: (r.reservation_role as Item["reservationRole"]) ?? null,
 });
 
 export const toReservation = (r: Row<"reservations">): Reservation => ({
@@ -137,6 +141,7 @@ export const toReservation = (r: Row<"reservations">): Reservation => ({
   currency: r.currency,
   status: r.status,
   notes: r.notes,
+  details: (r.details ?? {}) as ReservationDetails,
 });
 
 export const toExpense = (
@@ -280,6 +285,7 @@ export const itemRow = (i: Item) => ({
   duration_minutes: i.durationMinutes, notes: i.notes, cost: i.cost, cost_currency: i.costCurrency, urls: i.urls,
   booking_status: i.bookingStatus, travel_mode_to_next: i.travelModeToNext, opening_hours_text: i.openingHoursText,
   closed_weekdays: i.closedWeekdays, locked: i.locked, visited: i.visited,
+  reservation_id: i.reservationId, reservation_role: i.reservationRole,
 });
 
 const ITEM_COLUMNS: Record<string, string> = {
@@ -289,3 +295,22 @@ const ITEM_COLUMNS: Record<string, string> = {
 /** ItemPatch → update row; unknown keys are dropped by the type. */
 export const itemPatchRow = (p: ItemPatch) =>
   Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined).map(([k, v]) => [ITEM_COLUMNS[k] ?? k, v])) as Tables["items"]["Update"];
+
+export const toAttachment = (r: Row<"attachments">): Attachment => ({
+  id: r.id,
+  tripId: r.trip_id,
+  reservationId: r.reservation_id,
+  itemId: r.item_id,
+  name: r.name,
+  path: r.path,
+  mime: r.mime,
+  size: r.size,
+  createdAt: r.created_at,
+});
+
+export const reservationRow = (r: Reservation) => ({
+  id: r.id, trip_id: r.tripId, type: r.type, title: r.title, confirmation_no: r.confirmationNo,
+  provider_name: r.providerName, start_at: r.startAt, start_tz: r.startTz, end_at: r.endAt, end_tz: r.endTz,
+  lat: r.lat, lng: r.lng, flight_no: r.flightNo, cost: r.cost, currency: r.currency, status: r.status,
+  notes: r.notes, details: r.details as Tables["reservations"]["Insert"]["details"],
+});
