@@ -53,6 +53,9 @@ function signInAs(email: string, name?: string) {
 
 const auth: AuthApi = {
   kind: "fixture",
+  async accessToken() {
+    return null;
+  },
   async getUser() {
     const s = load();
     return s.users.find((x) => x.id === s.sessionUserId) ?? null;
@@ -205,7 +208,7 @@ const repo: TripRepository = {
   async getProfile() {
     const s = load();
     const u = s.users.find((x) => x.id === s.sessionUserId);
-    return u ? (s.profiles[u.id] ?? defaultProfile(u)) : null;
+    return u ? { ...defaultProfile(u), ...s.profiles[u.id] } : null;
   },
   async updateProfile(patch) {
     const s = load();

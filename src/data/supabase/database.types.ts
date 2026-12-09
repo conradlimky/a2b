@@ -335,6 +335,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"inbound_addresses": {
+                  Row: {
+                    "created_at": string,"token": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"token"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"token"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"inbound_emails": {
+                  Row: {
+                    "from_address": string,"id": string,"parse_status": string,"parsed": NonNullable<Json>,"raw_text": string,"received_at": string,"subject": string,"trip_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "from_address"?: string,"id"?: string,"parse_status"?: string,"parsed"?: NonNullable<Json>,"raw_text"?: string,"received_at"?: string,"subject"?: string,"trip_id"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "from_address"?: string,"id"?: string,"parse_status"?: string,"parsed"?: NonNullable<Json>,"raw_text"?: string,"received_at"?: string,"subject"?: string,"trip_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inbound_emails_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "inbound_emails_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"items": {
                   Row: {
                     "address": string,"approx": boolean,"booking_status": Database["public"]['Enums']["booking_status"],"closed_weekdays": (number)[],"cost": number | null,"cost_currency": string | null,"created_at": string,"day_plan_id": string,"duration_minutes": number | null,"id": string,"kind": Database["public"]['Enums']["item_kind"],"lat": number | null,"lng": number | null,"locked": boolean,"name": string,"notes": string,"notes_ydoc": string | null,"opening_hours_text": string,"place_id": string | null,"place_ref": string | null,"reservation_id": string | null,"reservation_role": string | null,"sort_key": string,"start_time": string | null,"travel_mode_to_next": Database["public"]['Enums']["travel_mode"],"trip_id": string,"type": Database["public"]['Enums']["item_type"],"updated_at": string,"updated_by": string | null,"urls": (string)[],"visited": boolean
@@ -407,19 +447,39 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"reservations": {
+                },"rate_limits": {
                   Row: {
-                    "confirmation_no": string,"cost": number | null,"created_at": string,"currency": string | null,"details": NonNullable<Json>,"end_at": string | null,"end_tz": string | null,"flight_no": string | null,"id": string,"lat": number | null,"lng": number | null,"notes": string,"provider_name": string,"start_at": string | null,"start_tz": string | null,"status": Database["public"]['Enums']["reservation_status"],"title": string,"trip_id": string,"type": Database["public"]['Enums']["reservation_type"],"updated_at": string,"updated_by": string | null
+                    "bucket": string,"tokens": number,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "confirmation_no"?: string,"cost"?: number | null,"created_at"?: string,"currency"?: string | null,"details"?: NonNullable<Json>,"end_at"?: string | null,"end_tz"?: string | null,"flight_no"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"notes"?: string,"provider_name"?: string,"start_at"?: string | null,"start_tz"?: string | null,"status"?: Database["public"]['Enums']["reservation_status"],"title"?: string,"trip_id": string,"type": Database["public"]['Enums']["reservation_type"],"updated_at"?: string,"updated_by"?: string | null
+                    "bucket": string,"tokens": number,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "confirmation_no"?: string,"cost"?: number | null,"created_at"?: string,"currency"?: string | null,"details"?: NonNullable<Json>,"end_at"?: string | null,"end_tz"?: string | null,"flight_no"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"notes"?: string,"provider_name"?: string,"start_at"?: string | null,"start_tz"?: string | null,"status"?: Database["public"]['Enums']["reservation_status"],"title"?: string,"trip_id"?: string,"type"?: Database["public"]['Enums']["reservation_type"],"updated_at"?: string,"updated_by"?: string | null
+                    "bucket"?: string,"tokens"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"reservations": {
+                  Row: {
+                    "confirmation_no": string,"cost": number | null,"created_at": string,"currency": string | null,"details": NonNullable<Json>,"end_at": string | null,"end_tz": string | null,"flight_no": string | null,"id": string,"lat": number | null,"lng": number | null,"notes": string,"provider_name": string,"source_email_id": string | null,"start_at": string | null,"start_tz": string | null,"status": Database["public"]['Enums']["reservation_status"],"title": string,"trip_id": string,"type": Database["public"]['Enums']["reservation_type"],"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmation_no"?: string,"cost"?: number | null,"created_at"?: string,"currency"?: string | null,"details"?: NonNullable<Json>,"end_at"?: string | null,"end_tz"?: string | null,"flight_no"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"notes"?: string,"provider_name"?: string,"source_email_id"?: string | null,"start_at"?: string | null,"start_tz"?: string | null,"status"?: Database["public"]['Enums']["reservation_status"],"title"?: string,"trip_id": string,"type": Database["public"]['Enums']["reservation_type"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "confirmation_no"?: string,"cost"?: number | null,"created_at"?: string,"currency"?: string | null,"details"?: NonNullable<Json>,"end_at"?: string | null,"end_tz"?: string | null,"flight_no"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"notes"?: string,"provider_name"?: string,"source_email_id"?: string | null,"start_at"?: string | null,"start_tz"?: string | null,"status"?: Database["public"]['Enums']["reservation_status"],"title"?: string,"trip_id"?: string,"type"?: Database["public"]['Enums']["reservation_type"],"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "reservations_source_email_id_fkey"
+      columns: ["source_email_id"]
+isOneToOne: false
+      referencedRelation: "inbound_emails"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "reservations_trip_id_fkey"
       columns: ["trip_id"]
 isOneToOne: false
@@ -555,6 +615,9 @@ isOneToOne: false
 "move_items":
 { Args: { "p": Json,"p_trip": string }; Returns: undefined
                            },
+"my_inbound_token":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "promote_plan":
 { Args: { "p_plan": string }; Returns: undefined
                            },
@@ -569,6 +632,9 @@ isOneToOne: false
                            },
 "storage_trip":
 { Args: { "p_name": string }; Returns: string
+                           },
+"take_token":
+{ Args: { "p_bucket": string }; Returns: Json
                            },
 "transfer_ownership":
 { Args: { "p_member": string,"p_trip": string }; Returns: undefined

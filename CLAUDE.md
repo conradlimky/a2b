@@ -17,7 +17,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS, collaboration, budget and checklist guards (pgTAP, 73 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
+| RLS, collaboration, budget, checklist, email-import and rate-limit guards (pgTAP, 85 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
 | Collaboration e2e on the local Supabase stack (opt-in, builds on :3200) | `npm run e2e:supabase` |
 | RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
@@ -62,6 +62,9 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Money on screen is `<Money>` from `src/features/budget/MoneyText.tsx` (inside `<MoneyRates>`): hover/focus swaps its own text to the other currency, `aria-label` holds both. Never write "≈" or "approx" in the UI (`e2e/align.spec.ts` checks every tab).
 - Legs (D62): `Leg.tsx` shows time, distance and the mode's cost as plain figures (fares in `src/city-packs/seoul.ts`: transit table, taxi bands, Ttareungyi bike; walking is free); clicking the row (not the mode control) or Enter/Space opens `RoutePanel.tsx`.
 - There are no lists (D60): every item has a `day_plan_id`. Shortening a trip deletes the extra days or moves their stops to the new last day.
+- Email import (D69–D71): parser in `src/providers/email/parser.ts` (mock heuristics; samples in `samples.ts`), matching and the needs-review booking in `src/domain/email-import.ts`, airports in `src/lib/airports.ts`, addresses in `src/lib/inbound.ts`. UI: `EmailImport.tsx` (Trip Log → "Import from email"); "Looks right" on a needs-review `BookingCard` confirms it and adds its itinerary entries. Webhook: `src/app/api/inbound-email/route.ts` → `src/server/inbound-email.ts` (`receiveEmail`, storage injected) → `inbound-supabase.ts` (secret key, server only). `Profile.inboundToken` comes from the `my_inbound_token()` RPC.
+- Assistant (D72, D73): domain in `src/domain/ai/` (`context.ts` trip JSON with stop refs and the system prompt, `tools.ts` schemas + strict `checkCall`, `proposal.ts` calls → changes → `ProposalOps` → `applyOps`, `diff.ts` per-plan rows). Route `src/app/api/ai/route.ts` + `src/server/ai.ts` (request checks, limiter). UI `src/features/assistant/` (`Assistant.tsx` panel, `ProposalView.tsx`, `api.ts` with the dev meter). Accepting goes through `useApplyProposal` (`src/data/ai-hooks.ts`, undo label "ai"). The mock AI (`src/providers/ai/mock.ts`) reads the trip JSON back out of the system prompt and suggests places from `SUGGESTIONS` in the places mock. Model output is untrusted: never write without a person accepting.
+- Server-only code lives in `src/server/` (route handlers in `src/app/api/` stay thin). The Supabase secret key is read only there.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 
 ## Key decisions (details in PLAN.md §2)

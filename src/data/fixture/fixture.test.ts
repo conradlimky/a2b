@@ -36,6 +36,9 @@ describe("fixture auth", () => {
   it("signs in demo users and creates local accounts", async () => {
     await as("ken@a2b.test");
     expect((await auth.getUser())?.name).toBe("Ken");
+    // an import address of their own; no bearer token in demo mode
+    expect((await repo.getProfile())?.inboundToken).toMatch(/^[0-9a-f]{12}$/);
+    expect(await auth.accessToken()).toBeNull();
     await auth.signUp("new@example.com", "", "Nia");
     expect((await repo.getProfile())?.name).toBe("Nia");
     expect(await code(auth.signInWithPassword("nobody@example.com", ""))).toBe(

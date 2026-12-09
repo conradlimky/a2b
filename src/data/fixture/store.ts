@@ -32,6 +32,7 @@ export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
   units: "km",
   timeFormat: "24",
   defaultTravelMode: "transit",
+  inboundToken: u.id.replace(/-/g, "").slice(0, 12),
 });
 
 export function freshState(): FixtureState {

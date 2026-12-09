@@ -10,7 +10,26 @@
 - **M6 Budget**: done 10 Dec 2026, committed (`5f4d2b0`).
 - **M7 Optimise, warnings, calendar, undo, checklists**: done 10 Dec 2026, committed (`172702b`).
 - **M8 Offline PWA + conditions**: done 10 Dec 2026, committed (`86e7307`).
-- **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed.
+- **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed (`b7db8e2`).
+- **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed.
+
+## M9: what works
+- **Paste an email** (Trip Log → "Import from email"): the parser reads flights (number, airport codes → cities and time zones per end, times, reference) and stays (name, address, check-in/out, reference); each find shows its times, whether its dates fit this trip, and whether it looks like a booking already there. "Add for review" saves it marked "Needs review" without touching the itinerary; "Looks right" on the card confirms it and adds its departure/arrival or check-in/out entries. Pasting the MU-580 sample adds "MU-580 Seoul to Kunming", Mon 11 Jan, Ref. K7Q2PX, flagged as possibly the seed's MU-580.
+- **Import address**: each person has `trips+<12 hex>@in.a2b.localhost` (shown in the dialog, with Copy), from `inbound_addresses`, readable only by its owner.
+- **Webhook** `POST /api/inbound-email` ({to, from, subject, text} + `x-inbound-secret`): with Supabase it finds the person by token, stores the email (`inbound_emails`), parses it, matches a trip they can edit by dates/destination and adds needs-review bookings linked to the email (`source_email_id`); unknown addresses are accepted and dropped (202). Checked live against the local stack. Fixture mode reports what it read (dry run); without `INBOUND_EMAIL_SECRET` it answers 503.
+- **Gmail behind a flag**: `NEXT_PUBLIC_GMAIL_IMPORT=1` shows "Check Gmail for confirmations", which lists the sample confirmations from the mock mailbox; picking one fills the dialog.
+- **Assistant** (button in the tab bar, editors only): chat panel with two starters for the focused day ("Fill Sat 9 Jan around existing stops", "Propose a Plan B for Sat 9 Jan"). Each reply's tool calls become a proposal: places resolved through the places provider, shown per day and plan with new (+), removed (−), moved and retimed rows; Accept applies it as one undoable write ("Applied the assistant's 3 changes"), Reject leaves the trip unchanged; a proposal the trip has since outgrown is refused. Tools: add a stop (at a time, placed in time order), create a plan (B, C…), move, remove, retime; locked and booked stops are left alone.
+- **Mock AI**: reads the trip JSON from the system prompt; "fill" finds free stretches of Plan A between 09:00 and 22:00 (15 min travel each side) and suggests the nearest unvisited place (Sat 9 Jan: Seochon Village at 20:35 after Tosokchon); "Plan B" proposes three indoor places near the day's stops at 10:00, 12:30 and 15:00.
+- **Rate limit**: 10 requests, then one per 30 s, per person (Postgres `take_token('ai')` with Supabase; in-memory in fixture mode); a refusal says how long to wait. **Dev meter** under the panel: calls, tokens in/out, model, USD estimate, requests left.
+- **Checks**: Vitest 193 (+25: parser, matching, needs-review booking, import address, inbound pipeline, context, tool checks, mock days and free stretches, proposals/ops/diff, token bucket, fixture profile token); Playwright +4 (`m9.spec.ts`: MU-580 paste → needs review on 11 Jan → confirm; fill Sat 9 Jan → diff → reject → unchanged; Plan B accepted; rate limit + webhook 503); pgTAP +12 (`email_ai.test.sql`: tokens private and stable, emails private and not writable by people, buckets private, burst of 10, refusal with wait, no made-up buckets).
+
+## M9: stubbed or not yet built
+- **No real AI model**: the Anthropic provider needs `@anthropic-ai/sdk` and a paid API account: waiting for your OK (D72). Until then the mock answers only "fill" and "Plan B" requests by date or day number.
+- **No mail service** receives mail for the import addresses yet (Postmark/Resend/Mailgun need an account); the webhook is ready for any of them with a small mapping to {to, from, subject, text}. Attachments in emails (PDF tickets) are not read.
+- **Gmail** is the mock mailbox only (a Google Cloud OAuth client and Gmail's restricted-scope review are needed).
+- The email parser is heuristic: one booking per email, English labels, common date formats; a Claude parser (`AI_PARSE_MODEL`) can replace it behind the same interface.
+- There's no inbox page for received emails yet (they are stored and readable by their owner); emails that matched no trip stay there.
+- Undoing an accepted Plan B removes its stops but leaves the empty plan (undo covers stops, as in M7).
 
 ## Alignment with the 7 Dec prototype (D60–D68): what changed
 - **One list, the itinerary (D60)**: lists are gone (UI, map layer, drag targets, fixture, Supabase). Migration `20261217000000_one_list.sql` moves any list items to the end of Plan A on the trip's last day, then drops `lists`, `items.list_id` and the XOR check and makes `items.day_plan_id` not null; RPCs `create_trip`, `apply_trip_changes`, `move_items`, `log_activity` and `get_shared_trip` recreated without lists. Shortening a trip offers "delete the extra days" or "move their stops to the new last day". pgTAP: `one_list.test.sql` (+8), RLS test now checks stop notes; 73 tests.

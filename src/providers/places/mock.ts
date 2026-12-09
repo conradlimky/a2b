@@ -23,6 +23,27 @@ const EXTRAS: [string, number, number, ItemKind, string][] = [
   ["Haedong Yonggungsa Temple", 35.1884, 129.2233, "sight", "Gijang-gun, Busan"],
 ];
 
+/**
+ * Places the mock assistant suggests ("indoor" ones for rainy-day plans). They are in the
+ * gazetteer too, so suggestions resolve like any search.
+ */
+export const SUGGESTIONS: { name: string; lat: number; lng: number; kind: ItemKind; address: string; indoor: boolean }[] = [
+  { name: "Seochon Village", lat: 37.58, lng: 126.9695, kind: "sight", address: "Jongno-gu, Seoul", indoor: false },
+  { name: "Cheonggyecheon Stream", lat: 37.5692, lng: 126.9787, kind: "outdoor", address: "Jung-gu, Seoul", indoor: false },
+  { name: "Gwangjang Market", lat: 37.57, lng: 126.9996, kind: "food", address: "Jongno-gu, Seoul", indoor: true },
+  { name: "N Seoul Tower", lat: 37.5512, lng: 126.9882, kind: "sight", address: "Yongsan-gu, Seoul", indoor: false },
+  { name: "Seoul Forest", lat: 37.5444, lng: 127.0374, kind: "outdoor", address: "Seongdong-gu, Seoul", indoor: false },
+  { name: "National Museum of Korea", lat: 37.524, lng: 126.9803, kind: "sight", address: "Yongsan-gu, Seoul", indoor: true },
+  { name: "Leeum Museum of Art", lat: 37.5384, lng: 126.999, kind: "sight", address: "Yongsan-gu, Seoul", indoor: true },
+  { name: "Dongdaemun Design Plaza", lat: 37.5665, lng: 127.0092, kind: "sight", address: "Jung-gu, Seoul", indoor: true },
+  { name: "Seoul Museum of History", lat: 37.5704, lng: 126.9702, kind: "sight", address: "Jongno-gu, Seoul", indoor: true },
+  { name: "Nishiki Market", lat: 35.005, lng: 135.7649, kind: "food", address: "Nakagyo Ward, Kyoto", indoor: true },
+  { name: "Kyoto National Museum", lat: 34.99, lng: 135.7732, kind: "sight", address: "Higashiyama Ward, Kyoto", indoor: true },
+  { name: "Kyoto Railway Museum", lat: 34.9873, lng: 135.7426, kind: "sight", address: "Shimogyo Ward, Kyoto", indoor: true },
+  { name: "Tokyo National Museum", lat: 35.7188, lng: 139.7765, kind: "sight", address: "Taito City, Tokyo", indoor: true },
+  { name: "Ueno Park", lat: 35.7148, lng: 139.7734, kind: "outdoor", address: "Taito City, Tokyo", indoor: false },
+];
+
 /** A little extra detail for a few places, so the details drawer has something to show offline. */
 const DAILY = (open: number, close: number) => [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, open: open * 60, close: close * 60 }));
 const EXTRA_DETAIL: Record<string, Partial<PlaceDetails>> = {
@@ -63,6 +84,7 @@ function buildGazetteer(): PlaceDetails[] {
     for (const i of b.items)
       if (i.type === "place" && i.lat != null && i.lng != null) add(i.name, i.lat, i.lng, i.kind, i.address || b.trip.destinationLabel);
   for (const [n, lat, lng, kind, addr] of EXTRAS) add(n, lat, lng, kind, addr);
+  for (const s of SUGGESTIONS) add(s.name, s.lat, s.lng, s.kind, s.address);
   return [...seen.values()];
 }
 

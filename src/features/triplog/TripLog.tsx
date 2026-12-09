@@ -3,7 +3,7 @@
  * Trip Log tab (D64): Flights (every booking that isn't lodging), then Lodging, then every place
  * of interest on the itinerary, once each, grouped by category, by day, or A–Z.
  */
-import { BedDouble, ChevronRight, Plane, Plus } from "lucide-react";
+import { BedDouble, ChevronRight, Mail, Plane, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
 import { Segmented } from "@/components/form";
@@ -19,6 +19,7 @@ import { usePlannerUi } from "@/features/planner/ui-store";
 import { addDays } from "@/lib/time";
 import { BookingCard } from "./BookingCard";
 import { BookingForm, type FormState } from "./BookingForm";
+import { EmailImport } from "./EmailImport";
 import { newDraft, toDraft } from "./draft";
 import { PlaceRow } from "./PlaceRow";
 
@@ -43,6 +44,7 @@ export function TripLog({ view }: { view: TripView }) {
   const editable = canEdit(useRole(b));
   const [form, setForm] = useState<FormState | null>(null);
   const [sort, setSort] = useState<LogSort>("category");
+  const [importing, setImporting] = useState(false);
   const { places, leftOut } = useMemo(() => logEntries(b), [b]);
   const bookings = byStart(b.reservations, b.trip.timezone);
   const flights = bookings.filter((r) => r.type !== "lodging");
@@ -99,7 +101,12 @@ export function TripLog({ view }: { view: TripView }) {
   return (
     <div className="grid gap-7 px-[max(3vw,14px)] pt-5 pb-24">
       <Section id="flights-h" title={t("flights")} icon={<Plane aria-hidden className="size-5 text-violet" />}
-        action={editable && <Button onClick={() => add("flight")}><Plus aria-hidden /> {t("addFlight")}</Button>}>
+        action={editable && (
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="outline" onClick={() => setImporting(true)}><Mail aria-hidden /> {t("email.open")}</Button>
+            <Button onClick={() => add("flight")}><Plus aria-hidden /> {t("addFlight")}</Button>
+          </div>
+        )}>
         {flights.length ? <ul className="grid gap-2.5">{flights.map(card)}</ul> : empty(t("noFlights"))}
       </Section>
 
@@ -144,6 +151,7 @@ export function TripLog({ view }: { view: TripView }) {
         )}
       </section>
       <BookingForm bundle={b} state={form} onClose={() => setForm(null)} />
+      {editable && <EmailImport bundle={b} open={importing} onClose={() => setImporting(false)} />}
     </div>
   );
 }

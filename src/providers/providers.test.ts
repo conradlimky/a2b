@@ -1,3 +1,6 @@
+import { buildSeeds } from "@/seed";
+import { tripContext, systemPrompt } from "@/domain/ai/context";
+import { AI_TOOLS } from "@/domain/ai/tools";
 /** Contract tests: every mock provider honours its interface with no network and no keys. */
 import { describe, expect, it } from "vitest";
 import { seoulTaxiFare, seoulTransitFare } from "@/city-packs/seoul";
@@ -109,8 +112,12 @@ describe("fx, weather, flights, ai, email (mocks)", () => {
     expect((await P.flights.status("MU8603", "2026-12-26"))?.state).toBe("delayed");
   });
   it("proposes tool calls instead of writing", async () => {
-    const r = await P.ai.chat({ system: "", messages: [{ role: "user", text: "fill day 1" }], tools: [{ name: "add_place_to_day", description: "", inputSchema: {} }] });
-    expect(r.toolCalls[0].tool).toBe("add_place_to_day");
+    const { ctx } = tripContext(buildSeeds()[0]);
+    const r = await P.ai.chat({ system: systemPrompt(ctx), messages: [{ role: "user", text: "fill day 15" }], tools: AI_TOOLS });
+    expect(r.toolCalls[0].tool).toBe("add_stop");
+    expect(r.model).toBe("mock");
+    const none = await P.ai.chat({ system: "", messages: [{ role: "user", text: "fill day 1" }], tools: AI_TOOLS });
+    expect(none.toolCalls).toEqual([]);
   });
   it("parses a flight confirmation", async () => {
     const [r] = await P.emailParser.parse("Booking reference: QX7P2L\nFlight MU 580 departs Incheon 2027-01-11 12:15");

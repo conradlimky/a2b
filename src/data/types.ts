@@ -33,9 +33,11 @@ export interface Profile {
   units: "km" | "mi";
   timeFormat: "12" | "24";
   defaultTravelMode: TravelMode;
+  /** forward confirmation emails to trips+<token>@… (`inboundAddress`) */
+  inboundToken: string;
 }
 
-export type ProfilePatch = Partial<Omit<Profile, "id">>;
+export type ProfilePatch = Partial<Omit<Profile, "id" | "inboundToken">>;
 export type TripPatch = Partial<
   Pick<
     Trip,
@@ -55,6 +57,8 @@ export type TripPatch = Partial<
 export interface AuthApi {
   readonly kind: "fixture" | "supabase";
   getUser(): Promise<AuthUser | null>;
+  /** bearer token for the app's own API routes (null in fixture mode) */
+  accessToken(): Promise<string | null>;
   subscribe(cb: (user: AuthUser | null) => void): () => void;
   signInWithPassword(email: string, password: string): Promise<void>;
   /** `confirmEmail` = the user must click a link before they can sign in */

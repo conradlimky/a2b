@@ -5,7 +5,7 @@
  */
 import { mockAi, type AiProvider } from "./ai";
 import { directionsFor, type DirectionsLinkProvider } from "./directions";
-import { mockEmailParser, mockEmailSender, type EmailParser, type EmailSender } from "./email";
+import { mockEmailParser, mockEmailSender, mockMailbox, type EmailParser, type EmailSender, type MailboxSource } from "./email";
 import { frankfurterFx, mockFx, type FxProvider } from "./fx";
 import { mockFlights, type FlightStatusProvider } from "./flights";
 import { openFreeMap } from "./map/styles";
@@ -32,6 +32,8 @@ export interface Providers {
   ai: AiProvider;
   emailParser: EmailParser;
   emailSender: EmailSender;
+  /** confirmations from a connected mailbox (Gmail, behind NEXT_PUBLIC_GMAIL_IMPORT; mock only so far) */
+  mailbox: MailboxSource;
   /** deep-link directions; Kakao in South Korea, Google elsewhere (no key either way) */
   directions(kind: "google" | "kakao"): DirectionsLinkProvider;
 }
@@ -59,6 +61,7 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
     ai: mockAi,
     emailParser: mockEmailParser,
     emailSender: mockEmailSender,
+    mailbox: mockMailbox,
     directions: directionsFor,
   };
 }

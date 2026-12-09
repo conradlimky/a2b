@@ -130,13 +130,14 @@ export const toReservation = (r: Row<"reservations">): Reservation => ({
   details: (r.details ?? {}) as ReservationDetails,
 });
 
-export const toProfile = (r: Row<"profiles">): Profile => ({
+export const toProfile = (r: Row<"profiles">, inboundToken = ""): Profile => ({
   id: r.id,
   name: r.name,
   homeCurrency: r.home_currency,
   units: r.units === "mi" ? "mi" : "km",
   timeFormat: r.time_format === "12" ? "12" : "24",
   defaultTravelMode: r.default_travel_mode,
+  inboundToken,
 });
 
 /** create_trip payload */

@@ -42,6 +42,9 @@ const authError = (e: { message: string } | null) => {
 
 const auth: AuthApi = {
   kind: "supabase",
+  async accessToken() {
+    return (await db().auth.getSession()).data.session?.access_token ?? null;
+  },
   async getUser() {
     const { data, error } = await db().auth.getUser();
     // offline: the server can't confirm the session, so trust the one stored on the device
@@ -266,7 +269,9 @@ const repo: TripRepository = {
         .eq("id", data.user.id)
         .maybeSingle(),
     );
-    return row ? M.toProfile(row) : null;
+    if (!row) return null;
+    const token = check(await db().rpc("my_inbound_token"));
+    return M.toProfile(row, token ?? "");
   },
   async updateProfile(patch) {
     const id = await userId();

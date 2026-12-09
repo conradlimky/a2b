@@ -15,7 +15,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { useDeleteReservation } from "@/data/triplog-hooks";
+import { useDeleteReservation, useSaveReservation } from "@/data/triplog-hooks";
 import type { Attachment, Reservation } from "@/domain/types";
 import { Money } from "@/features/budget/MoneyText";
 import { Attachments } from "./Attachments";
@@ -29,6 +29,7 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
 }) {
   const t = useTranslations("triplog");
   const del = useDeleteReservation(r.tripId);
+  const save = useSaveReservation(r.tripId);
   const Icon = RES_ICON[r.type];
   const lines = describeBooking(r, (k, v) => t(k, v), tripTz);
   return (
@@ -84,6 +85,12 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
           {r.status === "needs_review" && <span className="rounded bg-warnbg px-1.5 font-semibold text-warn">{t("needsReview")}</span>}
         </p>
         {r.notes && <p className="mt-1 line-clamp-3 text-[13px] text-mute">{r.notes}</p>}
+        {editable && r.status === "needs_review" && (
+          <Button variant="outline" className="mt-2" aria-label={t("confirmReviewFor", { title: r.title })}
+            onClick={() => save.save({ ...r, status: "confirmed" }, true, { onSuccess: () => toast.success(t("reviewed", { title: r.title })), onError: (e) => toast.error(e.message) })}>
+            {t("confirmReview")}
+          </Button>
+        )}
         <Attachments tripId={r.tripId} reservationId={r.id} title={r.title} files={files} editable={editable} />
         {extra && <div className="mt-2">{extra}</div>}
       </div>

@@ -13,6 +13,7 @@ import { Budget } from "@/features/budget/Budget";
 import { ExpenseSheet } from "@/features/budget/ExpenseForm";
 import { MoneyRates } from "@/features/budget/MoneyText";
 import { UndoBar } from "@/features/undo/Undo";
+import { Assistant } from "@/features/assistant/Assistant";
 import { Conditions } from "@/features/conditions/Conditions";
 import { TripWeather } from "@/features/conditions/trip-weather";
 import { Checklists } from "@/features/checklists/Checklists";
@@ -112,6 +113,7 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
                 </button>
               ))}
             </div>
+            {!shared && <Assistant view={view} />}
             {!shared && <UndoBar tripId={view.bundle.trip.id} />}
             </div>
             <ItemDrawer view={view} />

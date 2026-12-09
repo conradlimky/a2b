@@ -519,7 +519,30 @@
     "categoryFor": "Category for {name}",
     "hide": "{kind} (hide)",
     "jumpTo": "{name}: show on the itinerary",
-    "noPlaces": "Nothing on the itinerary yet."
+    "noPlaces": "Nothing on the itinerary yet.",
+    "email": {
+      "open": "Import from email",
+      "title": "Import a booking from email",
+      "description": "Paste a confirmation email. A2B reads it and adds the booking to this trip marked “Needs review”, without changing the itinerary.",
+      "forward": "Or forward confirmations to",
+      "copy": "Copy the import address",
+      "copied": "Address copied",
+      "checkGmail": "Check Gmail for confirmations",
+      "mailList": "Recent confirmations",
+      "paste": "Email text",
+      "placeholder": "Paste the whole email here",
+      "read": "Read email",
+      "nothing": "No flight or stay found in this email.",
+      "fits": "Dates fit this trip.",
+      "outside": "These dates are outside this trip.",
+      "dupe": "Possibly the same as “{title}”, already in the Trip Log.",
+      "add": "Add for review",
+      "addedShort": "Added for review",
+      "added": "{title} added for review"
+    },
+    "confirmReview": "Looks right",
+    "confirmReviewFor": "Confirm {title}",
+    "reviewed": "{title} confirmed"
   },
   "live": {
     "here": "Also here now",
@@ -716,7 +739,8 @@
       "edit": "Edited {name}",
       "move": "Moved {count, plural, one {# stop} other {# stops}}",
       "delete": "Deleted {name}",
-      "optimise": "Optimised the route"
+      "optimise": "Optimised the route",
+      "ai": "Applied the assistant's {count, plural, one {# change} other {# changes}}"
     }
   },
   "optimise": {
@@ -930,5 +954,51 @@
     "pickDay": "Day",
     "overview": "Whole trip",
     "overviewLabel": "Whole trip, {mode}: one row per day from 05:00 to 24:00"
+  },
+  "assistant": {
+    "open": "Assistant",
+    "title": "Trip assistant",
+    "description": "Ask for ideas or changes. Each answer comes as a proposal; nothing changes until you accept it.",
+    "log": "Conversation with the assistant",
+    "tryOne": "Try one of these, or ask in your own words:",
+    "chips": {
+      "fill": "Fill {day} around existing stops",
+      "planB": "Propose a Plan B for {day}"
+    },
+    "dayN": "day {n}",
+    "ask": "Message the assistant",
+    "placeholder": "e.g. Fill Sat 9 Jan around existing stops",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "limited": "That's a lot of questions at once. Try again in {s} seconds.",
+    "failed": "The assistant couldn't answer just now. Try again in a moment.",
+    "stale": "The trip changed since this proposal. Ask again for a fresh one.",
+    "proposal": "Proposed changes",
+    "dayHeading": "Day {n} · {date}",
+    "plan": "Plan {label}",
+    "newPlan": "New Plan {label}: {title}",
+    "state": {
+      "add": "new",
+      "in": "moved here",
+      "remove": "removed",
+      "out": "moved away",
+      "time": "was {was}"
+    },
+    "skip": {
+      "badCall": "Skipped a malformed suggestion ({tool}).",
+      "noDay": "Skipped: there is no day {n}.",
+      "noPlan": "Skipped: that day has no Plan {plan}.",
+      "noStop": "Skipped: no stop {stop} on this trip.",
+      "notFound": "Couldn't find “{query}” on the map.",
+      "locked": "Left {name} alone: it's locked or booked."
+    },
+    "accept": "Accept",
+    "reject": "Reject",
+    "accepted": "Accepted. Undo is in the toolbar.",
+    "rejected": "Not applied. The trip is unchanged.",
+    "meter": {
+      "line": "Dev meter: {calls} calls · {input} in / {output} out tokens · {model} · ${usd}",
+      "left": "{n} requests left now"
+    }
   }
 }
