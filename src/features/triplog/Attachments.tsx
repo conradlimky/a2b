@@ -1,11 +1,12 @@
 "use client";
 /** Files kept with a booking: open through a short-lived link; editors attach and remove. */
-import { FileText, ImageIcon, Paperclip, X } from "lucide-react";
+import { CloudDownload, FileText, HardDriveDownload, ImageIcon, Paperclip, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { openAttachment, useAddAttachment, useDeleteAttachment } from "@/data/triplog-hooks";
+import { openAttachment, useAddAttachment, useDeleteAttachment, useKeptFiles } from "@/data/triplog-hooks";
+import { isNetworkError } from "@/data/offline";
 import { ATTACHMENT_TYPES, MAX_BYTES, MAX_BYTES_DEMO } from "@/domain/attachments";
 import type { Attachment } from "@/domain/types";
 import { dataSource } from "@/data";
@@ -18,6 +19,8 @@ export function Attachments({ tripId, reservationId, title, files, editable }: {
   const t = useTranslations("triplog.files");
   const add = useAddAttachment(tripId);
   const del = useDeleteAttachment(tripId);
+  const to = useTranslations("offline");
+  const { kept, toggle } = useKeptFiles(tripId);
   const input = useRef<HTMLInputElement>(null);
   if (!files.length && !editable) return null;
   const mb = (dataSource() === "fixture" ? MAX_BYTES_DEMO : MAX_BYTES) / 1024 / 1024;
@@ -47,12 +50,23 @@ export function Attachments({ tripId, reservationId, title, files, editable }: {
                 <button
                   type="button"
                   aria-label={t("open", { name: a.name })}
-                  onClick={() => openAttachment(a).catch((e: Error) => toast.error(e.message))}
+                  onClick={() => openAttachment(a).catch((e: Error) => toast.error(isNetworkError(e) ? to("fileNeedsConnection") : e.message))}
                   className="flex min-h-9 items-center gap-1.5 rounded-full pr-1 pl-2.5 hover:underline"
                 >
                   <Icon aria-hidden className="size-3.5 text-mute" />
                   <span className="max-w-48 truncate">{a.name}</span>
                   <span className="num text-mute">{size(a.size)}</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={kept.has(a.id)}
+                  aria-label={`${to("keepFile")}: ${a.name}`}
+                  title={kept.has(a.id) ? to("keptFile") : to("keepFile")}
+                  data-kept={kept.has(a.id)}
+                  onClick={() => toggle.mutate(a, { onError: (e) => toast.error(isNetworkError(e) ? to("fileNeedsConnection") : e.message) })}
+                  className={kept.has(a.id) ? "grid size-9 place-items-center rounded-full text-action" : "grid size-9 place-items-center rounded-full text-mute hover:text-ink"}
+                >
+                  {kept.has(a.id) ? <HardDriveDownload aria-hidden className="size-3.5" /> : <CloudDownload aria-hidden className="size-3.5" />}
                 </button>
                 {editable && (
                   <button

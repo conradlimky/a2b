@@ -2,6 +2,7 @@
  * Supabase backend (NEXT_PUBLIC_DATA_SOURCE=supabase). Browser client with the publishable key;
  * row-level security decides what each user can read and write.
  */
+import { isNetworkError } from "../offline/network";
 import { buildNewTrip } from "@/domain/trip-ops";
 import type { TripSummary } from "@/domain/types";
 import {
@@ -42,7 +43,12 @@ const authError = (e: { message: string } | null) => {
 const auth: AuthApi = {
   kind: "supabase",
   async getUser() {
-    const { data } = await db().auth.getUser();
+    const { data, error } = await db().auth.getUser();
+    // offline: the server can't confirm the session, so trust the one stored on the device
+    if (error && (error.name === "AuthRetryableFetchError" || isNetworkError(error))) {
+      const { data: s } = await db().auth.getSession();
+      return toAuthUser(s.session?.user ?? null);
+    }
     return toAuthUser(data.user);
   },
   subscribe(cb) {

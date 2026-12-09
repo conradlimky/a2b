@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: { default: "A2B trip planner", template: "%s · A2B" },
   description: serverT("app.description"),
   applicationName: "A2B",
+  appleWebApp: { capable: true, title: "A2B", statusBarStyle: "black-translucent" },
+  icons: { icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }], apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

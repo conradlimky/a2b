@@ -12,6 +12,7 @@ import { ItemDrawer } from "@/features/places/ItemDrawer";
 import { Budget } from "@/features/budget/Budget";
 import { ExpenseSheet } from "@/features/budget/ExpenseForm";
 import { UndoBar } from "@/features/undo/Undo";
+import { Conditions } from "@/features/conditions/Conditions";
 import { Checklists } from "@/features/checklists/Checklists";
 import { TripLog } from "@/features/triplog/TripLog";
 import { Itinerary } from "./Itinerary";
@@ -28,13 +29,13 @@ const TripMap = dynamic(
   { ssr: false, loading: () => <div className="h-full bg-field" /> },
 );
 
-const TABS: { id: PlannerTab; milestone?: string }[] = [
+const TABS: { id: PlannerTab }[] = [
   { id: "overview" },
   { id: "itinerary" },
   { id: "log" },
   { id: "budget" },
   { id: "checklists" },
-  { id: "conditions", milestone: "M8" },
+  { id: "conditions" },
 ];
 
 export function PlannerSkeleton() {
@@ -80,7 +81,6 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
   const setTab = usePlannerUi((s) => s.setTab);
   const tabs = shared ? TABS.filter((x) => SHARED_TABS.includes(x.id)) : TABS;
   const tab = tabs.some((x) => x.id === stored) ? stored : "itinerary";
-  const current = tabs.find((x) => x.id === tab)!;
   return (
     <ReadOnly.Provider value={shared}>
       <SplitLayout
@@ -124,9 +124,7 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
               ) : tab === "checklists" ? (
                 <Checklists bundle={view.bundle} />
               ) : (
-                <p className="px-[max(3vw,14px)] py-10 text-mute">
-                  {t("comingIn", { milestone: current.milestone ?? "" })}
-                </p>
+                <Conditions view={view} />
               )}
             </div>
           </>

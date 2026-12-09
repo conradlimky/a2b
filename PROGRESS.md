@@ -8,8 +8,23 @@
 - **M4 Trip Log, reservations, attachments**: done 10 Dec 2026, committed (`817e368`).
 - **M5 Collaboration**: done 10 Dec 2026, committed (`9b0a113`).
 - **M6 Budget**: done 10 Dec 2026, committed (`5f4d2b0`).
-- **M7 Optimise, warnings, calendar, undo, checklists**: done 10 Dec 2026, committed.
-- **M8 Offline PWA + conditions**: next.
+- **M7 Optimise, warnings, calendar, undo, checklists**: done 10 Dec 2026, committed (`172702b`).
+- **M8 Offline PWA + conditions**: done 10 Dec 2026, committed.
+- **Alignment with the 7 Dec prototype (D60 onward)**: next.
+
+## M8: what works
+- **Conditions tab**: tiles for coldest night, warmest day, expected snowy/wet days and earliest sunset; one row per day with the low–high bar on a shared scale (0° marked), "Forecast" or "Typical", chance of snow/rain, sunrise–sunset with daylight and "Dark from", a clothing hint, holidays ("Public holiday: New Year's Day") and crowd events (Bosingak bell-ringing on 31 Dec). Weather is fetched once per place; days sit at their own stops (D17 amendment).
+- **Installable**: web manifest, icons generated from the mark (`scripts/gen-icons.ts`), Apple touch icon.
+- **Offline** (D14 amendment): the service worker keeps the app files, each page opened and map tiles; trips opened recently and the trip list are kept in IndexedDB. Without a connection a trip reloads from the device ("You're offline. Showing what's saved on this device."), edits keep working and wait in an outbox ("1 change saved on this device will sync when you reconnect."), and are sent in order on reconnect ("Synced 1 change made offline."), reaching other people at once. A page never opened here shows "This page isn't saved on this device" with the trips that are. Trip cards say "On this device".
+- **Files offline**: each booking file has "Keep on this device"; kept files open without a connection.
+- **Addresses list** over the map: each day's stops with their address (or coordinates) and a Copy button.
+- **Checks**: Vitest +4 (conditions, forecast range, outbox replay order/refusal/stop); Playwright +6 (installable, offline reload + delete + sync, offline page, addresses, offline reorder reaching a second person, Conditions).
+
+## M8: stubbed or not yet built
+- Service workers run only in production builds (`npm run build && npx next start`), not `next dev`; set `NEXT_PUBLIC_SW=off` to disable.
+- In Supabase mode, offline sign-in trusts the session stored on the device; trip creation, invites and profile edits need a connection (only trip edits go to the outbox).
+- An outbox write that partly reached the server before the connection dropped is sent again whole; a duplicate is refused and reported.
+- Japan has no city pack yet, so its Conditions rows show "No weather data for this place yet" in mock mode (Open-Meteo forecasts work with `NEXT_PUBLIC_PROVIDER_SET=open`).
 
 ## M7: what works
 - **Warnings** on each stop and day (D56): "Closed on this weekday", "Outside hours (08:00–22:00)", "Outside hours: entry closes 12:00" (Ulsanbawi on Plan B after 12:00), "Overlaps Myeongdong street food by 20 min", "Outdoors after dark (sunset 17:21)", "Leaves in rush hour (17:30)", "After the last trains", "4 h 55 min of travel this day". Times without a set start flow from the previous stop plus travel.

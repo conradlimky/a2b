@@ -34,33 +34,49 @@ export const mockWeather: WeatherProvider = {
   },
 };
 
-/** Open-Meteo forecast (free, no key; up to 16 days ahead). Falls back to normals beyond range. */
+/** Open-Meteo forecasts 16 days from today; earlier and later dates use normals. */
+export const FORECAST_DAYS = 16;
+
+export function inForecastRange(dates: string[], today: string): { forecast: string[]; other: string[] } {
+  const last = new Date(Date.parse(`${today}T00:00:00Z`) + (FORECAST_DAYS - 1) * 864e5).toISOString().slice(0, 10);
+  const forecast = dates.filter((d) => d >= today && d <= last);
+  return { forecast, other: dates.filter((d) => !forecast.includes(d)) };
+}
+
+/** Open-Meteo forecast (free, no key). Dates out of range, or no connection, fall back to normals. */
 export const openMeteoWeather: WeatherProvider = {
   id: "open-meteo",
   async daily(at, dates) {
     if (!dates.length) return [];
-    const sorted = [...dates].sort();
+    const { forecast, other } = inForecastRange([...dates].sort(), new Date().toISOString().slice(0, 10));
+    const normals = await mockWeather.daily(at, other);
+    if (!forecast.length) return normals;
     const u = new URL("https://api.open-meteo.com/v1/forecast");
     u.search = new URLSearchParams({
       latitude: at.lat.toFixed(4),
       longitude: at.lng.toFixed(4),
       daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum",
       timezone: "auto",
-      start_date: sorted[0],
-      end_date: sorted[sorted.length - 1],
+      start_date: forecast[0],
+      end_date: forecast[forecast.length - 1],
     }).toString();
-    const r = await fetch(u);
-    if (!r.ok) return mockWeather.daily(at, dates);
-    const j = (await r.json()) as { daily: Record<string, (number | string | null)[]> };
-    const d = j.daily;
-    return (d.time as string[]).map((date, k) => ({
-      date,
-      hi: Number(d.temperature_2m_max[k]),
-      lo: Number(d.temperature_2m_min[k]),
-      precipChance: d.precipitation_probability_max[k] == null ? null : Number(d.precipitation_probability_max[k]) / 100,
-      snowCm: d.snowfall_sum[k] == null ? null : Number(d.snowfall_sum[k]),
-      basis: "forecast" as const,
-      source: "Open-Meteo",
-    }));
+    try {
+      const r = await fetch(u);
+      if (!r.ok) throw new Error(`open-meteo ${r.status}`);
+      const j = (await r.json()) as { daily: Record<string, (number | string | null)[]> };
+      const d = j.daily;
+      const live = (d.time as string[]).map((date, k) => ({
+        date,
+        hi: Number(d.temperature_2m_max[k]),
+        lo: Number(d.temperature_2m_min[k]),
+        precipChance: d.precipitation_probability_max[k] == null ? null : Number(d.precipitation_probability_max[k]) / 100,
+        snowCm: d.snowfall_sum[k] == null ? null : Number(d.snowfall_sum[k]),
+        basis: "forecast" as const,
+        source: "Open-Meteo",
+      }));
+      return [...live, ...normals].sort((x, y) => x.date.localeCompare(y.date));
+    } catch {
+      return mockWeather.daily(at, dates);
+    }
   },
 };

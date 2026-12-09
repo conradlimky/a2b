@@ -5,6 +5,7 @@
  * Day stops are numbered HTML pins in the day colour; routes are outlined lines; list places
  * are small dots; bookings get icon pins. Hover/select is shared with the plan pane.
  */
+import { AddressList } from "./AddressList";
 import {
   getVersion,
   LngLatBounds,
@@ -244,6 +245,7 @@ export function TripMap({ view }: { view: TripView }) {
         </p>
       )}
       <Legend view={view} />
+      <AddressList view={view} />
     </div>
   );
 }

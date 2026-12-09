@@ -1,5 +1,5 @@
 "use client";
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash2, HardDriveDownload } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -34,9 +34,10 @@ import { SnowCap } from "@/design/SnowCap";
 import type { TripSummary } from "@/domain/types";
 import { fmtDateRange } from "@/lib/format";
 
-export function TripCard({ trip }: { trip: TripSummary }) {
+export function TripCard({ trip, savedAt }: { trip: TripSummary; savedAt?: number }) {
   const t = useTranslations("home");
   const tc = useTranslations("common");
+  const to = useTranslations("offline");
   const [dialog, setDialog] = useState<"rename" | "delete" | null>(null);
   const [title, setTitle] = useState(trip.title);
   const rename = useUpdateTrip(trip.id);
@@ -64,6 +65,11 @@ export function TripCard({ trip }: { trip: TripSummary }) {
           <span>{t("stops", { count: trip.stopCount })}</span>
           <span>{t("people", { count: trip.memberCount })}</span>
         </p>
+        {savedAt != null && (
+          <p className="inline-flex items-center gap-1 text-[12.5px] text-mute" data-on-device>
+            <HardDriveDownload aria-hidden className="size-3.5" /> {to("savedOffline")}
+          </p>
+        )}
       </Link>
       {trip.myRole !== "viewer" && (
         <DropdownMenu>

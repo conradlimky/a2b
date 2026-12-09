@@ -1,9 +1,10 @@
 "use client";
 /** Trip Log writes: bookings (optimistic, with their itinerary entries) and attachments. */
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { applyBooking, syncBookingItems, withoutBooking, type BookingSync } from "@/domain/reservations";
 import type { Attachment, Reservation, TripBundle } from "@/domain/types";
-import { keys, useTripMutation } from "./hooks";
+import { currentUid, keys, useTripMutation } from "./hooks";
+import { dropFile, keepFile, keptFile, keptFileIds } from "./offline";
 import { repository } from "./index";
 
 export function useSaveReservation(tripId: string) {
@@ -53,13 +54,18 @@ export function useDeleteAttachment(tripId: string) {
   );
 }
 
-/** Opens a file in a new tab through a short-lived link. */
+/** Opens a file in a new tab: the copy kept on this device, else through a short-lived link. */
 export async function openAttachment(a: Attachment) {
-  // open the tab synchronously (popup blockers), then point it at the signed URL
+  // open the tab synchronously (popup blockers), then point it at the file
   const w = window.open("", "_blank");
   try {
-    const url = await repository().attachmentUrl(a);
-    if (url.startsWith("data:")) {
+    const kept = await keptFile(a.id);
+    const url = kept ? URL.createObjectURL(kept.blob) : await repository().attachmentUrl(a);
+    if (kept) {
+      if (w) w.location.href = url;
+      else window.open(url, "_blank");
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } else if (url.startsWith("data:")) {
       // browsers block top-level data: URLs; hand the bytes over as a blob instead
       const blob = await (await fetch(url)).blob();
       const href = URL.createObjectURL(blob);
@@ -72,4 +78,22 @@ export async function openAttachment(a: Attachment) {
     w?.close();
     throw e;
   }
+}
+
+/** Files of a trip kept on this device, and the switch to keep or drop one. */
+export function useKeptFiles(tripId: string) {
+  const qc = useQueryClient();
+  const uid = currentUid();
+  const key = ["offline", "files", uid, tripId];
+  const { data } = useQuery({ queryKey: key, queryFn: () => (uid ? keptFileIds(uid, tripId) : new Set<string>()) });
+  const toggle = useMutation({
+    mutationFn: async (a: Attachment) => {
+      if (!uid) return;
+      if (data?.has(a.id)) return dropFile(a.id);
+      const blob = await (await fetch(await repository().attachmentUrl(a))).blob();
+      await keepFile({ id: a.id, uid, tripId, blob, name: a.name, mime: a.mime });
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: key }),
+  });
+  return { kept: data ?? new Set<string>(), toggle };
 }

@@ -34,7 +34,6 @@
       "conditions": "Conditions",
       "overview": "Overview"
     },
-    "comingIn": "This tab arrives in {milestone}.",
     "glance": {
       "days": "days",
       "stops": "stops",
@@ -744,5 +743,65 @@
     "plan": "Plan {label}",
     "unscheduled": "{count, plural, one {# stop} other {# stops}} without a time",
     "block": "{name}, {from} to {to}"
+  },
+  "conditions": {
+    "title": "Conditions",
+    "onDay": "Day {n}",
+    "tiles": {
+      "coldest": "Coldest night",
+      "warmest": "Warmest day",
+      "wetDays": "Days with rain or snow",
+      "earliestSunset": "Earliest sunset"
+    },
+    "wetDaysNote": "expected, from the daily chances",
+    "day": "Day {n}",
+    "forecast": "Forecast",
+    "typical": "Typical",
+    "noWeather": "No weather data for this place yet.",
+    "noDate": "No date set.",
+    "chanceForecast": "{pct} chance of rain or snow",
+    "chanceTypical": "Snow on {pct} of days in a typical year",
+    "snowCm": "{cm} cm of snow",
+    "sun": "Sunrise {rise}, sunset {set} ({length} of daylight)",
+    "dark": "Dark from {dusk}",
+    "wear": {
+      "thermal": "Thermal layers, a warm hat and gloves.",
+      "coat": "A warm coat; layers for heated indoors.",
+      "jacket": "A light jacket or a sweater.",
+      "light": "Light clothes; something for the evening."
+    },
+    "holiday": "Public holiday: {name}",
+    "loading": "Getting the weather…",
+    "sources": "Weather: {sources}.",
+    "noSources": "No weather source covers these places yet; sun times are calculated.",
+    "forecastRange": "Forecasts reach 16 days ahead; later days show typical weather.",
+    "scale": "Bars run from {min} to {max}; the thin line is 0°.",
+    "range": "Low {lo}, high {hi}",
+    "snowDaysNote": "expected, from typical snowy days"
+  },
+  "offline": {
+    "offline": "You're offline. Showing what's saved on this device.",
+    "offlinePending": "You're offline. {n, plural, one {# change} other {# changes}} saved on this device will sync when you reconnect.",
+    "syncing": "Back online. Sending {n, plural, one {# change} other {# changes}} made offline…",
+    "showingCopy": "Can't reach A2B. Showing the copy saved on this device.",
+    "savedAt": "(saved {time})",
+    "synced": "Synced {n, plural, one {# change} other {# changes}} made offline.",
+    "refused": "{n, plural, one {A change} other {# changes}} made offline couldn't be saved: {why}",
+    "pageTitle": "This page isn't saved on this device",
+    "pageBody": "You're offline, and this page wasn't opened here before. Trips you've opened recently are kept on this device.",
+    "onDevice": "On this device",
+    "allTrips": "All trips",
+    "savedOffline": "On this device",
+    "needsConnection": "Needs a connection",
+    "keepFile": "Keep on this device",
+    "keptFile": "On this device",
+    "fileNeedsConnection": "This file isn't on this device. Connect to open it, or choose “Keep on this device” next time.",
+    "addresses": "Addresses",
+    "addressesTitle": "Stops and addresses",
+    "addressesHint": "For a taxi driver or when the map can't load: each day's stops in order.",
+    "copy": "Copy",
+    "copied": "Copied.",
+    "noAddress": "No address saved",
+    "close": "Close"
   }
 }

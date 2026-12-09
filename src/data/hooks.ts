@@ -11,7 +11,8 @@ import type {
 } from "@/domain/trip-ops";
 import { changeDates } from "@/domain/trip-ops";
 import type { Item, Role, TripBundle } from "@/domain/types";
-import { auth, repository } from ".";
+import { auth, recordCalls, repository } from ".";
+import { enqueue, isNetworkError, mustQueue, offlineRead } from "./offline";
 import type { AuthUser, ProfilePatch, TripPatch } from "./types";
 
 export const keys = {
@@ -41,6 +42,9 @@ function start() {
 }
 
 const LOADING: Session = { status: "loading" };
+
+/** The signed-in user's id, outside React (null while loading or signed out). */
+export const currentUid = () => (session.status === "ready" ? (session.user?.id ?? null) : null);
 
 /** Who is signed in. `loading` until the first check finishes (always on the server). */
 export function useSession(): Session {
@@ -72,13 +76,13 @@ export function useResetOnUserChange() {
 export const useTrips = (enabled = true) =>
   useQuery({
     queryKey: keys.trips,
-    queryFn: () => repository().listTrips(),
+    queryFn: () => offlineRead(currentUid(), keys.trips, () => repository().listTrips()),
     enabled,
   });
 export const useTrip = (id: string) =>
   useQuery({
     queryKey: keys.trip(id),
-    queryFn: () => repository().getTrip(id),
+    queryFn: () => offlineRead(currentUid(), keys.trip(id), () => repository().getTrip(id)),
   });
 export const useProfile = (enabled = true) =>
   useQuery({
@@ -164,6 +168,26 @@ export function useUpdateProfile() {
 }
 
 // ---------- items (optimistic: the trip in the cache changes first, then the backend) ----------
+
+/** What a trip write returns when it went to the outbox instead of the backend. */
+export const QUEUED = "queued" as const;
+
+/** Send now, or (offline, or older changes still waiting) record the calls into the outbox. */
+async function sendOrQueue(tripId: string, run: () => Promise<void>): Promise<void | typeof QUEUED> {
+  const uid = currentUid();
+  const queue = async () => {
+    if (!uid) throw new Error("Sign in again to save changes.");
+    await enqueue(uid, tripId, await recordCalls(run));
+    return QUEUED;
+  };
+  if (mustQueue()) return queue();
+  try {
+    await run();
+  } catch (e) {
+    if (isNetworkError(e)) return queue();
+    throw e;
+  }
+}
 export function useTripMutation<V>(
   tripId: string,
   write: (v: V, b: TripBundle) => Promise<void>,
@@ -174,7 +198,10 @@ export function useTripMutation<V>(
   const qc = useQueryClient();
   const key = keys.trip(tripId);
   return useMutation({
-    mutationFn: (v: V) => write(v, qc.getQueryData<TripBundle>(key)!),
+    mutationFn: (v: V) => {
+      const b = qc.getQueryData<TripBundle>(key)!;
+      return sendOrQueue(tripId, () => write(v, b));
+    },
     onMutate: async (v) => {
       await qc.cancelQueries({ queryKey: key });
       const prev = qc.getQueryData<TripBundle>(key);

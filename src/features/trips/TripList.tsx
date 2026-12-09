@@ -8,11 +8,13 @@ import { useTrips } from "@/data/hooks";
 import { SkyBand } from "@/features/account/SkyBand";
 import { UserMenu } from "@/features/account/UserMenu";
 import { NewTripDialog } from "@/features/new-trip/NewTripDialog";
+import { useSavedTrips } from "@/features/offline/useSavedTrips";
 import { TripCard } from "./TripCard";
 
 export function TripList() {
   const t = useTranslations("home");
   const { data, isPending } = useTrips();
+  const { data: saved } = useSavedTrips();
   const newTrip = (
     <NewTripDialog
       trigger={
@@ -42,7 +44,7 @@ export function TripList() {
               <Skeleton key={k} className="h-40 rounded-[14px]" />
             ))}
           {data?.map((trip) => (
-            <TripCard key={trip.id} trip={trip} />
+            <TripCard key={trip.id} trip={trip} savedAt={saved?.get(trip.id)} />
           ))}
         </div>
         {data?.length === 0 && (

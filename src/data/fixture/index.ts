@@ -19,6 +19,7 @@ import { collabMethods } from "./collab";
 import { budgetMethods } from "./budget";
 import { checklistMethods } from "./checklists";
 import { fixtureRealtime } from "./realtime";
+import { isOnline, OfflineError } from "../offline/network";
 import { defaultProfile, load, save, type FixtureState } from "./store";
 
 const uuid = () => crypto.randomUUID();
@@ -234,4 +235,17 @@ const repo: TripRepository = {
   },
 };
 
-export const fixtureBackend: Backend = { auth, repo, realtime: fixtureRealtime };
+/**
+ * The demo's data lives in this browser, but it behaves like a server: with the network off
+ * (navigator.onLine false) every repository call fails as a real request would, so the
+ * offline copies and the outbox are exercised in demo mode and e2e too.
+ */
+const behindNetwork = (r: TripRepository): TripRepository =>
+  Object.fromEntries(
+    Object.entries(r).map(([k, f]) => [
+      k,
+      (...args: unknown[]) => (isOnline() ? (f as (...a: unknown[]) => unknown)(...args) : Promise.reject(new OfflineError())),
+    ]),
+  ) as unknown as TripRepository;
+
+export const fixtureBackend: Backend = { auth, repo: behindNetwork(repo), realtime: fixtureRealtime };

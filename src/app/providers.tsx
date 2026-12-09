@@ -1,19 +1,25 @@
 "use client";
 import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { QUEUED } from "@/data/hooks";
 import { pingPeers } from "@/features/live/live-store";
+import { OfflineBanner } from "@/features/offline/OfflineBanner";
+import { OfflineSync } from "@/features/offline/OfflineSync";
 import { LOCALE, messages } from "@/i18n";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
     () =>
       new QueryClient({
-        defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+        // "always": with no connection the query still runs and falls back to the device copy,
+        // and a write goes to the outbox (src/data/offline) instead of waiting paused
+        defaultOptions: { queries: { staleTime: 30_000, retry: 1, networkMode: "always" }, mutations: { networkMode: "always" } },
         // any saved write tells the people on the trip at once (see TripLive)
-        mutationCache: new MutationCache({ onSuccess: pingPeers }),
+        // (not for changes waiting in the outbox: those ping when they're sent)
+        mutationCache: new MutationCache({ onSuccess: (data) => void (data !== QUEUED && pingPeers()) }),
       }),
   );
   return (
@@ -21,6 +27,11 @@ export function Providers({ children }: { children: ReactNode }) {
     <NextIntlClientProvider locale={LOCALE} messages={messages} timeZone="UTC">
       <QueryClientProvider client={client}>
         <TooltipProvider delayDuration={300}>
+          {/* reads the pathname: inside Suspense so pages with dynamic params still prerender */}
+          <Suspense fallback={null}>
+            <OfflineSync />
+          </Suspense>
+          <OfflineBanner />
           {children}
           <Toaster position="bottom-center" />
         </TooltipProvider>
