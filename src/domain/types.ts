@@ -37,6 +37,8 @@ export interface Member {
   userId: string | null;
   displayName: string;
   inviteEmail: string | null;
+  /** pending invites only: the secret in the invite link */
+  inviteToken?: string | null;
   role: Role;
   status: "pending" | "active";
 }
@@ -53,6 +55,8 @@ export interface Trip {
   numDays: number;
   timezone: string;
   visibility: Visibility;
+  /** set while "anyone with the link can view" is on (owner only changes it) */
+  shareToken: string | null;
   currency: string;
   homeCurrency: string | null;
   /** trip currency → home currency, as stored with its date */
@@ -72,6 +76,8 @@ export interface Day {
   title: string;
   colour: string | null;
   notes: string;
+  /** base64 Yjs state of the shared notes (the plain `notes` is kept in step) */
+  notesYdoc: string | null;
   timezone: string | null;
   collapsed: boolean;
   hiddenOnMap: boolean;
@@ -230,6 +236,7 @@ export interface TripBundle {
   items: Item[];
   reservations: Reservation[];
   attachments: Attachment[];
+  comments: Comment[];
   expenses: Expense[];
   checklists: Checklist[];
 }
@@ -245,4 +252,29 @@ export interface TripSummary {
   memberCount: number;
   /** the signed-in user's role on this trip */
   myRole: Role;
+}
+
+/** A comment on a stop or a day; `mentions` are member ids. Any member, viewers included, may comment. */
+export interface Comment {
+  id: string;
+  tripId: string;
+  itemId: string | null;
+  dayId: string | null;
+  authorId: string;
+  body: string;
+  mentions: string[];
+  createdAt: string;
+}
+
+/** One line of the trip's activity feed (database triggers; the fixture diffs bundles). */
+export interface ActivityEntry {
+  id: string;
+  tripId: string;
+  actorId: string | null;
+  verb: "insert" | "update" | "delete" | "move";
+  entity: string;
+  entityId: string | null;
+  label: string;
+  fields: string[];
+  createdAt: string;
 }

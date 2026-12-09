@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { LogoMark, LogoWord } from "@/design/Logo";
 import { UserMenu } from "@/features/account/UserMenu";
+import { PresenceBar } from "@/features/live/PresenceBar";
 import { SkyScene } from "@/design/SkyScene";
 import { Drift } from "@/design/SnowCap";
 import { fmtDateRange, fmtDeg } from "@/lib/format";
@@ -13,7 +14,8 @@ import type { TripView } from "./derive";
 const todayIn = (tz: string) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date());
 
-export function TripHero({ view }: { view: TripView }) {
+/** `shared` = the read-only page behind a share link (no account menu, no presence). */
+export function TripHero({ view, shared = false }: { view: TripView; shared?: boolean }) {
   const t = useTranslations("planner");
   const { trip, members } = view.bundle;
   const glance: [string, string][] = [];
@@ -49,8 +51,15 @@ export function TripHero({ view }: { view: TripView }) {
           <LogoMark size={30} />
         </Link>
         <LogoWord height={30} live />
-        <div className="ml-auto">
-          <UserMenu />
+        <div className="ml-auto flex items-center gap-2">
+          {shared ? (
+            <span className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-semibold">{t("sharedView")}</span>
+          ) : (
+            <>
+              <PresenceBar className="flex items-center" />
+              <UserMenu />
+            </>
+          )}
         </div>
       </div>
       <h1 className="a2b-title mt-3 mb-1.5 text-[clamp(34px,4.4vw,58px)] leading-[1.02] text-balance [text-shadow:0_2px_18px_#0006]">

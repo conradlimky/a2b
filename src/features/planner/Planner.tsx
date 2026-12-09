@@ -14,6 +14,9 @@ import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
 import { usePlannerUi, type PlannerTab } from "./ui-store";
+import { TripLive } from "@/features/live/TripLive";
+import { ReadOnly } from "./role";
+import type { TripView } from "./derive";
 
 // MapLibre touches window and WebGL: client only
 const TripMap = dynamic(
@@ -44,69 +47,81 @@ export function Planner({ tripId }: { tripId: string }) {
   const t = useTranslations("planner");
   const { data, isPending } = useTrip(tripId);
   const view = useMemo(() => (data ? deriveTrip(data) : null), [data]);
-  const tab = usePlannerUi((s) => s.tab);
-  const setTab = usePlannerUi((s) => s.setTab);
-
   if (isPending) return <PlannerSkeleton />;
   if (!view)
     return (
       <main className="grid min-h-dvh place-items-center p-8 text-center">
         <div>
           <p className="text-[17px]">{t("notFound")}</p>
-          <Link
-            href="/"
-            className="mt-3 inline-block font-semibold text-action hover:underline"
-          >
+          <Link href="/" className="mt-3 inline-block font-semibold text-action hover:underline">
             {t("backHome")}
           </Link>
         </div>
       </main>
     );
-
-  const current = TABS.find((x) => x.id === tab)!;
   return (
-    <SplitLayout
-      plan={
-        <>
-          <TripHero view={view} />
-          <div
-            role="tablist"
-            aria-label={view.bundle.trip.title}
-            className="sticky top-0 z-10 flex gap-0.5 overflow-x-auto border-b border-line bg-bg px-[max(3vw,10px)]"
-          >
-            {TABS.map((x) => (
-              <button
-                key={x.id}
-                role="tab"
-                type="button"
-                aria-selected={tab === x.id}
-                onClick={() => setTab(x.id)}
-                className={cn(
-                  "min-h-11 shrink-0 border-b-[3px] border-transparent px-2.5 pt-3 pb-2.5 font-semibold whitespace-nowrap text-mute",
-                  tab === x.id && "border-action text-action",
-                )}
-              >
-                {t(`tabs.${x.id}`)}
-              </button>
-            ))}
-          </div>
-          <ItemDrawer view={view} />
-          <div role="tabpanel">
-            {tab === "itinerary" ? (
-              <Itinerary view={view} />
-            ) : tab === "overview" ? (
-              <Overview bundle={view.bundle} />
-            ) : tab === "log" ? (
-              <TripLog view={view} />
-            ) : (
-              <p className="px-[max(3vw,14px)] py-10 text-mute">
-                {t("comingIn", { milestone: current.milestone ?? "" })}
-              </p>
-            )}
-          </div>
-        </>
-      }
-      map={<TripMap view={view} />}
-    />
+    <>
+      <TripLive tripId={tripId} />
+      <PlannerBody view={view} />
+    </>
+  );
+}
+
+const SHARED_TABS: PlannerTab[] = ["itinerary", "log"];
+
+/** The planner for a loaded trip; `shared` = read-only page behind a share link. */
+export function PlannerBody({ view, shared = false }: { view: TripView; shared?: boolean }) {
+  const t = useTranslations("planner");
+  const stored = usePlannerUi((s) => s.tab);
+  const setTab = usePlannerUi((s) => s.setTab);
+  const tabs = shared ? TABS.filter((x) => SHARED_TABS.includes(x.id)) : TABS;
+  const tab = tabs.some((x) => x.id === stored) ? stored : "itinerary";
+  const current = tabs.find((x) => x.id === tab)!;
+  return (
+    <ReadOnly.Provider value={shared}>
+      <SplitLayout
+        plan={
+          <>
+            <TripHero view={view} shared={shared} />
+            <div
+              role="tablist"
+              aria-label={view.bundle.trip.title}
+              className="sticky top-0 z-10 flex gap-0.5 overflow-x-auto border-b border-line bg-bg px-[max(3vw,10px)]"
+            >
+              {tabs.map((x) => (
+                <button
+                  key={x.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={tab === x.id}
+                  onClick={() => setTab(x.id)}
+                  className={cn(
+                    "min-h-11 shrink-0 border-b-[3px] border-transparent px-2.5 pt-3 pb-2.5 font-semibold whitespace-nowrap text-mute",
+                    tab === x.id && "border-action text-action",
+                  )}
+                >
+                  {t(`tabs.${x.id}`)}
+                </button>
+              ))}
+            </div>
+            <ItemDrawer view={view} />
+            <div role="tabpanel">
+              {tab === "itinerary" ? (
+                <Itinerary view={view} />
+              ) : tab === "overview" ? (
+                <Overview bundle={view.bundle} />
+              ) : tab === "log" ? (
+                <TripLog view={view} />
+              ) : (
+                <p className="px-[max(3vw,14px)] py-10 text-mute">
+                  {t("comingIn", { milestone: current.milestone ?? "" })}
+                </p>
+              )}
+            </div>
+          </>
+        }
+        map={<TripMap view={view} />}
+      />
+    </ReadOnly.Provider>
   );
 }

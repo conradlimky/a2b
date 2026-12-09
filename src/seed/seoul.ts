@@ -154,6 +154,7 @@ function buildDays(): { days: Day[]; plans: DayPlan[]; items: Item[] } {
       title: d.title,
       colour: d.colour,
       notes: d.notes,
+      notesYdoc: null,
       timezone: null,
       collapsed: d.collapsed,
       hiddenOnMap: d.hiddenOnMap,
@@ -265,6 +266,7 @@ export function buildSeoulSeed(): TripBundle {
       numDays: S.numDays,
       timezone: S.timezone,
       visibility: "private",
+      shareToken: null,
       currency: S.currency,
       homeCurrency: S.homeCurrency,
       homeRate: S.rate,
@@ -280,6 +282,7 @@ export function buildSeoulSeed(): TripBundle {
     items: [...dayItems, ...listItems],
     reservations,
     attachments: [],
+    comments: [],
     expenses,
     checklists,
   };

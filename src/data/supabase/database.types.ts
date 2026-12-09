@@ -23,7 +23,33 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "attachments": {
+            "activity_log": {
+                  Row: {
+                    "actor_id": string | null,"created_at": string,"detail": NonNullable<Json>,"entity": string,"entity_id": string | null,"id": number,"label": string,"trip_id": string,"verb": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"created_at"?: string,"detail"?: NonNullable<Json>,"entity": string,"entity_id"?: string | null,"id"?: never,"label"?: string,"trip_id": string,"verb": string
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"created_at"?: string,"detail"?: NonNullable<Json>,"entity"?: string,"entity_id"?: string | null,"id"?: never,"label"?: string,"trip_id"?: string,"verb"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "activity_log_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "activity_log_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"attachments": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"item_id": string | null,"mime": string,"name": string,"path": string,"reservation_id": string | null,"size": number,"trip_id": string
                   }
@@ -131,6 +157,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"comments": {
+                  Row: {
+                    "author_id": string,"body": string,"created_at": string,"day_id": string | null,"id": string,"item_id": string | null,"mentions": (string)[],"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string,"body": string,"created_at"?: string,"day_id"?: string | null,"id"?: string,"item_id"?: string | null,"mentions"?: (string)[],"trip_id": string
+                  }
+                  Update: {
+                    "author_id"?: string,"body"?: string,"created_at"?: string,"day_id"?: string | null,"id"?: string,"item_id"?: string | null,"mentions"?: (string)[],"trip_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "comments_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comments_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comments_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "comments_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"day_plans": {
                   Row: {
                     "created_at": string,"day_id": string,"hidden_on_map": boolean,"id": string,"is_primary": boolean,"label": string,"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
@@ -165,14 +229,14 @@ isOneToOne: false
                   ]
                 },"days": {
                   Row: {
-                    "collapsed": boolean,"colour": string | null,"created_at": string,"date": string | null,"day_index": number,"hidden_on_map": boolean,"id": string,"notes": string,"sort_key": string,"timezone": string | null,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                    "collapsed": boolean,"colour": string | null,"created_at": string,"date": string | null,"day_index": number,"hidden_on_map": boolean,"id": string,"notes": string,"notes_ydoc": string | null,"sort_key": string,"timezone": string | null,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index": number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"sort_key": string,"timezone"?: string | null,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index": number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"notes_ydoc"?: string | null,"sort_key": string,"timezone"?: string | null,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index"?: number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"sort_key"?: string,"timezone"?: string | null,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index"?: number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"notes_ydoc"?: string | null,"sort_key"?: string,"timezone"?: string | null,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -499,14 +563,26 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "apply_trip_changes":
+            "accept_invite":
+{ Args: { "p_token": string }; Returns: string
+                           },
+"apply_trip_changes":
 { Args: { "p": Json }; Returns: undefined
                            },
 "create_trip":
 { Args: { "p": Json }; Returns: string
                            },
+"get_shared_trip":
+{ Args: { "p_token": string }; Returns: Json
+                           },
+"invite_preview":
+{ Args: { "p_token": string }; Returns: Json
+                           },
 "is_member":
 { Args: { "min_role"?: Database["public"]['Enums']["member_role"],"p_trip": string }; Returns: boolean
+                           },
+"leave_trip":
+{ Args: { "p_trip": string }; Returns: undefined
                            },
 "move_items":
 { Args: { "p": Json,"p_trip": string }; Returns: undefined
@@ -517,8 +593,14 @@ isOneToOne: false
 "role_rank":
 { Args: { "r": Database["public"]['Enums']["member_role"] }; Returns: number
                            },
+"set_trip_sharing":
+{ Args: { "p_on": boolean,"p_trip": string }; Returns: string
+                           },
 "storage_trip":
 { Args: { "p_name": string }; Returns: string
+                           },
+"transfer_ownership":
+{ Args: { "p_member": string,"p_trip": string }; Returns: undefined
                            }
           }
           Enums: {

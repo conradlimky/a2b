@@ -2,7 +2,6 @@
 import type { ItemPatch } from "@/domain/item-ops";
 import type { TripChangeSet } from "@/domain/trip-ops";
 import type {
-  Attachment,
   Checklist,
   Day,
   DayPlan,
@@ -19,7 +18,7 @@ import type { Profile } from "../types";
 import type { Database } from "./database.types";
 
 type Tables = Database["public"]["Tables"];
-type Row<T extends keyof Tables> = Tables[T]["Row"];
+export type Row<T extends keyof Tables> = Tables[T]["Row"];
 
 const hm = (t: string | null) => (t ? t.slice(0, 5) : null);
 const wall = (t: string | null) => (t ? t.slice(0, 16) : null);
@@ -39,6 +38,7 @@ export const toTrip = (r: Row<"trips">): Trip => ({
   numDays: r.num_days,
   timezone: r.timezone,
   visibility: r.visibility,
+  shareToken: r.share_token,
   currency: r.currency,
   homeCurrency: r.home_currency,
   homeRate: r.home_rate,
@@ -54,6 +54,7 @@ export const toMember = (r: Row<"trip_members">): Member => ({
   userId: r.user_id,
   displayName: r.display_name,
   inviteEmail: r.invite_email,
+  inviteToken: r.invite_token,
   role: r.role,
   status: r.status,
 });
@@ -66,6 +67,7 @@ export const toDay = (r: Row<"days">): Day => ({
   title: r.title,
   colour: r.colour,
   notes: r.notes,
+  notesYdoc: r.notes_ydoc,
   timezone: r.timezone,
   collapsed: r.collapsed,
   hiddenOnMap: r.hidden_on_map,
@@ -296,21 +298,11 @@ const ITEM_COLUMNS: Record<string, string> = {
 export const itemPatchRow = (p: ItemPatch) =>
   Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined).map(([k, v]) => [ITEM_COLUMNS[k] ?? k, v])) as Tables["items"]["Update"];
 
-export const toAttachment = (r: Row<"attachments">): Attachment => ({
-  id: r.id,
-  tripId: r.trip_id,
-  reservationId: r.reservation_id,
-  itemId: r.item_id,
-  name: r.name,
-  path: r.path,
-  mime: r.mime,
-  size: r.size,
-  createdAt: r.created_at,
-});
-
 export const reservationRow = (r: Reservation) => ({
   id: r.id, trip_id: r.tripId, type: r.type, title: r.title, confirmation_no: r.confirmationNo,
   provider_name: r.providerName, start_at: r.startAt, start_tz: r.startTz, end_at: r.endAt, end_tz: r.endTz,
   lat: r.lat, lng: r.lng, flight_no: r.flightNo, cost: r.cost, currency: r.currency, status: r.status,
   notes: r.notes, details: r.details as Tables["reservations"]["Insert"]["details"],
 });
+
+export { toActivity, toAttachment, toComment } from "./mappers-collab";

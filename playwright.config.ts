@@ -15,7 +15,15 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /phone\.spec/,
+      testIgnore: /phone\.spec|collab\.spec/,
+    },
+    // Two people in two tabs, timed (< 1 s): runs after the rest, alone, so CPU contention from
+    // other browsers doesn't count against the realtime budget.
+    {
+      name: "collab",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /collab\.spec/,
+      dependencies: ["desktop"],
     },
     { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /phone\.spec/ },
   ],

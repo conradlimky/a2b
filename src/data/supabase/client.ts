@@ -48,6 +48,13 @@ export const defined = <T extends object>(o: T): Partial<T> =>
     Object.entries(o).filter(([, v]) => v !== undefined),
   ) as Partial<T>;
 
+/** For reads: the restored session's user, without asking the auth server (RLS checks the token). */
+export async function signedInId(): Promise<string> {
+  const { data } = await db().auth.getSession();
+  if (!data.session) throw new RepoError("signed_out", "Sign in first.");
+  return data.session.user.id;
+}
+
 export async function userId(): Promise<string> {
   const { data } = await db().auth.getUser();
   if (!data.user) throw new RepoError("signed_out", "Sign in first.");

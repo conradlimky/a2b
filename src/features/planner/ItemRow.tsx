@@ -12,6 +12,8 @@ import { KIND_COLOUR } from "@/lib/kinds";
 import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { endWords } from "@/features/triplog/describe";
+import { personColour, useEditors } from "@/features/live/live-store";
+import { MessageSquare } from "lucide-react";
 import { useDropHint, usePlannerView, type DropData } from "./dnd";
 import { RowMenu } from "./RowMenu";
 import { usePlannerUi } from "./ui-store";
@@ -58,11 +60,15 @@ export function ItemRow({ item, label, colour, currency, closed, target, index, 
   const { view } = usePlannerView();
   const booking = item.reservationId ? view.bundle.reservations.find((r) => r.id === item.reservationId) : null;
   const role = booking && item.reservationRole ? endWords(booking.type)[item.reservationRole === "start" ? 0 : 1] : null;
+  const editors = useEditors(item.id);
+  const ring = editors[0] ? personColour(editors[0].userId) : null;
+  const comments = view.bundle.comments.filter((c) => c.itemId === item.id).length;
   return (
     <li
       ref={setNodeRef}
-      style={{ transform: CSS.Translate.toString(transform), transition }}
+      style={{ transform: CSS.Translate.toString(transform), transition, ...(ring && { boxShadow: `0 0 0 2px ${ring}` }) }}
       data-item={item.id}
+      data-editing={editors.map((p) => p.name).join(",") || undefined}
       onMouseEnter={() => hover(item.id)}
       onMouseLeave={() => hover(null)}
       className={cn(
@@ -111,6 +117,12 @@ export function ItemRow({ item, label, colour, currency, closed, target, index, 
         </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-mute">
           {role && <span className="font-semibold text-violet">{t(`triplog.role.${role}`)}</span>}
+          {comments > 0 && (
+            <span className="inline-flex items-center gap-0.5" aria-label={t("comments.count", { n: comments })}>
+              <MessageSquare aria-hidden className="size-3.5" />
+              <span aria-hidden className="num">{comments}</span>
+            </span>
+          )}
           {span && (
             <span className="num font-medium text-ink" title={span.assumed ? t("planner.assumedLength") : undefined}>
               {fmtHM(span.start)}
@@ -137,6 +149,11 @@ export function ItemRow({ item, label, colour, currency, closed, target, index, 
         </div>
         {item.notes && !isNote && <p className="mt-1 line-clamp-2 text-[13px] text-mute">{item.notes}</p>}
       </div>
+      {ring && (
+        <span aria-hidden className="absolute -top-2 right-2 rounded px-1.5 text-[11px] leading-4 font-bold text-white" style={{ background: ring }}>
+          {editors.map((p) => p.name).join(", ")}
+        </span>
+      )}
       {editable && <RowMenu item={item} target={target} index={index} count={count} picked={picked} />}
     </li>
   );

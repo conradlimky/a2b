@@ -66,4 +66,11 @@ jobs:
           git diff --exit-code supabase/seed.sql
       - run: supabase db reset
       - name: RLS isolates trips per member
-        run: psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/tests/rls_check.sql
+        run: psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/checks/rls_check.sql
+      - name: Planner and Trip Log checks
+        run: |
+          for f in planner_check triplog_check; do
+            psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/checks/$f.sql
+          done
+      - name: RLS and collaboration guards (pgTAP)
+        run: supabase test db

@@ -1,4 +1,5 @@
 /** Fixture access rules, mirroring RLS: members read, editors write, owners manage. */
+import { diffActivity } from "@/domain/activity";
 import type { Member, Role, TripBundle } from "@/domain/types";
 import { RepoError, type AuthUser } from "../types";
 import { save, type FixtureState } from "./store";
@@ -34,9 +35,19 @@ export function tripFor(
   return { b: s.trips[i], i };
 }
 
+const ACTIVITY_CAP = 300;
+
+/** Save a trip and log what changed (as the database's activity triggers do). */
 export function write(s: FixtureState, i: number, b: TripBundle) {
   const trips = [...s.trips];
+  const before = trips[i];
   trips[i] = b;
-  save({ ...s, trips });
+  const id = b.trip.id;
+  const actor = s.users.find((u) => u.id === s.sessionUserId)?.id;
+  const log = actor ? diffActivity(before, b, actor, new Date().toISOString(), () => crypto.randomUUID()).reverse() : [];
+  const activity = log.length
+    ? { ...s.activity, [id]: [...log, ...(s.activity?.[id] ?? [])].slice(0, ACTIVITY_CAP) }
+    : s.activity;
+  save({ ...s, trips, activity }, [id]);
 }
 

@@ -15,6 +15,8 @@ import {
 import { me, membership, tripFor, write } from "./access";
 import { plannerMethods } from "./planner";
 import { tripLogMethods } from "./triplog";
+import { collabMethods } from "./collab";
+import { fixtureRealtime } from "./realtime";
 import { defaultProfile, load, save, type FixtureState } from "./store";
 
 const uuid = () => crypto.randomUUID();
@@ -80,6 +82,7 @@ const auth: AuthApi = {
 const repo: TripRepository = {
   ...plannerMethods,
   ...tripLogMethods,
+  ...collabMethods,
   source: "fixture",
   async listTrips() {
     const s = load();
@@ -160,6 +163,7 @@ const repo: TripRepository = {
       userId: null,
       displayName: addr.split("@")[0],
       inviteEmail: addr,
+      inviteToken: uuid(),
       role,
       status: "pending",
     };
@@ -226,4 +230,4 @@ const repo: TripRepository = {
   },
 };
 
-export const fixtureBackend: Backend = { auth, repo };
+export const fixtureBackend: Backend = { auth, repo, realtime: fixtureRealtime };

@@ -80,7 +80,8 @@
       "travel": "{time} travel · {distance}",
       "fares": "{amount} fares",
       "costs": "{amount} planned"
-    }
+    },
+    "sharedView": "Shared view · read-only"
   },
   "map": {
     "label": "Trip map",
@@ -187,6 +188,7 @@
     "who": "Who's coming?",
     "whoHint": "They show as invited for now. Invite emails and links come with sharing.",
     "inviteEmail": "friend@example.com",
+    "inviteEmailLabel": "Email to invite",
     "role": "Role",
     "editor": "Can edit",
     "viewer": "Can view",
@@ -228,7 +230,31 @@
     "you": "you",
     "datesChanged": "Dates updated.",
     "viewerNote": "You can view this trip. Ask the owner to make you an editor to change it.",
-    "homeCurrency": "Home currency"
+    "homeCurrency": "Home currency",
+    "roleFor": "Role for {name}",
+    "makeOwner": "Make {name} the owner",
+    "makeOwnerTitle": "Hand the trip to {name}?",
+    "makeOwnerBody": "{name} becomes the owner and can delete the trip or remove people. You become an editor. Only the new owner can undo this.",
+    "makeOwnerConfirm": "Make owner",
+    "ownerChanged": "{name} owns the trip now",
+    "roleChanged": "{name} is now {role, select, editor {an editor} other {a viewer}}",
+    "copyInvite": "Copy invite link for {email}",
+    "inviteCopied": "Invite link copied. Send it to {email}; it works once, for that address.",
+    "inviteHint": "Invitees join with the link (signed in with the invited email). Emails go out once sending is set up.",
+    "leave": "Leave this trip",
+    "leaveTitle": "Leave this trip?",
+    "leaveBody": "You'll lose access until someone invites you again.",
+    "left": "You left the trip",
+    "cancel": "Cancel",
+    "share": "Share link",
+    "shareOn": "Anyone with the link can view",
+    "shareHint": "A read-only copy of the plan and map. Emails, money, confirmation numbers, files and comments stay private.",
+    "shareOffHint": "Only people on the trip can see it.",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "shareLinkLabel": "Share link",
+    "activity": "Activity",
+    "activityEmpty": "Changes by anyone on the trip show up here."
   },
   "places": {
     "add": "Add a place",
@@ -457,5 +483,87 @@
       "starts": "Start",
       "ends": "End"
     }
+  },
+  "live": {
+    "here": "Also here now",
+    "isHere": "{name} is looking at this trip"
+  },
+  "activity": {
+    "someone": "Someone",
+    "line": "{who} {what}",
+    "ago": "{time}",
+    "verbs": {
+      "insert": {
+        "items": "added {label}",
+        "days": "added {label}",
+        "day_plans": "added a plan to a day",
+        "lists": "added the list {label}",
+        "reservations": "added the booking {label}",
+        "attachments": "attached {label}",
+        "comments": "commented: “{label}”",
+        "trip_members": "invited {label}",
+        "trips": "changed the trip"
+      },
+      "update": {
+        "items": "edited {label}",
+        "days": "edited {label}",
+        "day_plans": "changed a plan",
+        "lists": "edited the list {label}",
+        "reservations": "edited the booking {label}",
+        "attachments": "changed {label}",
+        "comments": "edited a comment",
+        "trip_members": "changed {label}'s role",
+        "trips": "edited the trip details"
+      },
+      "move": {
+        "items": "moved {label}"
+      },
+      "delete": {
+        "items": "removed {label}",
+        "days": "removed {label}",
+        "day_plans": "removed a plan",
+        "lists": "removed the list {label}",
+        "reservations": "removed the booking {label}",
+        "attachments": "removed {label}",
+        "comments": "deleted a comment",
+        "trip_members": "removed {label}",
+        "trips": "changed the trip"
+      }
+    },
+    "joined": "joined the trip"
+  },
+  "comments": {
+    "title": "Comments",
+    "count": "{n, plural, one {# comment} other {# comments}}",
+    "empty": "No comments yet.",
+    "placeholder": "Write a comment. Type @ to mention someone.",
+    "label": "New comment",
+    "post": "Post",
+    "delete": "Delete comment by {name}",
+    "mentionList": "People to mention",
+    "you": "you",
+    "mentionedYou": "mentioned you"
+  },
+  "invite": {
+    "title": "You're invited",
+    "body": "{owner} invited you to “{title}” as {role, select, editor {an editor} other {a viewer}}.",
+    "forEmail": "This invite is for {email}.",
+    "accept": "Join the trip",
+    "joined": "You're on the trip",
+    "gone": "This invite has been used or withdrawn. Ask the owner for a new one.",
+    "wrongUser": "You're signed in as {email}. Sign in with {invited} to accept.",
+    "signInFirst": "Sign in to accept",
+    "back": "Back to all trips"
+  },
+  "shared": {
+    "missing": "This link is off or doesn't exist.",
+    "openA2B": "Open A2B"
+  },
+  "notes": {
+    "label": "Notes for day {n}",
+    "placeholder": "Shared notes for this day: everyone on the trip can type here at once.",
+    "show": "Notes",
+    "saved": "Saved",
+    "editing": "{names} also typing"
   }
 }

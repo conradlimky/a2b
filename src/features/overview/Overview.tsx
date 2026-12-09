@@ -10,6 +10,8 @@ import { useUser } from "@/features/account/RequireAuth";
 import { CURRENCIES } from "@/lib/cities";
 import { DatesEditor } from "./DatesEditor";
 import { People } from "./People";
+import { Sharing } from "./Sharing";
+import { Activity } from "./Activity";
 import { Section } from "./Section";
 
 function AboutForm({
@@ -171,6 +173,12 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
           userId={user.id}
           isOwner={me?.role === "owner"}
         />
+      </Section>
+      <Section title={t("share")} seed={`${bundle.trip.id}-share`}>
+        <Sharing trip={bundle.trip} isOwner={me?.role === "owner"} />
+      </Section>
+      <Section title={t("activity")} seed={`${bundle.trip.id}-activity`}>
+        <Activity tripId={bundle.trip.id} members={bundle.members} />
       </Section>
     </div>
   );

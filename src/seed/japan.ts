@@ -92,7 +92,7 @@ export function buildJapanSeed(): TripBundle {
   DAYS.forEach((d, i) => {
     const dayId = id(`d${i}`);
     const planId = id(`d${i}:A`);
-    days.push({ id: dayId, tripId: T, dayIndex: i, date: addDays(START, i), title: d.title, colour: null, notes: "", timezone: null, collapsed: false, hiddenOnMap: false, sortKey: dayKeys[i] });
+    days.push({ id: dayId, tripId: T, dayIndex: i, date: addDays(START, i), title: d.title, colour: null, notes: "", notesYdoc: null, timezone: null, collapsed: false, hiddenOnMap: false, sortKey: dayKeys[i] });
     plans.push({ id: planId, tripId: T, dayId, label: "A", title: "", isPrimary: true, hiddenOnMap: false, sortKey: "a0" });
     const keys = initialKeys(d.stops.length);
     d.stops.forEach((p, k) => items.push(place(p, `d${i}s${k}`, keys[k], { dayPlanId: planId })));
@@ -151,9 +151,9 @@ export function buildJapanSeed(): TripBundle {
     trip: {
       id: T, title: "5 days in Japan: Tokyo → Kyoto → Osaka", description: "", coverPath: null, destinationLabel: "Tokyo, Kyoto, Osaka",
       center: { lat: 35.0, lng: 137.5 }, startDate: START, endDate: addDays(START, 4), numDays: 5, timezone: "Asia/Tokyo",
-      visibility: "private", currency: "JPY", homeCurrency: "SGD", homeRate: 0.0089, homeRateDate: "2027-01-15", budgetAmount: 600000,
+      visibility: "private", shareToken: null, currency: "JPY", homeCurrency: "SGD", homeRate: 0.0089, homeRateDate: "2027-01-15", budgetAmount: 600000,
       notes: "", cityPack: null,
     },
-    members, days, plans, lists, items, reservations, attachments: [], expenses, checklists,
+    members, days, plans, lists, items, reservations, attachments: [], comments: [], expenses, checklists,
   };
 }

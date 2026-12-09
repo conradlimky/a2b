@@ -39,6 +39,7 @@ export const plannerMethods: PlannerMethods = {
       colour: patch.colour,
       title: patch.title,
       notes: patch.notes,
+      notes_ydoc: patch.notesYdoc,
       collapsed: patch.collapsed,
       hidden_on_map: patch.hiddenOnMap,
     });

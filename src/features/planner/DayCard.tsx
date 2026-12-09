@@ -9,6 +9,7 @@ import { fmtDay, fmtDeg, fmtKm, fmtMoney } from "@/lib/format";
 import type { LatLng } from "@/lib/geo";
 import { fmtDuration } from "@/lib/time";
 import { BedDouble } from "lucide-react";
+import { DayNotes } from "@/features/collab/DayNotes";
 import { cn } from "@/lib/utils";
 import { DayColour } from "./DayColour";
 import { closedOn, type DayView } from "./derive";
@@ -85,6 +86,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
       </header>
       {day.title && <p className="mt-0.5 text-[14px] text-mute">{day.title}</p>}
       <Stays view={view} />
+      <DayNotes key={day.id} tripId={tripId} day={day} n={n} editable={editable} />
 
       <PlanBar tripId={tripId} view={view} current={current} editable={editable} />
 

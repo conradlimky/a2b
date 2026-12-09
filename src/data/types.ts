@@ -3,7 +3,9 @@ import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
 import type { BookingSync } from "@/domain/reservations";
 import type { NewTripInput, TripChangeSet } from "@/domain/trip-ops";
 import type {
+  ActivityEntry,
   Attachment,
+  Comment,
   DayPlan,
   Item,
   Reservation,
@@ -101,13 +103,67 @@ export interface TripRepository {
   /** a short-lived link to open the file */
   attachmentUrl(a: Attachment): Promise<string>;
   deleteAttachment(tripId: string, id: string): Promise<void>;
+  // ---- collaboration (M5) ----
+  /** owner only; the owner role moves only through `transferOwnership` */
+  setMemberRole(tripId: string, memberId: string, role: Exclude<Role, "owner">): Promise<void>;
+  /** owner hands the trip to an active member and becomes an editor */
+  transferOwnership(tripId: string, memberId: string): Promise<void>;
+  /** any member but the owner */
+  leaveTrip(tripId: string): Promise<void>;
+  /** what an invite link shows (no sign-in needed); null when used or withdrawn */
+  invitePreview(token: string): Promise<InvitePreview | null>;
+  /** the signed-in user (with the invited email) joins; returns the trip id */
+  acceptInvite(token: string): Promise<string>;
+  /** any member, viewers included */
+  addComment(c: Comment): Promise<void>;
+  /** the author, or the owner */
+  deleteComment(tripId: string, id: string): Promise<void>;
+  /** newest first */
+  listActivity(tripId: string, limit?: number): Promise<ActivityEntry[]>;
+  /** owner turns the read-only link on (returns its token) or off */
+  setSharing(tripId: string, on: boolean): Promise<string | null>;
+  /** read-only, redacted copy for anyone with the link (no sign-in) */
+  getSharedTrip(token: string): Promise<TripBundle | null>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
+}
+
+export interface InvitePreview {
+  tripId: string;
+  title: string;
+  role: Role;
+  email: string;
+  owner: string;
+}
+
+/** Who is looking at the trip right now, and at what. */
+export interface Presence {
+  userId: string;
+  name: string;
+  /** the stop open in their details drawer */
+  itemId: string | null;
+  /** the day they last focused */
+  dayId: string | null;
+}
+
+/** One trip's live channel: row changes, presence, and broadcast messages (Yjs updates). */
+export interface TripChannel {
+  onChange(cb: () => void): () => void;
+  onPresence(cb: (peers: Presence[]) => void): () => void;
+  track(p: Partial<Omit<Presence, "userId" | "name">>): void;
+  send(event: string, payload: Record<string, unknown>): void;
+  on(event: string, cb: (payload: Record<string, unknown>) => void): () => void;
+  close(): void;
+}
+
+export interface RealtimeApi {
+  join(tripId: string, me: { userId: string; name: string }): TripChannel;
 }
 
 export interface Backend {
   auth: AuthApi;
   repo: TripRepository;
+  realtime: RealtimeApi;
 }
 
 export class RepoError extends Error {

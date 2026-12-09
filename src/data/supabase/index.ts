@@ -11,9 +11,11 @@ import {
   type Backend,
   type TripRepository,
 } from "../types";
-import { check, db, defined, fail, rows, userId } from "./client";
+import { check, db, defined, fail, rows, signedInId, userId } from "./client";
 import { plannerMethods } from "./planner";
 import { tripLogMethods } from "./triplog";
+import { collabMethods } from "./collab";
+import { supabaseRealtime } from "./realtime";
 import * as M from "./mappers";
 
 const toAuthUser = (
@@ -85,6 +87,7 @@ const auth: AuthApi = {
 const repo: TripRepository = {
   ...plannerMethods,
   ...tripLogMethods,
+  ...collabMethods,
   source: "supabase",
   async listTrips() {
     await userId();
@@ -106,14 +109,13 @@ const repo: TripRepository = {
       myRole: r.my_role ?? "viewer",
     }));
   },
+  // Read path, also run on every realtime change: one round trip of parallel reads. The sign-in
+  // check is local (RLS guards the rows), not a call to the auth server.
   async getTrip(id) {
-    await userId();
+    await signedInId();
     const c = db();
-    const trip = check(
-      await c.from("trips").select("*").eq("id", id).maybeSingle(),
-    );
-    if (!trip) return null;
     const [
+      tripRes,
       members,
       days,
       plans,
@@ -121,11 +123,13 @@ const repo: TripRepository = {
       items,
       reservations,
       attachments,
+      comments,
       expenses,
       shares,
       checklists,
       clItems,
     ] = await Promise.all([
+      c.from("trips").select("*").eq("id", id).maybeSingle(),
       c.from("trip_members").select("*").eq("trip_id", id),
       c.from("days").select("*").eq("trip_id", id),
       c.from("day_plans").select("*").eq("trip_id", id),
@@ -133,11 +137,14 @@ const repo: TripRepository = {
       c.from("items").select("*").eq("trip_id", id),
       c.from("reservations").select("*").eq("trip_id", id),
       c.from("attachments").select("*").eq("trip_id", id),
+      c.from("comments").select("*").eq("trip_id", id).order("created_at"),
       c.from("expenses").select("*").eq("trip_id", id),
       c.from("expense_shares").select("*").eq("trip_id", id),
       c.from("checklists").select("*").eq("trip_id", id),
       c.from("checklist_items").select("*").eq("trip_id", id),
     ]);
+    const trip = check(tripRes);
+    if (!trip) return null;
     const sh = rows(shares);
     const ci = rows(clItems);
     return {
@@ -149,6 +156,7 @@ const repo: TripRepository = {
       items: rows(items).map(M.toItem),
       reservations: rows(reservations).map(M.toReservation),
       attachments: rows(attachments).map(M.toAttachment),
+      comments: rows(comments).map(M.toComment),
       expenses: rows(expenses).map((e) => M.toExpense(e, sh)),
       checklists: rows(checklists).map((cl) => M.toChecklist(cl, ci)),
     };
@@ -269,4 +277,4 @@ const repo: TripRepository = {
   },
 };
 
-export const supabaseBackend: Backend = { auth, repo };
+export const supabaseBackend: Backend = { auth, repo, realtime: supabaseRealtime };

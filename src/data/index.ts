@@ -22,3 +22,4 @@ export const backend = (): Backend =>
   dataSource() === "supabase" ? supabaseBackend : fixtureBackend;
 export const repository = () => backend().repo;
 export const auth = () => backend().auth;
+export const realtime = () => backend().realtime;

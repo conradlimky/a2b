@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D43) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D49) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -17,7 +17,9 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/tests/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
+| RLS + collaboration guards (pgTAP, 51 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
+| Collaboration e2e on the local Supabase stack (opt-in, builds on :3200) | `npm run e2e:supabase` |
+| RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
 Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
 
@@ -25,7 +27,7 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - TypeScript strict. Files under ~300 lines. Colocate components with their logic in `src/features/<feature>/`.
 - `src/app/` holds routes only (thin). Pure logic in `src/lib/` with unit tests next to it (`*.test.ts`).
 - **Every external service goes through `src/providers/<kind>/types.ts`** with a `mock.ts` that needs no keys. Pick implementations in `src/providers/registry.ts`. Never import a provider implementation directly from UI code.
-- **Data access goes through `src/data/`**: `backend()` returns `{ auth, repo }` (`src/data/types.ts`); components use the TanStack Query hooks in `src/data/hooks.ts`, never `supabase-js`. Two backends implement the same interface: `src/data/fixture/` (localStorage, demo users, emulates RLS) and `src/data/supabase/` (browser client, RPCs, `trip_summaries` view). A new repository method needs both, plus a fixture test in `src/data/fixture/fixture.test.ts`.
+- **Data access goes through `src/data/`**: `backend()` returns `{ auth, repo, realtime }` (`src/data/types.ts`); components use the TanStack Query hooks in `src/data/hooks.ts`, never `supabase-js`. Two backends implement the same interface: `src/data/fixture/` (localStorage, demo users, emulates RLS) and `src/data/supabase/` (browser client, RPCs, `trip_summaries` view). A new repository method needs both, plus a fixture test in `src/data/fixture/fixture.test.ts`.
 - Data source: `NEXT_PUBLIC_DATA_SOURCE=fixture` (default, demo backend in the browser, no keys) or `supabase` (local stack via `.env.local`). Demo users: you/maya/ken/priya `@a2b.test`; the Supabase seed password is in `scripts/gen-seed-sql.ts`.
 - Item logic (new place item, move, hours text) is pure in `src/domain/item-ops.ts`; item writes are optimistic via `useAddPlace` / `useUpdateItem` / `useMoveItem` / `useDeleteItem` (cache first, rollback on error). Places UI lives in `src/features/places/` (search hook with 250 ms debounce + session tokens, link/coords parser, Add box, details drawer).
 - Trip-shaping logic (new trip, date changes) is pure in `src/domain/trip-ops.ts` and shared by both backends; Supabase applies it through the `create_trip` / `apply_trip_changes` RPCs. After changing the schema: new migration → `npx supabase db reset` → `npm run db:types`.
@@ -41,11 +43,14 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Theme: the sun slider (`src/design/sun-store.ts`) is the only theme control; `data-theme` on `<html>` is `light`/`dark`.
 - MapLibre: client-only (`next/dynamic`), worker served from `public/maplibre/` (copied by `predev`/`prebuild`). MapLibre's CSS sets `position: relative` on the map container, so size it with inline styles.
 - Planner moves and plans are pure in `src/domain/plan-ops.ts` (`placeItems`, `promotePlan`, `buildPlan`, `visitSpan`); hooks in `src/data/planner-hooks.ts` (`usePlaceItems`, `useUpdateDay`, `useAddPlan`, `usePromotePlan`…). Drag and drop lives in `src/features/planner/dnd.tsx` (`PlannerDnd` provides the trip view and "Move to" targets via `usePlannerView()`); every drag action also exists in the row menu (`RowMenu.tsx`).
-- Fixture backend: access rules in `src/data/fixture/access.ts`, planner writes in `planner.ts`; Supabase: client helpers in `src/data/supabase/client.ts`, planner writes in `planner.ts` (RPCs `move_items`, `promote_plan`). Check them with `supabase/tests/planner_check.sql`.
+- Fixture backend: access rules in `src/data/fixture/access.ts`, planner writes in `planner.ts`; Supabase: client helpers in `src/data/supabase/client.ts`, planner writes in `planner.ts` (RPCs `move_items`, `promote_plan`). Check them with `supabase/checks/planner_check.sql`.
 - E2E: buttons inside item rows include the place name ("Drag X", "More for X"), so match place names with `exact: true`.
 - Edit rights in the planner: `useRole(bundle)` / `canEdit()` from `src/features/planner/role.ts`; hide controls for viewers (the backend refuses anyway).
 - Bookings: pure logic in `src/domain/reservations.ts` (`zoneSpan`, `nights`/`staysOn`, `syncBookingItems` keeps a booking's itinerary items in step); times are wall clock + IANA zone per end (D40). Hooks in `src/data/triplog-hooks.ts`; UI in `src/features/triplog/` (form state in `draft.ts`, wording in `describe.ts`). Saving a booking always goes through `useSaveReservation().save(r, onItinerary)`, never a raw item write.
 - Attachments: rules in `src/domain/attachments.ts`; Supabase files live in the private `attachments` bucket under `<trip id>/` and open via signed URLs (`openAttachment`). The fixture keeps files under `a2b.fixture.files.v2`. Bump `STORE_KEY` in `src/data/fixture/store.ts` when the bundle shape changes.
+- Collaboration: hooks in `src/data/collab-hooks.ts`; domain helpers `src/domain/{activity,share,mentions}.ts`; UI in `src/features/collab/` (comments, invite page, shared trip, Yjs day notes in `ynote.ts`/`DayNotes.tsx`) and `src/features/overview/{People,Sharing,Activity}.tsx`. Live layer in `src/features/live/`: `TripLive` joins the trip channel (`realtime().join`), reads the trip back on row changes or a peer's "changed" ping (every successful mutation sends one via the `MutationCache` in `src/app/providers.tsx`), and tracks presence (`detailsId`/`focusDayId`). Zustand selectors that build arrays need `useShallow`.
+- Demo mode: each tab is its own signed-in person (sessionStorage `a2b.fixture.tab-user`); tabs hear each other's saves (`onFixtureChange`). E2E for two people: two pages of one context; bring the watching page to front before timing (Chromium slows timers in hidden tabs). Two-person specs go in `e2e/collab.spec.ts` (own Playwright project, runs last, one at a time).
+- Read-only mode: `ReadOnly` context in `src/features/planner/role.ts` (share view); `useRole` returns "viewer" inside it.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 
 ## Key decisions (details in PLAN.md §2)

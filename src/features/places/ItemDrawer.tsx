@@ -10,7 +10,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { useDeleteItem, useMoveItem, useUpdateItem } from "@/data/hooks";
 import type { Item, ItemKind } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
-import { canEdit, useRole } from "@/features/planner/role";
+import { canEdit, useReadOnly, useRole } from "@/features/planner/role";
+import { Comments } from "@/features/collab/Comments";
 import { moveTargets } from "@/features/planner/targets";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { TimeFields } from "./TimeFields";
@@ -22,6 +23,7 @@ const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}
 
 function Body({ item, view, editable }: { item: Item; view: TripView; editable: boolean }) {
   const t = useTranslations("places");
+  const readOnly = useReadOnly();
   const tk = useTranslations("kinds");
   const tripId = view.bundle.trip.id;
   const update = useUpdateItem(tripId);
@@ -183,6 +185,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
         )}
       </fieldset>
       {!editable && <p className="text-[13px] text-mute">{t("readOnly")}</p>}
+      {!readOnly && <Comments bundle={view.bundle} itemId={item.id} />}
     </div>
   );
 }

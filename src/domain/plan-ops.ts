@@ -8,7 +8,7 @@ import { parseHM } from "@/lib/time";
 import type { ItemPatch, Target } from "./item-ops";
 import type { Day, DayPlan, Item, TripBundle } from "./types";
 
-export type DayPatch = Partial<Pick<Day, "colour" | "title" | "notes" | "collapsed" | "hiddenOnMap">>;
+export type DayPatch = Partial<Pick<Day, "colour" | "title" | "notes" | "notesYdoc" | "collapsed" | "hiddenOnMap">>;
 export type PlanPatch = Partial<Pick<DayPlan, "title" | "hiddenOnMap">>;
 export interface ItemUpdate {
   id: string;

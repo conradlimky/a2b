@@ -38,7 +38,7 @@ export function defaultTitle(destinations: Destination[], days: number): string 
 }
 
 function makeDay(tripId: string, newId: NewId, dayIndex: number, date: string | null, sortKey: string): { day: Day; plan: DayPlan } {
-  const day: Day = { id: newId(), tripId, dayIndex, date, title: "", colour: null, notes: "", timezone: null, collapsed: false, hiddenOnMap: false, sortKey };
+  const day: Day = { id: newId(), tripId, dayIndex, date, title: "", colour: null, notes: "", notesYdoc: null, timezone: null, collapsed: false, hiddenOnMap: false, sortKey };
   const plan: DayPlan = { id: newId(), tripId, dayId: day.id, label: "A", title: "", isPrimary: true, hiddenOnMap: false, sortKey: "a0" };
   return { day, plan };
 }
@@ -58,6 +58,7 @@ export function buildNewTrip(input: NewTripInput, newId: NewId): TripBundle {
     numDays: n,
     timezone: first?.timezone ?? input.destinations[0]?.timezone ?? "UTC",
     visibility: "private",
+    shareToken: null,
     currency: first?.currency ?? input.homeCurrency ?? "USD",
     homeCurrency: input.homeCurrency,
     homeRate: null,
@@ -77,7 +78,7 @@ export function buildNewTrip(input: NewTripInput, newId: NewId): TripBundle {
   ];
   return {
     trip, members, days: made.map((m) => m.day), plans: made.map((m) => m.plan), lists: [list],
-    items: [], reservations: [], attachments: [], expenses: [], checklists: [],
+    items: [], reservations: [], attachments: [], comments: [], expenses: [], checklists: [],
   };
 }
 

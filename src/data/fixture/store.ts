@@ -1,20 +1,28 @@
 /**
  * The fixture "database": seed trips plus anything created in this browser, kept in
  * localStorage (memory only on the server and in tests). One object, saved on every write.
+ * Tabs of the same browser are the demo's "other people": each tab keeps its own signed-in
+ * user (sessionStorage) and hears the others' writes over a BroadcastChannel.
  */
-import type { TripBundle } from "@/domain/types";
+import type { ActivityEntry, TripBundle } from "@/domain/types";
 import { buildSeeds, DEMO_USERS } from "@/seed";
 import type { AuthUser, Profile } from "../types";
 
-/** bumped when the shape changes (v2: M4 attachments, booking details); older state is replaced by the seed */
-export const STORE_KEY = "a2b.fixture.v2";
+/** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
+export const STORE_KEY = "a2b.fixture.v3";
+/** this tab's signed-in user ("" = signed out); new tabs start from the last sign-in */
+const TAB_KEY = "a2b.fixture.tab-user";
+const BUS = "a2b-fixture";
 
 export interface FixtureState {
-  version: 2;
+  version: 3;
   users: AuthUser[];
   profiles: Record<string, Profile>;
   trips: TripBundle[];
+  /** this tab's user once loaded; in storage, the last user to sign in anywhere */
   sessionUserId: string | null;
+  /** newest first, per trip, capped */
+  activity: Record<string, ActivityEntry[]>;
 }
 
 export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
@@ -29,41 +37,100 @@ export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
 export function freshState(): FixtureState {
   const users = DEMO_USERS.map(({ id, email, name }) => ({ id, email, name }));
   return {
-    version: 2,
+    version: 3,
     users,
     profiles: Object.fromEntries(
       DEMO_USERS.map((u) => [u.id, defaultProfile(u, u.homeCurrency)]),
     ),
     trips: buildSeeds(),
     sessionUserId: null,
+    activity: {},
   };
 }
 
 const hasStorage = () => typeof window !== "undefined" && !!window.localStorage;
 let state: FixtureState | null = null;
+/** the stored text `state` was read from or saved as: another tab's save changes it */
+let lastRaw: string | null = null;
 
-export function load(): FixtureState {
-  if (state) return state;
-  if (hasStorage()) {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      const parsed = raw ? (JSON.parse(raw) as FixtureState) : null;
-      if (parsed?.version === 2) return (state = parsed);
-    } catch {
-      /* corrupt: start again */
-    }
+function tabUser(): string | null | undefined {
+  try {
+    const v = sessionStorage.getItem(TAB_KEY);
+    return v == null ? undefined : v || null;
+  } catch {
+    return undefined;
   }
-  return (state = freshState());
 }
 
-export function save(next: FixtureState): void {
+export function load(): FixtureState {
+  if (!hasStorage()) return (state ??= freshState());
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(STORE_KEY);
+  } catch {
+    /* unreadable: keep what we have */
+  }
+  if (state && raw === lastRaw) return state;
+  lastRaw = raw;
+  let s: FixtureState | null = null;
+  try {
+    const parsed = raw ? (JSON.parse(raw) as FixtureState) : null;
+    if (parsed?.version === 3) s = parsed;
+  } catch {
+    /* corrupt: start again */
+  }
+  const mine = tabUser();
+  if (s && mine !== undefined) s = { ...s, sessionUserId: mine };
+  state = s ?? freshState();
+  // pin this tab to whoever it started as, so another tab's sign-in doesn't switch it
+  if (mine === undefined) {
+    try {
+      sessionStorage.setItem(TAB_KEY, state.sessionUserId ?? "");
+    } catch {
+      /* no session storage */
+    }
+  }
+  return state;
+}
+
+// ---------- other tabs ----------
+type ChangeListener = (tripIds: string[] | null) => void;
+const listeners = new Set<ChangeListener>();
+let bus: BroadcastChannel | null = null;
+function channel(): BroadcastChannel | null {
+  if (bus || typeof BroadcastChannel === "undefined") return bus;
+  bus = new BroadcastChannel(BUS);
+  bus.onmessage = (e: MessageEvent<{ type: string; trips: string[] | null }>) => {
+    if (e.data?.type !== "saved") return;
+    state = null; // re-read what the other tab saved (keeping this tab's user)
+    listeners.forEach((f) => f(e.data.trips));
+  };
+  return bus;
+}
+/** Called when another tab saved; `null` = anything may have changed. */
+export function onFixtureChange(f: ChangeListener): () => void {
+  channel();
+  listeners.add(f);
+  return () => listeners.delete(f);
+}
+
+/** `trips` = the trips this write touched (null: not trip data, e.g. a profile). */
+export function save(next: FixtureState, trips: string[] | null = null): void {
   state = next;
   if (!hasStorage()) return;
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(next));
+    sessionStorage.setItem(TAB_KEY, next.sessionUserId ?? "");
+  } catch {
+    /* no session storage: share the last sign-in */
+  }
+  try {
+    const raw = JSON.stringify(next);
+    localStorage.setItem(STORE_KEY, raw);
+    lastRaw = raw;
   } catch {
     /* quota or private mode: the change still lives for this visit */
   }
+  channel()?.postMessage({ type: "saved", trips });
 }
 
 /** Put the demo data back as shipped (keeps who is signed in). */

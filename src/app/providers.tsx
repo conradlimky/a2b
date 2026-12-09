@@ -1,9 +1,10 @@
 "use client";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { pingPeers } from "@/features/live/live-store";
 import { LOCALE, messages } from "@/i18n";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -11,6 +12,8 @@ export function Providers({ children }: { children: ReactNode }) {
     () =>
       new QueryClient({
         defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
+        // any saved write tells the people on the trip at once (see TripLive)
+        mutationCache: new MutationCache({ onSuccess: pingPeers }),
       }),
   );
   return (

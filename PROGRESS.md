@@ -5,8 +5,27 @@
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
 - **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).
 - **M3 Itinerary core**: done 10 Dec 2026, committed (`59466d6`).
-- **M4 Trip Log, reservations, attachments**: done 10 Dec 2026, committed.
-- **M5 Collaboration**: next.
+- **M4 Trip Log, reservations, attachments**: done 10 Dec 2026, committed (`817e368`).
+- **M5 Collaboration**: done 10 Dec 2026, committed.
+- **M6 Budget**: next.
+
+## M5: what works
+- **Presence**: avatars of everyone else on the trip ("Ken is looking at this trip"), and a coloured ring with the person's name on the stop they have open. Colours are stable per person.
+- **Live edits**: what one person saves shows up for the others. Demo (two tabs as two people, D44): 60–250 ms. Local Supabase (two browsers, real sessions): the read-back starts ~100 ms after the write commits; end to end from Ken pressing Tab to Maya's screen 0.95–2 s, most of it Ken's own write on the local Docker stack (0.4–0.9 s per request here).
+- **Shared day notes** (Yjs, D47): "+ Notes" under each day; two people typing at once both survive (tested in both backends), cursors stay put, saved ~0.7 s after the last keystroke and on leaving.
+- **Comments with @mentions** in the stop drawer: `@` opens a people list (keyboard or click), mentions are highlighted, "mentioned you" for the person named, Ctrl/⌘+Enter posts, the author or owner deletes; comment counts on the stop rows. Viewers can comment (D48).
+- **People** (Overview): role select per person, "Make Ken the owner" (with confirmation), invite by email + role, **Copy invite link**, leave the trip. **Invite page** `/invite/<token>`: who invited you to what, sign in or create an account, join, with clear "this invite is for nia@…" and "used or withdrawn" states.
+- **Share link** (Overview, owner): "Anyone with the link can view" gives `/s/<token>`: a signed-out, read-only itinerary and Trip Log with references, costs, notes, files and comments left out (D49). Off kills the link.
+- **Activity feed** (Overview): "Ken edited Narita T1", "Maya moved 3 stops", "Nia joined the trip", folded and timed.
+- **Security**: migration `20261214000000_collaboration.sql` (guards, RPCs `transfer_ownership`, `accept_invite`, `invite_preview`, `leave_trip`, `set_trip_sharing`, `get_shared_trip`, `comments`, `activity_log` + trigger, Realtime publication). **pgTAP suite** `supabase/tests/database/rls.test.sql` (51 tests, `npx supabase test db`, now in CI): a non-member gets 0 rows in all 15 trip tables and can't write; a viewer can't edit items, days, the trip, bookings or her own role but can comment (not as someone else); an editor can't change roles, remove people, share or take ownership; the owner can't make a second owner or leave without handing over; transfer moves `owner_id`; anon sees nothing but a live share link, which hides confirmation numbers. The old SQL checks moved to `supabase/checks/`.
+- **Checks**: 121 Vitest tests (+4 fixture collaboration, +3 mentions, +2 activity diff, +2 Yjs notes: concurrent typing, cursor mapping); 27 Playwright tests (+5 in a `collab` project that runs after the rest, one at a time: presence, editing ring and rename < 1 s measured in the watching tab, §4.9 colour < 1 s; concurrent notes; viewer comment with @mention; invite link → join → role change → hand over; share link read-only and off); `npm run e2e:supabase` (opt-in, local stack) runs the same flow across two real browsers.
+
+## M5: stubbed or not yet built
+- Invite **emails** aren't sent (no email provider yet): the owner copies the invite link. Mentions don't notify anyone outside the app (M10 notifications).
+- Notes are plain text, not rich text (D47 defers Tiptap).
+- Live edits re-read the whole trip; fine at this size, worth patching rows into the cache for big trips.
+- No offline queue: edits made while disconnected fail with a toast (the Realtime channel reconnects on its own).
+- §4.9's "calendar block" still waits for the calendar view (M7).
 
 ## M4: what works
 - **Trip Log tab**: "To book" lists every item marked to book (day or list), with **Add details** (opens the booking form prefilled from the item and marks it booked) and **Booked**. Below, every booking in real-time order with its type icon, times, nights, reference, cost, "Needs review" and notes.
@@ -15,7 +34,7 @@
 - **On the itinerary**: "Show on the itinerary" adds Check-in/Check-out (Departs/Arrives…) entries to the right days at the right place by time, moves them when dates change and removes them with the booking. Rows say which end they are and show ✓ Booked. Each day card lists where everyone sleeps: "JULI302, Jayang-dong · Night 5 of 16", "Check-in 21:00 · Night 1 of 16", "Check-out 07:45".
 - **Booking status on any stop** in the place drawer (not needed / to book / booked).
 - **Attachments**: attach PDFs, images or text to a booking, open them through a short-lived link, remove them. Supabase: private bucket, Storage policies per trip folder, 5-minute signed URLs (checked with a script: Ken uploads and opens, Priya can open but not upload, an outsider gets "not found", no public URL, .exe refused). Demo: files kept in this browser, 2 MB each.
-- **Both backends**: `saveReservation`, `deleteReservation`, `addAttachment`, `attachmentUrl`, `deleteAttachment`. Migration `20261213000000_trip_log.sql` (item links, `attachments`, bucket and policies); `supabase/tests/triplog_check.sql` checks editors, viewers, outsiders, the one-entry-per-end rule and cascades. The Supabase save path (upsert, linked items, move, delete) was run against the local stack.
+- **Both backends**: `saveReservation`, `deleteReservation`, `addAttachment`, `attachmentUrl`, `deleteAttachment`. Migration `20261213000000_trip_log.sql` (item links, `attachments`, bucket and policies); `supabase/checks/triplog_check.sql` checks editors, viewers, outsiders, the one-entry-per-end rule and cascades. The Supabase save path (upsert, linked items, move, delete) was run against the local stack.
 - **Checks**: 110 Vitest tests (+9 booking logic: SQ 638 +1 and 6 h 35, Auckland → Honolulu across the date line, New York DST nights, JULI302's 16 nights, entries added/moved/removed, Konjiam ×2 + Everland to book; +6 wording and form round-trip; +2 fixture Trip Log) and 22 Playwright tests (+4: JULI302 on every night and check-out on 11 Jan, to-book list and booking Everland; SQ 638 cross-zone line; Ken adds a stay with entries, files and delete; viewer read-only).
 
 ## M4: stubbed or not yet built
@@ -33,7 +52,7 @@
 - **Plan A/B**: add Plan B/C… from the day's ⋯ menu, rename inline, hide on the map (eye), **make Plan B the main plan** (letters and positions swap atomically, D37), delete a non-main plan.
 - **Day colour popover** on the header dot: 12 palette swatches, hex field, reset to default. Header dot, chip, pins, route, legend and sky-ribbon bars change at once; pin glyphs flip white/dark by luminance.
 - **Map legend toggles**: one per day (hide/show its pins and route) plus places-to-visit and bookings. Unscheduled list places **cluster** (count shown when the style has glyphs); day stops never cluster. Hovering a stop dims the other days' pins and routes.
-- **Both backends**: `updateItems`, `updateDay`, `addPlan`, `updatePlan`, `promotePlan`, `deletePlan`. Supabase uses the `move_items` and `promote_plan` RPCs (migration `20261212000000_planner_ops.sql`); `supabase/tests/planner_check.sql` checks editor swaps/promotion and viewer refusal. Clicked through on local Supabase as Ken: recolour, add + promote a plan, move two stops; rows checked in Postgres.
+- **Both backends**: `updateItems`, `updateDay`, `addPlan`, `updatePlan`, `promotePlan`, `deletePlan`. Supabase uses the `move_items` and `promote_plan` RPCs (migration `20261212000000_planner_ops.sql`); `supabase/checks/planner_check.sql` checks editor swaps/promotion and viewer refusal. Clicked through on local Supabase as Ken: recolour, add + promote a plan, move two stops; rows checked in Postgres.
 - **Checks**: 93 Vitest tests (+10 plan ops incl. ₩1,650 for 12 km and the #E11D48 glyph test, +2 fixture planner writes, +2 map content: legend filters and the colour override reaching pins and routes) and 18 Playwright tests (+6: drag Tosokchon from Maybe into Sat 9 Jan → number, pin and connector; §4.9 colour within 1 s; Plan B pins, hide, promote; add a plan and the Kakao leg; move two selected stops; viewer has no handles).
 
 ## M3: stubbed or not yet built
