@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "A2B",
+    "tagline": "Plan the days. Share the route.",
+    "description": "A2B trip planner: plan days together, see them on a map, keep bookings and costs in one place."
+  },
+  "home": {
+    "yourTrips": "Your trips",
+    "newTrip": "New trip",
+    "newTripSoon": "Creating trips arrives with sign-in (M1).",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "stops": "{count, plural, one {# stop} other {# stops}}",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "demoData": "Demo data: everything runs on the built-in seed, with no account or keys."
+  },
+  "planner": {
+    "allTrips": "A2B: all trips",
+    "loading": "Loading the trip…",
+    "notFound": "This trip doesn't exist or you don't have access.",
+    "backHome": "Back to all trips",
+    "tabs": {
+      "itinerary": "Itinerary",
+      "log": "Trip Log",
+      "budget": "Budget",
+      "checklists": "Checklists",
+      "conditions": "Conditions"
+    },
+    "comingIn": "This tab arrives in {milestone}.",
+    "glance": {
+      "days": "days",
+      "stops": "stops",
+      "daylight": "of daylight a day",
+      "coldest": "coldest typical night",
+      "toGo": "{count, plural, one {day to go} other {days to go}}"
+    },
+    "day": "Day {n}",
+    "dayChips": "Jump to a day",
+    "plan": "Plan {label}",
+    "planHidden": "Hidden on map",
+    "lists": "Places to visit",
+    "bookings": "Bookings",
+    "noStops": "Nothing planned yet.",
+    "typical": "typical",
+    "snowChance": "snow {pct}%",
+    "sunrise": "Sunrise {time}",
+    "sunset": "Sunset {time}",
+    "skyLabel": "Sky for this day: sunrise {rise}, sun highest at {alt} degrees around {noon}, sunset {set}",
+    "rushHour": "Rush hour {from}–{to}",
+    "leg": "{minutes} · {distance}",
+    "directions": "Directions",
+    "known": "Route checked on Kakao Map",
+    "estimate": "Estimate",
+    "closedThatDay": "Closed on this weekday",
+    "toBook": "To book",
+    "booked": "Booked",
+    "locked": "Locked in place",
+    "showMap": "Map",
+    "showPlan": "Plan",
+    "resize": "Resize the plan and map panes"
+  },
+  "map": {
+    "label": "Trip map",
+    "fallback": "Map tiles couldn't load, so this is the offline snowfield view.",
+    "legend": "Days on the map"
+  },
+  "kinds": {
+    "food": "Food",
+    "cafe": "Café",
+    "sight": "Sight",
+    "outdoor": "Outdoors",
+    "activity": "Activity",
+    "event": "Event or market",
+    "shop": "Shopping",
+    "night": "Nightlife",
+    "lodging": "Lodging",
+    "transit": "Getting around",
+    "other": "Other"
+  }
+}

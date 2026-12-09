@@ -1,0 +1,67 @@
+/** Pure: turn the trip view into what the map draws (pins, route lines, list dots, booking pins). */
+import type { TripView } from "@/features/planner/derive";
+import type { LatLng } from "@/lib/geo";
+import type { MapPin, MapRoute } from "@/providers/map/types";
+
+export interface MapContent {
+  stops: MapPin[];
+  saved: MapPin[];
+  bookings: MapPin[];
+  routes: MapRoute[];
+  /** stops per day, for fitting the map to one day */
+  dayPoints: Record<string, LatLng[]>;
+}
+
+const ICON: Record<string, MapPin["icon"]> = { lodging: "bed", flight: "plane", train: "train", bus: "train", car_rental: "car" };
+
+export function mapContent(view: TripView, hiddenPlans: Record<string, boolean>): MapContent {
+  const stops: MapPin[] = [];
+  const routes: MapRoute[] = [];
+  const dayPoints: Record<string, LatLng[]> = {};
+  for (const d of view.days) {
+    if (d.day.hiddenOnMap) continue;
+    for (const p of d.plans) {
+      if (hiddenPlans[p.plan.id] ?? p.plan.hiddenOnMap) continue;
+      const path: [number, number][] = [];
+      for (const it of p.items) {
+        if (it.type !== "place" || it.lat == null || it.lng == null) continue;
+        const location = { lat: it.lat, lng: it.lng };
+        stops.push({ id: it.id, location, variant: "stop", colour: d.colour, glyph: p.labels.get(it.id) ?? "", label: it.name, dayId: d.day.id });
+        path.push([it.lat, it.lng]);
+        (dayPoints[d.day.id] ??= []).push(location);
+      }
+      if (path.length > 1) routes.push({ id: p.plan.id, colour: d.colour, path, dashed: !p.plan.isPrimary });
+    }
+  }
+  const saved: MapPin[] = view.lists.flatMap((l) =>
+    l.items
+      .filter((it) => it.lat != null && it.lng != null)
+      .map((it) => ({ id: it.id, location: { lat: it.lat!, lng: it.lng! }, variant: "saved" as const, colour: l.colour, glyph: "", label: it.name })),
+  );
+  const bookings: MapPin[] = view.reservations
+    .filter((r) => r.lat != null && r.lng != null)
+    .map((r) => ({ id: r.id, location: { lat: r.lat!, lng: r.lng! }, variant: "booking" as const, colour: "#5f3dc4", glyph: "", label: r.title, icon: ICON[r.type] ?? "ticket" }));
+  return { stops, saved, bookings, routes, dayPoints };
+}
+
+export function routesGeoJson(routes: MapRoute[]): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: routes.map((r) => ({
+      type: "Feature",
+      properties: { id: r.id, colour: r.colour, dashed: r.dashed ? 1 : 0 },
+      geometry: { type: "LineString", coordinates: r.path.map(([lat, lng]) => [lng, lat]) },
+    })),
+  };
+}
+
+export function savedGeoJson(pins: MapPin[]): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: pins.map((p) => ({
+      type: "Feature",
+      properties: { id: p.id, colour: p.colour, label: p.label },
+      geometry: { type: "Point", coordinates: [p.location.lng, p.location.lat] },
+    })),
+  };
+}

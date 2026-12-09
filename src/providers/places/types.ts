@@ -1,0 +1,54 @@
+import type { ItemKind } from "@/domain/types";
+import type { Bounds, LatLng } from "@/lib/geo";
+
+export interface PlaceSuggestion {
+  providerPlaceId: string;
+  name: string;
+  secondary: string;
+  location: LatLng;
+}
+
+/** Opening periods per weekday (0 = Sunday), minutes after local midnight; `close` may pass 1440. */
+export interface OpeningHours {
+  timezone: string;
+  periods: { day: number; open: number; close: number }[];
+}
+
+export interface PlaceDetails {
+  provider: string;
+  providerPlaceId: string;
+  name: string;
+  nameLocal: string | null;
+  location: LatLng;
+  address: string;
+  kind: ItemKind;
+  types: string[];
+  openingHours: OpeningHours | null;
+  rating: number | null;
+  ratingCount: number | null;
+  priceLevel: number | null;
+  phone: string | null;
+  website: string | null;
+  photoRefs: string[];
+  mapsUrl: string | null;
+}
+
+export interface AutocompleteRequest {
+  query: string;
+  /** results near here rank higher */
+  bias?: LatLng | null;
+  /** groups one search session for billing (Google); opaque to other providers */
+  sessionToken: string;
+  limit?: number;
+}
+
+export interface PlacesProvider {
+  readonly id: string;
+  autocomplete(req: AutocompleteRequest): Promise<PlaceSuggestion[]>;
+  details(providerPlaceId: string, sessionToken?: string): Promise<PlaceDetails | null>;
+  /** URL for a photo reference at a given width, or null when the provider has none */
+  photoUrl(ref: string, width: number): string | null;
+  nearby(kind: ItemKind, area: Bounds, limit?: number): Promise<PlaceDetails[]>;
+  /** Resolve free text ("Gwangjang Market") to a real place near a point, for AI and imports. */
+  resolveText(text: string, near?: LatLng | null): Promise<PlaceDetails | null>;
+}

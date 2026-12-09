@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+import { mapContent, routesGeoJson } from "@/features/map/features";
+import { PALETTE } from "@/lib/colour";
+import { fmtDateRange, fmtDeg, fmtKm, fmtMoney } from "@/lib/format";
+import { stopLabels } from "@/lib/labels";
+import { buildSeeds } from "@/seed";
+import { snowfieldStyle } from "@/providers/map/styles";
+import { deriveTrip } from "./derive";
+
+const [seoulBundle, japanBundle] = buildSeeds();
+const seoul = deriveTrip(seoulBundle);
+
+describe("stop labels", () => {
+  it("numbers places 1… on Plan A and B1… on Plan B, skipping notes", () => {
+    const day = seoul.days.find((d) => d.date === "2027-01-05")!;
+    const [a, b] = day.plans;
+    expect([...a.labels.values()].slice(0, 2)).toEqual(["1", "2"]);
+    expect([...b.labels.values()][0]).toBe("B1");
+    const note = seoulBundle.items.find((i) => i.type === "note" && i.dayPlanId)!;
+    const plan = seoulBundle.plans.find((p) => p.id === note.dayPlanId)!;
+    expect(stopLabels(plan, seoulBundle.items).has(note.id)).toBe(false);
+  });
+});
+
+describe("trip view", () => {
+  it("colours days from the palette, in order", () => {
+    expect(seoul.days.slice(0, 12).map((d) => d.colour)).toEqual(PALETTE);
+    expect(seoul.days[12].colour).toBe(PALETTE[0]);
+  });
+  it("computes sun, normals and holidays per day", () => {
+    const d1 = seoul.days[0];
+    expect(d1.sun?.rise).toBeGreaterThan(7 * 60 + 40);
+    expect(d1.normal).toMatchObject({ source: "KMA" });
+    expect(seoul.days.find((d) => d.date === "2027-01-01")?.holiday).toBeTruthy();
+    expect(seoul.coldestNight).toBeLessThan(-4);
+  });
+  it("counts primary-plan stops only", () => {
+    const primary = seoul.days.reduce((s, d) => s + d.plans[0].items.filter((i) => i.type === "place").length, 0);
+    expect(seoul.stopCount).toBe(primary);
+  });
+});
+
+describe("map content", () => {
+  it("draws a numbered pin per located stop and a route per plan", () => {
+    const c = mapContent(seoul, {});
+    expect(c.stops.every((s) => s.glyph && s.colour)).toBe(true);
+    expect(c.stops.some((s) => s.glyph === "B1")).toBe(true);
+    expect(c.routes.find((r) => r.dashed)).toBeTruthy();
+    expect(c.bookings.find((b) => b.icon === "bed")).toBeTruthy();
+    const gj = routesGeoJson(c.routes);
+    const [lng, lat] = (gj.features[0].geometry as GeoJSON.LineString).coordinates[0];
+    expect(lat).toBeGreaterThan(30); // [lng, lat] order for GeoJSON
+    expect(lng).toBeGreaterThan(100);
+  });
+  it("hides a plan's pins and route when it is hidden", () => {
+    const planB = seoul.days.find((d) => d.date === "2027-01-05")!.plans[1].plan;
+    const c = mapContent(seoul, { [planB.id]: true });
+    expect(c.stops.some((s) => s.glyph.startsWith("B"))).toBe(false);
+    expect(c.routes.some((r) => r.id === planB.id)).toBe(false);
+  });
+  it("puts list places on the map as dots", () => {
+    expect(mapContent(deriveTrip(japanBundle), {}).saved.length).toBeGreaterThan(5);
+  });
+  it("has a tile-free fallback style", () => {
+    const s = snowfieldStyle("dark", { lat: 37.5, lng: 127 });
+    expect(s.layers.map((l) => l.id)).toEqual(["field", "grid"]);
+  });
+});
+
+describe("format", () => {
+  it("formats money, distance, degrees and ranges", () => {
+    expect(fmtMoney(17000, "KRW")).toBe("₩17,000");
+    expect(fmtMoney(1240, "SGD")).toMatch(/^SGD\s1,240\.00$/); // Intl puts a no-break space here
+    expect(fmtKm(590)).toBe("590 m");
+    expect(fmtKm(3240)).toBe("3.2 km");
+    expect(fmtDeg(-5.5)).toBe("−5°");
+    expect(fmtDateRange("2026-12-26", "2027-01-11")).toBe("26 Dec 2026 – 11 Jan 2027");
+  });
+});

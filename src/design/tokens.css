@@ -1,0 +1,49 @@
+/* A2B design tokens, ported from the prototype (`a2b trip planner.html`).
+   VOICE  everyday travel tool, bright and wintry; the plan stays the working thing
+   IDEA   the colour of the real sky: each day is a strip of sky coloured by the sun's height
+   COLOUR sky colours carry time of day; sunset rose (--action) is the one accent for actions;
+          day colours carry routes; ice blue to coral for temperature
+   TYPE   Pretendard: heavy and tightly tracked for titles and big numbers, regular for reading
+   The sun slider in the logo (src/design/sun-theme.ts) overrides these at runtime. */
+:root {
+  color-scheme: light dark;
+  --font-a2b: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --bg: light-dark(#ffffff, #0b0e1f);
+  --surface: light-dark(#ffffff, #121633);
+  --sunk: light-dark(#f2f4fb, #0f1330);
+  --ink: light-dark(#14163a, #eceefd);
+  --mute: light-dark(#585d80, #a3a8cc);
+  --line: light-dark(#e0e3f2, #262b55);
+  --band: light-dark(#2a2266, #0a0c24);
+  --bandink: #ffffff;
+  --bandmute: #d9d4ff;
+  --action: light-dark(#d6336c, #ff7aa2);
+  --action-ink: light-dark(#ffffff, #1a0b16);
+  --violet: light-dark(#5b3fc4, #a996ff);
+  --warn: light-dark(#c4320a, #ff9a6b);
+  --warnbg: light-dark(#fff0e8, #3a1a10);
+  --info: light-dark(#4b4f86, #c0c4ee);
+  --light: light-dark(#ffe3a3, #5a4a22);
+  --night: light-dark(#151a4a, #05071a);
+  --twi: light-dark(#7a5bc4, #3a2d7a);
+  --cap: light-dark(#ffffff, #e9ecff);
+  --capshade: light-dark(#b3bde8, #5f6aa6);
+  --field: light-dark(#eef1fb, #10142e);
+  --grid: light-dark(#a9b2dd, #343c70);
+  /* hero sky, top to bottom */
+  --s1: light-dark(#151a4a, #05071a);
+  --s2: light-dark(#3b2f86, #0f1340);
+  --s3: light-dark(#8e3b94, #251f5e);
+  --s4: light-dark(#f0607a, #4a2a6e);
+  --s5: light-dark(#ff9a4d, #5e3566);
+  --s6: light-dark(#ffc46b, #6b3f5e);
+  --ridge1: light-dark(#6a4fb0, #1d1d4d);
+  --ridge2: light-dark(#43348a, #15153b);
+  --block: light-dark(#2a2266, #0d0f2e);
+  --blocknum: light-dark(#6f5fc0, #2d2f6b);
+  --win: #ffd27a;
+  --sunfill: #ff7f55;
+  --stars: 0.4;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

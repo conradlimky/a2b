@@ -1,0 +1,259 @@
+# A2B: build plan
+
+A collaborative trip planner (Wanderlog-class depth, original identity), grown out of the single-file prototype `../a2b trip planner.html` (A2B, which supersedes the earlier `../SiteC.html`). Status: **awaiting approval**. No code is written until this plan is approved.
+
+Sources this plan is built on:
+- The build brief (in chat).
+- `../a2b trip planner.html`: the current prototype, the design and feature reference.
+- [Seoul Winter Trip Itinerary](https://claude.ai/artifact/TBNtZFbrD2fk2PL1wQZfUB) (Claude Doc, read 9 Dec 2026): the current itinerary and the primary seed trip. It replaces the earlier `.docx`.
+
+---
+
+## 1. What carries over
+
+### 1.1 The A2B prototype (~1,900 lines, vanilla JS + Leaflet + Sortable)
+
+| Area | What A2B does today | Plan |
+|---|---|---|
+| Visual identity | "Bright and wintry". **The colour of the real sky**: each day is a strip of sky coloured by the sun's actual height minute by minute (indigo night, violet blue hour, rose and orange at the ~17:20 sunset, pale blue noon). Snow settles on every top edge. Hero: a Seoul winter dusk over a snowy ridge and numbered apartment blocks. **Pretendard** throughout, heavy and tightly tracked (`800`, `-.03em`) for titles and big numbers. One accent for actions: **sunset rose** (`#d6336c` / `#ff7aa2` dark), plus violet `#5b3fc4`. Band `#2a2266`. Temperature runs ice blue → coral. Sky ramp tokens `--s1…--s6`, ridge/block tokens for the hero. | **Port as the design system.** Tokens → CSS variables in `globals.css`, mapped into Tailwind; shadcn/ui restyled to them. Components: `<SkyRibbon>`, `<SkyScene>` (hero), `<SnowCap>`, `<Thermo>`, `<Logo>`. |
+| Logo + theme | A2B wordmark with a sunrise-arc mark (gradient rose → orange → gold). **The sun in the wordmark is a slider that sets the theme**: high sun = light, deep night = dark. | Keep, as the theme control (with a plain light/dark/system menu as the accessible equivalent). |
+| Layout | 45% plan / sticky map, keyboard-resizable splitter, phone: full-screen plan + floating Map button. Tabs: **Itinerary, Trip Log, Budget, Checklists, Conditions**. | Keep tabs; add the brief's Overview, Attachments, Activity, Journal. Phone gets the draggable bottom sheet too. |
+| Day colours | 12-colour palette: `#EE7733 #0077BB #EE3377 #009988 #AA3377 #CCBB44 #CC3311 #33BBEE #228833 #882255 #E69F00 #332288` (Paul Tol vibrant set + extras); colour popover; glyph colour by luminance. Item **kinds** (cafe, food, event, outdoor, lodging, transit…) have their own category colours. | Keep the palette exactly; add custom hex + "Reset to default" (§4.2). Re-verify contrast on both map styles; adjust only if a pair fails, and record it. |
+| **Plan A / Plan B** (new) | A day can hold alternative plans: Plan A is the default, Plan B etc. are named alternatives (seed: Tue 5 Jan "Skip class: Seoraksan"). Stops number per plan ("B1, B2…"), each plan can be hidden on the map. | **New first-class concept in the data model** (`day_plans`, §4). Not in the brief; it fits real trips (weather, optional days). |
+| Pins + routes | Numbered day-colour pins, list places as small circles, reservation pins with type icons, coloured route lines with outline, hover/select linking. Cached real routes per pair (`routes[from>to]`), with a route panel per leg. | Keep; re-implement on MapLibre/Google markers. |
+| **Korea-aware travel** (new) | Per-leg **Kakao Map deep links** (`map.kakao.com/link/by/<mode>/…`) alongside Google; **Seoul subway fare** (₩1,550 base to 10 km, +₩100 per 5 km to 50 km, then per 8 km) and **taxi fare** with day / night / late-night bands. | Keep: a `DirectionsLinkProvider` per region (Kakao in KR, Google elsewhere) and a `FareEstimator` in the city pack. |
+| Sky ribbon + conditions | Sky ribbon with the sun's arc, golden hour, rush hours (multi-source consensus), snow chance per day from climate normals, live Open-Meteo forecast, temperature thermo, sun-time cross-check table, rush-hour source chart. | Keep as signature features (`lib/sun.ts`, `<SkyRibbon>`, Conditions tab), generalised beyond Seoul via a city pack. |
+| Trip Log (new) | One tab for flights, lodging and the bookings attached to stops, each with a booking state (`none` / `todo` / booked). | Becomes the brief's reservations view + a booking-status field on items. |
+| Budget | Ledger (paid / share / sent / received), custom splits, settle-up text, **home-currency display** (trip in KRW, shown in SGD at a stored rate and date). | Keep; generalise with Frankfurter rates (§8). |
+| Other | Warnings (overlap, hours, closed day, after dark, rush hour, >3 h travel), calendar, undo/redo, ICS/KML/print, JSON import/export, add by map click / "lat, lng" / Google Maps link, trip countdown on the hero, tile fallback "snowfield". | All re-implemented in the new stack. The snowfield becomes the zero-key mock map style. |
+
+What A2B lacks (the bulk of the new work): accounts, a database, collaboration/realtime, RLS, fractional ordering, real places data and photos, time-zone-aware reservations, attachments, offline sync, AI, email import, PDF, journal, guides, i18n, tests.
+
+### 1.2 The itinerary (Claude Doc, current version)
+
+"Winter School @ Hanyang University": 26 Dec 2026 – 11 Jan 2027, 17 days, one traveller, base JULI302 (Jayang-dong), class Mon–Fri 13:00–17:30 at Hanyang Seoul campus (28 Dec – 8 Jan). Changes from the earlier `.docx`, all reflected in the seed:
+
+| Day | Now |
+|---|---|
+| Thu 31 Dec | Named Kondae dinners: Jeongmyeon (closes 20:30), Songrim Sikdang or TenTen Yangkkochi; then Bosingak or local NYE. |
+| Fri 1 Jan | Dinner near base: Gyetan-jip or Jayang Gamjatang (24 h). |
+| Sat 2 Jan | Konjiam ski 6 h by **train + village bus Gwangju 9** (no shuttle): leave 07:30, ski ~09:15–15:15, home ~17:00; Jumeok Gugu or Mokhwadon. |
+| Sun 3 Jan | Konjiam **6 h snowboard** (was 4 h), same train route, home ~17:00; Jinjja Tong Deunggalbi or Songrim Sikdang. |
+| Tue 5 Jan | Plan A: class + Seongsu night (Kkubdang, ULUULU or Geumgeum Seongsu). **Plan B: skip class for Seoraksan** (Ulsanbawi, winter entry closes 12:00; then Towangseong Falls; Sokcho market; home ~21:00). |
+| Thu 7 Jan | Itaewon/Hannam: Miraehall, Crispy Pork Town or Natural High. |
+| Fri 8 Jan | Farewell: Jugyeong Yadon or 111 Sikdang, then noraebang. |
+| Sat 9 Jan | **Achasan ridge to Yongmasan** (~3 h), then Gyeongbokgung, Bukchon, Insadong/Ikseon-dong, Tosokchon; pack. (Seoraksan moved to 5 Jan Plan B.) |
+| Ski costs | Day 1 ₩71,950 + Day 2 ₩71,950 + visor helmet ₩30,000 (Cest Si Bon, ₩15,000 × 2) + train/bus ₩16,000 ≈ **₩190,000**. No clothing rental or shuttle. |
+| To buy / book | MU-580 ticket $495, Konjiam ₩143,900, crampons ₩20,000, helmet + goggles ₩30,000, plus clothing and gear items. |
+| Removed | Ski-resort comparison (kept in the seed as a collapsed "Other ski resorts" list), Konjiam route alternatives, Hallasan / Taebaeksan / Deogyusan hikes, general tips. |
+
+Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are gone. One remains: the Christmas-markets section still says "Ttukseom market on 26 Dec" while the day plan has it on 27 Dec. The seed follows the day plan.
+
+---
+
+## 2. Decisions (defaults I've picked; tell me if any is wrong)
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | **Name "A2B"**, project folder `projects/a2b/`. One constant + i18n key if it changes again. | Matches the current prototype and its logo. |
+| D2 | **Map/places/routing default to the open provider set (MapLibre GL); Google is an opt-in set.** Mock mode uses MapLibre with keyless OpenFreeMap tiles when online, else the "snowfield" style. **Directions links are regional**: Kakao Map in South Korea (as A2B does), Google Maps elsewhere. | Google's Routes API doesn't return driving, walking or cycling routes in South Korea, and the trip is in Seoul. Places + map stay on one provider (Google ToS), so providers are chosen as a *set*: `google` or `open` (MapLibre + MapTiler/OpenFreeMap + Photon/Geoapify + OpenRouteService). A Korea router (Kakao Mobility driving, ODsay transit) can slot into `RoutingProvider` later; both need accounts, so I'll ask first. |
+| D3 | **Local backend = Supabase CLI on Docker** (`npx supabase`). The local stack generates its own keys. Data access goes through typed repositories, never `supabase-js` in components. | "Runs with zero keys" while exercising real RLS and Realtime. |
+| D4 | **Seed = the current itinerary Doc**, mirroring A2B's sample (`sampleVer 5`): 17 days, Plan B on 5 Jan, lists "Maybe" and "Other ski resorts", flights MU-8603 / MU-580, JULI302, To buy/book + To-dos checklists, budget ₩1,500,000, home currency SGD at the stored rate. **The Doc has one traveller**, so a second seed (**"Japan: Tokyo → Kyoto → Osaka"**, 3 people, 3 hotels, a cross-time-zone flight) covers group splitting, collaboration tests and the brief's 3-hotel case. | The real trip is the best demo; the Japan seed covers what a solo trip can't. |
+| D5 | pnpm via `corepack enable` (npm if you prefer); Node 22 LTS pinned. | Speed; Vercel/Supabase target LTS. |
+| D6 | **Day plans (A/B) are in scope from M3.** Items belong to a day *plan*; every day has an implicit Plan A. Route optimisation, warnings, totals and pins work per plan. | Carries over A2B's feature; retrofitting it later would touch every query. |
+| D7 | No class recurrence model; the weekday class is a `locked` item per day, plus "Duplicate to days…". | Keeps the item model simple. |
+| D8 | Rich text = Tiptap + Yjs, updates over the trip's Realtime channel, compacted into `notes_ydoc` + sanitised `notes_html`. | Brief §7; MIT, no account. |
+| D9 | Fractional indexing via `fractional-indexing`; unique per container; regenerate with jitter on collision. | Brief §2. |
+| D10 | Charts hand-built in SVG (as in A2B). | Visual consistency, small bundle. |
+| D11 | PDF via `@react-pdf/renderer` in the browser; static day maps from the MapLibre canvas (Google Static Maps when the Google set is active). | No server rendering, no account. |
+| D12 | i18n: `next-intl`, English first; Korean place names stored alongside English where the provider gives them. | Brief §11; Korean names help on Kakao/Naver. |
+| D13 | Rate limiting in Postgres (token bucket + RPC). | No Redis account. |
+| D14 | PWA via Serwist + Dexie. | App Router support. |
+| D15 | AI models via env: `AI_MODEL=claude-sonnet-5-5`, `AI_PARSE_MODEL=claude-haiku-5-5`. Mock AI returns schema-valid canned tool calls. | Brief §1, §9. |
+| D16 | Auth: magic link + password locally (Inbucket catches mail); Google OAuth wired but off until keys exist. | Zero-key demo. |
+| D17 | Weather + city intel: `WeatherProvider` (Open-Meteo, keyless; mock = climate normals) and a static **city pack** (holidays, rush windows with sources, climate normals and snow days, fare tables, orientation overlay, directions-link provider). Seoul ships; other cities degrade gracefully (the sky ribbon works anywhere). | Keeps A2B's best features without hard-coding Seoul. |
+| D18 | *(M0)* **`NEXT_PUBLIC_DATA_SOURCE=fixture` is the default**: the seed lives in memory in the browser, so the app runs with no backend. `supabase/seed.sql` is generated from the same TS seeds (`npm run seed:sql`); the Supabase repository arrives with auth in M1. | Zero-key demo; one source of truth for seed data. |
+| D19 | *(M0)* A2B's `--accent` is renamed **`--action`** (`--action-ink`): shadcn uses `--accent` for hover backgrounds. | Avoids a silent clash. |
+| D20 | *(M0)* next-intl **without the plugin or locale routing** for now: messages passed to the client provider, `createTranslator` on the server. Locales arrive in M12. | Works with Cache Components; no request config needed. |
+| D21 | *(M0)* MapLibre 6 loads its worker relative to its own module URL, which the bundler rewrites, so the worker is copied to `public/maplibre/` (`predev`/`prebuild`) and set with `setWorkerUrl`. | Otherwise the map never renders. |
+| D22 | *(M0)* Playwright runs against a **production build** on :3100 (as in CI); `E2E_BASE_URL` reuses a running server. | Next 16 allows one `next dev` per project folder. |
+| D23 | *(M0)* Item-kind colours are A2B's own (`src/lib/kinds.ts`; the prototype had none) and only appear as a small chip; **pins and routes always use the day colour**. | Keeps §4 colour meaning unambiguous. |
+| D24 | *(M0)* Until a routing provider with geometry is on (M3), legs use stored Kakao routes (Seoul) or straight line × 1.3, and the map draws straight segments. Estimates are marked “≈”. | Honest about precision. |
+| D25 | *(M0)* npm, not pnpm (D5's fallback): corepack isn't shipped with Node 26. Local Supabase mail goes to **Mailpit** (:54324), which replaced Inbucket in the CLI (D16). | Tooling as installed. |
+
+---
+
+## 3. Architecture
+
+```
+Browser (Next.js App Router, React, TS strict)
+ ├─ UI: Tailwind + shadcn/ui (restyled to A2B tokens), lucide-react + A2B custom glyphs
+ ├─ Server state: TanStack Query  ─┐   optimistic mutations, rollback on error
+ ├─ UI state: Zustand              │   (selected day/plan, hovered/selected item, map viewport, filters, undo stack)
+ ├─ Realtime: Supabase channel per trip (postgres_changes + broadcast + presence) → patches Query cache
+ ├─ Offline: Dexie (trip snapshot + outbox) ← Serwist service worker (app shell, thumbnails, tiles where allowed)
+ └─ Providers (client side): MapRenderer, PlacesAutocomplete (session tokens), DirectionsLink
+                     │
+Next.js route handlers (server, keys stay here) ── Providers (server side): Places details, Routing, FX, Weather, FlightStatus
+                     │
+Supabase: Postgres + RLS │ Auth │ Realtime │ Storage (signed URLs) │ Edge Functions (inbound-email, ai-assistant, notify)
+```
+
+- **Provider pattern.** `src/providers/<kind>/types.ts` is the contract; `mock.ts`, `open.ts`, `google.ts`, `kakao.ts` implement it; `registry.ts` picks by env (`PROVIDER_SET=mock|open|google`, per-kind overrides) and by region where relevant. Contract tests run against every mock, and against real providers when keys exist.
+- **Mutations** go through one `mutate(op)` layer: optimistic patch, inverse pushed to the undo stack, Dexie outbox, Supabase write, activity log (DB trigger), rollback on rejection.
+- **Conflicts**: last-write-wins per field; ordering via fractional keys; notes via Yjs.
+- **Route cache**: `route_cache` keyed by `(provider, mode, from_key, to_key)` with TTL (A2B already keys routes `from>to`); only changed adjacent pairs are recomputed.
+
+### Provider interfaces
+
+| Kind | Contract (abridged) | Mock | Real |
+|---|---|---|---|
+| `MapRenderer` | mount, setMarkers(diff), setRoutes, fitBounds, on(click/hover/poiClick), snapshot() | MapLibre + OpenFreeMap / snowfield | MapLibre + MapTiler; Google Maps JS + Advanced Markers |
+| `PlacesProvider` | autocomplete(q, bias, sessionToken), details(id), photoUrl(ref, w), nearby(cat, bbox), resolveText(name, near) | Bundled gazetteer (~250 POIs from both seeds) with fuzzy search | Google Places (New); Photon/Geoapify |
+| `RoutingProvider` | matrix(points, mode), route(a, b, mode) → {seconds, meters, polyline} | Haversine × 1.3 at mode speeds (A2B's model) + seeded real routes | Google Routes; OpenRouteService; (later) Kakao / ODsay |
+| `DirectionsLinkProvider` | url(a, b, mode) | Kakao in KR, Google elsewhere (both are plain URLs, no key) | same |
+| `FareEstimator` (city pack) | subway(km), taxi(km, departMinutes) | Seoul tables from A2B | per city |
+| `RouteOptimiser` | optimise(stops, fixedStart, fixedEnd, locked, mode) | Nearest-neighbour + 2-opt | Google Routes waypoint optimisation |
+| `FxProvider` | rate(from, to, date) | Fixed table | Frankfurter (keyless) |
+| `WeatherProvider` | daily(lat, lng, dates) | Climate normals + snow days from the city pack | Open-Meteo (keyless) |
+| `FlightStatusProvider` | status(flightNo, date) | Scripted delay/gate change | AeroDataBox / FlightAware (off by default) |
+| `AIProvider` | chat(messages, tools, schema) | Canned tool calls | Anthropic Claude |
+| `EmailParser` | parse(text, attachments) → Reservation[] | Heuristic parser | Claude structured output |
+| `EmailSender` | send(template, to, data) | Inbucket / console | Resend or Postmark (ask first) |
+
+---
+
+## 4. Data model (Postgres, `supabase/migrations`)
+
+All tables: `id uuid pk`, `created_at`, `updated_at` (trigger), `updated_by` (trigger from `auth.uid()`). Trip-scoped tables carry `trip_id` for RLS and realtime filtering.
+
+| Table | Key columns |
+|---|---|
+| `profiles` | user_id, name, avatar_path, home_currency, units, time_format, date_format, default_travel_mode, theme, inbound_token, notification_prefs, settings |
+| `trips` | title, cover_path, start_date, end_date (null = TBD), num_days, timezone, description, visibility (`private`/`link`/`public_guide`), share_token, currency, home_currency, budget_amount, owner_id, notes_html |
+| `trip_destinations` | trip_id, place_id, label, bbox, sort_key |
+| `trip_members` | trip_id, user_id null, invite_email null, role (`owner`/`editor`/`viewer`), status, invite_token |
+| `places` (cache) | provider, provider_place_id (unique together), name, name_local, lat, lng, address, types[], opening_hours jsonb (per weekday + tz), rating, rating_count, price_level, phone, website, photo_refs, maps_url, fetched_at, stale_after |
+| `lists` | trip_id, title, colour, icon, sort_key, collapsed |
+| `days` | trip_id, date null, day_index, title, colour null (null = palette by index), notes_html, notes_ydoc, timezone null, collapsed, hidden_on_map, sort_key |
+| `day_plans` | trip_id, day_id, label (`A`, `B`…), title (e.g. "Skip class: Seoraksan"), is_primary, hidden_on_map, sort_key. Every day gets a primary Plan A on creation. |
+| `items` | trip_id, day_plan_id xor list_id (CHECK), type (`place`/`note`/`checklist`/`reservation_ref`), kind (`cafe`/`food`/`event`/`outdoor`/`lodging`/`transit`/`other`…), place_id, custom_name, custom_lat/lng, approx, sort_key, start_time, end_time, duration_minutes, notes_html, notes_ydoc, cost, cost_currency, urls[], **booking_status** (`none`/`todo`/`booked`), travel_mode_to_next, label, locked, visited, reservation_id |
+| `reservations` | trip_id, type (brief's enum), title, confirmation_no, provider_name, start_at + start_tz, end_at + end_tz, origin_place_id, dest_place_id, flight_no, seat, guests, cost, currency, status (`confirmed`/`needs_review`), source_email_id, details jsonb |
+| `expenses` / `expense_shares` | trip_id, description, amount, currency, fx_rate, fx_date, amount_trip_ccy, category, date, paid_by, split_type (`equal`/`exact`/`percent`/`shares`), item_id, reservation_id / expense_id, member_id, value, amount_trip_ccy |
+| `settlements` | trip_id, from_member, to_member, amount, currency, settled_at |
+| `checklists` / `checklist_items` | trip_id, day_id null, title (e.g. "To buy/book"), kind / text, amount + currency (optional, e.g. "₩20,000"), assignee, done, sort_key |
+| `attachments` | trip_id, item_id / reservation_id null, storage_path, mime, size, uploaded_by, offline |
+| `comments` | trip_id, item_id / day_id, body, author_id |
+| `activity_log` | trip_id, actor_id, verb, entity, entity_id, before, after (triggers) |
+| `guides` / `guide_sections` / `guide_places` | published copy, author_id, destination, cover, slug, is_published |
+| `journal_entries` / `journal_photos` | trip_id, day_id / item_id, body_html, happened_at, visited / storage_path, w, h |
+| `inbound_emails` | user_id, received_at, from, subject, raw_text, raw_storage_path, parse_status, parsed, trip_id |
+| `notifications` | user_id, type, payload, read_at, emailed_at |
+| `route_cache` | provider, mode, from_key, to_key, seconds, meters, polyline, fare_estimate, expires_at |
+| `rate_limits` | user_id, bucket, tokens, refilled_at |
+
+**RLS**: helper `is_member(trip_id, min_role)` (security definer, stable) on every trip-scoped policy; viewers select, editors write, owners manage members and settings. `places` and `route_cache` readable by authenticated users, writable by the service role. Public share pages read through `get_shared_trip(share_token)`, which returns a redacted view. Storage policies mirror `is_member`; downloads use 60-minute signed URLs.
+
+**Colour and numbering** (one function each, used by list, pins, routes, legend, calendar, PDF, KML, share): `dayColour(day) = day.colour ?? PALETTE[day.day_index % 12]`; stop labels are `1, 2, 3` on Plan A and `B1, B2…` on other plans.
+
+---
+
+## 5. Folder structure
+
+```
+a2b/
+  PLAN.md  CLAUDE.md  PROGRESS.md  README.md  .env.example  .nvmrc
+  src/
+    app/                       routes only: (app)/trips, trips/[tripId]/(plan|log|budget|…), share/[token],
+                               guides/[slug], explore, settings, api/* (provider proxies)
+    features/                  components + hooks + logic per feature
+      trip-shell/              layout, resizer, tabs, hero sky scene, mobile sheet
+      itinerary/               DayCard, DayPlans (A/B), ItemRow, TravelConnector, SkyRibbon, AddPlaceBox, dnd
+      map/  places/  trip-log/  budget/  collaboration/  calendar/  optimiser/  checklists/
+      attachments/  journal/  guides/  ai/  import-export/  conditions/  notifications/
+    providers/<kind>/          types.ts, mock.ts, open.ts, google.ts, kakao.ts + registry.ts
+    lib/                       pure, unit-tested: fractional, tz, sun (incl. altitude → sky colour), hours,
+                               warnings, settle, fx, split, optimise, colour, kml, ics, geo
+    data/                      repositories, query keys, mutation layer, realtime
+    offline/                   dexie schema, outbox, sync
+    design/                    tokens.css, SkyScene, SnowCap, Thermo, Logo (sun slider), glyphs
+    city-packs/seoul.ts        holidays, rush windows + sources, climate normals, snow days, fares, overlay
+    i18n/  messages/en.json
+  supabase/
+    migrations/  seed/ (seoul.sql, japan.sql, gazetteer.json)  functions/  tests/ (pgTAP)
+  e2e/
+```
+
+---
+
+## 6. Milestones and acceptance checks
+
+Every milestone ends with: lint, typecheck, Vitest, the relevant Playwright specs, the app started and clicked through, `PROGRESS.md` + `CLAUDE.md` updated, and a report of what works and what's stubbed.
+
+**M0 Scaffold.** Next.js + TS strict + Tailwind + shadcn restyled to A2B tokens (light/dark, Pretendard, sky ramp), layout shell (resizable split, phone sheet), logo with sun-slider theme, all provider interfaces + mocks, local Supabase, both seeds loaded, GitHub Actions CI, git initialised.
+- `pnpm dev` with an empty `.env.local` shows the shell with the Seoul seed on a snowfield/OpenFreeMap map.
+- Contract tests pass for every mock provider.
+- Visual check against the prototype in both themes: hero sky scene, snow caps, Pretendard titles, rose accent.
+
+**M1 Auth + trips.** Auth, profile settings (incl. home currency), trip CRUD, new-trip flow (multi-destination → dates or "I don't know yet" + N days → invite), days generated with auto colours and a Plan A each, Overview, trip countdown in the hero.
+- "4 days in Busan" generates 4 days coloured palette[0..3]; undated trips show "Day 1…N".
+- Shortening dates prompts "delete extra days" vs "move items to Places to visit".
+- A second user can't see the first user's trip.
+
+**M2 Places + map.** Autocomplete (250 ms debounce, session tokens, destination bias), paste a Google or Kakao Maps link, drop a pin / "lat, lng", details drawer, add to List/Day, pins by type.
+- Searching "Cafe Onion" in mock mode finds the Seongsu café; adding it to a day shows a numbered pin in that day's colour.
+- Typing fast fires ≤1 request per 250 ms pause (fake-timer test).
+
+**M3 Itinerary core (incl. §4 exactly).** dnd-kit reorder/move between days, plans and lists, multi-select, keyboard alternative + "Move to day ▸", optimistic updates; times + default durations by kind; notes; travel connectors (mode, time, distance, fare estimate, Kakao/Google directions link), day totals; **Plan A/B** (add, rename, hide, promote B to A); day colour popover (12 swatches + hex + reset); numbered coloured pins, coloured routes, legend with toggles, hover/selected/dimmed, clustering for unscheduled only; list↔map linking; **sky ribbon** per day.
+- Drag Tosokchon from "Maybe" into Sat 9 Jan → it gets a number, a pin and a connector.
+- §4.9 (single-browser part): set Day 2 to `#E11D48` → within 1 s pins, route, header dot, legend, calendar block update; glyph colour flips by luminance (unit test).
+- Tue 5 Jan shows Plan A (class + Seongsu) and Plan B (Seoraksan) with pins `1…` and `B1…`; hiding Plan B removes its pins and route.
+- A Seoul leg shows a Kakao Map link; a subway fare for 12 km is ₩1,650 (unit test of the fare table).
+
+**M4 Trip Log, reservations, attachments.** Forms per type with per-endpoint time zones, auto-inserted items, lodging across nights with Check-in/Check-out, cross-zone display ("Departs 23:40 SIN → arrives 07:15 NRT +1"), booking status on items (Trip Log lists every `todo`), attachments with signed URLs.
+- JULI302 shows on every night 26 Dec – 10 Jan, check-out on 11 Jan.
+- Trip Log lists Konjiam ×2 and Everland as "to book".
+- tz unit tests across DST and the date line (Japan seed flight).
+
+**M5 Collaboration.** Invites, roles, ownership transfer, pgTAP RLS suite, Realtime, presence + editing ring, activity feed, comments with @mentions, Yjs notes, public share link.
+- RLS: non-member gets 0 rows on every table; viewer can't write; editor can't change roles.
+- Two browsers (Japan seed): edit in A appears in B < 1 s; §4.9 collaborator half passes; two people typing in one note both survive.
+
+**M6 Budget.** Budget bar, donut by category, by-day bars, expenses from anywhere, multi-currency with stored rate + home-currency view (KRW trip shown in SGD), equal/exact/percent/shares, balances, minimum-transfer settle-up, mark settled, CSV.
+- Split rounding sums exactly; Japan seed settle-up matches a hand-checked result; stored rate doesn't change history.
+- Seoul seed: ski costs total ₩190,000.
+
+**M7 Optimise + warnings + calendar + undo.** Optimise per plan (fixed start/end default = that night's lodging, respect locked, preview with time saved, undoable); warnings (closed, outside hours, overlap, travel threshold, after dark, rush hour, trail-entry cut-off via opening hours, after-last-transit hook); calendar with drag-move and edge-resize; undo/redo (50 ops) + Undo toast.
+- 2-opt never worse than nearest-neighbour; locked items keep their index; class never moves.
+- Ulsanbawi scheduled after 12:00 shows an "outside hours" warning.
+
+**M8 Offline PWA.** Installable, recent trips in Dexie, offline attachments, outbox replay, offline banner, list-with-addresses fallback.
+- Offline reorder syncs to a second browser after reconnect.
+
+**M9 Email import + AI.** Inbound address, webhook → parser → "Needs review" reservation matched by dates/destination; paste-email mock path; Gmail behind a flag. AI panel with tool use, diff-and-approve, places resolved via `PlacesProvider`, dev token meter, rate limit.
+- Pasting a sample MU-580 confirmation creates a needs-review flight on 11 Jan.
+- "Fill Sat 9 Jan around existing stops" (mock AI) produces a diff; rejecting leaves the trip unchanged; AI can propose a Plan B for a day.
+
+**M10 Export/import/notifications.** KML (folder per day, plan B as subfolder), per-day Google/Kakao route links (Google split at 9 waypoints), PDF, ICS, print stylesheet; import from names, CSV, KML; notifications with per-type prefs and a "Trip starts tomorrow" digest.
+- KML opens in Google My Maps with 17 coloured folders; ICS imports with correct KST times.
+
+**M11 Explore, guides, journal, recommendations.** Publish as guide (private data stripped), guide pages, recommendations hiding places already in the trip, journal (visited, client-resized photos, entries, actual-route map, public link).
+- A published guide contains no costs, reservations, attachments or emails.
+
+**M12 Polish.** Accessibility audit (axe, keyboard-only, screen-reader labels incl. the sun-slider theme control), performance (14 days / 150 items / 300 pins at 60 fps drag; virtualised lists; lazy photos), empty states, skeletons, README deploy guide.
+
+---
+
+## 7. Risks and open questions
+
+1. **Korea routing** (D2): until a Korea router is added, Seoul connectors use OpenRouteService (walk/drive/cycle via OSM; no transit) or the seeded routes; transit times are estimates. Kakao/ODsay need accounts.
+2. **Google ToS caching**: with the Google set, only `place_id` is stored permanently; other fields refresh after 30 days; Google tiles are never cached offline.
+3. **Paid/account services** I won't add without asking: Google Maps Platform, MapTiler, Geoapify, OpenRouteService key, Kakao, ODsay, Anthropic API, Postmark/Resend, AeroDataBox/FlightAware, Vercel/Supabase cloud.
+4. **Scope**: 13 milestones; I'll stop after each for your review.
+
+---
+
+## 8. On approval
+
+1. Create `CLAUDE.md` (conventions, commands, decisions) and `PROGRESS.md`.
+2. Start **M0** and stop at its acceptance checks with a report.

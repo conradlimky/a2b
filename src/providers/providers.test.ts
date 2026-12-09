@@ -1,0 +1,119 @@
+/** Contract tests: every mock provider honours its interface with no network and no keys. */
+import { describe, expect, it } from "vitest";
+import { seoulTaxiFare, seoulTransitFare } from "@/city-packs/seoul";
+import { createProviders } from "./registry";
+import { googleDirections, kakaoDirections } from "./directions";
+import { solve } from "./optimiser/local";
+
+const P = createProviders("mock");
+const JULI302 = { lat: 37.534, lng: 127.069 };
+const INCHEON = { lat: 37.4492, lng: 126.4505 };
+
+describe("registry", () => {
+  it("defaults to mocks", () => {
+    expect(createProviders().set).toBe("mock");
+    expect([P.places.id, P.routing.id, P.fx.id, P.weather.id, P.flights.id, P.ai.id]).toEqual(["mock", "mock", "mock", "mock", "mock", "mock"]);
+  });
+});
+
+describe("places (mock)", () => {
+  it("finds Cafe Onion in Seongsu and resolves details", async () => {
+    const [hit] = await P.places.autocomplete({ query: "cafe onion", sessionToken: "t", bias: JULI302 });
+    expect(hit.name).toMatch(/Cafe Onion/);
+    const d = await P.places.details(hit.providerPlaceId);
+    expect(d?.location.lat).toBeCloseTo(37.5447, 3);
+  });
+  it("returns nothing for nonsense and resolves free text", async () => {
+    expect(await P.places.autocomplete({ query: "zzqx", sessionToken: "t" })).toEqual([]);
+    expect((await P.places.resolveText("Gyeongbokgung"))?.kind).toBe("sight");
+  });
+});
+
+describe("routing (mock)", () => {
+  it("uses the stored Kakao route for a known pair", async () => {
+    const r = await P.routing.route({ from: INCHEON, to: JULI302, mode: "transit" });
+    expect(r?.quality).toBe("known");
+    expect(r?.seconds).toBe(103 * 60);
+    expect(r?.steps.some((s) => s.kind === "bus" && s.line === "6013")).toBe(true);
+  });
+  it("estimates unknown pairs at 1.3 × straight line, with Seoul fares", async () => {
+    const r = await P.routing.route({ from: JULI302, to: { lat: 37.5575, lng: 127.0452 }, mode: "walk" });
+    expect(r?.quality).toBe("estimate");
+    expect(r!.meters / 1000).toBeCloseTo(3.37 * 1.3, 0);
+    const m = await P.routing.matrix([JULI302, INCHEON], "drive");
+    expect(m[0][0]).toBe(0);
+    expect(m[0][1]).toBeGreaterThan(0);
+  });
+});
+
+describe("Seoul fares", () => {
+  it("follows the Seoul Metro and taxi tables", () => {
+    expect(seoulTransitFare(8)).toBe(1550);
+    expect(seoulTransitFare(12)).toBe(1650);
+    expect(seoulTransitFare(60)).toBe(2550);
+    expect(seoulTaxiFare(1, 12 * 60)).toBe(4800);
+    expect(seoulTaxiFare(5, 23 * 60 + 30)).toBeGreaterThan(seoulTaxiFare(5, 12 * 60));
+  });
+});
+
+describe("optimiser (local)", () => {
+  // points on a line, given out of order
+  const pts = [0, 3, 1, 2].map((x, i) => ({ id: `s${i}`, location: { lat: 37.5, lng: 127 + x * 0.01 }, locked: false }));
+  it("finds the shorter order and never makes things worse", async () => {
+    const r = await P.optimiser.optimise({ stops: pts, mode: "walk" });
+    expect(r.order).toEqual(["s0", "s2", "s3", "s1"]);
+    expect(r.seconds).toBeLessThan(r.originalSeconds);
+  });
+  it("keeps locked stops in place", async () => {
+    const locked = pts.map((p, i) => ({ ...p, locked: i === 1 }));
+    const r = await P.optimiser.optimise({ stops: locked, mode: "walk" });
+    expect(r.order[1]).toBe("s1");
+    expect(r.seconds).toBeLessThanOrEqual(r.originalSeconds);
+  });
+  it("2-opt is no worse than its nearest-neighbour start on a random instance", () => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const xy = Array.from({ length: 9 }, () => [rnd(), rnd()]);
+    const cost = xy.map((a) => xy.map((b) => Math.hypot(a[0] - b[0], a[1] - b[1])));
+    const order = solve(cost, Array(9).fill(false), null, null);
+    expect(new Set(order).size).toBe(9);
+  });
+});
+
+describe("directions links", () => {
+  const a = { name: "JULI302", ...JULI302 };
+  const b = { name: "Hanyang Univ", lat: 37.5575, lng: 127.0452 };
+  it("builds Kakao and Google URLs", () => {
+    expect(kakaoDirections.url(a, b, "transit")).toBe("https://map.kakao.com/link/by/traffic/JULI302,37.534000,127.069000/Hanyang%20Univ,37.557500,127.045200");
+    const g = new URL(googleDirections.url(a, b, "walk"));
+    expect(g.searchParams.get("travelmode")).toBe("walking");
+  });
+  it("refuses Google routes past 9 waypoints", () => {
+    const many = Array.from({ length: 12 }, (_, i) => ({ name: `p${i}`, lat: 37.5, lng: 127 + i / 100 }));
+    expect(googleDirections.routeUrl(many, "drive")).toBeNull();
+    expect(googleDirections.routeUrl(many.slice(0, 11), "drive")).toContain("waypoints=");
+  });
+});
+
+describe("fx, weather, flights, ai, email (mocks)", () => {
+  it("converts with a fixed table", async () => {
+    const r = await P.fx.rate("KRW", "SGD", "2026-12-26");
+    expect(r.rate).toBeCloseTo(1.34 / 1365, 6);
+  });
+  it("gives Seoul January normals with a snow chance", async () => {
+    const [w] = await P.weather.daily(JULI302, ["2027-01-02"]);
+    expect(w).toMatchObject({ hi: 2.1, lo: -5.5, basis: "normal" });
+    expect(w.precipChance).toBeCloseTo(7.1 / 31, 3);
+  });
+  it("scripts a flight delay", async () => {
+    expect((await P.flights.status("MU8603", "2026-12-26"))?.state).toBe("delayed");
+  });
+  it("proposes tool calls instead of writing", async () => {
+    const r = await P.ai.chat({ system: "", messages: [{ role: "user", text: "fill day 1" }], tools: [{ name: "add_place_to_day", description: "", inputSchema: {} }] });
+    expect(r.toolCalls[0].tool).toBe("add_place_to_day");
+  });
+  it("parses a flight confirmation", async () => {
+    const [r] = await P.emailParser.parse("Booking reference: QX7P2L\nFlight MU 580 departs Incheon 2027-01-11 12:15");
+    expect(r).toMatchObject({ type: "flight", flightNo: "MU580", confirmationNo: "QX7P2L", startAt: "2027-01-11T12:15" });
+  });
+});

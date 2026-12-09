@@ -1,0 +1,4746 @@
+{
+ "PALETTE": [
+  "#EE7733",
+  "#0077BB",
+  "#EE3377",
+  "#009988",
+  "#AA3377",
+  "#CCBB44",
+  "#CC3311",
+  "#33BBEE",
+  "#228833",
+  "#882255",
+  "#E69F00",
+  "#332288"
+ ],
+ "LIST_GREY": "#8A94A3",
+ "SRC": {
+  "sso": {
+   "n": "sunrise-sunset.org, Seoul, December 2026 and January 2027",
+   "u": "https://sunrise-sunset.org/kr/seoul/2026/12"
+  },
+  "ssn": {
+   "n": "sunrise-sunset.net, Seoul, January 2026 (same dates a year earlier)",
+   "u": "https://www.sunrise-sunset.net/south-korea/seoul/2026/01"
+  },
+  "kma": {
+   "n": "Korea Meteorological Administration normals 1991–2020, via Wikipedia “Climate of Seoul”",
+   "u": "https://en.wikipedia.org/wiki/Climate_of_Seoul"
+  },
+  "cz": {
+   "n": "Climate-Zone, Seoul (NOAA station records, 1991–2020)",
+   "u": "https://www.climate-zone.com/climate/kr/seoul"
+  },
+  "wm": {
+   "n": "WeatherMonth, Seoul in December and January (ERA5 reanalysis, 1991–2020)",
+   "u": "https://weathermonth.com/en/seoul-weather-in-december"
+  },
+  "ws": {
+   "n": "WeatherSpark, winter weather in Seoul",
+   "u": "https://weatherspark.com/s/142033/3/Average-Winter-Weather-in-Seoul-South-Korea"
+  },
+  "tmap": {
+   "n": "Tmap (SK Telecom) traffic trends, Han River bridges",
+   "u": "https://tmap.co.kr/static/trendmap_2020/en/tmap-trend/4-02.html"
+  }
+ },
+ "CITY": {
+  "name": "Seoul",
+  "center": {
+   "lat": 37.5665,
+   "lng": 126.978
+  },
+  "radius": 60,
+  "holidays": {
+   "2026-12-25": "Christmas Day",
+   "2027-01-01": "New Year’s Day"
+  },
+  "sun": {
+   "2026-12-26": {
+    "sso": [
+     "7:45:11",
+     "17:19:48"
+    ]
+   },
+   "2026-12-27": {
+    "sso": [
+     "7:45:33",
+     "17:20:26"
+    ]
+   },
+   "2026-12-28": {
+    "sso": [
+     "7:45:52",
+     "17:21:06"
+    ]
+   },
+   "2026-12-29": {
+    "sso": [
+     "7:46:10",
+     "17:21:48"
+    ]
+   },
+   "2026-12-30": {
+    "sso": [
+     "7:46:25",
+     "17:22:31"
+    ]
+   },
+   "2026-12-31": {
+    "sso": [
+     "7:46:39",
+     "17:23:15"
+    ]
+   },
+   "2027-01-01": {
+    "sso": [
+     "7:46:50",
+     "17:24:02"
+    ],
+    "ssn": [
+     "7:46",
+     "17:24"
+    ]
+   },
+   "2027-01-02": {
+    "sso": [
+     "7:47:00",
+     "17:24:49"
+    ],
+    "ssn": [
+     "7:46",
+     "17:24"
+    ]
+   },
+   "2027-01-03": {
+    "sso": [
+     "7:47:07",
+     "17:25:38"
+    ],
+    "ssn": [
+     "7:47",
+     "17:25"
+    ]
+   },
+   "2027-01-04": {
+    "sso": [
+     "7:47:13",
+     "17:26:28"
+    ],
+    "ssn": [
+     "7:47",
+     "17:26"
+    ]
+   },
+   "2027-01-05": {
+    "sso": [
+     "7:47:16",
+     "17:27:20"
+    ],
+    "ssn": [
+     "7:47",
+     "17:27"
+    ]
+   },
+   "2027-01-06": {
+    "sso": [
+     "7:47:18",
+     "17:28:12"
+    ],
+    "ssn": [
+     "7:47",
+     "17:28"
+    ]
+   },
+   "2027-01-07": {
+    "sso": [
+     "7:47:17",
+     "17:29:06"
+    ],
+    "ssn": [
+     "7:47",
+     "17:29"
+    ]
+   },
+   "2027-01-08": {
+    "sso": [
+     "7:47:15",
+     "17:30:01"
+    ],
+    "ssn": [
+     "7:47",
+     "17:30"
+    ]
+   },
+   "2027-01-09": {
+    "sso": [
+     "7:47:10",
+     "17:30:57"
+    ],
+    "ssn": [
+     "7:46",
+     "17:31"
+    ]
+   },
+   "2027-01-10": {
+    "sso": [
+     "7:47:03",
+     "17:31:54"
+    ],
+    "ssn": [
+     "7:46",
+     "17:32"
+    ]
+   },
+   "2027-01-11": {
+    "sso": [
+     "7:46:54",
+     "17:32:52"
+    ],
+    "ssn": [
+     "7:46",
+     "17:33"
+    ]
+   }
+  },
+  "normals": {
+   "1": [
+    {
+     "k": "kma",
+     "short": "KMA",
+     "hi": 2.1,
+     "lo": -5.5
+    },
+    {
+     "k": "cz",
+     "short": "Climate-Zone",
+     "hi": 2.2,
+     "lo": -6.1
+    },
+    {
+     "k": "wm",
+     "short": "WeatherMonth",
+     "hi": 1,
+     "lo": -7
+    }
+   ],
+   "12": [
+    {
+     "k": "kma",
+     "short": "KMA",
+     "hi": 4.2,
+     "lo": -3.4
+    },
+    {
+     "k": "cz",
+     "short": "Climate-Zone",
+     "hi": 3.9,
+     "lo": -3.9
+    },
+    {
+     "k": "wm",
+     "short": "WeatherMonth",
+     "hi": 3,
+     "lo": -5
+    }
+   ]
+  },
+  "rush": [
+   {
+    "k": "city",
+    "short": "Seoul City",
+    "tiny": "City",
+    "n": "Seoul City subway peak service hours (Asia Economy, 2021)",
+    "am": [
+     420,
+     540
+    ],
+    "pm": [
+     1080,
+     1200
+    ],
+    "u": "https://www.asiae.co.kr/en/article/2021011218084895459"
+   },
+   {
+    "k": "herald",
+    "short": "Korea Herald",
+    "tiny": "Herald",
+    "n": "Korea Herald, getting around on the Seoul subway",
+    "am": [
+     420,
+     540
+    ],
+    "pm": [
+     1020,
+     1140
+    ],
+    "u": "https://www.koreaherald.com/article/10890741"
+   },
+   {
+    "k": "trip",
+    "short": "Trip.com",
+    "tiny": "Trip.com",
+    "n": "Trip.com, Seoul Metro guide",
+    "am": [
+     420,
+     540
+    ],
+    "pm": [
+     1020,
+     1200
+    ],
+    "u": "https://ph.trip.com/guide/transport/seoul-metro-map.html"
+   },
+   {
+    "k": "metro",
+    "short": "Seoul Metro",
+    "tiny": "Metro",
+    "n": "Seoul Metro congestion figures: Line 4 busiest 08:00–08:30 (Asia Economy, 2023)",
+    "am": [
+     480,
+     510
+    ],
+    "pm": null,
+    "u": "https://www.asiae.co.kr/en/article/2023100608310811660"
+   }
+  ],
+  "ring": [
+   [
+    37.5657,
+    126.9769
+   ],
+   [
+    37.566,
+    126.9826
+   ],
+   [
+    37.5663,
+    126.9918
+   ],
+   [
+    37.5666,
+    126.9977
+   ],
+   [
+    37.5652,
+    127.0081
+   ],
+   [
+    37.5657,
+    127.0176
+   ],
+   [
+    37.5645,
+    127.0293
+   ],
+   [
+    37.5612,
+    127.0371
+   ],
+   [
+    37.5557,
+    127.0436
+   ],
+   [
+    37.5474,
+    127.0473
+   ],
+   [
+    37.5446,
+    127.0559
+   ],
+   [
+    37.5404,
+    127.0692
+   ],
+   [
+    37.537,
+    127.0858
+   ],
+   [
+    37.5352,
+    127.0945
+   ],
+   [
+    37.5207,
+    127.1037
+   ],
+   [
+    37.5133,
+    127.1001
+   ],
+   [
+    37.5116,
+    127.0863
+   ],
+   [
+    37.511,
+    127.0736
+   ],
+   [
+    37.5089,
+    127.0631
+   ],
+   [
+    37.5045,
+    127.049
+   ],
+   [
+    37.5006,
+    127.0364
+   ],
+   [
+    37.4979,
+    127.0276
+   ],
+   [
+    37.4934,
+    127.014
+   ],
+   [
+    37.4918,
+    127.0076
+   ],
+   [
+    37.4815,
+    126.9976
+   ],
+   [
+    37.4765,
+    126.9816
+   ],
+   [
+    37.477,
+    126.9636
+   ],
+   [
+    37.4812,
+    126.9527
+   ],
+   [
+    37.4825,
+    126.9417
+   ],
+   [
+    37.4842,
+    126.9297
+   ],
+   [
+    37.4875,
+    126.9134
+   ],
+   [
+    37.4852,
+    126.9015
+   ],
+   [
+    37.4927,
+    126.8949
+   ],
+   [
+    37.5088,
+    126.8913
+   ],
+   [
+    37.5179,
+    126.8947
+   ],
+   [
+    37.5249,
+    126.896
+   ],
+   [
+    37.5343,
+    126.9025
+   ],
+   [
+    37.5495,
+    126.9139
+   ],
+   [
+    37.5572,
+    126.9245
+   ],
+   [
+    37.5552,
+    126.9369
+   ],
+   [
+    37.5567,
+    126.946
+   ],
+   [
+    37.5573,
+    126.9562
+   ],
+   [
+    37.5599,
+    126.9637
+   ],
+   [
+    37.5657,
+    126.9769
+   ]
+  ],
+  "ringLabel": "Subway Line 2 loop, for orientation",
+  "ringAt": [
+   37.56,
+   126.93
+  ],
+  "wxFinding": "Below freezing every night: about 2–4° by day and −3 to −6° at dawn, with snow on 6 or 7 days a month.",
+  "facts": [
+   [
+    "Daytime high / night low",
+    "December: KMA 4.2° / −3.4° · Climate-Zone 3.9° / −3.9° · WeatherMonth 3° / −5°. January: KMA 2.1° / −5.5° · Climate-Zone 2.2° / −6.1° · WeatherMonth 1° / −7°",
+    true,
+    "within 2°"
+   ],
+   [
+    "Rain and snow (as water)",
+    "December: KMA 22.6 mm · Climate-Zone about 25 mm · WeatherMonth 23 mm. January: KMA 16.8 mm · Climate-Zone about 20 mm · WeatherMonth 19 mm",
+    true,
+    "agree"
+   ],
+   [
+    "Snow",
+    "KMA: snow falls on 6.4 days in December and 7.1 in January, and the average first snow is 20 November. WeatherSpark: the snowiest stretch runs 22 December to 10 February, peaking in January.",
+    true,
+    "agree"
+   ],
+   [
+    "Coldest stretch",
+    "WeatherSpark: lowest average high about 1° on 13 January, lowest average low about −6° on 19 January. Most Januaries bring at least one night below −10° (Wikipedia, citing KMA records).",
+    true,
+    "agree"
+   ],
+   [
+    "Sunshine",
+    "KMA measured 162.9 h in December and 169.6 h in January, about 5.3–5.5 h a day · Climate-Zone about 4.6–4.7 h a day (NASA estimate) · WeatherMonth about 8 h a day (reanalysis)",
+    false,
+    "differ; trust KMA"
+   ],
+   [
+    "Humidity",
+    "KMA 58% (Dec) and 56% (Jan) · WeatherMonth 65% · Climate-Zone 77% and 76%",
+    false,
+    "differ; trust KMA"
+   ]
+  ],
+  "road": "Tmap (SK Telecom navigation data): Han River bridges are slowest around 08:00, down to about 9 km/h on the worst one, and jam again from 17:00. Taxis and the airport bus are slowest when the trains are fullest.",
+  "routes": {
+   "37.449,126.451>37.534,127.069": [
+    103,
+    17000,
+    71.5,
+    0,
+    [
+     [
+      "w",
+      4,
+      233
+     ],
+     [
+      "b",
+      "6013",
+      "Incheon T1 arrivals (1F) stop",
+      "Jayang-dong stop",
+      90,
+      4
+     ],
+     [
+      "w",
+      10,
+      603
+     ]
+    ]
+   ],
+   "37.538,127.067>37.534,127.069": [
+    12,
+    1500,
+    0.9,
+    0,
+    [
+     [
+      "w",
+      4,
+      261
+     ],
+     [
+      "b",
+      "Gwangjin 05/2222",
+      "Daedong Apt stop",
+      "Sinyang Elementary stop",
+      2,
+      1
+     ],
+     [
+      "w",
+      6,
+      374
+     ]
+    ]
+   ],
+   "37.534,127.069>37.542,127.056": [
+    22,
+    1500,
+    2.1,
+    0,
+    [
+     [
+      "w",
+      10,
+      593
+     ],
+     [
+      "b",
+      "2412/2224",
+      "Norunsan Market stop",
+      "Ttukdo Market stop",
+      6,
+      4
+     ],
+     [
+      "w",
+      6,
+      383
+     ]
+    ]
+   ],
+   "37.542,127.056>37.529,127.070": [
+    25,
+    1550,
+    3.2,
+    1,
+    [
+     [
+      "w",
+      7,
+      384
+     ],
+     [
+      "s",
+      "2",
+      "Seongsu",
+      "Konkuk Univ.",
+      2,
+      1
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      9,
+      516
+     ]
+    ]
+   ],
+   "37.529,127.070>37.572,126.977": [
+    44,
+    1650,
+    14.8,
+    1,
+    [
+     [
+      "w",
+      9,
+      516
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Gunja",
+      6,
+      3
+     ],
+     [
+      "s",
+      "5",
+      "Gunja",
+      "Gwanghwamun",
+      22,
+      11
+     ],
+     [
+      "w",
+      5,
+      273
+     ]
+    ]
+   ],
+   "37.569,126.978>37.534,127.069": [
+    48,
+    1650,
+    15,
+    1,
+    [
+     [
+      "w",
+      8,
+      435
+     ],
+     [
+      "s",
+      "5",
+      "Gwanghwamun",
+      "Gunja",
+      21,
+      11
+     ],
+     [
+      "s",
+      "7",
+      "Gunja",
+      "Jayang",
+      6,
+      3
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.545,127.058": [
+    23,
+    1550,
+    3.1,
+    1,
+    [
+     [
+      "w",
+      10,
+      520
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Konkuk Univ.",
+      2,
+      1
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Seongsu",
+      2,
+      1
+     ],
+     [
+      "w",
+      5,
+      262
+     ]
+    ]
+   ],
+   "37.545,127.058>37.544,127.037": [
+    23,
+    1200,
+    3.4,
+    0,
+    [
+     [
+      "w",
+      5,
+      246
+     ],
+     [
+      "b",
+      "Seongdong 13",
+      "Seongsu Stn Exit 3 stop",
+      "Seoul Forest Gate 9 stop",
+      15,
+      11
+     ],
+     [
+      "w",
+      3,
+      186
+     ]
+    ]
+   ],
+   "37.544,127.037>37.557,127.045": [
+    24,
+    1500,
+    3,
+    0,
+    [
+     [
+      "w",
+      5,
+      252
+     ],
+     [
+      "b",
+      "121",
+      "Seoul Forest Gate 10 stop",
+      "Hanyang Univ. main gate stop",
+      10,
+      5
+     ],
+     [
+      "w",
+      9,
+      426
+     ]
+    ]
+   ],
+   "37.557,127.045>37.513,127.103": [
+    28,
+    1550,
+    9.1,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Jamsil",
+      14,
+      7
+     ],
+     [
+      "w",
+      7,
+      370
+     ]
+    ]
+   ],
+   "37.513,127.104>37.534,127.069": [
+    31,
+    1500,
+    4.9,
+    0,
+    [
+     [
+      "w",
+      7,
+      464
+     ],
+     [
+      "b",
+      "2412",
+      "Jamsil Stn / Lotte World Mall stop",
+      "Jayang High School stop",
+      17,
+      7
+     ],
+     [
+      "w",
+      7,
+      405
+     ]
+    ]
+   ],
+   "37.534,127.069>37.545,127.055": [
+    23,
+    1550,
+    3.1,
+    1,
+    [
+     [
+      "w",
+      10,
+      520
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Konkuk Univ.",
+      2,
+      1
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Seongsu",
+      2,
+      1
+     ],
+     [
+      "w",
+      5,
+      263
+     ]
+    ]
+   ],
+   "37.545,127.055>37.557,127.045": [
+    17,
+    1550,
+    2.5,
+    0,
+    [
+     [
+      "w",
+      5,
+      263
+     ],
+     [
+      "s",
+      "2",
+      "Seongsu",
+      "Hanyang Univ.",
+      4,
+      2
+     ],
+     [
+      "w",
+      9,
+      339
+     ]
+    ]
+   ],
+   "37.557,127.045>37.570,127.000": [
+    28,
+    1550,
+    5.5,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Euljiro 4-ga",
+      10,
+      5
+     ],
+     [
+      "w",
+      11,
+      574
+     ]
+    ]
+   ],
+   "37.566,126.992>37.534,127.069": [
+    33,
+    1550,
+    9.9,
+    1,
+    [
+     [
+      "s",
+      "2",
+      "Euljiro 3-ga",
+      "Konkuk Univ.",
+      17,
+      9
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.536,127.073": [
+    12,
+    1500,
+    0.9,
+    0,
+    [
+     [
+      "w",
+      6,
+      374
+     ],
+     [
+      "b",
+      "Gwangjin 05/2412/2222",
+      "Sinyang Elementary stop",
+      "Jayang High School stop",
+      1,
+      1
+     ],
+     [
+      "w",
+      5,
+      319
+     ]
+    ]
+   ],
+   "37.536,127.073>37.557,127.045": [
+    31,
+    1550,
+    4.4,
+    0,
+    [
+     [
+      "w",
+      17,
+      957
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Hanyang Univ.",
+      6,
+      3
+     ],
+     [
+      "w",
+      9,
+      339
+     ]
+    ]
+   ],
+   "37.557,127.045>37.561,126.981": [
+    27,
+    1550,
+    7,
+    1,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Dongdaemun History & Culture Park",
+      7,
+      4
+     ],
+     [
+      "s",
+      "4",
+      "Dongdaemun History & Culture Park",
+      "Hoehyeon",
+      6,
+      3
+     ],
+     [
+      "w",
+      6,
+      343
+     ]
+    ]
+   ],
+   "37.564,126.985>37.551,126.988": [
+    35,
+    1400,
+    6.1,
+    0,
+    [
+     [
+      "w",
+      13,
+      731
+     ],
+     [
+      "b",
+      "01B",
+      "Namsan Yejang bus hub",
+      "N Seoul Tower stop",
+      17,
+      5
+     ],
+     [
+      "w",
+      5,
+      290
+     ]
+    ]
+   ],
+   "37.551,126.988>37.534,127.069": [
+    61,
+    1650,
+    15.1,
+    2,
+    [
+     [
+      "w",
+      5,
+      290
+     ],
+     [
+      "b",
+      "01A",
+      "N Seoul Tower stop",
+      "Bukchang-dong stop",
+      13,
+      5
+     ],
+     [
+      "w",
+      6,
+      323
+     ],
+     [
+      "s",
+      "2",
+      "City Hall",
+      "Konkuk Univ.",
+      20,
+      11
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.545,127.043": [
+    28,
+    1500,
+    3.9,
+    0,
+    [
+     [
+      "w",
+      5,
+      334
+     ],
+     [
+      "b",
+      "2014",
+      "Jayang Stn Exit 1 stop",
+      "Seongdong Sports Center stop",
+      17,
+      12
+     ],
+     [
+      "w",
+      5,
+      321
+     ]
+    ]
+   ],
+   "37.545,127.043>37.557,127.045": [
+    20,
+    1500,
+    2,
+    0,
+    [
+     [
+      "w",
+      5,
+      321
+     ],
+     [
+      "b",
+      "121/2014",
+      "Seongdong Sports Center stop",
+      "Hanyang Univ. main gate stop",
+      6,
+      2
+     ],
+     [
+      "w",
+      9,
+      426
+     ]
+    ]
+   ],
+   "37.557,127.045>37.541,127.068": [
+    17,
+    1550,
+    3.6,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Konkuk Univ.",
+      6,
+      3
+     ],
+     [
+      "w",
+      4,
+      180
+     ]
+    ]
+   ],
+   "37.541,127.068>37.570,126.984": [
+    34,
+    1550,
+    9.9,
+    0,
+    [
+     [
+      "w",
+      4,
+      180
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Euljiro 1-ga",
+      18,
+      10
+     ],
+     [
+      "w",
+      12,
+      616
+     ]
+    ]
+   ],
+   "37.570,126.984>37.534,127.069": [
+    46,
+    1550,
+    11.3,
+    1,
+    [
+     [
+      "w",
+      12,
+      616
+     ],
+     [
+      "s",
+      "2",
+      "Euljiro 1-ga",
+      "Konkuk Univ.",
+      18,
+      10
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.663,127.012": [
+    74,
+    1750,
+    20.1,
+    1,
+    [
+     [
+      "w",
+      9,
+      548
+     ],
+     [
+      "b",
+      "721",
+      "Ttukdo Substation stop",
+      "Sinseol-dong Stn / Pungmul Market stop",
+      30,
+      13
+     ],
+     [
+      "w",
+      7,
+      408
+     ],
+     [
+      "s",
+      "U",
+      "Sinseol-dong",
+      "Bukhansan Ui",
+      24,
+      12
+     ],
+     [
+      "w",
+      4,
+      152
+     ]
+    ]
+   ],
+   "37.534,127.069>37.337,127.295": [
+    102,
+    4050,
+    51.8,
+    3,
+    [
+     [
+      "w",
+      10,
+      520
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Nonhyeon",
+      8,
+      4
+     ],
+     [
+      "s",
+      "S",
+      "Nonhyeon",
+      "Pangyo",
+      18,
+      6
+     ],
+     [
+      "s",
+      "K",
+      "Pangyo",
+      "Gonjiam",
+      24,
+      6
+     ],
+     [
+      "w",
+      5,
+      217
+     ],
+     [
+      "b",
+      "Gwangju 9",
+      "Gonjiam Stn / Yegye Bridge stop (54140)",
+      "Hwadamsup stop",
+      23,
+      9
+     ],
+     [
+      "w",
+      8,
+      456
+     ]
+    ]
+   ],
+   "37.337,127.295>37.534,127.069": [
+    100,
+    4050,
+    51.7,
+    3,
+    [
+     [
+      "w",
+      7,
+      456
+     ],
+     [
+      "b",
+      "Gwangju 9",
+      "Hwadamsup stop",
+      "Gonjiam Stn stop",
+      23,
+      10
+     ],
+     [
+      "w",
+      3,
+      91
+     ],
+     [
+      "s",
+      "K",
+      "Gonjiam",
+      "Pangyo",
+      24,
+      6
+     ],
+     [
+      "s",
+      "S",
+      "Pangyo",
+      "Nonhyeon",
+      19,
+      6
+     ],
+     [
+      "s",
+      "7",
+      "Nonhyeon",
+      "Jayang",
+      9,
+      4
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.541,127.070>37.534,127.069": [
+    16,
+    1500,
+    1.3,
+    0,
+    [
+     [
+      "w",
+      7,
+      424
+     ],
+     [
+      "b",
+      "Gwangjin 05/2222",
+      "Kondae Rodeo St stop",
+      "Sinyang Elementary stop",
+      4,
+      2
+     ],
+     [
+      "w",
+      6,
+      374
+     ]
+    ]
+   ],
+   "37.534,127.069>37.542,127.053": [
+    24,
+    1500,
+    2.3,
+    0,
+    [
+     [
+      "w",
+      10,
+      593
+     ],
+     [
+      "b",
+      "2412/2224",
+      "Norunsan Market stop",
+      "Ttukdo Market stop",
+      6,
+      4
+     ],
+     [
+      "w",
+      8,
+      520
+     ]
+    ]
+   ],
+   "37.542,127.053>37.557,127.045": [
+    21,
+    1550,
+    2.8,
+    0,
+    [
+     [
+      "w",
+      9,
+      563
+     ],
+     [
+      "s",
+      "2",
+      "Seongsu",
+      "Hanyang Univ.",
+      4,
+      2
+     ],
+     [
+      "w",
+      9,
+      339
+     ]
+    ]
+   ],
+   "37.557,127.045>37.556,126.923": [
+    36,
+    1650,
+    12.2,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Hongik Univ.",
+      24,
+      13
+     ],
+     [
+      "w",
+      5,
+      234
+     ]
+    ]
+   ],
+   "37.556,126.923>37.534,127.069": [
+    51,
+    1750,
+    16.6,
+    1,
+    [
+     [
+      "w",
+      5,
+      234
+     ],
+     [
+      "s",
+      "2",
+      "Hongik Univ.",
+      "Konkuk Univ.",
+      30,
+      16
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.546,127.042": [
+    29,
+    1500,
+    4,
+    0,
+    [
+     [
+      "w",
+      5,
+      334
+     ],
+     [
+      "b",
+      "2014",
+      "Jayang Stn Exit 1 stop",
+      "Seongdong Sports Center stop",
+      17,
+      12
+     ],
+     [
+      "w",
+      6,
+      392
+     ]
+    ]
+   ],
+   "37.546,127.042>37.557,127.045": [
+    21,
+    1500,
+    2.1,
+    0,
+    [
+     [
+      "w",
+      6,
+      392
+     ],
+     [
+      "b",
+      "121/2014",
+      "Seongdong Sports Center stop",
+      "Hanyang Univ. main gate stop",
+      6,
+      2
+     ],
+     [
+      "w",
+      9,
+      426
+     ]
+    ]
+   ],
+   "37.557,127.045>37.544,127.056": [
+    15,
+    1550,
+    2.5,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Seongsu",
+      4,
+      2
+     ],
+     [
+      "w",
+      4,
+      234
+     ]
+    ]
+   ],
+   "37.544,127.056>37.529,127.070": [
+    22,
+    1550,
+    3.1,
+    1,
+    [
+     [
+      "w",
+      5,
+      234
+     ],
+     [
+      "s",
+      "2",
+      "Seongsu",
+      "Konkuk Univ.",
+      2,
+      1
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      9,
+      516
+     ]
+    ]
+   ],
+   "37.529,127.070>37.534,127.069": [
+    20,
+    1500,
+    1.8,
+    0,
+    [
+     [
+      "w",
+      9,
+      584
+     ],
+     [
+      "b",
+      "Gwangjin 05/2222",
+      "Sinja Elementary stop",
+      "Jayang High School stop",
+      5,
+      3
+     ],
+     [
+      "w",
+      7,
+      405
+     ]
+    ]
+   ],
+   "37.534,127.069>37.534,127.095": [
+    32,
+    1200,
+    4.4,
+    0,
+    [
+     [
+      "w",
+      7,
+      439
+     ],
+     [
+      "b",
+      "Gwangjin 05",
+      "Sinyang Elementary stop",
+      "Gangbyeon Stn A stop",
+      21,
+      14
+     ],
+     [
+      "w",
+      4,
+      252
+     ]
+    ]
+   ],
+   "37.545,127.058>37.557,127.045": [
+    17,
+    1550,
+    2.5,
+    0,
+    [
+     [
+      "w",
+      5,
+      262
+     ],
+     [
+      "s",
+      "2",
+      "Seongsu",
+      "Hanyang Univ.",
+      4,
+      2
+     ],
+     [
+      "w",
+      9,
+      339
+     ]
+    ]
+   ],
+   "37.557,127.045>37.567,127.009": [
+    19,
+    1550,
+    4.1,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Dongdaemun History & Culture Park",
+      7,
+      4
+     ],
+     [
+      "w",
+      4,
+      209
+     ]
+    ]
+   ],
+   "37.567,127.009>37.534,127.069": [
+    34,
+    1550,
+    8.5,
+    1,
+    [
+     [
+      "w",
+      4,
+      209
+     ],
+     [
+      "s",
+      "2",
+      "Dongdaemun History & Culture Park",
+      "Konkuk Univ.",
+      13,
+      7
+     ],
+     [
+      "s",
+      "7",
+      "Konkuk Univ.",
+      "Jayang",
+      2,
+      1
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.540,127.070": [
+    14,
+    1500,
+    1.1,
+    0,
+    [
+     [
+      "w",
+      7,
+      439
+     ],
+     [
+      "b",
+      "Gwangjin 05/2222",
+      "Sinyang Elementary stop",
+      "Gwangjin Arts Center stop",
+      2,
+      2
+     ],
+     [
+      "w",
+      5,
+      266
+     ]
+    ]
+   ],
+   "37.540,127.070>37.557,127.045": [
+    18,
+    1550,
+    3.6,
+    0,
+    [
+     [
+      "w",
+      4,
+      184
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Hanyang Univ.",
+      6,
+      3
+     ],
+     [
+      "w",
+      9,
+      339
+     ]
+    ]
+   ],
+   "37.557,127.045>37.535,126.994": [
+    25,
+    1550,
+    7.4,
+    1,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Sindang",
+      5,
+      3
+     ],
+     [
+      "s",
+      "6",
+      "Sindang",
+      "Itaewon",
+      9,
+      5
+     ]
+    ]
+   ],
+   "37.535,126.994>37.534,127.069": [
+    38,
+    1650,
+    11.3,
+    2,
+    [
+     [
+      "s",
+      "6",
+      "Itaewon",
+      "Sindang",
+      9,
+      5
+     ],
+     [
+      "s",
+      "2",
+      "Sindang",
+      "Konkuk Univ.",
+      11,
+      6
+     ],
+     [
+      "w",
+      5,
+      248
+     ],
+     [
+      "b",
+      "Gwangjin 05/2222",
+      "Kondae Rodeo St stop",
+      "Sinyang Elementary stop",
+      4,
+      2
+     ],
+     [
+      "w",
+      6,
+      374
+     ]
+    ]
+   ],
+   "37.557,127.045>37.541,127.070": [
+    18,
+    1550,
+    3.7,
+    0,
+    [
+     [
+      "w",
+      7,
+      339
+     ],
+     [
+      "s",
+      "2",
+      "Hanyang Univ.",
+      "Konkuk Univ.",
+      6,
+      3
+     ],
+     [
+      "w",
+      5,
+      270
+     ]
+    ]
+   ],
+   "37.534,127.069>37.552,127.090": [
+    22,
+    1550,
+    4.6,
+    1,
+    [
+     [
+      "w",
+      10,
+      520
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Gunja",
+      6,
+      3
+     ],
+     [
+      "s",
+      "5",
+      "Gunja",
+      "Achasan",
+      2,
+      1
+     ],
+     [
+      "w",
+      3,
+      112
+     ]
+    ]
+   ],
+   "37.552,127.089>37.580,126.977": [
+    47,
+    1650,
+    13.3,
+    0,
+    [
+     [
+      "w",
+      4,
+      155
+     ],
+     [
+      "s",
+      "5",
+      "Achasan",
+      "Gwanghwamun",
+      23,
+      12
+     ],
+     [
+      "w",
+      20,
+      1200
+     ]
+    ]
+   ],
+   "37.574,126.988>37.578,126.971": [
+    18,
+    1550,
+    2,
+    0,
+    [
+     [
+      "w",
+      9,
+      493
+     ],
+     [
+      "s",
+      "3",
+      "Anguk",
+      "Gyeongbokgung",
+      2,
+      1
+     ],
+     [
+      "w",
+      7,
+      371
+     ]
+    ]
+   ],
+   "37.578,126.971>37.534,127.069": [
+    54,
+    1650,
+    20.1,
+    1,
+    [
+     [
+      "w",
+      7,
+      371
+     ],
+     [
+      "s",
+      "3",
+      "Gyeongbokgung",
+      "Express Bus Terminal",
+      23,
+      12
+     ],
+     [
+      "s",
+      "7",
+      "Express Bus Terminal",
+      "Jayang",
+      12,
+      6
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.294,127.203": [
+    75,
+    5200,
+    46.3,
+    2,
+    [
+     [
+      "w",
+      10,
+      520
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Nonhyeon",
+      8,
+      4
+     ],
+     [
+      "s",
+      "S",
+      "Nonhyeon",
+      "Yangjae Citizen’s Forest",
+      8,
+      4
+     ],
+     [
+      "w",
+      3,
+      128
+     ],
+     [
+      "b",
+      "5002A/5002",
+      "Maeheon Citizen’s Forest / Yangjae Flower Market stop",
+      "Everland (drop-off bay)",
+      32,
+      2
+     ],
+     [
+      "w",
+      11,
+      691
+     ]
+    ]
+   ],
+   "37.294,127.203>37.534,127.069": [
+    77,
+    5200,
+    46.1,
+    2,
+    [
+     [
+      "w",
+      10,
+      639
+     ],
+     [
+      "b",
+      "5002B",
+      "Everland (boarding bay)",
+      "Maeheon Citizen’s Forest stop",
+      34,
+      2
+     ],
+     [
+      "w",
+      4,
+      178
+     ],
+     [
+      "s",
+      "S",
+      "Yangjae Citizen’s Forest",
+      "Nonhyeon",
+      8,
+      4
+     ],
+     [
+      "s",
+      "7",
+      "Nonhyeon",
+      "Jayang",
+      9,
+      4
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
+   ],
+   "37.534,127.069>37.449,126.451": [
+    92,
+    17000,
+    70.7,
+    0,
+    [
+     [
+      "w",
+      9,
+      561
+     ],
+     [
+      "b",
+      "6013",
+      "Jayang-dong stop",
+      "Incheon T1 departures (3F)",
+      81,
+      4
+     ],
+     [
+      "w",
+      2,
+      115
+     ]
+    ]
+   ],
+   "37.663,127.012>37.532,127.067": [
+    64,
+    1850,
+    21.7,
+    1,
+    [
+     [
+      "w",
+      1,
+      82
+     ],
+     [
+      "b",
+      "1167",
+      "Ui-dong terminus stop",
+      "Nowon Stn Exit 5 stop",
+      29,
+      16
+     ],
+     [
+      "w",
+      4,
+      204
+     ],
+     [
+      "s",
+      "7",
+      "Nowon",
+      "Jayang",
+      27,
+      15
+     ],
+     [
+      "w",
+      3,
+      95
+     ]
+    ]
+   ],
+   "38.173,128.489>38.205,128.590": [
+    58,
+    1530,
+    18.9,
+    0,
+    [
+     [
+      "w",
+      11,
+      775
+     ],
+     [
+      "b",
+      "7/7-1",
+      "Seoraksan Sogongwon stop",
+      "Gaetbae Ferry entrance stop",
+      43,
+      27
+     ],
+     [
+      "w",
+      4,
+      246
+     ]
+    ]
+   ],
+   "37.534,127.095>38.173,128.489": [
+    190,
+    20330,
+    175,
+    1,
+    [
+     [
+      "x",
+      "Intercity bus to Sokcho",
+      "Dong Seoul Bus Terminal",
+      "Sokcho Intercity Bus Terminal",
+      140,
+      0
+     ],
+     [
+      "w",
+      5,
+      300
+     ],
+     [
+      "b",
+      "7/7-1",
+      "Sokcho Intercity Terminal stop",
+      "Seoraksan Sogongwon stop",
+      43,
+      27
+     ]
+    ]
+   ],
+   "38.212,128.591>37.534,127.069": [
+    180,
+    20000,
+    180,
+    1,
+    [
+     [
+      "x",
+      "Intercity bus to Seoul",
+      "Sokcho Intercity Bus Terminal",
+      "Dong Seoul Bus Terminal",
+      140,
+      0
+     ],
+     [
+      "w",
+      4,
+      252
+     ],
+     [
+      "b",
+      "Gwangjin 05",
+      "Gangbyeon Stn A stop",
+      "Sinyang Elementary stop",
+      21,
+      14
+     ],
+     [
+      "w",
+      7,
+      439
+     ]
+    ]
+   ],
+   "37.659,126.978>37.532,127.067": [
+    154,
+    1850,
+    25.2,
+    1,
+    [
+     [
+      "h",
+      90,
+      "Walk down the same trail to Bukhansan Ui station"
+     ],
+     [
+      "w",
+      1,
+      82
+     ],
+     [
+      "b",
+      "1167",
+      "Ui-dong terminus stop",
+      "Nowon Stn Exit 5 stop",
+      29,
+      16
+     ],
+     [
+      "w",
+      4,
+      204
+     ],
+     [
+      "s",
+      "7",
+      "Nowon",
+      "Jayang",
+      27,
+      15
+     ],
+     [
+      "w",
+      3,
+      95
+     ]
+    ]
+   ],
+   "38.151,128.498>38.205,128.590": [
+    58,
+    1530,
+    18.9,
+    0,
+    [
+     [
+      "w",
+      11,
+      775
+     ],
+     [
+      "b",
+      "7/7-1",
+      "Seoraksan Sogongwon stop",
+      "Gaetbae Ferry entrance stop",
+      43,
+      27
+     ],
+     [
+      "w",
+      4,
+      246
+     ]
+    ]
+   ],
+   "37.534,127.069>37.553,127.099": [
+    47,
+    1550,
+    5.9,
+    1,
+    [
+     [
+      "w",
+      10,
+      520
+     ],
+     [
+      "s",
+      "7",
+      "Jayang",
+      "Gunja",
+      6,
+      3
+     ],
+     [
+      "s",
+      "5",
+      "Gunja",
+      "Achasan",
+      2,
+      1
+     ],
+     [
+      "h",
+      25,
+      "Walk up from exit 2 to the sunrise plaza"
+     ]
+    ],
+    "trip doc and Seoul Metro line maps"
+   ],
+   "37.553,127.099>37.663,127.012": [
+    88,
+    1750,
+    21,
+    3,
+    [
+     [
+      "h",
+      20,
+      "Walk down to Achasan station"
+     ],
+     [
+      "s",
+      "5",
+      "Achasan",
+      "Gunja",
+      2,
+      1
+     ],
+     [
+      "s",
+      "7",
+      "Gunja",
+      "Konkuk Univ.",
+      4,
+      2
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Sinseol-dong",
+      13,
+      5
+     ],
+     [
+      "w",
+      5,
+      300
+     ],
+     [
+      "s",
+      "U",
+      "Sinseol-dong",
+      "Bukhansan Ui",
+      24,
+      12
+     ],
+     [
+      "w",
+      4,
+      152
+     ]
+    ],
+    "trip doc and Seoul Metro line maps"
+   ]
+  },
+  "routeChecks": {
+   "37.534,127.069>37.337,127.295": [
+    [
+     "Trip doc",
+     "1 h 35 min, 3 changes"
+    ],
+    [
+     "Konjiam by shuttle (doc)",
+     "1 h 20 min, ₩20,000"
+    ]
+   ],
+   "37.337,127.295>37.534,127.069": [
+    [
+     "Trip doc",
+     "about 1 h 45 min (home about 17:00)"
+    ]
+   ],
+   "37.534,127.069>37.294,127.203": [
+    [
+     "Trip doc",
+     "about 1 h 20 min via Gangnam and bus 5002"
+    ],
+    [
+     "Rome2Rio",
+     "1 h 2 min from Sangwangsimni, ₩3,708–5,500"
+    ]
+   ],
+   "37.294,127.203>37.534,127.069": [
+    [
+     "Trip doc",
+     "about 1 h 20 min"
+    ]
+   ],
+   "37.449,126.451>37.534,127.069": [
+    [
+     "Trip doc",
+     "1 h 30 min on bus 6013"
+    ],
+    [
+     "Creatrip",
+     "₩17,000 one way"
+    ],
+    [
+     "Konkuk University",
+     "about 90 min"
+    ]
+   ],
+   "37.534,127.069>37.449,126.451": [
+    [
+     "Trip doc",
+     "1 h 30 min – 1 h 45 min"
+    ],
+    [
+     "Creatrip",
+     "₩17,000 one way"
+    ]
+   ],
+   "37.557,127.045>37.556,126.923": [
+    [
+     "Trip doc",
+     "Line 2 direct, about 35 min"
+    ]
+   ],
+   "37.557,127.045>37.513,127.103": [
+    [
+     "Trip doc",
+     "Line 2 direct, about 15 min on the train"
+    ]
+   ],
+   "37.534,127.069>37.552,127.090": [
+    [
+     "Trip doc",
+     "10–15 min to the trailhead"
+    ]
+   ],
+   "37.552,127.089>37.580,126.977": [
+    [
+     "Trip doc",
+     "Line 5 direct, about 30 min on the train"
+    ]
+   ],
+   "37.534,127.069>37.663,127.012": [
+    [
+     "Trip doc",
+     "about 1 h via Line 7, Line 2 and the Ui-Sinseol Line"
+    ]
+   ],
+   "37.534,127.069>37.534,127.095": [
+    [
+     "Trip doc",
+     "about 15 min by Line 7 + Line 2 to Gangbyeon"
+    ]
+   ],
+   "37.534,127.095>38.173,128.489": [
+    [
+     "Kakao Map",
+     "2 h 54 min via Yangyang, ₩21,600"
+    ],
+    [
+     "Trip doc",
+     "2 h 10 – 2 h 30 to Sokcho"
+    ],
+    [
+     "Mileasia",
+     "about 2 h 30 min, about ₩18,800"
+    ],
+    [
+     "Rome2Rio",
+     "2 h 21 min, every 30 min"
+    ]
+   ],
+   "38.212,128.591>37.534,127.069": [
+    [
+     "Kakao Map",
+     "3 h 2 min via Yangyang, ₩20,100"
+    ],
+    [
+     "Trip doc",
+     "bus back about 18:00, home about 21:00"
+    ]
+   ],
+   "37.557,127.045>37.570,127.000": [
+    [
+     "Trip doc",
+     "Line 5 from Wangsimni also works"
+    ]
+   ],
+   "37.557,127.045>37.535,126.994": [
+    [
+     "Trip doc",
+     "Line 2 → Line 6"
+    ]
+   ],
+   "37.534,127.069>37.553,127.099": [
+    [
+     "Trip doc",
+     "10 min to Achasan station, then about 25 min up"
+    ],
+    [
+     "Kakao Map, 6 Dec (to Achasan station)",
+     "22 min, ₩1,550"
+    ]
+   ],
+   "37.553,127.099>37.663,127.012": [
+    [
+     "Trip doc",
+     "Line 7 → Konkuk Univ → Line 2 Seongsu branch → Sinseol-dong → Ui-Sinseol Line"
+    ],
+    [
+     "Kakao Map, 6 Dec (Ui-Sinseol leg)",
+     "24 min, 12 stations"
+    ]
+   ]
+  },
+  "routeDate": "6 Dec 2026",
+  "events": [
+   {
+    "date": "2026-12-31",
+    "a": 1370,
+    "b": 1460,
+    "lat": 37.5703,
+    "lng": 126.9835,
+    "r": 4,
+    "t": "Bosingak bell-ringing",
+    "s": "Bell-ringing crowds",
+    "x": "About 100,000 people around Bosingak and Gwanghwamun; police close roads in Jongno, and subways run to about 02:00.",
+    "src": [
+     "Seoul City: 22:50–00:20 last year",
+     "Asia Economy: about 100,000 people",
+     "Financial News: police expect the peak 23:50–00:30",
+     "Korea Times: subway and buses extended to 02:00"
+    ]
+   },
+   {
+    "date": "2027-01-01",
+    "a": 360,
+    "b": 510,
+    "lat": 37.5625,
+    "lng": 127.103,
+    "r": 25,
+    "t": "New Year sunrise crowds",
+    "s": "Sunrise crowds",
+    "x": "Achasan’s sunrise festival draws 40,000+ people, and entry is capped once 6,000 are on the mountain; Namsan and Inwangsan fill too. Trains toward sunrise spots are busy from about 06:00.",
+    "src": [
+     "Korea Tourism Organization: Achasan festival 06:00–08:30, 40,000+ visitors",
+     "Korea Herald: Achasan stairways get crowded",
+     "Creatrip: Namsan, Inwangsan and Sky Park packed last year",
+     "Gwangjin-gu: entry capped at 6,000"
+    ]
+   }
+  ],
+  "snowDays": {
+   "1": 7.1,
+   "12": 6.4
+  },
+  "big": [
+   [
+    "−5.5°",
+    "average January night (KMA)",
+    "#3f7fe0"
+   ],
+   [
+    "6–7",
+    "snowy days a month in Dec and Jan (KMA)",
+    "#3d8fe0"
+   ],
+   [
+    "5.4 h",
+    "of sunshine a day (KMA)",
+    "#e0782f"
+   ],
+   [
+    "22 Dec",
+    "start of Seoul’s snowiest stretch (WeatherSpark)",
+    "#d6336c"
+   ]
+  ]
+ },
+ "sample": {
+  "id": "id100",
+  "isSample": true,
+  "sampleVer": 5,
+  "routes": {},
+  "title": "Winter School @ Hanyang University",
+  "destination": "Seoul, South Korea",
+  "center": {
+   "lat": 37.54,
+   "lng": 127.03
+  },
+  "timezone": "Asia/Seoul",
+  "startDate": "2026-12-26",
+  "endDate": "2027-01-11",
+  "numDays": 17,
+  "currency": "KRW",
+  "homeCurrency": "SGD",
+  "rate": 0.000982,
+  "rateDate": "2026-12-04",
+  "rateSrc": "XE and Wise mid-market",
+  "showHome": false,
+  "budget": 1500000,
+  "travellers": [
+   {
+    "id": "id1",
+    "name": "You"
+   }
+  ],
+  "notes": "Opening dates and some ski prices for 2026/27 were still unannounced on 5 Dec 2026: confirm before paying.",
+  "days": [
+   {
+    "id": "id5",
+    "autoIdx": 0,
+    "colour": null,
+    "title": "Arrive, Kondae",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id2",
+      "type": "place",
+      "name": "Incheon Airport Terminal 1",
+      "lat": 37.4492,
+      "lng": 126.4505,
+      "address": "",
+      "startTime": "17:25",
+      "durationMinutes": 120,
+      "notes": "Lands 17:25 (MU-8603). Allow about 2 h for immigration, bags and customs. Buy a T-money card (rechargeable transit card) at a convenience store; pick up the SIM/eSIM.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "transit"
+     },
+     {
+      "id": "id3",
+      "type": "place",
+      "name": "Check in at JULI302",
+      "lat": 37.534,
+      "lng": 127.069,
+      "address": "Jayang-dong, Gwangjin-gu, 3rd floor",
+      "startTime": "21:00",
+      "durationMinutes": 15,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "lodging"
+     },
+     {
+      "id": "id4",
+      "type": "place",
+      "name": "Lamb Skewer Street, Kondae (Maehwa Banjeom)",
+      "lat": 37.5378,
+      "lng": 127.0672,
+      "address": "",
+      "startTime": "21:15",
+      "durationMinutes": 75,
+      "notes": "Late dinner; Kondae stays busy late.",
+      "cost": 54000,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id11",
+    "autoIdx": 1,
+    "colour": null,
+    "title": "Seongsu brunch, Christmas markets",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id6",
+      "type": "place",
+      "name": "Daelim Changgo",
+      "lat": 37.542,
+      "lng": 127.0563,
+      "address": "Seongsu-dong 2-ga",
+      "startTime": "10:30",
+      "durationMinutes": 75,
+      "notes": "Weekends from 08:00. The warehouse cafe that started the Seongsu scene.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "08:00–22:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id7",
+      "type": "note",
+      "name": "Buy crampons for 1 Jan (spikes that strap onto boots for ice, about ₩20,000)",
+      "lat": null,
+      "lng": null,
+      "address": "",
+      "startTime": "12:00",
+      "durationMinutes": 45,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id8",
+      "type": "place",
+      "name": "Romantic Han River Christmas Market, Ttukseom Hangang Park",
+      "lat": 37.5294,
+      "lng": 127.07,
+      "address": "",
+      "startTime": "14:00",
+      "durationMinutes": 120,
+      "notes": "24–27 Dec last year; 2026 dates not confirmed. Jayang station Exit 3.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "13:00–21:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     },
+     {
+      "id": "id9",
+      "type": "place",
+      "name": "Gwanghwamun Market",
+      "lat": 37.572,
+      "lng": 126.9769,
+      "address": "",
+      "startTime": "17:30",
+      "durationMinutes": 60,
+      "notes": "4 Dec – 3 Jan. Gwanghwamun station, Line 5.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     },
+     {
+      "id": "id10",
+      "type": "place",
+      "name": "Seoul Lantern Festival, Cheonggyecheon",
+      "lat": 37.5693,
+      "lng": 126.9784,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 90,
+      "notes": "11 Dec – 31 Jan, free.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "18:00–23:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id18",
+    "autoIdx": 2,
+    "colour": null,
+    "title": "Seoul Forest, class, Jamsil lights",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id12",
+      "type": "place",
+      "name": "Cafe Onion Seongsu",
+      "lat": 37.5447,
+      "lng": 127.0582,
+      "address": "",
+      "startTime": "08:30",
+      "durationMinutes": 60,
+      "notes": "Converted factory; honey-butter toast, hand-drip coffee.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "08:00–22:00",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id13",
+      "type": "place",
+      "name": "Seoul Forest",
+      "lat": 37.5444,
+      "lng": 127.0374,
+      "address": "",
+      "startTime": "09:45",
+      "durationMinutes": 60,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "outdoor"
+     },
+     {
+      "id": "id14",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id15",
+      "type": "place",
+      "name": "Lotte Town Christmas Market, Lotte World Tower",
+      "lat": 37.5126,
+      "lng": 127.1025,
+      "address": "",
+      "startTime": "18:15",
+      "durationMinutes": 75,
+      "notes": "Ends 3 Jan.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "11:30–22:00",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     },
+     {
+      "id": "id16",
+      "type": "place",
+      "name": "Seokchon Lake",
+      "lat": 37.5094,
+      "lng": 127.1035,
+      "address": "",
+      "startTime": "19:30",
+      "durationMinutes": 30,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "outdoor"
+     },
+     {
+      "id": "id17",
+      "type": "place",
+      "name": "Lotte World Mall",
+      "lat": 37.5131,
+      "lng": 127.104,
+      "address": "",
+      "startTime": "20:00",
+      "durationMinutes": 60,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "shop"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id23",
+    "autoIdx": 3,
+    "colour": null,
+    "title": "Gwangjang Market and Euljiro",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id19",
+      "type": "place",
+      "name": "Mesh Coffee, Seongsu",
+      "lat": 37.5446,
+      "lng": 127.0545,
+      "address": "",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "notes": "Weekdays from 08:00.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "08:00–18:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id20",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id21",
+      "type": "place",
+      "name": "Gwangjang Market",
+      "lat": 37.5701,
+      "lng": 126.9996,
+      "address": "",
+      "startTime": "18:15",
+      "durationMinutes": 75,
+      "notes": "Bindaetteok (mung bean pancake) and yukhoe (Korean beef tartare).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     },
+     {
+      "id": "id22",
+      "type": "place",
+      "name": "Euljiro bars, Nogari Alley",
+      "lat": 37.5663,
+      "lng": 126.9916,
+      "address": "",
+      "startTime": "19:45",
+      "durationMinutes": 90,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "night"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id29",
+    "autoIdx": 4,
+    "colour": null,
+    "title": "Myeongdong lights, N Seoul Tower",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id24",
+      "type": "place",
+      "name": "BH Table",
+      "lat": 37.5357,
+      "lng": 127.0733,
+      "address": "Jayang-dong",
+      "startTime": "10:00",
+      "durationMinutes": 75,
+      "notes": "Tue–Sun from 10:00, closed Mon. Hours from a 2020 article: confirm.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [
+       1
+      ],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id25",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id26",
+      "type": "place",
+      "name": "Shinsegae media facade and Holiday Market",
+      "lat": 37.5606,
+      "lng": 126.981,
+      "address": "",
+      "startTime": "18:15",
+      "durationMinutes": 45,
+      "notes": "Market to 31 Dec; facade to 31 Jan.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "17:00–24:00",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     },
+     {
+      "id": "id27",
+      "type": "place",
+      "name": "Myeongdong street food",
+      "lat": 37.5636,
+      "lng": 126.985,
+      "address": "",
+      "startTime": "19:00",
+      "durationMinutes": 60,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     },
+     {
+      "id": "id28",
+      "type": "place",
+      "name": "N Seoul Tower",
+      "lat": 37.5512,
+      "lng": 126.9882,
+      "address": "",
+      "startTime": "20:15",
+      "durationMinutes": 75,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "sight"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id34",
+    "autoIdx": 5,
+    "colour": null,
+    "title": "New Year’s Eve",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id30",
+      "type": "place",
+      "name": "VIV, Seoul Forest",
+      "lat": 37.5455,
+      "lng": 127.0425,
+      "address": "",
+      "startTime": "10:00",
+      "durationMinutes": 75,
+      "notes": "Italian brunch and maritozzo (cream-filled bun).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "09:00–18:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id31",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id32",
+      "type": "place",
+      "name": "Jeongmyeon, Kondae",
+      "lat": 37.5413,
+      "lng": 127.0683,
+      "address": "",
+      "startTime": "18:00",
+      "durationMinutes": 75,
+      "notes": "Michelin-listed gogi-guksu (pork noodle soup); closes 20:30. Or Songrim Sikdang (pork bulgogi set meal) or TenTen Yangkkochi (lamb skewers).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "11:00–20:30",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     },
+     {
+      "id": "id33",
+      "type": "place",
+      "name": "Bosingak bell-ringing",
+      "lat": 37.5703,
+      "lng": 126.9835,
+      "address": "",
+      "startTime": "23:30",
+      "durationMinutes": 60,
+      "notes": "33 rings at midnight. Very crowded 23:50–00:30. Or celebrate locally.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id39",
+    "autoIdx": 6,
+    "colour": null,
+    "title": "New Year’s Day: Achasan sunrise, Baegundae",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id35",
+      "type": "place",
+      "name": "Achasan sunrise festival, sunrise plaza",
+      "lat": 37.5531,
+      "lng": 127.0987,
+      "address": "",
+      "startTime": "07:15",
+      "durationMinutes": 60,
+      "notes": "Sunrise about 07:47. Festival 06:00–08:30; entry is capped once 6,000 people are on the mountain, so go early. 10 min from JULI302 to Achasan station, then about 25 min up.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "event"
+     },
+     {
+      "id": "id36",
+      "type": "place",
+      "name": "Bukhansan Ui station (trailhead)",
+      "lat": 37.6632,
+      "lng": 127.0119,
+      "address": "",
+      "startTime": "10:00",
+      "durationMinutes": 10,
+      "notes": "Start by 10:00 after a lie-in.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "transit"
+     },
+     {
+      "id": "id37",
+      "type": "place",
+      "name": "Baegundae Peak, 836 m",
+      "lat": 37.6589,
+      "lng": 126.9778,
+      "address": "",
+      "startTime": "12:00",
+      "durationMinutes": 60,
+      "notes": "Route via Doseonsa temple, 7–8.4 km round trip, 4–6 h. The last 200 m is granite with fixed ropes, usually icy: wear crampons. Down by about 15:00.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "outdoor"
+     },
+     {
+      "id": "id38",
+      "type": "place",
+      "name": "Gyetan-jip, Jayang station",
+      "lat": 37.5322,
+      "lng": 127.067,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 75,
+      "notes": "Charcoal-grilled dak-galbi (marinated chicken). Or Jayang Gamjatang (pork-bone stew, open 24 h) near Konkuk Univ. Check holiday hours on Naver Map.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id43",
+    "autoIdx": 7,
+    "colour": null,
+    "title": "Ski day 1: Konjiam",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id40",
+      "type": "place",
+      "name": "Konjiam Resort, 6 h",
+      "lat": 37.337,
+      "lng": 127.295,
+      "address": "",
+      "startTime": "09:15",
+      "durationMinutes": 360,
+      "notes": "Leave JULI302 by 07:30. Ski about 09:15–15:15. 6 h lift + ski, boots, poles. Visor helmet from Cest Si Bon rental shop, ₩15,000 for 6 h. If the Gwangju 9 bus isn’t due, a taxi from Gonjiam station is about 10 min.",
+      "cost": 71950,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "todo",
+      "paidBy": "",
+      "kind": "activity"
+     },
+     {
+      "id": "id41",
+      "type": "place",
+      "name": "Back at JULI302",
+      "lat": 37.534,
+      "lng": 127.069,
+      "address": "",
+      "startTime": "17:00",
+      "durationMinutes": 60,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "lodging"
+     },
+     {
+      "id": "id42",
+      "type": "place",
+      "name": "Jumeok Gugu, Kondae",
+      "lat": 37.5415,
+      "lng": 127.0695,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 90,
+      "notes": "Charcoal pork galbi (marinated ribs). Or Mokhwadon (pork BBQ).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id47",
+    "autoIdx": 8,
+    "colour": null,
+    "title": "Ski day 2: Konjiam",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id44",
+      "type": "place",
+      "name": "Konjiam Resort, 6 h",
+      "lat": 37.337,
+      "lng": 127.295,
+      "address": "",
+      "startTime": "09:15",
+      "durationMinutes": 360,
+      "notes": "Leave JULI302 by 07:30, same train route. Snowboard about 09:15–15:15: 6 h lift + board, boots.",
+      "cost": 71950,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "todo",
+      "paidBy": "",
+      "kind": "activity"
+     },
+     {
+      "id": "id45",
+      "type": "place",
+      "name": "Back at JULI302",
+      "lat": 37.534,
+      "lng": 127.069,
+      "address": "",
+      "startTime": "17:00",
+      "durationMinutes": 75,
+      "notes": "Rest after two ski days.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "lodging"
+     },
+     {
+      "id": "id46",
+      "type": "place",
+      "name": "Jinjja Tong Deunggalbi, Jayang station",
+      "lat": 37.5327,
+      "lng": 127.0675,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 75,
+      "notes": "Oven-roasted pork back ribs, open to 01:00. Or Songrim Sikdang (pork bulgogi set meal, weekends to 22:00).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "16:00–01:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id51",
+    "autoIdx": 9,
+    "colour": null,
+    "title": "Hongdae",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id48",
+      "type": "place",
+      "name": "Standard Bread, Seongsu",
+      "lat": 37.5422,
+      "lng": 127.0528,
+      "address": "",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id49",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id50",
+      "type": "place",
+      "name": "Hongdae",
+      "lat": 37.5555,
+      "lng": 126.923,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 180,
+      "notes": "Street buskers, bars, clubs.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "night"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id62",
+    "autoIdx": 10,
+    "colour": null,
+    "title": "Seongsu night",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id52",
+      "type": "place",
+      "name": "Mitbord Seoul",
+      "lat": 37.5463,
+      "lng": 127.042,
+      "address": "",
+      "startTime": "09:30",
+      "durationMinutes": 60,
+      "notes": "Danish-style brunch in a furniture showroom. Check hours.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id53",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id54",
+      "type": "place",
+      "name": "Kkubdang, Seongsu",
+      "lat": 37.5445,
+      "lng": 127.056,
+      "address": "",
+      "startTime": "18:00",
+      "durationMinutes": 120,
+      "notes": "Korean BBQ. Or ULUULU (fusion; closes 21:30) or Geumgeum Seongsu (modern Korean), then bars.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     },
+     {
+      "id": "id55",
+      "type": "place",
+      "name": "Ttukseom Hangang Park, riverside walk home",
+      "lat": 37.5294,
+      "lng": 127.07,
+      "address": "",
+      "startTime": "20:45",
+      "durationMinutes": 45,
+      "notes": "Convenience-store ramyeon by the river.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "outdoor"
+     }
+    ],
+    "planATitle": "Go to class",
+    "plans": [
+     {
+      "id": "id63",
+      "label": "B",
+      "title": "Skip class: Seoraksan",
+      "hidden": false,
+      "items": [
+       {
+        "id": "id56",
+        "type": "place",
+        "name": "Dong Seoul Bus Terminal",
+        "lat": 37.5343,
+        "lng": 127.0947,
+        "address": "",
+        "startTime": "06:00",
+        "durationMinutes": 15,
+        "notes": "Leave JULI302 about 05:45 for the first bus (about 06:00–06:30) to Sokcho.",
+        "cost": 0,
+        "link": "",
+        "openingHours": "",
+        "closedDays": [],
+        "travelModeToNext": "transit",
+        "locked": false,
+        "booking": "todo",
+        "paidBy": "",
+        "kind": "transit"
+       },
+       {
+        "id": "id57",
+        "type": "place",
+        "name": "Seoraksan Sogongwon entrance",
+        "lat": 38.1727,
+        "lng": 128.4887,
+        "address": "",
+        "startTime": "09:15",
+        "durationMinutes": 15,
+        "notes": "Check knps.or.kr the night before: trails can close after heavy snow (winter disaster period 15 Nov – 15 Mar).",
+        "cost": 0,
+        "link": "",
+        "openingHours": "",
+        "closedDays": [],
+        "travelModeToNext": "walk",
+        "locked": false,
+        "booking": "none",
+        "paidBy": "",
+        "kind": "transit"
+       },
+       {
+        "id": "id58",
+        "type": "place",
+        "name": "Ulsanbawi",
+        "lat": 38.1957,
+        "lng": 128.4714,
+        "address": "",
+        "startTime": "09:30",
+        "durationMinutes": 240,
+        "notes": "Winter trail entry closes 12:00. About 4 h; steep steel stairs at the top.",
+        "cost": 0,
+        "link": "",
+        "openingHours": "",
+        "closedDays": [],
+        "travelModeToNext": "walk",
+        "locked": false,
+        "booking": "none",
+        "paidBy": "",
+        "kind": "outdoor"
+       },
+       {
+        "id": "id59",
+        "type": "place",
+        "name": "Towangseong Falls lookout",
+        "lat": 38.151,
+        "lng": 128.498,
+        "address": "",
+        "startTime": "13:30",
+        "durationMinutes": 180,
+        "notes": "About 3 h; down by about 16:30, before sunset (about 17:20).",
+        "cost": 0,
+        "link": "",
+        "openingHours": "",
+        "closedDays": [],
+        "travelModeToNext": "transit",
+        "locked": false,
+        "booking": "none",
+        "paidBy": "",
+        "kind": "outdoor"
+       },
+       {
+        "id": "id60",
+        "type": "place",
+        "name": "Sokcho Jungang Market",
+        "lat": 38.2047,
+        "lng": 128.5904,
+        "address": "",
+        "startTime": "17:00",
+        "durationMinutes": 50,
+        "notes": "Dakgangjeong (sweet crispy fried chicken).",
+        "cost": 0,
+        "link": "",
+        "openingHours": "",
+        "closedDays": [],
+        "travelModeToNext": "walk",
+        "locked": false,
+        "booking": "none",
+        "paidBy": "",
+        "kind": "food"
+       },
+       {
+        "id": "id61",
+        "type": "place",
+        "name": "Sokcho Intercity Bus Terminal",
+        "lat": 38.2115,
+        "lng": 128.5915,
+        "address": "",
+        "startTime": "18:00",
+        "durationMinutes": 10,
+        "notes": "Bus back about 18:00; home about 21:00.",
+        "cost": 0,
+        "link": "",
+        "openingHours": "",
+        "closedDays": [],
+        "travelModeToNext": "transit",
+        "locked": false,
+        "booking": "none",
+        "paidBy": "",
+        "kind": "transit"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "id67",
+    "autoIdx": 11,
+    "colour": null,
+    "title": "Dongdaemun",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id64",
+      "type": "place",
+      "name": "Cafe Onion Seongsu",
+      "lat": 37.5447,
+      "lng": 127.0582,
+      "address": "",
+      "startTime": "09:00",
+      "durationMinutes": 60,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "08:00–22:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id65",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id66",
+      "type": "place",
+      "name": "Dongdaemun Design Plaza (DDP) and night markets",
+      "lat": 37.5669,
+      "lng": 127.0094,
+      "address": "",
+      "startTime": "18:15",
+      "durationMinutes": 120,
+      "notes": "DDP and late-night fashion malls.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "sight"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id71",
+    "autoIdx": 12,
+    "colour": null,
+    "title": "Itaewon and Hannam",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id68",
+      "type": "place",
+      "name": "Gukbap near Konkuk Univ station",
+      "lat": 37.5404,
+      "lng": 127.0702,
+      "address": "",
+      "startTime": "09:00",
+      "durationMinutes": 45,
+      "notes": "Rice soup; many places open 24 h.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id69",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id70",
+      "type": "place",
+      "name": "Miraehall, Itaewon",
+      "lat": 37.5345,
+      "lng": 126.9944,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 150,
+      "notes": "Korean BBQ, staff grill for you. Or Crispy Pork Town (tacos) or Natural High (wood-fired plates, natural wine), then bars.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id75",
+    "autoIdx": 13,
+    "colour": null,
+    "title": "Last class, farewell night",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id72",
+      "type": "place",
+      "name": "Mesh Coffee, Seongsu",
+      "lat": 37.5446,
+      "lng": 127.0545,
+      "address": "",
+      "startTime": "09:30",
+      "durationMinutes": 45,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "08:00–18:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "cafe"
+     },
+     {
+      "id": "id73",
+      "type": "place",
+      "name": "Class, Hanyang University",
+      "lat": 37.5575,
+      "lng": 127.0452,
+      "address": "Hanyang Univ. Seoul campus, Wangsimni",
+      "startTime": "13:00",
+      "durationMinutes": 270,
+      "notes": "Mon–Fri class, 13:00–17:30.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": true,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id74",
+      "type": "place",
+      "name": "Jugyeong Yadon, Kondae",
+      "lat": 37.5412,
+      "lng": 127.07,
+      "address": "",
+      "startTime": "18:30",
+      "durationMinutes": 150,
+      "notes": "Samgyeopsal (pork belly). Or 111 Sikdang (all-you-can-eat option), then noraebang (private karaoke room).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id83",
+    "autoIdx": 14,
+    "colour": null,
+    "title": "Achasan ridge, palaces, last shopping",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id76",
+      "type": "place",
+      "name": "Achasan station, exit 2 (trailhead)",
+      "lat": 37.5517,
+      "lng": 127.0897,
+      "address": "",
+      "startTime": "09:00",
+      "durationMinutes": 5,
+      "notes": "After breakfast. 10–15 min from JULI302 (Line 7, then Line 5).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "transit"
+     },
+     {
+      "id": "id77",
+      "type": "place",
+      "name": "Achasan ridge to Yongmasan",
+      "lat": 37.565,
+      "lng": 127.1045,
+      "address": "",
+      "startTime": "09:15",
+      "durationMinutes": 180,
+      "notes": "Up past the sunrise plaza and the Goguryeo fort sites (ancient stone lookouts) to the summit, 1.5–2 h return; carry on along the ridge to Yongmasan for about 3 h in total.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "outdoor"
+     },
+     {
+      "id": "id78",
+      "type": "place",
+      "name": "Lunch by Achasan station",
+      "lat": 37.552,
+      "lng": 127.089,
+      "address": "",
+      "startTime": "12:30",
+      "durationMinutes": 60,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "other"
+     },
+     {
+      "id": "id79",
+      "type": "place",
+      "name": "Gyeongbokgung Palace",
+      "lat": 37.5796,
+      "lng": 126.977,
+      "address": "",
+      "startTime": "14:15",
+      "durationMinutes": 105,
+      "notes": "Line 5 from Achasan station to Gwanghwamun, direct. Last entry 16:00.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "09:00–17:00",
+      "closedDays": [
+       2
+      ],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "sight"
+     },
+     {
+      "id": "id80",
+      "type": "place",
+      "name": "Bukchon Hanok Village",
+      "lat": 37.5826,
+      "lng": 126.9836,
+      "address": "",
+      "startTime": "16:15",
+      "durationMinutes": 60,
+      "notes": "Lanes of traditional houses; residents live here, keep voices low.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "walk",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "sight"
+     },
+     {
+      "id": "id81",
+      "type": "place",
+      "name": "Insadong and Ikseon-dong",
+      "lat": 37.574,
+      "lng": 126.988,
+      "address": "",
+      "startTime": "17:20",
+      "durationMinutes": 90,
+      "notes": "Last souvenir shopping.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "shop"
+     },
+     {
+      "id": "id82",
+      "type": "place",
+      "name": "Tosokchon",
+      "lat": 37.5779,
+      "lng": 126.9714,
+      "address": "",
+      "startTime": "19:05",
+      "durationMinutes": 75,
+      "notes": "Samgyetang (ginseng chicken soup); expect a queue. Then home early to pack.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "food"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id86",
+    "autoIdx": 15,
+    "colour": null,
+    "title": "Everland",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id84",
+      "type": "place",
+      "name": "Everland",
+      "lat": 37.294,
+      "lng": 127.2025,
+      "address": "",
+      "startTime": "10:00",
+      "durationMinutes": 480,
+      "notes": "Arrive at opening; ride T Express first. Snow Buster sledding (bring gloves). Hours posted a week ahead.",
+      "cost": 55000,
+      "link": "",
+      "openingHours": "10:00–21:00",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "todo",
+      "paidBy": "",
+      "kind": "activity"
+     },
+     {
+      "id": "id85",
+      "type": "note",
+      "name": "Pack tonight: you leave JULI302 at 07:45 tomorrow",
+      "lat": null,
+      "lng": null,
+      "address": "",
+      "startTime": "20:30",
+      "durationMinutes": 0,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   },
+   {
+    "id": "id89",
+    "autoIdx": 16,
+    "colour": null,
+    "title": "Fly home",
+    "notes": "",
+    "hiddenOnMap": false,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id87",
+      "type": "place",
+      "name": "Leave JULI302",
+      "lat": 37.534,
+      "lng": 127.069,
+      "address": "",
+      "startTime": "07:45",
+      "durationMinutes": 10,
+      "notes": "Carry bags down 3 floors. Airport limousine 6013 from the Jayang-dong stop, or AREX via Hongik Univ (1 h 30 min–1 h 45 min).",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "lodging"
+     },
+     {
+      "id": "id88",
+      "type": "place",
+      "name": "Incheon Airport Terminal 1",
+      "lat": 37.4492,
+      "lng": 126.4505,
+      "address": "",
+      "startTime": "09:45",
+      "durationMinutes": 150,
+      "notes": "At Incheon by 09:45 for the 12:15 flight (MU-580). Check the terminal on the ticket.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": "",
+      "kind": "transit"
+     }
+    ],
+    "planATitle": "",
+    "plans": []
+   }
+  ],
+  "lists": [
+   {
+    "id": "id90",
+    "title": "Maybe",
+    "colour": null,
+    "collapsed": false,
+    "items": [
+     {
+      "id": "id91",
+      "type": "place",
+      "name": "Seoul Plaza ice rink",
+      "lat": 37.5663,
+      "lng": 126.9779,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 60,
+      "notes": "18 Dec – 9 Feb. City Hall station.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id92",
+      "type": "place",
+      "name": "Inwangsan, 338 m",
+      "lat": 37.5843,
+      "lng": 126.9578,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 120,
+      "notes": "Easy–moderate, 1.5–2 h. Rocky ridge along the old city wall.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id93",
+      "type": "place",
+      "name": "Gwanaksan, 632 m",
+      "lat": 37.4446,
+      "lng": 126.9642,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 210,
+      "notes": "Moderate–hard, 3–4 h. Icy in winter.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id94",
+      "type": "place",
+      "name": "Common Ground",
+      "lat": 37.5414,
+      "lng": 127.0657,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 60,
+      "notes": "Container mall in Kondae.",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     }
+    ]
+   },
+   {
+    "id": "id95",
+    "title": "Other ski resorts",
+    "colour": "#5C7C9C",
+    "collapsed": true,
+    "items": [
+     {
+      "id": "id96",
+      "type": "note",
+      "name": "Jisan Forest (Icheon): 6 h weekend 99k; about 1 h; night skiing",
+      "lat": null,
+      "lng": null,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 0,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id97",
+      "type": "note",
+      "name": "Elysian Gangchon (Chuncheon): 6 h weekend 89k; about 1 h 15 min by train",
+      "lat": null,
+      "lng": null,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 0,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id98",
+      "type": "note",
+      "name": "Vivaldi Park (Hongcheon): 6 h weekend 95k; about 1 h 30 min",
+      "lat": null,
+      "lng": null,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 0,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     },
+     {
+      "id": "id99",
+      "type": "note",
+      "name": "Oak Valley (Wonju): combo 76k + set 33k; about 2 h 30 min by shuttle",
+      "lat": null,
+      "lng": null,
+      "address": "",
+      "startTime": "",
+      "durationMinutes": 0,
+      "notes": "",
+      "cost": 0,
+      "link": "",
+      "openingHours": "",
+      "closedDays": [],
+      "travelModeToNext": "transit",
+      "locked": false,
+      "booking": "none",
+      "paidBy": ""
+     }
+    ]
+   }
+  ],
+  "reservations": [
+   {
+    "id": "id101",
+    "type": "flight",
+    "title": "MU-8603 via Shanghai, lands Incheon",
+    "confirmation": "",
+    "start": "2026-12-26T17:25",
+    "startTz": "Asia/Seoul",
+    "end": "",
+    "endTz": "",
+    "lat": 37.4492,
+    "lng": 126.4505,
+    "cost": 0,
+    "paidBy": "",
+    "notes": "Arrival time shown."
+   },
+   {
+    "id": "id102",
+    "type": "flight",
+    "title": "MU-580 Incheon, via Nanjing and Kunming",
+    "confirmation": "",
+    "start": "2027-01-11T12:15",
+    "startTz": "Asia/Seoul",
+    "end": "",
+    "endTz": "",
+    "lat": null,
+    "lng": null,
+    "cost": 0,
+    "paidBy": "",
+    "notes": "Be at Incheon by 09:45."
+   },
+   {
+    "id": "id103",
+    "type": "lodging",
+    "title": "JULI302, Jayang-dong",
+    "confirmation": "",
+    "start": "2026-12-26T21:00",
+    "end": "2027-01-11T07:45",
+    "lat": 37.534,
+    "lng": 127.069,
+    "cost": 0,
+    "paidBy": "",
+    "notes": "3rd floor. 3–5 min walk to Jayang station (Line 7)."
+   }
+  ],
+  "expenses": [
+   {
+    "id": "id104",
+    "description": "Visor helmet rental, Cest Si Bon, 6 h × 2",
+    "amount": 30000,
+    "category": "Activities",
+    "date": "2027-01-02",
+    "paidBy": "id1",
+    "split": {
+     "type": "equal"
+    }
+   },
+   {
+    "id": "id105",
+    "description": "Train + village bus to Konjiam on T-money, round trip × 2",
+    "amount": 16000,
+    "category": "Transport",
+    "date": "2027-01-02",
+    "paidBy": "id1",
+    "split": {
+     "type": "equal"
+    }
+   },
+   {
+    "id": "id106",
+    "description": "Crampons",
+    "amount": 20000,
+    "category": "Shopping",
+    "date": "2026-12-27",
+    "paidBy": "id1",
+    "split": {
+     "type": "equal"
+    }
+   },
+   {
+    "id": "id107",
+    "description": "T-money top-up",
+    "amount": 50000,
+    "category": "Transport",
+    "date": "2026-12-26",
+    "paidBy": "id1",
+    "split": {
+     "type": "equal"
+    }
+   },
+   {
+    "id": "id108",
+    "description": "Gwangjang Market dinner",
+    "amount": 48000,
+    "category": "Food",
+    "date": "2026-12-29",
+    "paidBy": "id1",
+    "split": {
+     "type": "equal"
+    }
+   }
+  ],
+  "settlements": [],
+  "checklists": [
+   {
+    "id": "id109",
+    "title": "To buy/book",
+    "items": [
+     {
+      "id": "id110",
+      "text": "Flight ticket (MU-580), $495",
+      "done": false
+     },
+     {
+      "id": "id111",
+      "text": "Konjiam ski resort, ₩143,900",
+      "done": false
+     },
+     {
+      "id": "id112",
+      "text": "Inner thermal wear",
+      "done": false
+     },
+     {
+      "id": "id113",
+      "text": "Shell jacket",
+      "done": false
+     },
+     {
+      "id": "id114",
+      "text": "Down jacket",
+      "done": false
+     },
+     {
+      "id": "id115",
+      "text": "Shell pants",
+      "done": false
+     },
+     {
+      "id": "id116",
+      "text": "Gloves",
+      "done": false
+     },
+     {
+      "id": "id117",
+      "text": "Beanie",
+      "done": false
+     },
+     {
+      "id": "id118",
+      "text": "Neck warmer",
+      "done": false
+     },
+     {
+      "id": "id119",
+      "text": "Hiking shoes",
+      "done": false
+     },
+     {
+      "id": "id120",
+      "text": "Crampons (aijen), ₩20,000",
+      "done": false
+     },
+     {
+      "id": "id121",
+      "text": "Ski helmet + goggles, ₩30,000",
+      "done": false
+     },
+     {
+      "id": "id122",
+      "text": "Waterproof hiking boots",
+      "done": false
+     },
+     {
+      "id": "id123",
+      "text": "Headlamp",
+      "done": false
+     },
+     {
+      "id": "id124",
+      "text": "Thermos",
+      "done": false
+     },
+     {
+      "id": "id125",
+      "text": "Power bank",
+      "done": false
+     },
+     {
+      "id": "id126",
+      "text": "Trekking poles",
+      "done": false
+     }
+    ]
+   },
+   {
+    "id": "id127",
+    "title": "To-dos",
+    "items": [
+     {
+      "id": "id128",
+      "text": "Everland ticket for 10 Jan, ₩55,000",
+      "done": false
+     },
+     {
+      "id": "id129",
+      "text": "T-money topped up for the Konjiam train days (2 and 3 Jan)",
+      "done": false
+     },
+     {
+      "id": "id130",
+      "text": "Check knps.or.kr the night before Seoraksan (5 Jan, if you skip class)",
+      "done": false
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+/**
+ * Picks provider implementations from env. Everything defaults to a mock that needs no key.
+ * PROVIDER_SET=mock|open|google sets the default; per-kind variables override it.
+ * Real implementations that need keys are added behind these switches in later milestones.
+ */
+import { mockAi, type AiProvider } from "./ai";
+import { directionsFor, type DirectionsLinkProvider } from "./directions";
+import { mockEmailParser, mockEmailSender, type EmailParser, type EmailSender } from "./email";
+import { frankfurterFx, mockFx, type FxProvider } from "./fx";
+import { mockFlights, type FlightStatusProvider } from "./flights";
+import { openFreeMap } from "./map/styles";
+import type { MapStyleProvider } from "./map/types";
+import { localOptimiser } from "./optimiser/local";
+import type { RouteOptimiser } from "./optimiser/types";
+import { mockPlaces } from "./places/mock";
+import type { PlacesProvider } from "./places/types";
+import { mockRouting } from "./routing/mock";
+import type { RoutingProvider } from "./routing/types";
+import { mockWeather, openMeteoWeather, type WeatherProvider } from "./weather";
+
+export type ProviderSet = "mock" | "open" | "google";
+
+export interface Providers {
+  set: ProviderSet;
+  mapStyle: MapStyleProvider;
+  places: PlacesProvider;
+  routing: RoutingProvider;
+  optimiser: RouteOptimiser;
+  fx: FxProvider;
+  weather: WeatherProvider;
+  flights: FlightStatusProvider;
+  ai: AiProvider;
+  emailParser: EmailParser;
+  emailSender: EmailSender;
+  /** deep-link directions; Kakao in South Korea, Google elsewhere (no key either way) */
+  directions(kind: "google" | "kakao"): DirectionsLinkProvider;
+}
+
+const env = (k: string): string | undefined => (typeof process !== "undefined" ? process.env[k] : undefined) || undefined;
+
+export function providerSet(): ProviderSet {
+  const s = env("NEXT_PUBLIC_PROVIDER_SET") ?? env("PROVIDER_SET");
+  return s === "open" || s === "google" ? s : "mock";
+}
+
+export function createProviders(set: ProviderSet = providerSet()): Providers {
+  const routing = mockRouting;
+  // Keyless real services are used from the "open" set upward; keyed ones arrive in later milestones.
+  const live = set !== "mock";
+  return {
+    set,
+    mapStyle: openFreeMap,
+    places: mockPlaces,
+    routing,
+    optimiser: localOptimiser(routing),
+    fx: live && env("FX_PROVIDER") !== "mock" ? frankfurterFx : mockFx,
+    weather: live && env("WEATHER_PROVIDER") !== "mock" ? openMeteoWeather : mockWeather,
+    flights: mockFlights,
+    ai: mockAi,
+    emailParser: mockEmailParser,
+    emailSender: mockEmailSender,
+    directions: directionsFor,
+  };
+}
+
+let cached: Providers | null = null;
+export const providers = (): Providers => (cached ??= createProviders());

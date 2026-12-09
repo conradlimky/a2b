@@ -1,0 +1,64 @@
+"use client";
+import { create } from "zustand";
+
+export type PlannerTab = "itinerary" | "log" | "budget" | "checklists" | "conditions";
+
+interface PlannerUi {
+  tab: PlannerTab;
+  /** phone layout shows one pane at a time */
+  mobileView: "plan" | "map";
+  /** plan pane width, % of the window (desktop) */
+  paneWidth: number;
+  hoveredId: string | null;
+  selectedId: string | null;
+  /** plan ids hidden on the map, toggled from the day card */
+  hiddenPlans: Record<string, boolean>;
+  /** day to fit the map to */
+  focusDayId: string | null;
+  setTab(tab: PlannerTab): void;
+  setMobileView(v: "plan" | "map"): void;
+  setPaneWidth(w: number): void;
+  hover(id: string | null): void;
+  select(id: string | null): void;
+  togglePlan(planId: string, hidden: boolean): void;
+  focusDay(dayId: string | null): void;
+}
+
+export const PANE_MIN = 28;
+export const PANE_MAX = 72;
+const PANE_KEY = "a2b.pane";
+
+/** Stored pane width; read after mount so server and client render the same first frame. */
+export const storedPaneWidth = (): number | null => {
+  try {
+    const v = Number(localStorage.getItem(PANE_KEY));
+    return v >= PANE_MIN && v <= PANE_MAX ? v : null;
+  } catch {
+    return null;
+  }
+};
+
+export const usePlannerUi = create<PlannerUi>((set) => ({
+  tab: "itinerary",
+  mobileView: "plan",
+  paneWidth: 45,
+  hoveredId: null,
+  selectedId: null,
+  hiddenPlans: {},
+  focusDayId: null,
+  setTab: (tab) => set({ tab }),
+  setMobileView: (mobileView) => set({ mobileView }),
+  setPaneWidth: (w) => {
+    const paneWidth = Math.min(PANE_MAX, Math.max(PANE_MIN, w));
+    try {
+      localStorage.setItem(PANE_KEY, paneWidth.toFixed(1));
+    } catch {
+      /* not persisted */
+    }
+    set({ paneWidth });
+  },
+  hover: (hoveredId) => set({ hoveredId }),
+  select: (selectedId) => set({ selectedId }),
+  togglePlan: (planId, hidden) => set((s) => ({ hiddenPlans: { ...s.hiddenPlans, [planId]: hidden } })),
+  focusDay: (focusDayId) => set({ focusDayId }),
+}));
