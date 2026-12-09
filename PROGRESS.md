@@ -13,7 +13,7 @@
 - **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed (`b7db8e2`).
 - **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed (`9aaddab`).
 - **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a7ae4bd`).
-- **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (see `git log`).
+- **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 
 ## M11: what works
 - **Publish as a guide** (Overview → Guide, owner): a summary line, Publish / Update / Unpublish, and a copyable link. The guide holds days, plans and stops with times, durations, notes and opening hours; never dates, costs, bookings or their itinerary entries, links, files, comments, people or emails (built by the database from an allow-list; the demo backend built identical JSON for the Seoul trip when compared, though no automated test keeps the two in step).
