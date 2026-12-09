@@ -41,7 +41,7 @@ export function Itinerary({ view }: { view: TripView }) {
   const mode = usePlannerUi((s) => s.itineraryView);
   const setMode = usePlannerUi((s) => s.setItineraryView);
   const toggle = (
-    <div className="flex justify-end pt-3">
+    <div className="flex justify-end pt-3 print:hidden">
       <Segmented label={t("viewAs")} value={mode} onChange={setMode}
         options={[{ value: "list", label: t("asList") }, { value: "calendar", label: t("asCalendar") }]} />
     </div>
@@ -60,7 +60,7 @@ export function Itinerary({ view }: { view: TripView }) {
         {toggle}
         <nav
           aria-label={t("dayChips")}
-          className="sticky top-[45px] z-[5] -mx-[max(3vw,14px)] flex gap-1.5 overflow-x-auto bg-bg/95 px-[max(3vw,14px)] pt-3 pb-2 backdrop-blur"
+          className="sticky top-[45px] z-[5] -mx-[max(3vw,14px)] flex gap-1.5 print:hidden overflow-x-auto bg-bg/95 px-[max(3vw,14px)] pt-3 pb-2 backdrop-blur"
         >
           {view.days.map((d) => (
             <DayChip key={d.day.id} d={d} editable={editable} />

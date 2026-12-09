@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
+import { fmtDateRange } from "@/lib/format";
 import { deriveTrip } from "./derive";
 import { Overview } from "@/features/overview/Overview";
 import { ItemDrawer } from "@/features/places/ItemDrawer";
@@ -92,7 +93,11 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
         plan={
           <>
             <TripHero view={view} shared={shared} />
-            <div className="sticky top-0 z-10 flex items-center border-b border-line bg-bg px-[max(3vw,10px)]">
+            <div className="hidden px-1 pb-2 print:block" data-print-header>
+              <h1 className="text-[22px] font-bold">{view.bundle.trip.title}</h1>
+              <p className="text-mute">{[view.bundle.trip.destinationLabel, fmtDateRange(view.bundle.trip.startDate, view.bundle.trip.endDate)].filter(Boolean).join(" · ")}</p>
+            </div>
+            <div className="sticky top-0 z-10 flex items-center border-b border-line bg-bg px-[max(3vw,10px)] print:hidden">
             <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto">
               {tabs.map((x) => (
                 <button

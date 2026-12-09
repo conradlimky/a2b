@@ -147,3 +147,38 @@
 .a2b-pin.is-dim button {
   opacity: 0.35;
 }
+
+/* Print (M10): the itinerary as a plain list; no map, tabs, graphs or controls. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  [data-pane="map"],
+  [role="separator"],
+  [data-sonner-toaster],
+  .fixed {
+    display: none !important;
+  }
+  .h-dvh,
+  [data-pane="plan"] {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  section[id^="day-"] {
+    break-inside: avoid-page;
+    border-color: #ccc !important;
+  }
+  section[id^="day-"] button[aria-label^="Drag"],
+  section[id^="day-"] button[aria-label^="More for"],
+  section[id^="day-"] button[aria-label^="Plans for day"],
+  section[id^="day-"] [data-slot="dropdown-menu-trigger"],
+  [data-print="hide"] {
+    display: none !important;
+  }
+}

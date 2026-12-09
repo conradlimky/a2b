@@ -18,6 +18,7 @@ import { tripLogMethods } from "./triplog";
 import { collabMethods } from "./collab";
 import { budgetMethods } from "./budget";
 import { checklistMethods } from "./checklists";
+import { notificationMethods } from "./notifications";
 import { supabaseRealtime } from "./realtime";
 import * as M from "./mappers";
 
@@ -101,6 +102,7 @@ const repo: TripRepository = {
   ...collabMethods,
   ...budgetMethods,
   ...checklistMethods,
+  ...notificationMethods,
   source: "supabase",
   async listTrips() {
     await userId();
@@ -281,6 +283,7 @@ const repo: TripRepository = {
       units: patch.units,
       time_format: patch.timeFormat,
       default_travel_mode: patch.defaultTravelMode,
+      notification_prefs: patch.notificationPrefs,
     });
     fail((await db().from("profiles").update(row).eq("id", id)).error);
     if (patch.name) {

@@ -419,6 +419,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notifications": {
+                  Row: {
+                    "created_at": string,"dedupe_key": string | null,"emailed_at": string | null,"id": string,"kind": string,"payload": NonNullable<Json>,"read_at": string | null,"trip_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dedupe_key"?: string | null,"emailed_at"?: string | null,"id"?: string,"kind": string,"payload"?: NonNullable<Json>,"read_at"?: string | null,"trip_id"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"dedupe_key"?: string | null,"emailed_at"?: string | null,"id"?: string,"kind"?: string,"payload"?: NonNullable<Json>,"read_at"?: string | null,"trip_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"places": {
                   Row: {
                     "address": string,"created_at": string,"fetched_at": string,"id": string,"lat": number,"lng": number,"maps_url": string | null,"name": string,"name_local": string | null,"opening_hours": Json | null,"phone": string | null,"photo_refs": NonNullable<Json>,"price_level": number | null,"provider": string,"provider_place_id": string,"rating": number | null,"rating_count": number | null,"stale_after": string,"types": (string)[],"updated_at": string,"updated_by": string | null,"website": string | null
@@ -435,14 +461,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"date_format": string,"default_travel_mode": Database["public"]['Enums']["travel_mode"],"home_currency": string,"id": string,"name": string,"settings": NonNullable<Json>,"theme": string,"time_format": string,"units": string,"updated_at": string,"updated_by": string | null
+                    "avatar_path": string | null,"created_at": string,"date_format": string,"default_travel_mode": Database["public"]['Enums']["travel_mode"],"home_currency": string,"id": string,"name": string,"notification_prefs": NonNullable<Json>,"settings": NonNullable<Json>,"theme": string,"time_format": string,"units": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id": string,"name"?: string,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id": string,"name"?: string,"notification_prefs"?: NonNullable<Json>,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id"?: string,"name"?: string,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id"?: string,"name"?: string,"notification_prefs"?: NonNullable<Json>,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     
@@ -615,8 +641,23 @@ isOneToOne: false
 "move_items":
 { Args: { "p": Json,"p_trip": string }; Returns: undefined
                            },
+"my_due_notifications":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "my_inbound_token":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"notif_default":
+{ Args: { "p_channel": string,"p_kind": string }; Returns: boolean
+                           },
+"notif_wants":
+{ Args: { "p_channel": string,"p_kind": string,"p_user": string }; Returns: boolean
+                           },
+"notify":
+{ Args: { "p_key"?: string,"p_kind": string,"p_payload": Json,"p_trip": string,"p_user": string }; Returns: undefined
+                           },
+"notify_trips_starting":
+{ Args: { "p_now"?: string,"p_user"?: string }; Returns: number
                            },
 "promote_plan":
 { Args: { "p_plan": string }; Returns: undefined
@@ -638,6 +679,9 @@ isOneToOne: false
                            },
 "transfer_ownership":
 { Args: { "p_member": string,"p_trip": string }; Returns: undefined
+                           },
+"trip_soon_payload":
+{ Args: { "p_trip": string }; Returns: Json
                            }
           }
           Enums: {

@@ -20,6 +20,7 @@ import { ItemRow } from "./ItemRow";
 import { LegRow } from "./Leg";
 import { useLegs } from "./legs";
 import { PlanBar, PlanMenu } from "./PlanBar";
+import { DayRouteLinks } from "@/features/export/DayRouteLinks";
 import { dayTotals } from "./totals";
 import { usePlannerUi } from "./ui-store";
 import { OptimiseButton } from "./Optimise";
@@ -144,9 +145,10 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           </ol>
         )}
       </SortableContext>
+      <DayRouteLinks plan={current} kakao={city?.directions === "kakao"} />
 
       {editable && (
-        <div className="mt-2 flex justify-end">
+        <div className="mt-2 flex justify-end print:hidden">
           <OptimiseButton tripId={tripId} view={view} plan={current} mode={mode} label={planLabel} />
         </div>
       )}
@@ -168,13 +170,15 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
       )}
 
       {editable && (
-        <AddPlace
-          key={current.plan.id}
-          tripId={tripId}
-          target={target}
-          targetLabel={planLabel}
-          bias={firstPoint ?? bias}
-        />
+        <div className="print:hidden">
+          <AddPlace
+            key={current.plan.id}
+            tripId={tripId}
+            target={target}
+            targetLabel={planLabel}
+            bias={firstPoint ?? bias}
+          />
+        </div>
       )}
     </section>
   );

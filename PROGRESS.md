@@ -11,7 +11,23 @@
 - **M7 Optimise, warnings, calendar, undo, checklists**: done 10 Dec 2026, committed (`172702b`).
 - **M8 Offline PWA + conditions**: done 10 Dec 2026, committed (`86e7307`).
 - **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed (`b7db8e2`).
-- **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed.
+- **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed (`9aaddab`).
+- **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a0ce8c2`).
+
+## M10: what works
+- **Export** (Overview → "Export and import", anyone on the trip): **KML** with 17 folders for Seoul, each in its day colour with numbered placemarks and the day's route; Plan B and later plans are subfolders ("Plan B: Indoor backup" with B1, B2…). **ICS** with Plan A's timed stops and the bookings in UTC (08:15 on Sat 9 Jan in Seoul is 23:15Z on the 8th), location and coordinates included. **PDF** (5 pages for Seoul): title, dates, bookings, then each day with colour swatch, numbered stops, times, addresses and notes, Korean set in Pretendard. **Print**: the itinerary as a list, without the map, tabs, graphs, menus or "Add a place".
+- **Whole-day route links** under each day card: Google Maps (one link up to 11 stops, then parts) and, in Seoul, Kakao Map first (parts of 5 stops).
+- **Import places** (editors): paste names (bullets and "1." labels dropped), paste or choose a CSV (quoted fields; columns name/day/plan/time/minutes/notes/address/lat/lng in any order) or a KML (A2B's own export round-trips with days and plans). A preview shows the changes per day and plan, plus names that couldn't be found; Accept adds them as one undoable change ("Imported 2 stops").
+- **Notifications**: a bell on every sky band with the unread count; kinds: someone mentions you, new comments, someone joins your trip, a booking arrives by email, and "Trip starts tomorrow" (day 1's stop count, first stop and time, first booking). Opening one goes to the trip and marks it read; "Mark all read". **Settings → Notifications**: per kind, in A2B and email.
+- **Digest**: the reminder appears from midnight the day before in the trip's time zone (25 Dec in Seoul for the 26 Dec trip), once. `POST /api/digest` with `x-digest-secret` makes due reminders for everyone and sends one email per person with what they chose by email (mock sender for now), marking them emailed.
+- **Checks**: Vitest 214 (+21: KML structure and colours, ICS times/folding, route chunks, names/CSV/KML parsing and the import proposal, prefs, "tomorrow" across the KST midnight, digest payload equal to the SQL one, fixture notifications, digest emails); Playwright 63 (+6, `m10.spec.ts`: KML 17 folders + Plan B, ICS KST→UTC, PDF; route links + print; import names → diff → accept → undo; CSV file to two days; the bell on 25 Dec + settings; digest 503) and the mention test in `collab.spec.ts` now checks Ken's bell; pgTAP 98 (+13, `notifications.test.sql`); the Supabase path was also checked live (mention → bell rows → mark read; kind cannot be changed).
+
+## M10: stubbed or not yet built
+- **No emails are actually sent**: the digest goes through the mock `EmailSender` until a mail service is chosen (needs an account: your call). The "Email" column in settings is stored and respected by the digest.
+- **No scheduler is set up** for `/api/digest`: any hourly cron (Vercel Cron, GitHub Actions, Supabase pg_cron + pg_net) can call it with `DIGEST_SECRET`. Without it, the in-app reminder still appears when people open A2B.
+- **PDF has no day maps** (D11 wanted static maps from the MapLibre canvas); the KML route is straight lines between stops, not the travelled path.
+- **No push notifications** (web push needs VAPID keys and a service-worker handler); no notification for edits by others (the activity feed covers that).
+- Import does not merge duplicates: importing a place already on that day adds it again (the preview shows both).
 
 ## M9: what works
 - **Paste an email** (Trip Log → "Import from email"): the parser reads flights (number, airport codes → cities and time zones per end, times, reference) and stays (name, address, check-in/out, reference); each find shows its times, whether its dates fit this trip, and whether it looks like a booking already there. "Add for review" saves it marked "Needs review" without touching the itinerary; "Looks right" on the card confirms it and adds its departure/arrival or check-in/out entries. Pasting the MU-580 sample adds "MU-580 Seoul to Kunming", Mon 11 Jan, Ref. K7Q2PX, flagged as possibly the seed's MU-580.

@@ -2,6 +2,7 @@
  * Fixture backend: auth and trips in the browser, no server. Enforces the same rules as the
  * database's RLS (members see a trip; editors change it; owners delete it and manage people).
  */
+import { readPrefs } from "@/domain/notifications";
 import { targetExists } from "@/domain/item-ops";
 import { applyChangeSet, buildNewTrip } from "@/domain/trip-ops";
 import type { Member } from "@/domain/types";
@@ -18,6 +19,7 @@ import { tripLogMethods } from "./triplog";
 import { collabMethods } from "./collab";
 import { budgetMethods } from "./budget";
 import { checklistMethods } from "./checklists";
+import { notificationMethods } from "./notifications";
 import { fixtureRealtime } from "./realtime";
 import { isOnline, OfflineError } from "../offline/network";
 import { defaultProfile, load, save, type FixtureState } from "./store";
@@ -91,6 +93,7 @@ const repo: TripRepository = {
   ...collabMethods,
   ...budgetMethods,
   ...checklistMethods,
+  ...notificationMethods,
   source: "fixture",
   async listTrips() {
     const s = load();
@@ -208,7 +211,7 @@ const repo: TripRepository = {
   async getProfile() {
     const s = load();
     const u = s.users.find((x) => x.id === s.sessionUserId);
-    return u ? { ...defaultProfile(u), ...s.profiles[u.id] } : null;
+    return u ? { ...defaultProfile(u), ...s.profiles[u.id], notificationPrefs: readPrefs(s.profiles[u.id]?.notificationPrefs) } : null;
   },
   async updateProfile(patch) {
     const s = load();

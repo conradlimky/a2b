@@ -9,3 +9,9 @@ const dist = dirname(require.resolve("maplibre-gl/package.json")) + "/dist";
 const out = join(import.meta.dirname, "..", "public", "maplibre");
 mkdirSync(out, { recursive: true });
 copyFileSync(join(dist, "maplibre-gl-worker.mjs"), join(out, "maplibre-gl-worker.mjs"));
+
+// Pretendard (OFL) for the PDF export: @react-pdf needs real font files to draw Korean text.
+const fonts = join(dirname(require.resolve("pretendard/package.json")), "dist", "public", "static");
+const fontsOut = join(import.meta.dirname, "..", "public", "fonts");
+mkdirSync(fontsOut, { recursive: true });
+for (const w of ["Regular", "Bold"]) copyFileSync(join(fonts, `Pretendard-${w}.otf`), join(fontsOut, `Pretendard-${w}.otf`));

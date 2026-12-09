@@ -133,7 +133,7 @@ export function DayGraph({ day, plan, legs, city, place, big = false }: Props) {
   const liveId = `graph-read-${place}-${day.day.id}`;
 
   return (
-    <div className="mt-2" data-graph={place} data-graph-day={day.n} data-mode={mode}>
+    <div className="mt-2 print:hidden" data-graph={place} data-graph-day={day.n} data-mode={mode}>
       {place === "card" && (
         <div className="mb-1.5 flex justify-end">
           <ModeSwitch place={place} />

@@ -7,6 +7,7 @@
 import type { ActivityEntry, TripBundle } from "@/domain/types";
 import { buildSeeds, DEMO_USERS } from "@/seed";
 import type { AuthUser, Profile } from "../types";
+import { DEFAULT_PREFS, type AppNotification } from "@/domain/notifications";
 
 /** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
 export const STORE_KEY = "a2b.fixture.v6";
@@ -23,6 +24,14 @@ export interface FixtureState {
   sessionUserId: string | null;
   /** newest first, per trip, capped */
   activity: Record<string, ActivityEntry[]>;
+  /** everyone's notifications, newest first (M10; missing in older saved state) */
+  notifications?: StoredNotification[];
+}
+
+export interface StoredNotification extends AppNotification {
+  userId: string;
+  /** de-duplicates the digest (`tripSoonKey`) */
+  key?: string;
 }
 
 export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
@@ -33,6 +42,7 @@ export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
   timeFormat: "24",
   defaultTravelMode: "transit",
   inboundToken: u.id.replace(/-/g, "").slice(0, 12),
+  notificationPrefs: DEFAULT_PREFS,
 });
 
 export function freshState(): FixtureState {

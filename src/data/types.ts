@@ -1,4 +1,5 @@
 import type { ChecklistHead } from "@/domain/checklist-ops";
+import type { AppNotification, NotificationPrefs } from "@/domain/notifications";
 import type { ItemPatch } from "@/domain/item-ops";
 import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
 import type { BookingSync } from "@/domain/reservations";
@@ -35,6 +36,8 @@ export interface Profile {
   defaultTravelMode: TravelMode;
   /** forward confirmation emails to trips+<token>@… (`inboundAddress`) */
   inboundToken: string;
+  /** per kind: in the app / by email (`readPrefs` fills gaps) */
+  notificationPrefs: NotificationPrefs;
 }
 
 export type ProfilePatch = Partial<Omit<Profile, "id" | "inboundToken">>;
@@ -145,6 +148,10 @@ export interface TripRepository {
   deleteChecklist(tripId: string, id: string): Promise<void>;
   saveChecklistItem(tripId: string, checklistId: string, item: ChecklistItem): Promise<void>;
   deleteChecklistItem(tripId: string, id: string): Promise<void>;
+  // notifications (M10)
+  /** the signed-in person's, newest first; adds a due "Trip starts tomorrow" first */
+  listNotifications(): Promise<AppNotification[]>;
+  markNotificationsRead(ids: string[] | "all"): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }

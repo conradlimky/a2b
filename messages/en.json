@@ -259,7 +259,8 @@
     "linkCopied": "Link copied",
     "shareLinkLabel": "Share link",
     "activity": "Activity",
-    "activityEmpty": "Changes by anyone on the trip show up here."
+    "activityEmpty": "Changes by anyone on the trip show up here.",
+    "export": "Export and import"
   },
   "places": {
     "add": "Add a place",
@@ -740,7 +741,8 @@
       "move": "Moved {count, plural, one {# stop} other {# stops}}",
       "delete": "Deleted {name}",
       "optimise": "Optimised the route",
-      "ai": "Applied the assistant's {count, plural, one {# change} other {# changes}}"
+      "ai": "Applied the assistant's {count, plural, one {# change} other {# changes}}",
+      "import": "Imported {count, plural, one {# stop} other {# stops}}"
     }
   },
   "optimise": {
@@ -999,6 +1001,93 @@
     "meter": {
       "line": "Dev meter: {calls} calls · {input} in / {output} out tokens · {model} · ${usd}",
       "left": "{n} requests left now"
+    }
+  },
+  "export": {
+    "hint": "Take the plan elsewhere: Google My Maps or Earth (one folder per day), your calendar, a PDF or paper.",
+    "kml": "Map file (KML)",
+    "ics": "Calendar (ICS)",
+    "print": "Print",
+    "making": "Making the PDF…",
+    "failed": "Couldn't make the file: {message}",
+    "pdf": {
+      "button": "PDF",
+      "days": "{n, plural, one {# day} other {# days}}",
+      "stops": "{n, plural, one {# stop} other {# stops}}",
+      "bookings": "Bookings",
+      "day": "Day {n}",
+      "plan": "Plan {label} {title}",
+      "noStops": "No stops",
+      "page": "{n} / {of}"
+    },
+    "route": {
+      "label": "Whole day:",
+      "google": "Google Maps",
+      "kakao": "Kakao Map",
+      "part": "{app} part {n} of {of}"
+    },
+    "import": {
+      "button": "Import places",
+      "title": "Import places",
+      "description": "Paste place names (one per line) or a CSV, or choose a CSV or KML file. You'll see what changes before anything is added.",
+      "text": "Places, CSV or KML",
+      "file": "Choose a file",
+      "day": "Add to",
+      "rowDay": "Rows that name a day go there; the rest go to this day.",
+      "preview": "Preview",
+      "reading": "Finding places…",
+      "found": "{format}: {n, plural, one {# row} other {# rows}}",
+      "names": "Names",
+      "csv": "CSV",
+      "kml": "KML",
+      "nothing": "Nothing to import: no place names or pins found.",
+      "added": "Imported {n, plural, one {# stop} other {# stops}}",
+      "stale": "The trip changed meanwhile; preview again.",
+      "tooBig": "That file is over 2 MB.",
+      "dayOption": "Day {n} · {date}",
+      "dayOnly": "Day {n}"
+    },
+    "importHint": "Names, a CSV, or a KML file from Google My Maps."
+  },
+  "notifications": {
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {n} unread",
+    "title": "Notifications",
+    "markAll": "Mark all read",
+    "empty": "Nothing yet. Mentions, comments, people joining, bookings from email and the day-before reminder show up here.",
+    "unread": "unread",
+    "settingsLink": "Notification settings",
+    "kinds": {
+      "mention": "{actor} mentioned you on {trip}",
+      "comment": "{actor} commented on {trip}",
+      "joined": "{actor} joined {trip}",
+      "email_booking": "{booking} was added to {trip} from your email",
+      "emailBookingDetail": "Needs review in the Trip Log",
+      "trip_soon": "{trip} starts tomorrow",
+      "stops": "Day 1: {n, plural, =0 {no stops yet} one {# stop} other {# stops}}",
+      "first": "first {name}",
+      "firstAt": "first {name} at {at}",
+      "booking": "{name}",
+      "dayN": "Day {n}",
+      "someone": "Someone",
+      "emailSubject": "{n, plural, one {# new notification} other {# new notifications}} from A2B",
+      "emailFooter": "Change what A2B emails you: {url}"
+    },
+    "settings": {
+      "title": "Notifications",
+      "intro": "Choose what reaches you, and how.",
+      "kind": "Notification",
+      "inApp": "In A2B",
+      "email": "Email",
+      "emailNote": "Emails go out once a mail service is connected; your choices are kept until then.",
+      "labels": {
+        "mention": "Someone mentions you",
+        "comment": "New comments on your trips",
+        "joined": "Someone joins a trip you own",
+        "email_booking": "A booking arrives by email",
+        "trip_soon": "A trip starts tomorrow (digest)"
+      },
+      "toggle": "{kind}: {channel}"
     }
   }
 }

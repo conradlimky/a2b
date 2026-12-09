@@ -1,4 +1,5 @@
 "use client";
+import { NotificationBell } from "@/features/notifications/Bell";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,7 @@ export function TripList() {
         actions={
           <>
             {newTrip}
+            <NotificationBell />
             <UserMenu />
           </>
         }

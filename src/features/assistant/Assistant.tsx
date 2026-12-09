@@ -17,15 +17,14 @@ import { keys } from "@/data/hooks";
 import { tripContext } from "@/domain/ai/context";
 import { proposalDiff, type DiffDay } from "@/domain/ai/diff";
 import { buildProposal, proposalOps, type ProposalOps, type Skip } from "@/domain/ai/proposal";
-import { placeFromDetails } from "@/domain/item-ops";
 import type { TripBundle } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { fmtDay } from "@/lib/format";
 import { bySortKey } from "@/lib/order";
-import { providers } from "@/providers/registry";
 import { askAssistant } from "./api";
+import { resolvePlace as resolve, stillFits } from "./resolve";
 import { ProposalView, type ProposalStatus } from "./ProposalView";
 import { TokenMeter } from "./TokenMeter";
 
@@ -35,16 +34,6 @@ interface Entry {
   text: string;
   proposal?: { ops: ProposalOps; diff: DiffDay[]; skipped: Skip[]; status: ProposalStatus };
 }
-
-const resolve = async (q: string, near: { lat: number; lng: number } | null) => {
-  const d = await providers().places.resolveText(q, near);
-  return d ? placeFromDetails(d) : null;
-};
-
-/** Do the plans and stops a proposal refers to still exist? (someone may have edited meanwhile) */
-const stillFits = (b: TripBundle, ops: ProposalOps) =>
-  [...ops.update.map((u) => u.id), ...ops.remove].every((id) => b.items.some((i) => i.id === id)) &&
-  ops.add.every((i) => b.plans.some((p) => p.id === i.dayPlanId) || ops.plans.some((p) => p.id === i.dayPlanId));
 
 export function Assistant({ view }: { view: TripView }) {
   const t = useTranslations("assistant");

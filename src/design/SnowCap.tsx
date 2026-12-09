@@ -20,7 +20,7 @@ export function snowCapPath(seed: string): { d: string; drip: number } {
 export function SnowCap({ seed }: { seed: string }) {
   const { d, drip } = snowCapPath(seed);
   return (
-    <div aria-hidden className="pointer-events-none absolute -top-[11px] right-[-4px] left-[-4px] h-[18px]">
+    <div aria-hidden className="pointer-events-none absolute print:hidden -top-[11px] right-[-4px] left-[-4px] h-[18px]">
       <svg viewBox="0 0 400 16" preserveAspectRatio="none" className="block h-full w-full overflow-visible">
         <path d={d} transform="translate(0 2)" fill="var(--capshade)" />
         <path d={d} fill="var(--cap)" stroke="var(--capshade)" strokeWidth={1} vectorEffect="non-scaling-stroke" />

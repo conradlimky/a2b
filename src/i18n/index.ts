@@ -9,3 +9,5 @@ import messages from "../../messages/en.json";
 export const LOCALE = "en";
 export { messages };
 export const serverT = createTranslator({ locale: LOCALE, messages });
+/** Notification wording on the server (the digest email). */
+export const notificationKindsT = createTranslator({ locale: LOCALE, messages, namespace: "notifications.kinds" });

@@ -4,7 +4,7 @@ import { UNDO_LIMIT, type ItemChange } from "@/domain/undo";
 
 export interface UndoLabel {
   /** message key under "undo.labels" */
-  key: "add" | "edit" | "move" | "delete" | "optimise" | "ai";
+  key: "add" | "edit" | "move" | "delete" | "optimise" | "ai" | "import";
   values?: Record<string, string | number>;
   /** offer "Undo" in a toast right away (moves, deletes, optimise) */
   toast?: boolean;

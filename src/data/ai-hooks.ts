@@ -4,7 +4,8 @@ import { applyOps, type ProposalOps } from "@/domain/ai/proposal";
 import { useTripMutation } from "./hooks";
 import { repository } from "./index";
 
-export function useApplyProposal(tripId: string) {
+/** `label` names the change in the undo history: the assistant's, or an import. */
+export function useApplyProposal(tripId: string, label: "ai" | "import" = "ai") {
   return useTripMutation<ProposalOps>(
     tripId,
     async (ops) => {
@@ -16,6 +17,6 @@ export function useApplyProposal(tripId: string) {
       for (const id of ops.remove) await repo.deleteItem(tripId, id);
     },
     applyOps,
-    (ops) => ({ key: "ai", values: { count: ops.add.length + ops.update.length + ops.remove.length }, toast: true }),
+    (ops) => ({ key: label, values: { count: ops.add.length + ops.update.length + ops.remove.length }, toast: true }),
   );
 }

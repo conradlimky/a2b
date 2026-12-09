@@ -140,6 +140,14 @@ test.describe("collaboration", () => {
     await day(ken, 1).getByRole("button", { name: "Narita Airport Terminal 1", exact: true }).click();
     await expect(ken.locator("[data-comment]")).toContainText("mentioned you");
     await expect(ken.getByRole("button", { name: "Delete comment by Priya" })).toHaveCount(0);
+    // and the bell says so (M10)
+    await ken.keyboard.press("Escape");
+    await ken.getByRole("button", { name: "Notifications, 1 unread" }).click();
+    const n = ken.locator("[data-notification=mention]");
+    await expect(n).toContainText(/Priya mentioned you on .*Japan/);
+    await expect(n).toContainText("Narita Airport Terminal 1: “Can @Ken meet us at arrivals?”");
+    await ken.getByRole("button", { name: "Mark all read" }).click();
+    await expect(ken.getByRole("button", { name: "Notifications", exact: true })).toBeVisible();
   });
 
   test("invite by link, change a role, hand over ownership", async ({ page }) => {

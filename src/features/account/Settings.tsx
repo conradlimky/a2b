@@ -1,4 +1,6 @@
 "use client";
+import { NotificationBell } from "@/features/notifications/Bell";
+import { NotificationSettings } from "@/features/notifications/NotificationSettings";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -177,10 +179,11 @@ function DemoReset() {
 export function Settings() {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
+  const tn = useTranslations("notifications.settings");
   const profile = useProfile();
   return (
     <>
-      <SkyBand seed="settings" size={40} actions={<UserMenu />} />
+      <SkyBand seed="settings" size={40} actions={<><NotificationBell /><UserMenu /></>} />
       <main className="mx-auto grid w-full max-w-[640px] gap-8 px-[max(5vw,16px)] pt-4 pb-16">
         <Link
           href="/"
@@ -197,6 +200,11 @@ export function Settings() {
           ) : (
             <Skeleton className="h-72" />
           )}
+        </section>
+        <section id="notifications" className="relative scroll-mt-6 rounded-[14px] border border-line bg-surface p-5" aria-labelledby="notif-h">
+          <SnowCap seed="notifications" />
+          <h2 id="notif-h" className="a2b-title mb-3 text-[20px]">{tn("title")}</h2>
+          {profile.data ? <NotificationSettings profile={profile.data} /> : <Skeleton className="h-60" />}
         </section>
         {auth().kind === "fixture" && <DemoReset />}
       </main>

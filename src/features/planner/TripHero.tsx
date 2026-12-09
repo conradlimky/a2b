@@ -1,4 +1,5 @@
 "use client";
+import { NotificationBell } from "@/features/notifications/Bell";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { LogoMark, LogoWord } from "@/design/Logo";
@@ -37,7 +38,7 @@ export function TripHero({ view, shared = false }: { view: TripView; shared?: bo
     glance.push([fmtDeg(view.coldestNight), t("glance.coldest")]);
 
   return (
-    <header className="relative isolate overflow-hidden bg-[var(--s2)] px-[max(3vw,16px)] pt-3.5 pb-28 text-bandink">
+    <header className="relative isolate overflow-hidden print:hidden bg-[var(--s2)] px-[max(3vw,16px)] pt-3.5 pb-28 text-bandink">
       <div className="absolute inset-0 -z-10">
         {/* numbered apartment blocks are a Seoul motif; other cities get the plain ridge */}
         <SkyScene seed={trip.id} plain={trip.cityPack !== "seoul"} />
@@ -57,6 +58,7 @@ export function TripHero({ view, shared = false }: { view: TripView; shared?: bo
           ) : (
             <>
               <PresenceBar className="flex items-center" />
+              <NotificationBell />
               <UserMenu />
             </>
           )}

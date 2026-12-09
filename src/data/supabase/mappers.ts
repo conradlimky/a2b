@@ -1,4 +1,5 @@
 /** Postgres rows (snake_case) ↔ domain objects (camelCase). */
+import { readPrefs } from "@/domain/notifications";
 import type { ItemPatch } from "@/domain/item-ops";
 import type { TripChangeSet } from "@/domain/trip-ops";
 import type {
@@ -138,6 +139,7 @@ export const toProfile = (r: Row<"profiles">, inboundToken = ""): Profile => ({
   timeFormat: r.time_format === "12" ? "12" : "24",
   defaultTravelMode: r.default_travel_mode,
   inboundToken,
+  notificationPrefs: readPrefs(r.notification_prefs),
 });
 
 /** create_trip payload */

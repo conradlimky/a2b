@@ -3,6 +3,7 @@ import { newShareToken, redactForShare } from "@/domain/share";
 import { RepoError, type TripRepository } from "../types";
 import { me, tripFor, write } from "./access";
 import { load } from "./store";
+import { commentNotifications, joinedNotifications } from "./notifications";
 
 type CollabMethods = Pick<
   TripRepository,
@@ -62,7 +63,8 @@ export const collabMethods: CollabMethods = {
     const members = already
       ? f.b.members.filter((m) => m.id !== f.m.id)
       : f.b.members.map((m) => (m.id === f.m.id ? { ...m, userId: u.id, status: "active" as const, inviteToken: null, displayName: u.name || m.displayName } : m));
-    write(f.s, f.i, { ...f.b, members });
+    const next = { ...f.b, members };
+    write(f.s, f.i, next, already ? {} : { notifications: joinedNotifications(f.s, next, u.id) });
     return f.b.trip.id;
   },
   async addComment(c) {
@@ -73,7 +75,7 @@ export const collabMethods: CollabMethods = {
     if (!c.body.trim() || c.body.length > 4000) throw new RepoError("invalid", "Comments are 1 to 4,000 characters.");
     if (c.itemId ? !b.items.some((x) => x.id === c.itemId) : !b.days.some((d) => d.id === c.dayId))
       throw new RepoError("not_found", "That stop or day is gone.");
-    write(s, i, { ...b, comments: [...b.comments, c] });
+    write(s, i, { ...b, comments: [...b.comments, c] }, { notifications: commentNotifications(s, b, c) });
   },
   async deleteComment(tripId, id) {
     const s = load();

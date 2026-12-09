@@ -38,7 +38,8 @@ export function tripFor(
 const ACTIVITY_CAP = 300;
 
 /** Save a trip and log what changed (as the database's activity triggers do). */
-export function write(s: FixtureState, i: number, b: TripBundle) {
+/** `extra`: other parts of the state saved in the same write (e.g. notifications). */
+export function write(s: FixtureState, i: number, b: TripBundle, extra: Partial<FixtureState> = {}) {
   const trips = [...s.trips];
   const before = trips[i];
   trips[i] = b;
@@ -48,6 +49,6 @@ export function write(s: FixtureState, i: number, b: TripBundle) {
   const activity = log.length
     ? { ...s.activity, [id]: [...log, ...(s.activity?.[id] ?? [])].slice(0, ACTIVITY_CAP) }
     : s.activity;
-  save({ ...s, trips, activity }, [id]);
+  save({ ...s, ...extra, trips, activity }, [id]);
 }
 
