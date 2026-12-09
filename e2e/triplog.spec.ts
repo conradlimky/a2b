@@ -9,7 +9,7 @@ test.describe("Trip Log", () => {
     await page.setViewportSize({ width: 1400, height: 900 });
   });
 
-  test("JULI302 covers every night 26 Dec – 10 Jan and checks out on 11 Jan; Konjiam ×2 and Everland are to book", async ({ page }) => {
+  test("JULI302 covers every night 26 Dec – 10 Jan; the log lists Konjiam once (days 8, 9) and Everland, not booked yet; stations and class are left out", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     for (let n = 1; n <= 16; n++)
       await expect(day(page, n).locator("[data-stays]")).toContainText(`JULI302, Jayang-dong${n === 1 ? "Check-in 21:00 · " : ""}Night ${n} of 16`);
@@ -18,19 +18,36 @@ test.describe("Trip Log", () => {
     await expect(last).not.toContainText("Night");
 
     await tripLog(page);
-    const todo = page.getByRole("list", { name: "To book" });
-    await expect(todo.getByText("Konjiam Resort, 6 h")).toHaveCount(2);
-    await expect(todo.getByText("Everland", { exact: true })).toBeVisible();
+    // order: Flights, Lodging, Places
+    const heads = page.getByRole("heading", { level: 2 });
+    await expect(heads.nth(0)).toHaveText("Flights");
+    await expect(heads.nth(1)).toHaveText("Lodging");
+    await expect(heads.nth(2)).toContainText("Places");
+    const konjiam = page.locator('[data-log-place="Konjiam Resort, 6 h"]');
+    await expect(konjiam).toHaveCount(1);
+    await expect(konjiam.locator("[data-visit]")).toHaveCount(2);
+    await expect(konjiam.locator("[data-visit]").nth(0)).toContainText("Day 8");
+    await expect(konjiam.locator("[data-visit]").nth(1)).toContainText("Day 9");
+    await expect(konjiam.locator("[data-booking-state]")).toHaveText("Not booked yet");
+    const everland = page.locator('[data-log-place="Everland"]');
+    await expect(everland.locator("[data-booking-state]")).toHaveText("Not booked yet");
+    // grouped by category by default; JULI302, stations and class are left out (collapsed)
+    await expect(page.locator('[data-log-group="activity"] [data-log-place="Everland"]')).toBeVisible();
+    for (const n of ["Check in at JULI302", "Class, Hanyang University", "Achasan station, exit 2 (trailhead)"])
+      await expect(page.locator(`[data-left-out] [data-log-place="${n}"]`)).toBeHidden();
+    await expect(page.locator('[data-log-place*="JULI302"]:visible')).toHaveCount(0);
+    await page.getByText("Left out of the log").click();
+    await expect(page.locator('[data-left-out] [data-log-place="Class, Hanyang University"]')).toBeVisible();
     const stay = page.locator("[data-booking]", { hasText: "JULI302" });
     await expect(stay).toContainText("Check-in Sat 26 Dec 21:00 → Check-out Mon 11 Jan 07:45");
     await expect(stay).toContainText("16 nights");
 
-    // book Everland from the list: it leaves the list, shows as booked on day 16 and in Bookings
+    // book Everland from the log: it shows as booked, on day 16 and under Flights (non-lodging bookings)
     await page.getByRole("button", { name: "Add booking details for Everland" }).click();
     const form = page.getByRole("dialog", { name: "New booking" });
     await form.getByLabel("Start time", { exact: true }).fill("10:00");
     await form.getByRole("button", { name: "Save booking" }).click();
-    await expect(todo.getByText("Everland", { exact: true })).toHaveCount(0);
+    await expect(everland.locator("[data-booking-state]")).toHaveText("Booked");
     await expect(page.locator("[data-booking]", { hasText: "Everland" })).toContainText("Sun 10 Jan 10:00");
     await page.getByRole("tab", { name: "Itinerary" }).click();
     await expect(day(page, 16).getByText("✓ Booked")).toBeVisible();
@@ -48,9 +65,9 @@ test.describe("Trip Log", () => {
   test("an editor adds a stay: check-in and check-out land on the right days; files attach; delete removes it all", async ({ page }) => {
     await signIn(page, "Ken", JAPAN);
     await tripLog(page);
-    await page.getByRole("button", { name: "Add booking", exact: true }).click();
+    await page.getByRole("button", { name: "Add lodging", exact: true }).click();
     const form = page.getByRole("dialog", { name: "New booking" });
-    await form.getByLabel("Type").selectOption("lodging");
+    await expect(form.getByLabel("Type")).toHaveValue("lodging");
     await form.getByLabel("Name").fill("Hakone Ryokan");
     await form.getByLabel("Check-in date").fill("2027-04-04");
     await form.getByLabel("Check-in time", { exact: true }).fill("16:00");
@@ -94,7 +111,7 @@ test.describe("Trip Log", () => {
     await signIn(page, "Priya", JAPAN);
     await tripLog(page);
     await expect(page.locator("[data-booking]").first()).toBeVisible();
-    await expect(page.getByRole("button", { name: "Add booking", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Add flight", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Edit / })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Attach a file/ })).toHaveCount(0);
   });

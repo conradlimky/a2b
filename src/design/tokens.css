@@ -27,6 +27,10 @@
   --chart-planned: light-dark(#f47230, #e76624);
   /* conditions: one series (temperature range), the same validated blue */
   --chart-temp: light-dark(#257de0, #338ced);
+  /* traffic (D66, D67): rush windows rose, crowd events gold */
+  --rush: light-dark(#c2255c, #ff7aa2);
+  --event: light-dark(#a86a00, #ffc24d);
+  --event-fill: #ffb000;
   --info: light-dark(#4b4f86, #c0c4ee);
   --light: light-dark(#ffe3a3, #5a4a22);
   --night: light-dark(#151a4a, #05071a);

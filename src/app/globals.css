@@ -29,6 +29,8 @@
   --color-warn: var(--warn);
   --color-warnbg: var(--warnbg);
   --color-info: var(--info);
+  --color-rush: var(--rush);
+  --color-event: var(--event);
   --color-field: var(--field);
 
   /* shadcn/ui contract, mapped onto A2B tokens */

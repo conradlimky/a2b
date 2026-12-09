@@ -41,7 +41,6 @@ export function calendarPatch(plans: Map<string, Item[]>, item: Item, m: Calenda
   const current = same ? bySortKey(plans.get(m.planId) ?? []).findIndex((i) => i.id === item.id) : -1;
   if (!same || current !== at) {
     patch.dayPlanId = m.planId;
-    patch.listId = null;
     patch.sortKey = keyForIndex(others, at);
   }
   return patch;

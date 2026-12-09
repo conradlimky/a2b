@@ -40,5 +40,5 @@ export function reorder(items: Item[], order: string[]): ItemUpdate[] {
   return next
     .map((item, k) => ({ item, key: sorted[k].sortKey }))
     .filter(({ item, key }) => item.sortKey !== key)
-    .map(({ item, key }) => ({ id: item.id, patch: { dayPlanId: item.dayPlanId, listId: null, sortKey: key } }));
+    .map(({ item, key }) => ({ id: item.id, patch: { dayPlanId: item.dayPlanId, sortKey: key } }));
 }

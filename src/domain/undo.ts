@@ -15,10 +15,10 @@ export interface ItemChange {
 export const UNDO_LIMIT = 50;
 
 const PATCH_KEYS = [
-  "name", "kind", "notes", "address", "lat", "lng", "approx", "startTime", "durationMinutes", "cost", "costCurrency",
+  "name", "kind", "notes", "notesYdoc", "address", "lat", "lng", "approx", "startTime", "durationMinutes", "cost", "costCurrency",
   "urls", "bookingStatus", "visited", "locked", "travelModeToNext",
 ] as const satisfies readonly (keyof ItemPatch)[];
-const PLACE_KEYS = ["dayPlanId", "listId", "sortKey"] as const;
+const PLACE_KEYS = ["dayPlanId", "sortKey"] as const;
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -38,7 +38,7 @@ export function diffItems(before: Item[], after: Item[]): ItemChange[] {
 export interface Restore {
   add: Item[];
   remove: string[];
-  /** day/list and order only (one batch) */
+  /** day plan and order only (one batch) */
   place: ItemUpdate[];
   /** other fields, per item */
   patch: ItemUpdate[];
@@ -60,7 +60,7 @@ export function restore(current: Item[], changes: ItemChange[], side: "before" |
       continue;
     }
     if (PLACE_KEYS.some((k) => have[k] !== want[k]))
-      r.place.push({ id: c.id, patch: { dayPlanId: want.dayPlanId, listId: want.listId, sortKey: want.sortKey } });
+      r.place.push({ id: c.id, patch: { dayPlanId: want.dayPlanId, sortKey: want.sortKey } });
     const patch: ItemPatch = {};
     for (const k of PATCH_KEYS) if (!same(have[k], want[k])) (patch as Record<string, unknown>)[k] = want[k];
     if (Object.keys(patch).length) r.patch.push({ id: c.id, patch });

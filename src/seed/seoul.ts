@@ -15,7 +15,6 @@ import type {
   ExpenseCategory,
   Item,
   ItemKind,
-  List,
   Member,
   Reservation,
   TravelMode,
@@ -75,10 +74,8 @@ const S = raw.sample as unknown as {
   rate: number;
   rateDate: string;
   budget: number;
-  notes: string;
   travellers: { id: string; name: string }[];
   days: RawDay[];
-  lists: { id: string; title: string; colour: string | null; collapsed: boolean; items: RawItem[] }[];
   reservations: {
     id: string;
     type: string;
@@ -102,12 +99,11 @@ const id = (k: string) => seedUuid(`seoul:${k}`);
 const MODES: TravelMode[] = ["walk", "drive", "transit", "cycle", "flight", "none"];
 const KINDS: ItemKind[] = ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"];
 
-function toItem(r: RawItem, sortKey: string, owner: { dayPlanId?: string; listId?: string }): Item {
+function toItem(r: RawItem, sortKey: string, dayPlanId: string): Item {
   return {
     id: id(r.id),
     tripId: SEOUL_TRIP_ID,
-    dayPlanId: owner.dayPlanId ?? null,
-    listId: owner.listId ?? null,
+    dayPlanId,
     type: r.type === "note" ? "note" : "place",
     kind: KINDS.includes(r.kind as ItemKind) ? (r.kind as ItemKind) : "other",
     placeId: null,
@@ -121,6 +117,7 @@ function toItem(r: RawItem, sortKey: string, owner: { dayPlanId?: string; listId
     startTime: r.startTime || null,
     durationMinutes: r.durationMinutes || null,
     notes: r.notes ?? "",
+    notesYdoc: null,
     cost: r.cost || null,
     costCurrency: r.cost ? S.currency : null,
     urls: r.link ? [r.link] : [],
@@ -135,9 +132,9 @@ function toItem(r: RawItem, sortKey: string, owner: { dayPlanId?: string; listId
   };
 }
 
-const items = (rs: RawItem[], owner: { dayPlanId?: string; listId?: string }) => {
+const items = (rs: RawItem[], dayPlanId: string) => {
   const keys = initialKeys(rs.length);
-  return rs.map((r, k) => toItem(r, keys[k], owner));
+  return rs.map((r, k) => toItem(r, keys[k], dayPlanId));
 };
 
 function buildDays(): { days: Day[]; plans: DayPlan[]; items: Item[] } {
@@ -154,8 +151,6 @@ function buildDays(): { days: Day[]; plans: DayPlan[]; items: Item[] } {
       date: addDays(S.startDate, i),
       title: d.title,
       colour: d.colour,
-      notes: d.notes,
-      notesYdoc: null,
       timezone: null,
       collapsed: d.collapsed,
       hiddenOnMap: d.hiddenOnMap,
@@ -165,11 +160,11 @@ function buildDays(): { days: Day[]; plans: DayPlan[]; items: Item[] } {
     const planKeys = initialKeys(1 + extra.length);
     const primary = id(`${d.id}:planA`);
     plans.push({ id: primary, tripId: SEOUL_TRIP_ID, dayId, label: "A", title: d.planATitle ?? "", isPrimary: true, hiddenOnMap: false, sortKey: planKeys[0] });
-    out.push(...items(d.items, { dayPlanId: primary }));
+    out.push(...items(d.items, primary));
     extra.forEach((p, k) => {
       const pid = id(p.id);
       plans.push({ id: pid, tripId: SEOUL_TRIP_ID, dayId, label: p.label, title: p.title ?? "", isPrimary: false, hiddenOnMap: !!p.hidden, sortKey: planKeys[k + 1] });
-      out.push(...items(p.items, { dayPlanId: pid }));
+      out.push(...items(p.items, pid));
     });
   });
   return { days, plans, items: out };
@@ -186,17 +181,6 @@ const CATEGORY: Record<string, ExpenseCategory> = {
 
 export function buildSeoulSeed(): TripBundle {
   const { days, plans, items: dayItems } = buildDays();
-  const listKeys = initialKeys(S.lists.length);
-  const lists: List[] = S.lists.map((l, k) => ({
-    id: id(l.id),
-    tripId: SEOUL_TRIP_ID,
-    title: l.title,
-    colour: l.colour,
-    icon: null,
-    collapsed: l.collapsed,
-    sortKey: listKeys[k],
-  }));
-  const listItems = S.lists.flatMap((l) => items(l.items, { listId: id(l.id) }));
   const members: Member[] = S.travellers.map((t, k) => ({
     id: id(t.id),
     tripId: SEOUL_TRIP_ID,
@@ -276,14 +260,12 @@ export function buildSeoulSeed(): TripBundle {
       homeRate: S.rate,
       homeRateDate: S.rateDate,
       budgetAmount: S.budget,
-      notes: S.notes,
       cityPack: "seoul",
     },
     members,
     days,
     plans,
-    lists,
-    items: [...dayItems, ...listItems],
+    items: dayItems,
     reservations,
     attachments: [],
     comments: [],

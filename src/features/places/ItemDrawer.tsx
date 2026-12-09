@@ -12,6 +12,7 @@ import type { Item, ItemKind } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
 import { canEdit, useReadOnly, useRole } from "@/features/planner/role";
 import { Comments } from "@/features/collab/Comments";
+import { StopNotes } from "@/features/collab/StopNotes";
 import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import { moveTargets } from "@/features/planner/targets";
 import { usePlannerUi } from "@/features/planner/ui-store";
@@ -31,7 +32,6 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
   const move = useMoveItem(tripId);
   const del = useDeleteItem(tripId);
   const [name, setName] = useState(item.name);
-  const [notes, setNotes] = useState(item.notes);
   const save = (patch: Parameters<typeof update.mutate>[0]["patch"]) => update.mutate({ id: item.id, patch }, { onError: (e) => toast.error(e.message) });
   const details = useQuery({
     queryKey: ["places", "details", item.placeRef],
@@ -40,7 +40,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
     staleTime: Infinity,
   }).data;
   const opts = moveTargets(view, (n, plan) => (plan ? t("dayPlanTarget", { n, label: plan }) : t("dayTarget", { n })));
-  const current = item.dayPlanId ? `p:${item.dayPlanId}` : `l:${item.listId}`;
+  const current = `p:${item.dayPlanId}`;
   const located = item.lat != null && item.lng != null;
   const dir = providers().directions(view.city?.directions ?? "google");
   const weekdays = t.raw("weekdays") as string[];
@@ -140,20 +140,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
             )}
           </Field>
         )}
-        <Field label={t("notes")}>
-          {(id) => (
-            <textarea
-              id={id}
-              rows={4}
-              maxLength={4000}
-              placeholder={t("notesHint")}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              onBlur={() => notes !== item.notes && save({ notes })}
-              className="rounded-lg border border-line bg-surface p-3 text-[15px] outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
-            />
-          )}
-        </Field>
+        <StopNotes key={item.id} item={item} editable={editable} />
         <Field label={t("moveTo")}>
           {(id) => (
             <NativeSelect

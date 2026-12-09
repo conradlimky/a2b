@@ -17,7 +17,7 @@ import type { DayPlan, TripBundle } from "@/domain/types";
 import { keys, useTripMutation } from "./hooks";
 import { repository } from "./index";
 
-/** Place items (in planner order) into a day plan or list at an index; one write for the batch. */
+/** Place items (in planner order) into a day plan at an index; one write for the batch. */
 export function usePlaceItems(tripId: string) {
   const qc = useQueryClient();
   const m = useTripMutation<ItemUpdate[]>(
@@ -35,9 +35,19 @@ export function usePlaceItems(tripId: string) {
   return {
     ...m,
     place,
-    /** to the end of a day plan or list */
+    /** to the end of a day plan */
     append: (ids: string[], target: Target, opts?: Opts) => place(ids, target, Number.MAX_SAFE_INTEGER, opts),
   };
+}
+
+/** Patch several items in one write (e.g. the Trip Log's category menu sets every instance). */
+export function useUpdateItems(tripId: string) {
+  return useTripMutation<ItemUpdate[]>(
+    tripId,
+    (us) => repository().updateItems(tripId, us),
+    applyItemUpdates,
+    (us, b) => ({ key: "edit", values: { name: b.items.find((i) => i.id === us[0]?.id)?.name ?? "" } }),
+  );
 }
 
 export function useUpdateDay(tripId: string) {

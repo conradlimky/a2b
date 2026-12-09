@@ -115,7 +115,6 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
       <span className="font-bold">{label ? `${label} · ` : ""}</span>
       <span className="font-semibold">{item.name}</span>
       <span className="block opacity-85">
-        {estimated ? "≈ " : ""}
         {fmtHM(shown.start)}–{fmtHM(shown.start + shown.duration)}
       </span>
       {editable && (

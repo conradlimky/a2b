@@ -12,6 +12,7 @@ import type { Day } from "@/domain/types";
 import { cn } from "@/lib/utils";
 
 type Show = (minor: number) => string;
+type Node = (minor: number) => React.ReactNode;
 const SPENT = "var(--chart-spent)";
 const PLANNED = "var(--chart-planned)";
 
@@ -49,7 +50,7 @@ function Tip({ children, content }: { children: ReactNode; content: ReactNode })
   );
 }
 
-export function BudgetMeter({ s, show }: { s: BudgetSummary; show: Show }) {
+export function BudgetMeter({ s, show, node }: { s: BudgetSummary; show: Show; node: Node }) {
   const t = useTranslations("budget");
   const used = s.spent + s.planned;
   const of = Math.max(s.budget ?? 0, used);
@@ -57,7 +58,7 @@ export function BudgetMeter({ s, show }: { s: BudgetSummary; show: Show }) {
   return (
     <div className="grid gap-2">
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="a2b-title text-[28px] tabular-nums" data-spent>{show(s.spent)}</span>
+        <span className="a2b-title text-[28px] tabular-nums" data-spent>{node(s.spent)}</span>
         <span className="text-mute">{t("spentOf", { planned: show(s.planned) })}</span>
         {s.budget != null && <span className="text-mute">{t("budgetOf", { budget: show(s.budget) })}</span>}
       </p>
@@ -82,7 +83,7 @@ export function BudgetMeter({ s, show }: { s: BudgetSummary; show: Show }) {
   );
 }
 
-export function CategoryBars({ s, show }: { s: BudgetSummary; show: Show }) {
+export function CategoryBars({ s, show, node }: { s: BudgetSummary; show: Show; node: Node }) {
   const t = useTranslations("budget");
   const rows = Object.entries(s.byCategory)
     .map(([cat, v]) => ({ cat, ...v, total: v.spent + v.planned }))
@@ -102,7 +103,7 @@ export function CategoryBars({ s, show }: { s: BudgetSummary; show: Show }) {
             </div>
           </Tip>
           <span className="text-right tabular-nums">
-            {show(r.total)}
+            {node(r.total)}
             {r.planned > 0 && <span className="block text-[12px] text-mute">{t("ofWhichPlanned", { amount: show(r.planned) })}</span>}
           </span>
         </li>

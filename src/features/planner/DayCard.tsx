@@ -5,11 +5,13 @@ import type { CityPack } from "@/city-packs";
 import { SnowCap } from "@/design/SnowCap";
 import { Thermo } from "@/design/Thermo";
 import { AddPlace } from "@/features/places/AddPlace";
-import { fmtDay, fmtDeg, fmtKm, fmtMoney } from "@/lib/format";
+import { DayGraph } from "@/features/graph/DayGraph";
+import { eventsOn } from "@/domain/traffic";
+import { fmtDay, fmtDeg, fmtKm } from "@/lib/format";
+import { Money } from "@/features/budget/MoneyText";
 import type { LatLng } from "@/lib/geo";
-import { fmtDuration } from "@/lib/time";
+import { fmtDuration, fmtHM } from "@/lib/time";
 import { BedDouble } from "lucide-react";
-import { DayNotes } from "@/features/collab/DayNotes";
 import { cn } from "@/lib/utils";
 import { DayColour } from "./DayColour";
 import type { DayView } from "./derive";
@@ -18,7 +20,6 @@ import { ItemRow } from "./ItemRow";
 import { LegRow } from "./Leg";
 import { useLegs } from "./legs";
 import { PlanBar, PlanMenu } from "./PlanBar";
-import { SkyRibbon } from "./SkyRibbon";
 import { dayTotals } from "./totals";
 import { usePlannerUi } from "./ui-store";
 import { OptimiseButton } from "./Optimise";
@@ -37,7 +38,8 @@ const located = (i: { lat: number | null; lng: number | null; type: string }) =>
 
 export function DayCard({ view, city, currency, tripId, editable, bias }: Props) {
   const t = useTranslations("planner");
-  const { day, n, date, colour, sun, plans } = view;
+  const { day, n, date, colour, plans } = view;
+  const crowds = eventsOn(city, date).filter((e) => e.date === date);
   const activeId = usePlannerUi((s) => s.activePlan[day.id]);
   const current = plans.find((p) => p.plan.id === activeId) ?? plans[0];
   const { focusDay } = usePlannerUi.getState();
@@ -45,7 +47,6 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const { setNodeRef: dropRef, isOver } = useDropTarget(target, !editable);
   const mode = city?.defaultMode === "transit" ? "transit" : "walk";
   const legs = useLegs(current.plan.id, current.items, mode).data;
-  const directions = city?.directions ?? "google";
   const stops = current.items.filter(located);
   const nextStop = new Map(stops.slice(0, -1).map((s, k) => [s.id, stops[k + 1]]));
   const warnings = useWarnings(view, current.items, legs, city);
@@ -75,9 +76,14 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         {view.holiday && (
           <span className="rounded bg-sunk px-1.5 text-[12px] font-semibold text-violet">{view.holiday}</span>
         )}
+        {crowds.map((e) => (
+          <span key={e.title} data-day-event title={e.detail} className="num rounded bg-event/20 px-1.5 text-[12px] font-semibold text-event">
+            {t("eventChip", { label: e.short, from: fmtHM(e.from), to: fmtHM(e.to) })}
+          </span>
+        ))}
         <span className="ml-auto flex items-center gap-1.5">
           {view.normal && (
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute" title={`${view.normal.source} normals`}>
+            <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute">
               <Thermo lo={view.normal.lo} hi={view.normal.hi} />
               <b className="num font-semibold text-ink">
                 {fmtDeg(view.normal.lo)} / {fmtDeg(view.normal.hi)}
@@ -91,22 +97,10 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
       </header>
       {day.title && <p className="mt-0.5 text-[14px] text-mute">{day.title}</p>}
       <Stays view={view} />
-      <DayNotes key={day.id} tripId={tripId} day={day} n={n} editable={editable} />
 
       <PlanBar tripId={tripId} view={view} current={current} editable={editable} />
 
-      {sun && date && (
-        <SkyRibbon
-          id={current.plan.id}
-          sun={sun}
-          date={date}
-          colour={colour}
-          items={current.items}
-          labels={current.labels}
-          city={city}
-          holiday={!!view.holiday}
-        />
-      )}
+      <DayGraph day={view} plan={current} legs={legs} city={city} place="card" />
 
       <SortableContext items={current.items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
         {current.items.length === 0 ? (
@@ -139,7 +133,8 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
                     leg={legs?.get(it.id)}
                     from={{ name: it.name, lat: it.lat!, lng: it.lng! }}
                     to={{ name: next.name, lat: next.lat!, lng: next.lng! }}
-                    directions={directions}
+                    city={city}
+                    date={date}
                     currency={currency}
                     editable={editable}
                   />
@@ -163,12 +158,11 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           </span>
           {totals.travelSeconds > 0 && (
             <span>
-              {totals.estimate ? "≈ " : ""}
               {t("totals.travel", { time: fmtDuration(Math.round(totals.travelSeconds / 60)), distance: fmtKm(totals.meters) })}
             </span>
           )}
-          {totals.fares > 0 && <span>{t("totals.fares", { amount: fmtMoney(totals.fares, currency) })}</span>}
-          {totals.costs > 0 && <span>{t("totals.costs", { amount: fmtMoney(totals.costs, currency) })}</span>}
+          {totals.fares > 0 && <span>{t.rich("totals.fares", { amount: () => <Money amount={totals.fares} currency={currency} /> })}</span>}
+          {totals.costs > 0 && <span>{t.rich("totals.costs", { amount: () => <Money amount={totals.costs} currency={currency} /> })}</span>}
           <WarningChips warnings={warnings.day} />
         </p>
       )}

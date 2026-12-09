@@ -63,7 +63,6 @@ export interface Trip {
   homeRate: number | null;
   homeRateDate: string | null;
   budgetAmount: number | null;
-  notes: string;
   /** city pack id, e.g. "seoul" */
   cityPack: string | null;
 }
@@ -75,9 +74,6 @@ export interface Day {
   date: string | null;
   title: string;
   colour: string | null;
-  notes: string;
-  /** base64 Yjs state of the shared notes (the plain `notes` is kept in step) */
-  notesYdoc: string | null;
   timezone: string | null;
   collapsed: boolean;
   hiddenOnMap: boolean;
@@ -96,22 +92,11 @@ export interface DayPlan {
   sortKey: SortKey;
 }
 
-export interface List {
-  id: string;
-  tripId: string;
-  title: string;
-  colour: string | null;
-  icon: string | null;
-  collapsed: boolean;
-  sortKey: SortKey;
-}
-
 export interface Item {
   id: string;
   tripId: string;
-  /** exactly one of dayPlanId / listId is set */
-  dayPlanId: string | null;
-  listId: string | null;
+  /** every item is on a day plan (D60: no lists) */
+  dayPlanId: string;
   type: ItemType;
   kind: ItemKind;
   placeId: string | null;
@@ -127,6 +112,8 @@ export interface Item {
   startTime: string | null;
   durationMinutes: number | null;
   notes: string;
+  /** base64 Yjs state of the shared stop notes (D61; the plain `notes` is kept in step) */
+  notesYdoc: string | null;
   cost: number | null;
   costCurrency: string | null;
   urls: string[];
@@ -250,7 +237,6 @@ export interface TripBundle {
   members: Member[];
   days: Day[];
   plans: DayPlan[];
-  lists: List[];
   items: Item[];
   reservations: Reservation[];
   attachments: Attachment[];

@@ -9,7 +9,6 @@ const COLLECTIONS: [keyof TripBundle, string][] = [
   ["members", "trip_members"],
   ["days", "days"],
   ["plans", "day_plans"],
-  ["lists", "lists"],
   ["items", "items"],
   ["reservations", "reservations"],
   ["attachments", "attachments"],
@@ -17,7 +16,7 @@ const COLLECTIONS: [keyof TripBundle, string][] = [
   ["expenses", "expenses"],
   ["settlements", "settlements"],
 ];
-const MOVE = new Set(["dayPlanId", "listId", "sortKey"]);
+const MOVE = new Set(["dayPlanId", "sortKey"]);
 
 export function labelOf(r: Record<string, unknown>, entity: string): string {
   const v = r.name ?? r.title ?? r.displayName ?? r.description ?? (typeof r.body === "string" ? r.body.slice(0, 80) : undefined);

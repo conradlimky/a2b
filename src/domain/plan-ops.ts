@@ -8,24 +8,21 @@ import { parseHM } from "@/lib/time";
 import type { ItemPatch, Target } from "./item-ops";
 import type { Day, DayPlan, Item, TripBundle } from "./types";
 
-export type DayPatch = Partial<Pick<Day, "colour" | "title" | "notes" | "notesYdoc" | "collapsed" | "hiddenOnMap">>;
+export type DayPatch = Partial<Pick<Day, "colour" | "title" | "collapsed" | "hiddenOnMap">>;
 export type PlanPatch = Partial<Pick<DayPlan, "title" | "hiddenOnMap">>;
 export interface ItemUpdate {
   id: string;
   patch: ItemPatch;
 }
 
-const inTarget = (t: Target) => (i: Item) =>
-  "dayPlanId" in t ? i.dayPlanId === t.dayPlanId : i.listId === t.listId;
+const inTarget = (t: Target) => (i: Item) => i.dayPlanId === t.dayPlanId;
 
-export const sameTarget = (a: Target, b: Target) =>
-  "dayPlanId" in a ? "dayPlanId" in b && a.dayPlanId === b.dayPlanId : "listId" in b && a.listId === b.listId;
+export const sameTarget = (a: Target, b: Target) => a.dayPlanId === b.dayPlanId;
 
-export const targetOf = (i: Pick<Item, "dayPlanId" | "listId">): Target =>
-  i.dayPlanId ? { dayPlanId: i.dayPlanId } : { listId: i.listId! };
+export const targetOf = (i: Pick<Item, "dayPlanId">): Target => ({ dayPlanId: i.dayPlanId });
 
 /**
- * Patches that put `ids` (in this order) into a day plan or list at `index`, counted among the
+ * Patches that put `ids` (in this order) into a day plan at `index`, counted among the
  * items that stay there. Neighbours keep their keys; the moved items get fresh keys between them.
  */
 export function placeItems(b: TripBundle, ids: string[], t: Target, index: number): ItemUpdate[] {
@@ -37,8 +34,7 @@ export function placeItems(b: TripBundle, ids: string[], t: Target, index: numbe
   return ids.map((id, k) => ({
     id,
     patch: {
-      dayPlanId: "dayPlanId" in t ? t.dayPlanId : null,
-      listId: "listId" in t ? t.listId : null,
+      dayPlanId: t.dayPlanId,
       sortKey: keys[k],
     },
   }));
@@ -50,7 +46,7 @@ export const applyItemUpdates = (b: TripBundle, us: ItemUpdate[]): TripBundle =>
   return { ...b, items: b.items.map((i) => (by.has(i.id) ? { ...i, ...by.get(i.id) } : i)) };
 };
 
-/** Ids in the order they appear in the planner: days in order (Plan A first), then lists. */
+/** Ids in the order they appear in the planner: days in order (Plan A first). */
 export function inTripOrder(b: TripBundle, ids: Iterable<string>): string[] {
   const rank = new Map<string, number>();
   bySortKey(b.days).forEach((d, di) => {
@@ -58,9 +54,8 @@ export function inTripOrder(b: TripBundle, ids: Iterable<string>): string[] {
     plans.sort((x, y) => Number(y.isPrimary) - Number(x.isPrimary));
     plans.forEach((p, pi) => rank.set(p.id, di * 100 + pi));
   });
-  bySortKey(b.lists).forEach((l, li) => rank.set(l.id, 1e6 + li));
   const want = new Set(ids);
-  const container = (i: Item) => rank.get(i.dayPlanId ?? i.listId ?? "") ?? 2e6;
+  const container = (i: Item) => rank.get(i.dayPlanId) ?? 2e6;
   return b.items
     .filter((i) => want.has(i.id))
     .sort((x, y) => container(x) - container(y) || (x.sortKey < y.sortKey ? -1 : x.sortKey > y.sortKey ? 1 : 0))

@@ -27,38 +27,29 @@ test.describe("editing the Seoul trip", () => {
     await expect(pins(page).first()).toBeAttached({ timeout: 20_000 });
   });
 
-  test("drag Tosokchon from Maybe into Sat 9 Jan: it gets a number, a pin and a connector", async ({
+  test("drag Tosokchon from Sat 9 Jan onto Fri 8 Jan: it gets a number, a pin and a connector there", async ({
     page,
   }) => {
-    // put it in Maybe first (the seed has it on Sat 9 Jan) with the keyboard-friendly row menu
     const sat = day(page, 15);
-    await sat.getByRole("button", { name: "More for Tosokchon" }).click();
-    await page.getByRole("menuitem", { name: "Move to day" }).click();
-    await page.getByRole("menuitem", { name: /^Maybe/ }).click();
-    await expect(sat.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
-    await expect(
-      page.locator('.a2b-pin button[aria-label$=". Tosokchon"]'),
-    ).toHaveCount(0);
-
-    const maybe = page.locator("section", {
-      has: page.getByRole("heading", { name: /^Maybe/ }),
-    });
-    const handle = maybe.getByRole("button", { name: "Drag Tosokchon" });
+    const fri = day(page, 14);
+    await expect(fri.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
+    const handle = sat.getByRole("button", { name: "Drag Tosokchon" });
     await handle.scrollIntoViewIfNeeded();
-    const chip = page.locator("[data-day-chip='15']");
+    const chip = page.locator("[data-day-chip='14']");
     await chip.scrollIntoViewIfNeeded();
     await drag(page, handle, chip);
 
-    await expect(sat.getByRole("button", { name: "Tosokchon", exact: true })).toBeVisible();
-    const row = sat.locator("li[data-item]", { hasText: "Tosokchon" });
+    await expect(sat.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
+    await expect(fri.getByRole("button", { name: "Tosokchon", exact: true })).toBeVisible();
+    const row = fri.locator("li[data-item]", { hasText: "Tosokchon" });
     await expect(row.locator(".num").first()).toHaveText(/^\d+$/);
     const n = await row.locator(".num").first().textContent();
     await expect(
       page.locator(`.a2b-pin button[aria-label="${n}. Tosokchon"]`),
     ).toHaveCount(1);
     // the stop before it now has a connector to it, with a directions link
-    await expect(sat.locator("li[data-leg]")).toHaveCount(Number(n) - 1);
-    await expect(page.getByText(/Moved to Day 15/)).toBeVisible();
+    await expect(fri.locator("li[data-leg]")).toHaveCount(Number(n) - 1);
+    await expect(page.getByText(/Moved to Day 14/)).toBeVisible();
   });
 
   test("§4.9: Day 2 set to #E11D48 recolours pins, route, header dot, chip and legend within 1 s", async ({
@@ -134,6 +125,7 @@ test.describe("editing the Seoul trip", () => {
     await expect(d3.getByText(/^Nothing here yet/)).toBeVisible();
     await d3.getByRole("tab", { name: /Plan A/ }).click();
     const leg = d3.locator("li[data-leg]").filter({ hasText: "₩" }).first();
+    await leg.locator("[data-leg-figures]").click();
     await expect(leg.getByRole("link", { name: "Kakao Map" })).toHaveAttribute(
       "href",
       /map\.kakao\.com/,

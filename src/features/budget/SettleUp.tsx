@@ -9,7 +9,7 @@ import { balances, fromMinor, settleUp, toMinor } from "@/domain/budget";
 import type { TripBundle } from "@/domain/types";
 import { cn } from "@/lib/utils";
 
-export function SettleUp({ bundle, show, editable }: { bundle: TripBundle; show: (minor: number) => string; editable: boolean }) {
+export function SettleUp({ bundle, show, node, editable }: { bundle: TripBundle; show: (minor: number) => string; node: (minor: number) => React.ReactNode; editable: boolean }) {
   const t = useTranslations("budget");
   const tc = useTranslations("common");
   const add = useAddSettlement(bundle.trip.id);
@@ -42,7 +42,7 @@ export function SettleUp({ bundle, show, editable }: { bundle: TripBundle; show:
                 <span className="font-semibold">{name(m.from)}</span>
                 <ArrowRight className="size-4 text-mute" aria-label={t("pays")} />
                 <span className="font-semibold">{name(m.to)}</span>
-                <span className="tabular-nums">{show(m.amount)}</span>
+                <span className="tabular-nums">{node(m.amount)}</span>
                 {editable && (
                   <Button variant="outline" size="sm" className="ml-auto min-h-9" disabled={add.isPending}
                     onClick={() => add.mutate({ id: crypto.randomUUID(), tripId: bundle.trip.id, fromMember: m.from, toMember: m.to,

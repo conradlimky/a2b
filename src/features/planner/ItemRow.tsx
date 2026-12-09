@@ -9,7 +9,7 @@ import type { Target } from "@/domain/item-ops";
 import { visitSpan } from "@/domain/plan-ops";
 import type { Item } from "@/domain/types";
 import { textOn } from "@/lib/colour";
-import { fmtMoney } from "@/lib/format";
+import { Money } from "@/features/budget/MoneyText";
 import { KIND_COLOUR } from "@/lib/kinds";
 import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
@@ -105,6 +105,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
       <div className="min-w-0 flex-1">
         <button
           type="button"
+          data-name
           onClick={(e) => {
             if (editable && (e.metaKey || e.ctrlKey || e.shiftKey)) toggleMulti(item.id);
             else openDetails(item.id);
@@ -138,7 +139,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
               {t(`kinds.${item.kind}`)}
             </span>
           )}
-          {item.cost ? <span className="num">{fmtMoney(item.cost, item.costCurrency ?? currency)}</span> : null}
+          {item.cost ? <Money amount={item.cost} currency={item.costCurrency ?? currency} /> : null}
           {item.bookingStatus === "todo" && (
             <span className="rounded bg-warnbg px-1.5 font-semibold text-warn">{t("planner.toBook")}</span>
           )}

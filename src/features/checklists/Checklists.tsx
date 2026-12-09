@@ -1,21 +1,17 @@
 "use client";
-/** The Checklists tab: packing and to-do lists with assignees and optional prices. */
+/** The Checklists tab (D65): any number of named lists; rename by editing the title; delete with Undo. */
 import { Plus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Segmented, TextInput } from "@/components/form";
-import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter,
-  AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
-import { useDeleteChecklist, useSaveChecklist } from "@/data/checklist-hooks";
-import { stillToBuy } from "@/domain/checklist-ops";
+import { useDeleteChecklist, useSaveChecklist, useSaveChecklistItem } from "@/data/checklist-hooks";
+import { stillToBuy, type ChecklistHead } from "@/domain/checklist-ops";
 import type { Checklist, TripBundle } from "@/domain/types";
-import { Section } from "@/features/overview/Section";
+import { SnowCap } from "@/design/SnowCap";
+import { Money } from "@/features/budget/MoneyText";
 import { canEdit, useRole } from "@/features/planner/role";
-import { fmtMoney } from "@/lib/format";
 import { bySortKey, keyBetween } from "@/lib/order";
 import { AddItem, ChecklistRow } from "./ChecklistRow";
 
@@ -34,36 +30,87 @@ export function Checklists({ bundle }: { bundle: TripBundle }) {
   );
 }
 
+const headOf = ({ id, tripId, dayId, title, kind, sortKey }: Checklist): ChecklistHead => ({ id, tripId, dayId, title, kind, sortKey });
+
+function Title({ bundle, list, editable }: { bundle: TripBundle; list: Checklist; editable: boolean }) {
+  const t = useTranslations("checklists");
+  const save = useSaveChecklist(bundle.trip.id);
+  const [title, setTitle] = useState(list.title);
+  if (!editable) return <h2 className="a2b-title mb-3 text-[20px]">{list.title}</h2>;
+  const commit = () => {
+    const next = title.trim();
+    if (!next) return setTitle(list.title);
+    if (next !== list.title) {
+      save.mutate({ ...headOf(list), title: next }, { onError: (e) => toast.error(e.message) });
+    }
+  };
+  return (
+    <h2 className="a2b-title mb-3 text-[20px]">
+      <input
+        aria-label={t("rename")}
+        data-list-title
+        value={title}
+        maxLength={120}
+        onChange={(e) => setTitle(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+          if (e.key === "Escape") {
+            setTitle(list.title);
+            requestAnimationFrame(() => (e.target as HTMLInputElement).blur());
+          }
+        }}
+        className="w-full rounded-md border border-transparent bg-transparent px-1 -mx-1 outline-none hover:border-line focus-visible:border-action"
+      />
+    </h2>
+  );
+}
+
 function List({ bundle, list, editable }: { bundle: TripBundle; list: Checklist; editable: boolean }) {
   const t = useTranslations("checklists");
   const del = useDeleteChecklist(bundle.trip.id);
+  const saveList = useSaveChecklist(bundle.trip.id);
+  const saveItem = useSaveChecklistItem(bundle.trip.id);
   const items = bySortKey(list.items);
   const done = items.filter((i) => i.done).length;
-  const left = [...stillToBuy(list)].map(([cur, n]) => fmtMoney(n, cur)).join(" · ");
+  const left = [...stillToBuy(list)];
+  const remove = () => {
+    const copy = list;
+    del.mutate(list.id, {
+      onError: (e) => toast.error(e.message),
+      onSuccess: () =>
+        toast(t("deleted", { name: copy.title }), {
+          action: {
+            label: t("undo"),
+            onClick: async () => {
+              try {
+                await saveList.mutateAsync(headOf(copy));
+                for (const item of copy.items) await saveItem.mutateAsync({ checklistId: copy.id, item });
+              } catch (e) {
+                toast.error((e as Error).message);
+              }
+            },
+          },
+        }),
+    });
+  };
   return (
-    <Section title={list.title} seed={list.id}>
+    <section aria-label={list.title} data-checklist={list.id} className="relative rounded-[14px] border border-line bg-surface p-5">
+      <SnowCap seed={list.id} />
+      <Title key={list.title} bundle={bundle} list={list} editable={editable} />
       <div className="-mt-2 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-mute">
-        <span>{t(`kind.${list.kind}`)}</span>
         <span data-progress>{t("progress", { done, total: items.length })}</span>
-        {left && <span data-left>{t("stillToBuy", { amount: left })}</span>}
+        {left.length > 0 && (
+          <span data-left>
+            {t.rich("stillToBuy", {
+              amount: () => left.map(([cur, n], k) => <span key={cur}>{k > 0 && " · "}<Money amount={n} currency={cur} /></span>),
+            })}
+          </span>
+        )}
         {editable && (
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button variant="ghost" size="sm" className="ml-auto min-h-9" aria-label={t("deleteList", { name: list.title })}>
-                <Trash2 />
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>{t("deleteTitle", { name: list.title })}</AlertDialogTitle>
-                <AlertDialogDescription>{t("deleteBody", { count: items.length })}</AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                <AlertDialogAction onClick={() => del.mutate(list.id, { onError: (e) => toast.error(e.message) })}>{t("delete")}</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          <Button variant="ghost" size="sm" className="ml-auto min-h-9" aria-label={t("deleteList", { name: list.title })} onClick={remove}>
+            <Trash2 />
+          </Button>
         )}
       </div>
       <ul className="grid divide-y divide-line" aria-label={list.title}>
@@ -72,7 +119,7 @@ function List({ bundle, list, editable }: { bundle: TripBundle; list: Checklist;
         ))}
       </ul>
       {editable && <AddItem bundle={bundle} list={list} />}
-    </Section>
+    </section>
   );
 }
 
@@ -80,12 +127,18 @@ function NewList({ bundle, after }: { bundle: TripBundle; after: string | null }
   const t = useTranslations("checklists");
   const save = useSaveChecklist(bundle.trip.id);
   const [title, setTitle] = useState("");
-  const [kind, setKind] = useState<Checklist["kind"]>("packing");
+  const focusNew = useRef<string | null>(null);
+  useEffect(() => {
+    if (!focusNew.current) return;
+    document.querySelector<HTMLInputElement>(`[data-checklist="${focusNew.current}"] [data-list-title]`)?.focus();
+    focusNew.current = null;
+  });
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!title.trim()) return;
+    const id = crypto.randomUUID();
+    focusNew.current = title.trim() ? null : id;
     save.mutate(
-      { id: crypto.randomUUID(), tripId: bundle.trip.id, dayId: null, title: title.trim(), kind, sortKey: keyBetween(after, null) },
+      { id, tripId: bundle.trip.id, dayId: null, title: title.trim() || t("untitled"), kind: "todo", sortKey: keyBetween(after, null) },
       { onError: (err) => toast.error(err.message) },
     );
     setTitle("");
@@ -93,9 +146,7 @@ function NewList({ bundle, after }: { bundle: TripBundle; after: string | null }
   return (
     <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed border-line p-4">
       <TextInput aria-label={t("newName")} placeholder={t("newName")} value={title} onChange={(e) => setTitle(e.target.value)} className="min-w-48 flex-1" />
-      <Segmented label={t("newKind")} value={kind} onChange={setKind}
-        options={[{ value: "packing", label: t("kind.packing") }, { value: "todo", label: t("kind.todo") }]} />
-      <Button type="submit" className="h-11" disabled={!title.trim()}>
+      <Button type="submit" className="h-11">
         <Plus /> {t("newList")}
       </Button>
     </form>

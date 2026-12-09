@@ -3,8 +3,8 @@ import type { OpeningHours, PlaceDetails } from "@/providers/places/types";
 import { bySortKey, keyBetween } from "@/lib/order";
 import type { Item, ItemKind, TripBundle } from "./types";
 
-/** Where an item lives: a day's plan, or a list. */
-export type Target = { dayPlanId: string } | { listId: string };
+/** Where an item lives: a day's plan (D60: there are no lists). */
+export type Target = { dayPlanId: string };
 
 export interface NewPlace {
   name: string;
@@ -21,27 +21,26 @@ export interface NewPlace {
 }
 
 export type ItemPatch = Partial<
-  Pick<Item, "name" | "kind" | "notes" | "address" | "lat" | "lng" | "approx" | "startTime" | "durationMinutes" | "cost" | "costCurrency" | "urls" | "bookingStatus" | "visited" | "locked" | "dayPlanId" | "listId" | "sortKey" | "travelModeToNext">
+  Pick<Item, "name" | "kind" | "notes" | "notesYdoc" | "address" | "lat" | "lng" | "approx" | "startTime" | "durationMinutes" | "cost" | "costCurrency" | "urls" | "bookingStatus" | "visited" | "locked" | "dayPlanId" | "sortKey" | "travelModeToNext">
 >;
 
-const inTarget = (t: Target) => (i: Item) => ("dayPlanId" in t ? i.dayPlanId === t.dayPlanId : i.listId === t.listId);
+const inTarget = (t: Target) => (i: Item) => i.dayPlanId === t.dayPlanId;
 
-/** Sort key that puts a new item at the end of a day plan or list. */
+/** Sort key that puts a new item at the end of a day plan. */
 export function endKey(b: TripBundle, t: Target, except?: string): string {
   const last = bySortKey(b.items.filter((i) => inTarget(t)(i) && i.id !== except)).at(-1);
   return keyBetween(last?.sortKey ?? null, null);
 }
 
 export function targetExists(b: TripBundle, t: Target): boolean {
-  return "dayPlanId" in t ? b.plans.some((p) => p.id === t.dayPlanId) : b.lists.some((l) => l.id === t.listId);
+  return b.plans.some((p) => p.id === t.dayPlanId);
 }
 
 export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string): Item {
   return {
     id,
     tripId: b.trip.id,
-    dayPlanId: "dayPlanId" in t ? t.dayPlanId : null,
-    listId: "listId" in t ? t.listId : null,
+    dayPlanId: t.dayPlanId,
     type: "place",
     kind: p.kind ?? "other",
     placeId: null,
@@ -55,6 +54,7 @@ export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string
     startTime: null,
     durationMinutes: null,
     notes: p.notes ?? "",
+    notesYdoc: null,
     cost: null,
     costCurrency: null,
     urls: p.urls ?? [],
@@ -69,11 +69,10 @@ export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string
   };
 }
 
-/** The patch that moves an item to the end of another day plan or list. */
+/** The patch that moves an item to the end of another day plan. */
 export function moveTo(b: TripBundle, itemId: string, t: Target): ItemPatch {
   return {
-    dayPlanId: "dayPlanId" in t ? t.dayPlanId : null,
-    listId: "listId" in t ? t.listId : null,
+    dayPlanId: t.dayPlanId,
     sortKey: endKey(b, t, itemId),
   };
 }

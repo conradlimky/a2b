@@ -45,7 +45,7 @@ function trip(b: TripBundle): string[] {
     center_lat: q(t.center?.lat), center_lng: q(t.center?.lng), start_date: q(t.startDate), end_date: q(t.endDate),
     num_days: q(t.numDays), timezone: q(t.timezone), visibility: q(t.visibility), currency: q(t.currency),
     home_currency: q(t.homeCurrency), home_rate: q(t.homeRate), home_rate_date: q(t.homeRateDate),
-    budget_amount: q(t.budgetAmount), notes: q(t.notes), city_pack: q(t.cityPack),
+    budget_amount: q(t.budgetAmount), city_pack: q(t.cityPack),
   }));
   // the trips trigger already added the owner; give that row the seed id and name
   for (const m of b.members)
@@ -56,7 +56,7 @@ function trip(b: TripBundle): string[] {
   for (const d of b.days)
     out.push(row("days", {
       id: q(d.id), trip_id: q(t.id), day_index: q(d.dayIndex), date: q(d.date), title: q(d.title), colour: q(d.colour),
-      notes: q(d.notes), timezone: q(d.timezone), collapsed: q(d.collapsed), hidden_on_map: q(d.hiddenOnMap), sort_key: q(d.sortKey),
+      timezone: q(d.timezone), collapsed: q(d.collapsed), hidden_on_map: q(d.hiddenOnMap), sort_key: q(d.sortKey),
     }));
   // the days trigger already added Plan A; replace it with the seed row
   for (const p of b.plans)
@@ -64,10 +64,6 @@ function trip(b: TripBundle): string[] {
       id: q(p.id), trip_id: q(t.id), day_id: q(p.dayId), label: q(p.label), title: q(p.title), is_primary: q(p.isPrimary),
       hidden_on_map: q(p.hiddenOnMap), sort_key: q(p.sortKey),
     }, " on conflict (day_id, label) do update set id = excluded.id, title = excluded.title, sort_key = excluded.sort_key"));
-  for (const l of b.lists)
-    out.push(row("lists", {
-      id: q(l.id), trip_id: q(t.id), title: q(l.title), colour: q(l.colour), icon: q(l.icon), collapsed: q(l.collapsed), sort_key: q(l.sortKey),
-    }));
   for (const r of b.reservations)
     out.push(row("reservations", {
       id: q(r.id), trip_id: q(t.id), type: q(r.type), title: q(r.title), confirmation_no: q(r.confirmationNo),
@@ -77,7 +73,7 @@ function trip(b: TripBundle): string[] {
     }));
   for (const i of b.items)
     out.push(row("items", {
-      id: q(i.id), trip_id: q(t.id), day_plan_id: q(i.dayPlanId), list_id: q(i.listId), type: q(i.type), kind: q(i.kind),
+      id: q(i.id), trip_id: q(t.id), day_plan_id: q(i.dayPlanId), type: q(i.type), kind: q(i.kind),
       name: q(i.name), lat: q(i.lat), lng: q(i.lng), address: q(i.address), approx: q(i.approx), sort_key: q(i.sortKey),
       start_time: q(i.startTime), duration_minutes: q(i.durationMinutes), notes: q(i.notes), cost: q(i.cost),
       cost_currency: q(i.costCurrency), urls: arr(i.urls, "text"), booking_status: q(i.bookingStatus),

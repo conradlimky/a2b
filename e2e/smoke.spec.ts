@@ -64,6 +64,8 @@ test("Seoul trip: hero, 17 days, Plan B on 5 Jan, pins on the map", async ({
     timeout: 20_000,
   });
   expect(await page.locator(".a2b-pin").count()).toBeGreaterThan(50);
+  // route panels hold the directions link
+  await page.locator("li[data-leg] [data-leg-figures]").first().click();
   await expect(
     page.getByRole("link", { name: "Kakao Map" }).first(),
   ).toHaveAttribute("href", /^https:\/\/map\.kakao\.com\/link\/by\//);

@@ -4,6 +4,9 @@ import type { RouteStep } from "@/city-packs/types";
 
 export type RoutableMode = Extract<TravelMode, "walk" | "drive" | "transit" | "cycle">;
 
+/** Average door-to-door speeds (km/h) used for estimates, as in the prototype. */
+export const SPEED_KMH: Record<RoutableMode, number> = { walk: 4.5, cycle: 14, transit: 20, drive: 35 };
+
 export interface RouteResult {
   seconds: number;
   meters: number;

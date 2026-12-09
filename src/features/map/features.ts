@@ -1,12 +1,10 @@
-import { KIND_COLOUR } from "@/lib/kinds";
-/** Pure: turn the trip view into what the map draws (pins, route lines, list dots, booking pins). */
+/** Pure: turn the trip view into what the map draws (pins, route lines, booking pins). */
 import type { TripView } from "@/features/planner/derive";
 import type { LatLng } from "@/lib/geo";
 import type { MapPin, MapRoute } from "@/providers/map/types";
 
 export interface MapContent {
   stops: MapPin[];
-  saved: MapPin[];
   bookings: MapPin[];
   routes: MapRoute[];
   /** stops per day, for fitting the map to one day */
@@ -25,12 +23,11 @@ const ICON: Record<string, MapPin["icon"]> = {
 export interface MapFilters {
   hiddenPlans: Record<string, boolean>;
   hiddenDays: Record<string, boolean>;
-  hideSaved: boolean;
   hideBookings: boolean;
 }
 
 export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): MapContent {
-  const { hiddenPlans = {}, hiddenDays = {}, hideSaved = false, hideBookings = false } = filters;
+  const { hiddenPlans = {}, hiddenDays = {}, hideBookings = false } = filters;
   const stops: MapPin[] = [];
   const routes: MapRoute[] = [];
   const dayPoints: Record<string, LatLng[]> = {};
@@ -64,19 +61,6 @@ export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): M
         });
     }
   }
-  const saved: MapPin[] = hideSaved ? [] : view.lists.flatMap((l) =>
-    l.items
-      .filter((it) => it.lat != null && it.lng != null)
-      .map((it) => ({
-        id: it.id,
-        location: { lat: it.lat!, lng: it.lng! },
-        variant: "saved" as const,
-        colour: l.colour,
-        kindColour: KIND_COLOUR[it.kind],
-        glyph: "",
-        label: it.name,
-      })),
-  );
   const bookings: MapPin[] = hideBookings ? [] : view.reservations
     .filter((r) => r.lat != null && r.lng != null)
     .map((r) => ({
@@ -88,7 +72,7 @@ export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): M
       label: r.title,
       icon: ICON[r.type] ?? "ticket",
     }));
-  return { stops, saved, bookings, routes, dayPoints };
+  return { stops, bookings, routes, dayPoints };
 }
 
 export function routesGeoJson(routes: MapRoute[]): GeoJSON.FeatureCollection {
@@ -100,20 +84,6 @@ export function routesGeoJson(routes: MapRoute[]): GeoJSON.FeatureCollection {
       geometry: {
         type: "LineString",
         coordinates: r.path.map(([lat, lng]) => [lng, lat]),
-      },
-    })),
-  };
-}
-
-export function savedGeoJson(pins: MapPin[]): GeoJSON.FeatureCollection {
-  return {
-    type: "FeatureCollection",
-    features: pins.map((p) => ({
-      type: "Feature",
-      properties: { id: p.id, colour: p.colour, kindColour: p.kindColour ?? p.colour, label: p.label },
-      geometry: {
-        type: "Point",
-        coordinates: [p.location.lng, p.location.lat],
       },
     })),
   };

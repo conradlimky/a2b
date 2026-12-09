@@ -1,8 +1,9 @@
 "use client";
 /**
- * Conditions tab: the trip's extremes, then one row per day with the temperature range on a
- * shared scale, chance of rain or snow, sunrise to sunset at that day's own location, a
- * clothing hint, holidays and the city's crowd events.
+ * Conditions tab: the large day graph, its finding and the whole-trip overview (D66); then the
+ * trip's extremes and one row per day (temperature range on a shared scale, chance of rain or
+ * snow, sun times at the day's own location, a clothing hint, holidays, crowd events); then
+ * "Sources and cross-checks", the only place outside route panels that cites sources.
  */
 import { CalendarDays, CloudSnow, Moon, Sun, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -10,6 +11,8 @@ import { wearFor, type ConditionsSummary } from "@/domain/conditions";
 import type { TripView } from "@/features/planner/derive";
 import { fmtDay, fmtDeg } from "@/lib/format";
 import { fmtDuration, fmtHM } from "@/lib/time";
+import { ConditionsGraph } from "./ConditionsGraph";
+import { Sources } from "./Sources";
 import { TempRange } from "./TempRange";
 import { useConditions, type DayConditions } from "./useConditions";
 
@@ -20,7 +23,7 @@ function Tiles({ s, forecast }: { s: ConditionsSummary; forecast: boolean }) {
   const tiles = [
     s.coldest && { key: "coldest", value: fmtDeg(s.coldest.lo), note: t("onDay", { n: s.coldest.n }) },
     s.warmest && { key: "warmest", value: fmtDeg(s.warmest.hi), note: t("onDay", { n: s.warmest.n }) },
-    s.wetDays != null && { key: "wetDays", value: `≈ ${s.wetDays.toFixed(s.wetDays < 10 ? 1 : 0)}`, note: t(forecast ? "wetDaysNote" : "snowDaysNote") },
+    s.wetDays != null && { key: "wetDays", value: s.wetDays.toFixed(s.wetDays < 10 ? 1 : 0), note: t(forecast ? "wetDaysNote" : "snowDaysNote") },
     s.earliestSunset && { key: "earliestSunset", value: fmtHM(s.earliestSunset.set), note: t("onDay", { n: s.earliestSunset.n }) },
   ].filter((x): x is { key: string; value: string; note: string } => !!x);
   return (
@@ -105,20 +108,20 @@ export function Conditions({ view }: { view: TripView }) {
   const t = useTranslations("conditions");
   const c = useConditions(view);
   return (
-    <section className="@container grid gap-4 px-[max(3vw,14px)] py-5" aria-label={t("title")}>
-      <Tiles s={c.summary} forecast={c.hasForecast} />
-      <p className="text-[13px] text-mute" data-sources>
-        {c.loading ? t("loading") : c.sources.length ? t("sources", { sources: c.sources.join(" · ") }) : t("noSources")}
-        {c.hasForecast ? ` ${t("forecastRange")}` : ""}
-      </p>
-      {c.scale && (
-        <p className="text-[13px] text-mute">{t("scale", { min: fmtDeg(c.scale.min), max: fmtDeg(c.scale.max) })}</p>
-      )}
-      <ol>
-        {c.days.map((d) => (
-          <DayRow key={d.day.day.id} c={d} scale={c.scale} />
-        ))}
-      </ol>
+    <section className="@container grid gap-6 px-[max(3vw,14px)] py-5" aria-label={t("title")}>
+      <ConditionsGraph view={view} />
+      <div className="grid gap-3">
+        <Tiles s={c.summary} forecast={c.hasForecast} />
+        {c.scale && (
+          <p className="text-[13px] text-mute">{t("scale", { min: fmtDeg(c.scale.min), max: fmtDeg(c.scale.max) })}</p>
+        )}
+        <ol>
+          {c.days.map((d) => (
+            <DayRow key={d.day.day.id} c={d} scale={c.scale} />
+          ))}
+        </ol>
+      </div>
+      <Sources view={view} weather={c.loading ? null : c.sources} forecast={c.hasForecast} />
     </section>
   );
 }

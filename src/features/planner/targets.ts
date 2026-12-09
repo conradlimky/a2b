@@ -5,13 +5,13 @@ import type { TripView } from "./derive";
 
 export interface MoveTarget {
   key: string;
-  /** short, e.g. "Day 3" or "Day 3, Plan B" or a list title */
+  /** short, e.g. "Day 3" or "Day 3, Plan B" */
   label: string;
   /** e.g. "Mon 28 Dec" */
   detail: string;
   colour: string;
   target: Target;
-  dayId: string | null;
+  dayId: string;
 }
 
 export type TargetLabeler = (n: number, plan: string | null) => string;
@@ -28,11 +28,9 @@ export function moveTargets(view: TripView, label: TargetLabeler): MoveTarget[] 
         target: { dayPlanId: p.plan.id },
         dayId: d.day.id,
       });
-  for (const l of view.lists)
-    out.push({ key: `l:${l.list.id}`, label: l.list.title, detail: "", colour: l.colour, target: { listId: l.list.id }, dayId: null });
   return out;
 }
 
-export const targetKey = (t: Target) => ("dayPlanId" in t ? `p:${t.dayPlanId}` : `l:${t.listId}`);
+export const targetKey = (t: Target) => `p:${t.dayPlanId}`;
 
 export const findTarget = (ts: MoveTarget[], t: Target) => ts.find((x) => x.key === targetKey(t));

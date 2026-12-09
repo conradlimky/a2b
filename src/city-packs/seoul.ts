@@ -57,12 +57,23 @@ const events: CrowdEvent[] = C.events.map((e) => ({
 export const seoulTransitFare = (km: number) =>
   km <= 10 ? 1550 : km <= 50 ? 1550 + Math.ceil((km - 10) / 5) * 100 : 2350 + Math.ceil((km - 50) / 8) * 100;
 
-/** Seoul taxi: day ₩4,800 for 1.6 km then ₩100 per 131 m; 22–23 h and 02–04 h ₩5,800 / ₩120; 23–02 h ₩6,700 / ₩140. */
-export function seoulTaxiFare(km: number, depart: number | null): number {
+export type TaxiBand = "day" | "night" | "late";
+/** Seoul taxi meter bands: day; night 22–23 h and 02–04 h; late night 23–02 h (Seoul City). */
+export function seoulTaxiBand(depart: number | null): { band: TaxiBand; base: number; step: number } {
   const h = depart == null ? 720 : ((depart % 1440) + 1440) % 1440;
-  const band = h >= 1380 || h < 120 ? { base: 6700, step: 140 } : h >= 1320 || (h >= 120 && h < 240) ? { base: 5800, step: 120 } : { base: 4800, step: 100 };
-  return Math.round((band.base + Math.ceil(Math.max(0, km * 1000 - 1600) / 131) * band.step) / 100) * 100;
+  if (h >= 1380 || h < 120) return { band: "late", base: 6700, step: 140 };
+  if (h >= 1320 || (h >= 120 && h < 240)) return { band: "night", base: 5800, step: 120 };
+  return { band: "day", base: 4800, step: 100 };
 }
+
+/** Taxi meter: the band's base fare for 1.6 km, then one step per 131 m. */
+export function seoulTaxiFare(km: number, depart: number | null): number {
+  const b = seoulTaxiBand(depart);
+  return Math.round((b.base + Math.ceil(Math.max(0, km * 1000 - 1600) / 131) * b.step) / 100) * 100;
+}
+
+/** Ttareungyi (Seoul's public bike): ₩1,000 per hour started. */
+export const seoulBikeFare = (minutes: number) => Math.max(1, Math.ceil(minutes / 60)) * 1000;
 
 export const seoul: CityPack = {
   id: "seoul",
@@ -83,7 +94,7 @@ export const seoul: CityPack = {
   fares: {
     transit: seoulTransitFare,
     taxi: seoulTaxiFare,
-    cycle: (minutes) => (minutes <= 60 ? 1000 : minutes <= 120 ? 2000 : 3000),
+    cycle: seoulBikeFare,
   },
   directions: "kakao",
   defaultMode: "transit",

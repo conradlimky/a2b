@@ -96,10 +96,15 @@ test.describe("collaboration", () => {
     await signIn(ken, "Ken", JAPAN);
     await expect(page.getByLabel("Ken is looking at this trip")).toBeVisible();
 
-    await day(page, 3).getByRole("button", { name: "Notes for day 3" }).click();
-    const mine = day(page, 3).getByRole("textbox", { name: "Notes for day 3" });
+    // stop notes (D61): both open Kiyomizu-dera's details
+    const notes = async (p: Page) => {
+      await day(p, 3).getByRole("button", { name: "Kiyomizu-dera", exact: true }).click();
+      return p.getByRole("dialog").getByRole("textbox", { name: "Notes" });
+    };
+    const mine = await notes(page);
+    const his = await notes(ken);
+    await page.bringToFront();
     await mine.pressSequentially("Maya: book the tea ceremony. ");
-    const his = day(ken, 3).getByRole("textbox", { name: "Notes for day 3" });
     await expect(his).toHaveValue("Maya: book the tea ceremony. ");
     // both type at once, at opposite ends
     await his.press("ControlOrMeta+End");
@@ -113,7 +118,7 @@ test.describe("collaboration", () => {
     // saved: a fresh tab loads the merged text
     const third = await context.newPage();
     await signIn(third, "Priya", JAPAN);
-    const saved = day(third, 3).getByRole("textbox", { name: "Notes for day 3" });
+    const saved = await notes(third);
     await expect(saved).toHaveValue(/Ken: JR pass\. /);
     await expect(saved).toHaveValue(/\[M\] /);
   });
@@ -145,7 +150,7 @@ test.describe("collaboration", () => {
     await page.getByRole("button", { name: "Invite" }).click();
     await expect(page.getByRole("button", { name: "Copy invite link for nia@example.com" })).toBeVisible();
     const token = await page.evaluate(() => {
-      const s = JSON.parse(localStorage.getItem("a2b.fixture.v5")!);
+      const s = JSON.parse(localStorage.getItem("a2b.fixture.v6")!);
       const t = s.trips.find((x: { trip: { id: string } }) => x.trip.id.startsWith("5a36"));
       return t.members.find((m: { inviteEmail: string }) => m.inviteEmail === "nia@example.com").inviteToken as string;
     });
@@ -197,7 +202,7 @@ test.describe("collaboration", () => {
     await page.getByRole("tab", { name: "Trip Log" }).click();
     await expect(page.locator("[data-booking]").first()).toBeVisible();
     await expect(page.getByText("Ref. K7Q2ZP")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Add booking", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Add flight", exact: true })).toHaveCount(0);
 
     // turning it off kills the link
     await signIn(page, "Maya", JAPAN);

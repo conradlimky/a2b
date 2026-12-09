@@ -12,7 +12,7 @@ export const CAT_ICON: Record<ExpenseCategory, LucideIcon> = {
   lodging: BedDouble, food: Utensils, transport: Bus, activities: Ticket, shopping: ShoppingBag, other: Wallet,
 };
 
-export function Expenses({ bundle, show, editable }: { bundle: TripBundle; show: (minor: number) => string; editable: boolean }) {
+export function Expenses({ bundle, node, editable }: { bundle: TripBundle; node: (minor: number) => React.ReactNode; editable: boolean }) {
   const t = useTranslations("budget");
   const f = useFormatter();
   const open = useExpenseSheet((s) => s.show);
@@ -41,7 +41,7 @@ export function Expenses({ bundle, show, editable }: { bundle: TripBundle; show:
                     </p>
                   </div>
                   <p className="text-right tabular-nums">
-                    {show(expenseMinor(e, cur))}
+                    {node(expenseMinor(e, cur))}
                     {e.currency !== cur && <span className="block text-[12px] text-mute">{fmt(e.amount, e.currency)} @ {e.fxRate}</span>}
                   </p>
                   {editable && (

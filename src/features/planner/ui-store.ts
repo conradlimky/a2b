@@ -43,9 +43,8 @@ interface PlannerUi {
   /** legend toggles (personal view, not saved to the trip) */
   hiddenDays: Record<string, boolean>;
   toggleDay(dayId: string): void;
-  hideSaved: boolean;
   hideBookings: boolean;
-  toggleLayer(layer: "saved" | "bookings"): void;
+  toggleLayer(layer: "bookings"): void;
 }
 
 export const PANE_MIN = 28;
@@ -100,8 +99,7 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   showPlan: (dayId, planId) => set((s) => ({ activePlan: { ...s.activePlan, [dayId]: planId } })),
   hiddenDays: {},
   toggleDay: (dayId) => set((s) => ({ hiddenDays: { ...s.hiddenDays, [dayId]: !s.hiddenDays[dayId] } })),
-  hideSaved: false,
   hideBookings: false,
   toggleLayer: (layer) =>
-    set((s) => (layer === "saved" ? { hideSaved: !s.hideSaved } : { hideBookings: !s.hideBookings })),
+    set((s) => (layer === "bookings" ? { hideBookings: !s.hideBookings } : {})),
 }));

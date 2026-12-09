@@ -1,5 +1,7 @@
-/** Money on screen: trip-currency minor units shown in the trip currency, or approximately in the home currency. */
+/** Money on screen: trip-currency minor units shown in the trip currency, or in the home currency at the stored rate (D63). */
+import { createElement } from "react";
 import { create } from "zustand";
+import { Money } from "./MoneyText";
 import { fromMinor } from "@/domain/budget";
 import type { Trip } from "@/domain/types";
 import { fmtMoney } from "@/lib/format";
@@ -15,9 +17,14 @@ export function moneyFor(trip: Trip, home: boolean) {
   return {
     home: useHome,
     currency: useHome ? trip.homeCurrency! : trip.currency,
-    /** trip-currency minor units → display text ("≈ S$5,340.27" in the home view) */
+    /** trip-currency minor units → display text ("S$5,340.27" in the home view) */
     show: (minor: number) =>
-      useHome ? `≈ ${fmt(fromMinor(minor, trip.currency) * trip.homeRate!, trip.homeCurrency!)}` : fmt(fromMinor(minor, trip.currency), trip.currency),
+      useHome ? fmt(fromMinor(minor, trip.currency) * trip.homeRate!, trip.homeCurrency!) : fmt(fromMinor(minor, trip.currency), trip.currency),
+    /** the same as an element that swaps to the other currency on hover or focus (D63) */
+    node: (minor: number) =>
+      createElement(Money, useHome
+        ? { amount: fromMinor(minor, trip.currency) * trip.homeRate!, currency: trip.homeCurrency! }
+        : { amount: fromMinor(minor, trip.currency), currency: trip.currency }),
   };
 }
 

@@ -6,26 +6,25 @@ import { buildPlaceItem, closedDays, hoursText, moveTo, placeFromDetails } from 
 
 const seoul = buildSeeds()[0];
 const plan = seoul.plans.find((p) => p.isPrimary)!;
-const list = seoul.lists[0];
+const other = seoul.plans.filter((p) => p.isPrimary)[3];
 
 describe("item ops", () => {
   it("appends a new place at the end of a day plan", () => {
     const it = buildPlaceItem(seoul, { dayPlanId: plan.id }, { name: "X", lat: 1, lng: 2 }, "new");
     const keys = bySortKey(seoul.items.filter((i) => i.dayPlanId === plan.id));
     expect(it.dayPlanId).toBe(plan.id);
-    expect(it.listId).toBeNull();
     if (keys.length) expect(it.sortKey > keys.at(-1)!.sortKey).toBe(true);
   });
   it("names an unnamed pin and defaults the kind", () => {
-    const it = buildPlaceItem(seoul, { listId: list.id }, { name: " ", lat: 1, lng: 2 }, "new");
-    expect(it).toMatchObject({ name: "Dropped pin", kind: "other", listId: list.id, dayPlanId: null });
+    const it = buildPlaceItem(seoul, { dayPlanId: other.id }, { name: " ", lat: 1, lng: 2 }, "new");
+    expect(it).toMatchObject({ name: "Dropped pin", kind: "other", dayPlanId: other.id, notesYdoc: null });
+    expect(it).not.toHaveProperty("listId");
   });
-  it("moves an item to the end of a list", () => {
+  it("moves an item to the end of another day", () => {
     const item = seoul.items.find((i) => i.dayPlanId === plan.id)!;
-    const patch = moveTo(seoul, item.id, { listId: list.id });
-    expect(patch.dayPlanId).toBeNull();
-    expect(patch.listId).toBe(list.id);
-    const last = bySortKey(seoul.items.filter((i) => i.listId === list.id)).at(-1);
+    const patch = moveTo(seoul, item.id, { dayPlanId: other.id });
+    expect(patch).toEqual({ dayPlanId: other.id, sortKey: expect.any(String) });
+    const last = bySortKey(seoul.items.filter((i) => i.dayPlanId === other.id)).at(-1);
     if (last) expect(patch.sortKey! > last.sortKey).toBe(true);
   });
   it("turns provider details into an item with a place ref, hours and links", async () => {

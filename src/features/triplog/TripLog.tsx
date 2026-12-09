@@ -1,118 +1,146 @@
 "use client";
-/** Trip Log tab: what's still to book, then every booking in time order with its files. */
-import { ExpenseLink } from "@/features/budget/ExpenseLink";
-import { Check, Plus } from "lucide-react";
+/**
+ * Trip Log tab (D64): Flights (every booking that isn't lodging), then Lodging, then every place
+ * of interest on the itinerary, once each, grouped by category, by day, or A–Z.
+ */
+import { BedDouble, ChevronRight, Plane, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { toast } from "sonner";
+import { useMemo, useState, type ReactNode } from "react";
+import { Segmented } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { SnowCap } from "@/design/SnowCap";
-import { useUpdateItem } from "@/data/hooks";
 import { byStart } from "@/domain/reservations";
-import type { Item } from "@/domain/types";
+import { groupLog, logEntries, type LogSort } from "@/domain/trip-log";
+import type { Reservation } from "@/domain/types";
+import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import type { TripView } from "@/features/planner/derive";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
+import { addDays } from "@/lib/time";
 import { BookingCard } from "./BookingCard";
 import { BookingForm, type FormState } from "./BookingForm";
 import { newDraft, toDraft } from "./draft";
+import { PlaceRow } from "./PlaceRow";
 
-interface Todo {
-  item: Item;
-  where: string;
-  date: string | null;
-}
-
-function todos(view: TripView, t: (k: string, v?: Record<string, string | number>) => string): Todo[] {
-  const out: Todo[] = [];
-  for (const d of view.days)
-    for (const p of d.plans)
-      for (const item of p.items)
-        if (item.bookingStatus === "todo")
-          out.push({ item, date: d.date, where: p.plan.isPrimary ? t("onDay", { n: d.n }) : `${t("onDay", { n: d.n })} · ${p.plan.label}` });
-  for (const l of view.lists)
-    for (const item of l.items) if (item.bookingStatus === "todo") out.push({ item, date: null, where: l.list.title });
-  return out;
+function Section({ id, title, icon, action, children }: { id: string; title: string; icon: ReactNode; action?: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <div className="mb-2 flex items-center gap-3">
+        <h2 id={id} className="a2b-title flex flex-1 items-center gap-2 text-[19px]">
+          {icon}
+          {title}
+        </h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
 }
 
 export function TripLog({ view }: { view: TripView }) {
   const t = useTranslations("triplog");
   const b = view.bundle;
   const editable = canEdit(useRole(b));
-  const update = useUpdateItem(b.trip.id);
-  const openDetails = usePlannerUi((s) => s.openDetails);
   const [form, setForm] = useState<FormState | null>(null);
-  const list = todos(view, t);
+  const [sort, setSort] = useState<LogSort>("category");
+  const { places, leftOut } = useMemo(() => logEntries(b), [b]);
   const bookings = byStart(b.reservations, b.trip.timezone);
+  const flights = bookings.filter((r) => r.type !== "lodging");
+  const stays = bookings.filter((r) => r.type === "lodging");
+
+  const jump = (itemId: string) => {
+    const it = b.items.find((i) => i.id === itemId);
+    const plan = it && b.plans.find((p) => p.id === it.dayPlanId);
+    if (!plan) return;
+    const ui = usePlannerUi.getState();
+    ui.setItineraryView("list");
+    ui.showPlan(plan.dayId, plan.id);
+    ui.setTab("itinerary");
+    ui.select(itemId);
+    ui.focusDay(plan.dayId);
+    const scroll = (tries: number) => {
+      const el = document.querySelector<HTMLElement>(`[data-item="${itemId}"]`);
+      if (el) {
+        el.scrollIntoView({ block: "center" });
+        el.querySelector<HTMLElement>("button[data-name]")?.focus({ preventScroll: true });
+      } else if (tries) requestAnimationFrame(() => scroll(tries - 1));
+    };
+    requestAnimationFrame(() => scroll(20));
+  };
+  const addDetails = (itemId: string) => {
+    const it = b.items.find((i) => i.id === itemId)!;
+    const day = b.days.find((d) => b.plans.some((p) => p.id === it.dayPlanId && p.dayId === d.id));
+    setForm({ reservation: null, fromItem: it, draft: newDraft(b, it, day?.date ?? null) });
+  };
+  const add = (type: "flight" | "lodging") => {
+    const draft = newDraft(b, null, b.trip.startDate);
+    setForm({
+      reservation: null,
+      fromItem: null,
+      draft: type === "lodging" ? { ...draft, type, endDate: draft.startDate ? addDays(draft.startDate, 1) : "" } : draft,
+    });
+  };
+  const card = (r: Reservation) => (
+    <BookingCard
+      key={r.id}
+      r={r}
+      tripTz={b.trip.timezone}
+      currency={b.trip.currency}
+      files={b.attachments.filter((a) => a.reservationId === r.id)}
+      editable={editable}
+      extra={editable ? <ExpenseLink bundle={b} reservationId={r.id} /> : undefined}
+      onEdit={() => setForm({ reservation: r, fromItem: null, draft: toDraft(r, b.items.some((i) => i.reservationId === r.id), b.trip.timezone) })}
+    />
+  );
+  const empty = (text: string) => <p className="rounded-xl border border-dashed border-line p-4 text-center text-mute">{text}</p>;
+  const groupTitle = (key: string) =>
+    key === "all" ? t("allPlaces") : key.startsWith("day:") ? t("dayGroup", { n: Number(key.slice(4)) }) : t(`groups.${key}`);
 
   return (
-    <div className="grid gap-6 px-[max(3vw,14px)] pt-5 pb-24">
-      <section aria-labelledby="tobook-h" className="relative rounded-xl border border-line bg-surface p-4">
-        <SnowCap seed="tobook" />
-        <h2 id="tobook-h" className="a2b-title text-[19px]">
-          {t("toBook")}
-        </h2>
-        <p className="text-[13.5px] text-mute">{list.length ? t("toBookCount", { n: list.length }) : t("toBookDone")}</p>
-        {list.length > 0 && (
-          <ul aria-label={t("toBook")} className="mt-2 grid divide-y divide-line">
-            {list.map(({ item, where, date }) => (
-              <li key={item.id} data-todo={item.id} className="flex min-h-12 items-center gap-2 py-1.5">
-                <button type="button" onClick={() => openDetails(item.id)} aria-haspopup="dialog"
-                  className="min-w-0 flex-1 text-left">
-                  <span className="block truncate font-semibold hover:underline">{item.name}</span>
-                  <span className="text-[13px] text-mute">{where}</span>
-                </button>
-                {editable && (
-                  <>
-                    <Button variant="outline" size="sm" className="h-9" aria-label={t("addBookingFor", { name: item.name })}
-                      onClick={() => setForm({ reservation: null, fromItem: item, draft: newDraft(b, item, date) })}>
-                      {t("addDetails")}
-                    </Button>
-                    <Button variant="ghost" size="sm" className="h-9" aria-label={t("markBookedFor", { name: item.name })}
-                      onClick={() => update.mutate({ id: item.id, patch: { bookingStatus: "booked" } },
-                        { onSuccess: () => toast.success(t("markedBooked", { name: item.name })), onError: (e) => toast.error(e.message) })}>
-                      <Check aria-hidden /> {t("markBooked")}
-                    </Button>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+    <div className="grid gap-7 px-[max(3vw,14px)] pt-5 pb-24">
+      <Section id="flights-h" title={t("flights")} icon={<Plane aria-hidden className="size-5 text-violet" />}
+        action={editable && <Button onClick={() => add("flight")}><Plus aria-hidden /> {t("addFlight")}</Button>}>
+        {flights.length ? <ul className="grid gap-2.5">{flights.map(card)}</ul> : empty(t("noFlights"))}
+      </Section>
 
-      <section aria-labelledby="bookings-h">
-        <div className="mb-2 flex items-center gap-3">
-          <h2 id="bookings-h" className="a2b-title flex-1 text-[19px]">
-            {t("bookings")}
+      <Section id="lodging-h" title={t("lodging")} icon={<BedDouble aria-hidden className="size-5 text-violet" />}
+        action={editable && <Button variant="outline" onClick={() => add("lodging")}><Plus aria-hidden /> {t("addLodging")}</Button>}>
+        {stays.length ? <ul className="grid gap-2.5">{stays.map(card)}</ul> : empty(t("noLodging"))}
+      </Section>
+
+      <section aria-labelledby="places-h" className="relative rounded-xl border border-line bg-surface p-4">
+        <SnowCap seed="places" />
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 id="places-h" className="a2b-title flex-1 text-[19px]">
+            {t("places")} <span className="num text-[14px] font-semibold text-mute" data-places-count>{t("placesCount", { n: places.length })}</span>
           </h2>
-          {editable && (
-            <Button onClick={() => setForm({ reservation: null, fromItem: null, draft: newDraft(b, null, b.trip.startDate) })}>
-              <Plus aria-hidden /> {t("add")}
-            </Button>
-          )}
+          <Segmented label={t("sortBy")} value={sort} onChange={setSort}
+            options={(["category", "day", "name"] as const).map((k) => ({ value: k, label: t(`sort.${k}`) }))} />
         </div>
-        {bookings.length ? (
-          <ul className="grid gap-2.5">
-            {bookings.map((r) => (
-              <BookingCard
-                key={r.id}
-                r={r}
-                tripTz={b.trip.timezone}
-                currency={b.trip.currency}
-                files={b.attachments.filter((a) => a.reservationId === r.id)}
-                editable={editable}
-                extra={editable ? <ExpenseLink bundle={b} reservationId={r.id} /> : undefined}
-                onEdit={() => setForm({
-                  reservation: r,
-                  fromItem: null,
-                  draft: toDraft(r, b.items.some((i) => i.reservationId === r.id), b.trip.timezone),
-                })}
-              />
-            ))}
-          </ul>
-        ) : (
-          <p className="rounded-xl border border-dashed border-line p-6 text-center text-mute">{t("empty")}</p>
+        {places.length === 0 && <p className="mt-2 text-mute">{t("noPlaces")}</p>}
+        {groupLog(places, sort).map((g) => (
+          <div key={g.key} className="mt-4" data-log-group={g.key}>
+            <h3 className="text-[13px] font-bold tracking-wide text-mute uppercase">{groupTitle(g.key)}</h3>
+            <ul className="grid divide-y divide-line">
+              {g.entries.map((e) => (
+                <PlaceRow key={e.key + e.itemIds[0]} e={e} view={view} editable={editable} onJump={jump} onAddDetails={addDetails} />
+              ))}
+            </ul>
+          </div>
+        ))}
+        {leftOut.length > 0 && (
+          <details className="group mt-5 rounded-lg border border-line" data-left-out>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 font-semibold">
+              <ChevronRight aria-hidden className="size-4 transition-transform group-open:rotate-90" />
+              {t("leftOut")} <span className="num text-mute">{leftOut.length}</span>
+            </summary>
+            <p className="px-3 text-[13px] text-mute">{t("leftOutHint")}</p>
+            <ul className="grid divide-y divide-line px-3">
+              {leftOut.map((e) => (
+                <PlaceRow key={e.key + e.itemIds[0]} e={e} view={view} editable={editable} onJump={jump} onAddDetails={addDetails} />
+              ))}
+            </ul>
+          </details>
         )}
       </section>
       <BookingForm bundle={b} state={form} onClose={() => setForm(null)} />

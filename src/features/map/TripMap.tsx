@@ -14,7 +14,6 @@ import {
   NavigationControl,
   setWorkerUrl,
   type ExpressionSpecification,
-  type GeoJSONSource,
 } from "maplibre-gl";
 import { Crosshair } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -54,12 +53,11 @@ export function TripMap({ view }: { view: TripView }) {
   const theme: MapTheme = useSun().altitude > -1 ? "light" : "dark";
   const hiddenPlans = usePlannerUi((s) => s.hiddenPlans);
   const hiddenDays = usePlannerUi((s) => s.hiddenDays);
-  const hideSaved = usePlannerUi((s) => s.hideSaved);
   const hideBookings = usePlannerUi((s) => s.hideBookings);
   const focusDayId = usePlannerUi((s) => s.focusDayId);
   const content = useMemo(
-    () => mapContent(view, { hiddenPlans, hiddenDays, hideSaved, hideBookings }),
-    [view, hiddenPlans, hiddenDays, hideSaved, hideBookings],
+    () => mapContent(view, { hiddenPlans, hiddenDays, hideBookings }),
+    [view, hiddenPlans, hiddenDays, hideBookings],
   );
   const pinDrop = usePlannerUi((s) => s.pinDrop);
   const addPlace = useAddPlace(view.bundle.trip.id);
@@ -109,22 +107,7 @@ export function TripMap({ view }: { view: TripView }) {
       )
         toSnow();
     });
-    // list places open their details; in pin-drop mode a click anywhere adds a pin
-    map.on("click", "a2b-saved", (e) => {
-      const id = e.features?.[0]?.properties?.id;
-      if (id && !usePlannerUi.getState().pinDrop) usePlannerUi.getState().openDetails(String(id));
-    });
-    map.on("click", "a2b-saved-cluster", async (e) => {
-      const f = e.features?.[0];
-      if (!f || usePlannerUi.getState().pinDrop) return;
-      const src = map.getSource("a2b-saved") as GeoJSONSource;
-      const zoom = await src.getClusterExpansionZoom(Number(f.properties?.cluster_id));
-      map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
-    });
-    for (const layer of ["a2b-saved", "a2b-saved-cluster"]) {
-      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
-      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
-    }
+    // in pin-drop mode a click anywhere adds a pin
     map.on("click", (e) => onMapClick.current?.(e.lngLat.lat, e.lngLat.lng));
     map.on("style.load", () => {
       addOverlay(map, contentRef.current);

@@ -7,7 +7,7 @@ import { calendarPatch, hourRange, snap } from "./calendar";
 const [seoul] = buildSeeds();
 const base = seoul.items[0];
 const mk = (id: string, sortKey: string, startTime: string | null, planId = "p1"): Item =>
-  ({ ...base, id, name: id, sortKey, startTime, durationMinutes: 60, dayPlanId: planId, listId: null });
+  ({ ...base, id, name: id, sortKey, startTime, durationMinutes: 60, dayPlanId: planId });
 
 describe("calendar", () => {
   const a = mk("a", "a0", "09:00");

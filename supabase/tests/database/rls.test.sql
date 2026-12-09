@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(51);
+select plan(50);
 
 -- whoever the next statements run as (set while still postgres, since auth.users is private)
 create function pg_temp.claims(p_email text) returns text language sql as $$
@@ -22,7 +22,7 @@ select set_config('request.jwt.claims', pg_temp.claims('you@a2b.test'), true);
 set local role authenticated;
 select is_empty(format('select 1 from public.trips where id = %L', :japan), 'non-member: no trip');
 select is_empty(format('select 1 from public.%I where trip_id = %L', t, :japan), 'non-member: no ' || t)
-from unnest(array['trip_members','days','day_plans','lists','items','reservations','expenses','expense_shares',
+from unnest(array['trip_members','days','day_plans','items','reservations','expenses','expense_shares',
                   'settlements','checklists','checklist_items','attachments','comments','activity_log']) as t;
 select throws_ok(
   format($$insert into public.items (trip_id, day_plan_id, name, sort_key) values (%L, %L, 'x', 'a0')$$, :japan, :plan),
@@ -38,7 +38,7 @@ set local role authenticated;
 select isnt_empty(format('select 1 from public.items where trip_id = %L', :japan), 'viewer: sees items');
 select is_empty(format($$update public.items set name = 'hacked' where id = %L returning 1$$, :item), 'viewer: cannot rename an item');
 select is_empty(format($$update public.trips set title = 'hacked' where id = %L returning 1$$, :japan), 'viewer: cannot rename the trip');
-select is_empty(format($$update public.days set notes = 'hacked' where trip_id = %L returning 1$$, :japan), 'viewer: cannot edit day notes');
+select is_empty(format($$update public.items set notes = 'hacked', notes_ydoc = null where trip_id = %L returning 1$$, :japan), 'viewer: cannot edit stop notes');
 select is_empty(format($$delete from public.items where trip_id = %L returning 1$$, :japan), 'viewer: cannot delete items');
 select throws_ok(
   format($$insert into public.reservations (trip_id, type, title) values (%L, 'other', 'x')$$, :japan),

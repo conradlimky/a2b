@@ -20,7 +20,7 @@ describe("new trip", () => {
     expect(b.plans.every((p) => p.label === "A" && p.isPrimary)).toBe(true);
     expect(b.trip).toMatchObject({ currency: "KRW", timezone: "Asia/Seoul", startDate: null, numDays: 4 });
     expect(b.days.every((d) => d.date === null)).toBe(true);
-    expect(b.lists[0].title).toBe("Places to visit");
+    expect(b).not.toHaveProperty("lists");
   });
   it("dated trips derive their length and dates", () => {
     const b = buildNewTrip({ ...base, startDate: "2027-03-30", endDate: "2027-04-02" }, newId);
@@ -68,17 +68,19 @@ describe("changing dates", () => {
     expect(new Set(keys).size).toBe(19);
   });
 
-  it("shortening with 'move' puts the items in Places to visit, in day order", () => {
+  it("shortening with 'move' puts their stops at the end of the new last day, in day order", () => {
     const b = seoul();
     const lost = itemsOnRemovedDays(b, 15);
     expect(lost.length).toBeGreaterThan(0);
     const c = changeDates(b, { startDate: "2026-12-26", endDate: "2027-01-09", numDays: 0 }, "move", newId);
     expect(c.deleteDayIds).toHaveLength(2);
-    expect(c.insertLists[0].title).toBe("Places to visit");
     const after = applyChangeSet(b, c);
     expect(after.days).toHaveLength(15);
-    const list = after.lists.find((l) => l.title === "Places to visit")!;
-    expect(after.items.filter((i) => i.listId === list.id).map((i) => i.id)).toEqual(lost.map((i) => i.id));
+    const last = bySortKey(after.days).at(-1)!;
+    const planA = after.plans.find((p) => p.dayId === last.id && p.isPrimary)!;
+    const before = b.items.filter((i) => i.dayPlanId === planA.id).length;
+    const there = bySortKey(after.items.filter((i) => i.dayPlanId === planA.id)).map((i) => i.id);
+    expect(there.slice(before)).toEqual(lost.map((i) => i.id));
     expect(after.items).toHaveLength(b.items.length);
   });
 

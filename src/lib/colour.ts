@@ -14,8 +14,6 @@ export const PALETTE = [
   "#332288",
 ] as const;
 
-export const LIST_GREY = "#8A94A3";
-
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 export const isHex = (s: string): boolean => HEX.test(s);
 
@@ -52,7 +50,6 @@ export const paletteColour = (index: number): string => PALETTE[((index % 12) + 
 export const dayColour = (day: { colour: string | null; dayIndex: number }): string =>
   day.colour ?? paletteColour(day.dayIndex);
 
-export const listColour = (list: { colour: string | null }): string => list.colour ?? LIST_GREY;
 
 /** Linear blend of two hex colours. */
 export function mix(a: string, b: string, f: number): string {

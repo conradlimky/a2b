@@ -25,12 +25,12 @@ test("searching 'Cafe Onion' finds the Seongsu café; adding it to a day gives a
   const pin = page.locator(".a2b-pin button", { hasText: "1" });
   await expect(pin).toHaveCount(1, { timeout: 20_000 });
   await expect(pin).toHaveCSS("background-color", hexToRgb(PALETTE[1]));
-  // details drawer: hours from the places provider; move it to the list
+  // details drawer: hours from the places provider; move it to another day
   await day2.getByRole("button", { name: "Cafe Onion Seongsu", exact: true }).click();
   const drawer = page.getByRole("dialog");
   await expect(drawer.getByText("Opening hours")).toBeVisible();
-  await drawer.getByLabel("Move to").selectOption({ label: "Places to visit" });
-  await expect(page.getByText("Moved to Places to visit.")).toBeVisible();
+  await drawer.getByLabel("Move to").selectOption({ label: "Day 3" });
+  await expect(page.getByText("Moved to Day 3.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(day2.getByText(/^Nothing here yet/)).toBeVisible();
 });

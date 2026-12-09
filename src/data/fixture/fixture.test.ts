@@ -109,7 +109,7 @@ describe("fixture planner writes", () => {
     const [d0, d1] = b.days;
     const planOf = (dayId: string) => b.plans.find((p) => p.dayId === dayId && p.isPrimary)!;
     const moving = b.items.filter((i) => i.dayPlanId === planOf(d0.id).id).slice(0, 2);
-    await repo.updateItems(JAPAN_TRIP_ID, moving.map((i, k) => ({ id: i.id, patch: { dayPlanId: planOf(d1.id).id, listId: null, sortKey: `Zz${k}` } })));
+    await repo.updateItems(JAPAN_TRIP_ID, moving.map((i, k) => ({ id: i.id, patch: { dayPlanId: planOf(d1.id).id, sortKey: `Zz${k}` } })));
     await repo.updateDay(JAPAN_TRIP_ID, d1.id, { colour: "#E11D48" });
     expect(await code(repo.updateDay(JAPAN_TRIP_ID, d1.id, { colour: "red" }))).toBe("invalid");
     const planB = { ...planOf(d1.id), id: crypto.randomUUID(), label: "B", isPrimary: false, sortKey: "b9" };

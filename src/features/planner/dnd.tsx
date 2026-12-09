@@ -84,7 +84,7 @@ const below = (e: DragOverEvent | DragEndEvent) => {
 const snapshot = (items: Item[], ids: string[]): ItemUpdate[] =>
   ids.flatMap((id) => {
     const i = items.find((x) => x.id === id);
-    return i ? [{ id, patch: { dayPlanId: i.dayPlanId, listId: i.listId, sortKey: i.sortKey } }] : [];
+    return i ? [{ id, patch: { dayPlanId: i.dayPlanId, sortKey: i.sortKey } }] : [];
   });
 
 export function PlannerDnd({ view, children }: { view: TripView; children: ReactNode }) {
@@ -191,8 +191,8 @@ export function PlannerDnd({ view, children }: { view: TripView; children: React
   );
 }
 
-/** A plan or list (or a day chip, `chip` = true) that accepts drops at its end. */
+/** A plan (or a day chip, `chip` = true) that accepts drops at its end. */
 export function useDropTarget(target: Target, disabled = false, chip = false) {
-  const key = "dayPlanId" in target ? `p:${target.dayPlanId}` : `l:${target.listId}`;
+  const key = `p:${target.dayPlanId}`;
   return useDroppable({ id: `c:${chip ? "chip:" : ""}${key}`, data: { kind: "container", target } satisfies DropData, disabled });
 }

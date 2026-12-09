@@ -229,14 +229,14 @@ isOneToOne: false
                   ]
                 },"days": {
                   Row: {
-                    "collapsed": boolean,"colour": string | null,"created_at": string,"date": string | null,"day_index": number,"hidden_on_map": boolean,"id": string,"notes": string,"notes_ydoc": string | null,"sort_key": string,"timezone": string | null,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                    "collapsed": boolean,"colour": string | null,"created_at": string,"date": string | null,"day_index": number,"hidden_on_map": boolean,"id": string,"sort_key": string,"timezone": string | null,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index": number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"notes_ydoc"?: string | null,"sort_key": string,"timezone"?: string | null,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index": number,"hidden_on_map"?: boolean,"id"?: string,"sort_key": string,"timezone"?: string | null,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index"?: number,"hidden_on_map"?: boolean,"id"?: string,"notes"?: string,"notes_ydoc"?: string | null,"sort_key"?: string,"timezone"?: string | null,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"date"?: string | null,"day_index"?: number,"hidden_on_map"?: boolean,"id"?: string,"sort_key"?: string,"timezone"?: string | null,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -337,14 +337,14 @@ isOneToOne: false
                   ]
                 },"items": {
                   Row: {
-                    "address": string,"approx": boolean,"booking_status": Database["public"]['Enums']["booking_status"],"closed_weekdays": (number)[],"cost": number | null,"cost_currency": string | null,"created_at": string,"day_plan_id": string | null,"duration_minutes": number | null,"id": string,"kind": Database["public"]['Enums']["item_kind"],"lat": number | null,"list_id": string | null,"lng": number | null,"locked": boolean,"name": string,"notes": string,"opening_hours_text": string,"place_id": string | null,"place_ref": string | null,"reservation_id": string | null,"reservation_role": string | null,"sort_key": string,"start_time": string | null,"travel_mode_to_next": Database["public"]['Enums']["travel_mode"],"trip_id": string,"type": Database["public"]['Enums']["item_type"],"updated_at": string,"updated_by": string | null,"urls": (string)[],"visited": boolean
+                    "address": string,"approx": boolean,"booking_status": Database["public"]['Enums']["booking_status"],"closed_weekdays": (number)[],"cost": number | null,"cost_currency": string | null,"created_at": string,"day_plan_id": string,"duration_minutes": number | null,"id": string,"kind": Database["public"]['Enums']["item_kind"],"lat": number | null,"lng": number | null,"locked": boolean,"name": string,"notes": string,"notes_ydoc": string | null,"opening_hours_text": string,"place_id": string | null,"place_ref": string | null,"reservation_id": string | null,"reservation_role": string | null,"sort_key": string,"start_time": string | null,"travel_mode_to_next": Database["public"]['Enums']["travel_mode"],"trip_id": string,"type": Database["public"]['Enums']["item_type"],"updated_at": string,"updated_by": string | null,"urls": (string)[],"visited": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"reservation_id"?: string | null,"reservation_role"?: string | null,"sort_key": string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id": string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
+                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id": string,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"notes_ydoc"?: string | null,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"reservation_id"?: string | null,"reservation_role"?: string | null,"sort_key": string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id": string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
                   }
                   Update: {
-                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string | null,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"list_id"?: string | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"reservation_id"?: string | null,"reservation_role"?: string | null,"sort_key"?: string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id"?: string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
+                    "address"?: string,"approx"?: boolean,"booking_status"?: Database["public"]['Enums']["booking_status"],"closed_weekdays"?: (number)[],"cost"?: number | null,"cost_currency"?: string | null,"created_at"?: string,"day_plan_id"?: string,"duration_minutes"?: number | null,"id"?: string,"kind"?: Database["public"]['Enums']["item_kind"],"lat"?: number | null,"lng"?: number | null,"locked"?: boolean,"name"?: string,"notes"?: string,"notes_ydoc"?: string | null,"opening_hours_text"?: string,"place_id"?: string | null,"place_ref"?: string | null,"reservation_id"?: string | null,"reservation_role"?: string | null,"sort_key"?: string,"start_time"?: string | null,"travel_mode_to_next"?: Database["public"]['Enums']["travel_mode"],"trip_id"?: string,"type"?: Database["public"]['Enums']["item_type"],"updated_at"?: string,"updated_by"?: string | null,"urls"?: (string)[],"visited"?: boolean
                   }
                   Relationships: [
                     {
@@ -352,12 +352,6 @@ isOneToOne: false
       columns: ["day_plan_id"]
 isOneToOne: false
       referencedRelation: "day_plans"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "items_list_id_fkey"
-      columns: ["list_id"]
-isOneToOne: false
-      referencedRelation: "lists"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "items_place_id_fkey"
@@ -379,32 +373,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "items_trip_id_fkey"
-      columns: ["trip_id"]
-isOneToOne: false
-      referencedRelation: "trips"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"lists": {
-                  Row: {
-                    "collapsed": boolean,"colour": string | null,"created_at": string,"icon": string | null,"id": string,"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"icon"?: string | null,"id"?: string,"sort_key": string,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
-                  }
-                  Update: {
-                    "collapsed"?: boolean,"colour"?: string | null,"created_at"?: string,"icon"?: string | null,"id"?: string,"sort_key"?: string,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "lists_trip_id_fkey"
-      columns: ["trip_id"]
-isOneToOne: false
-      referencedRelation: "trip_summaries"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "lists_trip_id_fkey"
       columns: ["trip_id"]
 isOneToOne: false
       referencedRelation: "trips"
@@ -531,14 +499,14 @@ isOneToOne: false
                   ]
                 },"trips": {
                   Row: {
-                    "budget_amount": number | null,"center_lat": number | null,"center_lng": number | null,"city_pack": string | null,"cover_path": string | null,"created_at": string,"currency": string,"description": string,"destination_label": string,"end_date": string | null,"home_currency": string | null,"home_rate": number | null,"home_rate_date": string | null,"id": string,"notes": string,"num_days": number,"owner_id": string,"share_token": string | null,"start_date": string | null,"timezone": string,"title": string,"updated_at": string,"updated_by": string | null,"visibility": Database["public"]['Enums']["trip_visibility"]
+                    "budget_amount": number | null,"center_lat": number | null,"center_lng": number | null,"city_pack": string | null,"cover_path": string | null,"created_at": string,"currency": string,"description": string,"destination_label": string,"end_date": string | null,"home_currency": string | null,"home_rate": number | null,"home_rate_date": string | null,"id": string,"num_days": number,"owner_id": string,"share_token": string | null,"start_date": string | null,"timezone": string,"title": string,"updated_at": string,"updated_by": string | null,"visibility": Database["public"]['Enums']["trip_visibility"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "budget_amount"?: number | null,"center_lat"?: number | null,"center_lng"?: number | null,"city_pack"?: string | null,"cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"destination_label"?: string,"end_date"?: string | null,"home_currency"?: string | null,"home_rate"?: number | null,"home_rate_date"?: string | null,"id"?: string,"notes"?: string,"num_days"?: number,"owner_id": string,"share_token"?: string | null,"start_date"?: string | null,"timezone"?: string,"title": string,"updated_at"?: string,"updated_by"?: string | null,"visibility"?: Database["public"]['Enums']["trip_visibility"]
+                    "budget_amount"?: number | null,"center_lat"?: number | null,"center_lng"?: number | null,"city_pack"?: string | null,"cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"destination_label"?: string,"end_date"?: string | null,"home_currency"?: string | null,"home_rate"?: number | null,"home_rate_date"?: string | null,"id"?: string,"num_days"?: number,"owner_id": string,"share_token"?: string | null,"start_date"?: string | null,"timezone"?: string,"title": string,"updated_at"?: string,"updated_by"?: string | null,"visibility"?: Database["public"]['Enums']["trip_visibility"]
                   }
                   Update: {
-                    "budget_amount"?: number | null,"center_lat"?: number | null,"center_lng"?: number | null,"city_pack"?: string | null,"cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"destination_label"?: string,"end_date"?: string | null,"home_currency"?: string | null,"home_rate"?: number | null,"home_rate_date"?: string | null,"id"?: string,"notes"?: string,"num_days"?: number,"owner_id"?: string,"share_token"?: string | null,"start_date"?: string | null,"timezone"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"visibility"?: Database["public"]['Enums']["trip_visibility"]
+                    "budget_amount"?: number | null,"center_lat"?: number | null,"center_lng"?: number | null,"city_pack"?: string | null,"cover_path"?: string | null,"created_at"?: string,"currency"?: string,"description"?: string,"destination_label"?: string,"end_date"?: string | null,"home_currency"?: string | null,"home_rate"?: number | null,"home_rate_date"?: string | null,"id"?: string,"num_days"?: number,"owner_id"?: string,"share_token"?: string | null,"start_date"?: string | null,"timezone"?: string,"title"?: string,"updated_at"?: string,"updated_by"?: string | null,"visibility"?: Database["public"]['Enums']["trip_visibility"]
                   }
                   Relationships: [
                     

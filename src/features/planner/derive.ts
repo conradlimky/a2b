@@ -4,11 +4,10 @@ import type {
   Day,
   DayPlan,
   Item,
-  List,
   Reservation,
   TripBundle,
 } from "@/domain/types";
-import { dayColour, listColour } from "@/lib/colour";
+import { dayColour } from "@/lib/colour";
 import { stopLabels } from "@/lib/labels";
 import { bySortKey } from "@/lib/order";
 import { sunTimes, type SunDay } from "@/lib/sun";
@@ -36,17 +35,10 @@ export interface DayView {
   stays: ReturnType<typeof staysOn>;
 }
 
-export interface ListView {
-  list: List;
-  colour: string;
-  items: Item[];
-}
-
 export interface TripView {
   bundle: TripBundle;
   city: CityPack | null;
   days: DayView[];
-  lists: ListView[];
   reservations: Reservation[];
   stopCount: number;
   avgDaylight: number | null;
@@ -92,11 +84,6 @@ export function deriveTrip(bundle: TripBundle): TripView {
       stays: date ? staysOn(bundle.reservations, date) : { sleeping: [], checkOut: [] },
     };
   });
-  const lists = bySortKey(bundle.lists).map((list) => ({
-    list,
-    colour: listColour(list),
-    items: bySortKey(bundle.items.filter((i) => i.listId === list.id)),
-  }));
   const primaryItems = days.flatMap((d) => d.plans[0]?.items ?? []);
   const suns = days.map((d) => d.sun).filter((s): s is SunDay => !!s);
   const lows = days
@@ -106,7 +93,6 @@ export function deriveTrip(bundle: TripBundle): TripView {
     bundle,
     city,
     days,
-    lists,
     reservations: [...bundle.reservations].sort((a, b) =>
       (a.startAt ?? "").localeCompare(b.startAt ?? ""),
     ),

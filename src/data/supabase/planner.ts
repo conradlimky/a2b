@@ -9,7 +9,7 @@ type PlannerMethods = Pick<
   "updateItems" | "updateDay" | "addPlan" | "updatePlan" | "promotePlan" | "deletePlan"
 >;
 
-const PLACEMENT = new Set(["dayPlanId", "listId", "sortKey"]);
+const PLACEMENT = new Set(["dayPlanId", "sortKey"]);
 const isPlacement = (u: ItemUpdate) =>
   Object.keys(u.patch).every((k) => PLACEMENT.has(k)) && "sortKey" in u.patch;
 
@@ -24,8 +24,7 @@ export const plannerMethods: PlannerMethods = {
     if (updates.every(isPlacement)) {
       const p = updates.map((u) => ({
         id: u.id,
-        day_plan_id: u.patch.dayPlanId ?? "",
-        list_id: u.patch.listId ?? "",
+        day_plan_id: u.patch.dayPlanId!,
         sort_key: u.patch.sortKey!,
       }));
       fail((await db().rpc("move_items", { p_trip: tripId, p })).error);
@@ -38,8 +37,6 @@ export const plannerMethods: PlannerMethods = {
     const row = defined({
       colour: patch.colour,
       title: patch.title,
-      notes: patch.notes,
-      notes_ydoc: patch.notesYdoc,
       collapsed: patch.collapsed,
       hidden_on_map: patch.hiddenOnMap,
     });

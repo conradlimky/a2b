@@ -184,8 +184,7 @@ const repo: TripRepository = {
   async addItem(item) {
     const s = load();
     const { b, i } = tripFor(s, item.tripId, "editor");
-    const target = item.dayPlanId ? { dayPlanId: item.dayPlanId } : item.listId ? { listId: item.listId } : null;
-    if (!target || !targetExists(b, target)) throw new RepoError("invalid", "That day or list isn't on this trip.");
+    if (!item.dayPlanId || !targetExists(b, { dayPlanId: item.dayPlanId })) throw new RepoError("invalid", "That day isn't on this trip.");
     if (b.items.some((x) => x.id === item.id)) throw new RepoError("invalid", "That item already exists.");
     write(s, i, { ...b, items: [...b.items, item] });
   },
@@ -195,8 +194,7 @@ const repo: TripRepository = {
     const item = b.items.find((x) => x.id === itemId);
     if (!item) throw new RepoError("not_found", "That item is gone.");
     const next = { ...item, ...patch };
-    const target = next.dayPlanId ? { dayPlanId: next.dayPlanId } : next.listId ? { listId: next.listId } : null;
-    if (!target || (next.dayPlanId && next.listId) || !targetExists(b, target)) throw new RepoError("invalid", "An item belongs to exactly one day or list.");
+    if (!next.dayPlanId || !targetExists(b, { dayPlanId: next.dayPlanId })) throw new RepoError("invalid", "An item belongs to a day on this trip.");
     write(s, i, { ...b, items: b.items.map((x) => (x.id === itemId ? next : x)) });
   },
   async deleteItem(tripId, itemId) {

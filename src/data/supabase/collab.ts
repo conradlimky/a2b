@@ -61,10 +61,9 @@ export const collabMethods: CollabMethods = {
     const bundle: TripBundle = {
       trip: M.toTrip(j.trip as never),
       members: r("members").map((x) => M.toMember(x as never)),
-      days: r("days").map((x) => M.toDay({ notes_ydoc: null, ...x } as never)),
+      days: r("days").map((x) => M.toDay(x as never)),
       plans: r("plans").map((x) => M.toPlan(x as never)),
-      lists: r("lists").map((x) => M.toList(x as never)),
-      items: r("items").map((x) => M.toItem(x as never)),
+      items: r("items").map((x) => M.toItem({ notes_ydoc: null, ...x } as never)),
       reservations: r("reservations").map((x) => M.toReservation(x as never)),
       attachments: [],
       comments: [],

@@ -9,8 +9,32 @@
 - **M5 Collaboration**: done 10 Dec 2026, committed (`9b0a113`).
 - **M6 Budget**: done 10 Dec 2026, committed (`5f4d2b0`).
 - **M7 Optimise, warnings, calendar, undo, checklists**: done 10 Dec 2026, committed (`172702b`).
-- **M8 Offline PWA + conditions**: done 10 Dec 2026, committed.
-- **Alignment with the 7 Dec prototype (D60 onward)**: next.
+- **M8 Offline PWA + conditions**: done 10 Dec 2026, committed (`86e7307`).
+- **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed.
+
+## Alignment with the 7 Dec prototype (D60–D68): what changed
+- **One list, the itinerary (D60)**: lists are gone (UI, map layer, drag targets, fixture, Supabase). Migration `20261217000000_one_list.sql` moves any list items to the end of Plan A on the trip's last day, then drops `lists`, `items.list_id` and the XOR check and makes `items.day_plan_id` not null; RPCs `create_trip`, `apply_trip_changes`, `move_items`, `log_activity` and `get_shared_trip` recreated without lists. Shortening a trip offers "delete the extra days" or "move their stops to the new last day". pgTAP: `one_list.test.sql` (+8), RLS test now checks stop notes; 73 tests.
+- **No day or trip notes (D61)**: `days.notes`, `days.notes_ydoc` and `trips.notes` dropped; stop notes are Yjs (`items.notes_ydoc`, `StopNotes.tsx` in the details drawer). Before the drop, `scripts/export-notes.ts` wrote `tmp/notes-export-2026-12-10.json`: **2 non-empty notes** (the Seoul trip note, once from the seed and once from the local database; no day notes).
+- **No "≈" or "approx" (D62)**: legs show time, distance and the chosen mode's cost (transit: stored fare, else the Seoul subway table; taxi: meter fare with day/night/late-night bands; bike: Ttareungyi ₩1,000 an hour; walk: Free); changing the mode changes the cost. Clicking a leg anywhere but its mode control, or Enter/Space, opens the route panel (steps, basis of the cost, event detail, directions link). Rush and crowd-event flags on legs leaving inside them.
+- **Amounts (D50 amended)**: every amount is `<Money>`: hovering or focusing it swaps its own text to the other currency and back; no tooltip; `aria-label` holds both.
+- **Trip Log (D64)**: Flights (every non-lodging booking), Lodging (add, edit, delete), then every place of interest across all plans, once each (same name key, or same kind within 60 m), with days and times, cost, booking state and notes; the name jumps to the stop. Grouped by category (default), by day or A–Z; transit, lodging and other stops sit in a collapsed "Left out of the log". A category menu sets the kind on every instance. No Reservations tab.
+- **Checklists (D65)**: any number of named lists; "New list"; rename by editing the title; delete with an Undo toast. Seed: "To buy/book" and "To-dos".
+- **One graph per day (D66)**: `<DayGraph>` on every day card (one shared, remembered mode) and large in Conditions (its own mode), replacing the sky ribbon. Weather (sky by sun altitude, sun arc and disc, half-suns with times, golden light, snowy ridge, animated snow or rain by mm/h), Temperature (live hourly, else a diurnal model; ice blue to coral, 0° line, min and max), Traffic (four-lane road with snowbanks, rush consensus tinted and labelled with lighter tints where fewer sources agree, cars in rush, tumbleweeds outside, "No commuter rush" on weekends and holidays, gold crowd-event bands with a slow jam, leg-departure triangles). Stops band in the day colour (B1… on Plan B). Hover or ←/→ (Shift: 1 h) shows a cursor and a readout in an aria-live region. One canvas per graph, animated only on screen, paused in hidden tabs, one still frame with reduced motion.
+- **Conditions**: large graph with a day picker, the one-line finding (e.g. "Thu 31 Dec: trains packed 07:00–09:00 and 17:00–20:00; Bosingak bell-ringing 22:50–00:20"), the whole-trip overview (click a row to pick a day), the existing tiles and day rows, then "Sources and cross-checks" (weather, the four rush sources and their consensus, crowd-event sources). Sources appear nowhere else except route panels.
+- **Crowd events (D67)**: Bosingak bell-ringing (31 Dec 22:50–00:20) and New Year sunrise crowds (1 Jan 06:00–08:30) in the city pack, shown on the traffic graph, in the readout, in the day header and as leg flags. Holidays have no commuter rush; 31 Dec is a working day.
+- **Seed, Doc revision 538 (D68)**: 1 Jan starts with the Achasan sunrise festival, then Baegundae from Bukhansan Ui station by 10:00, then dinner near base; 9 Jan: breakfast, the full Achasan ridge from exit 2 at 09:00 to Yongmasan, lunch by Achasan station, Gyeongbokgung, Bukchon, Insadong/Ikseon-dong, Tosokchon.
+- **Bugs checked**: no footers or footnotes on any tab (a day card's temperature tooltip naming the source was removed); the sun slider shows no phase name (only its aria-valuetext); the tab is "Conditions". Also fixed: a change made offline no longer reappears when the trip is read back from the device copy (a queued write no longer triggers a re-read).
+- **Checks**: lint, typecheck, 168 Vitest tests (+trip-log 6, day-graph 8), 53 Playwright tests (new: `graph.spec.ts` 6, `align.spec.ts` 5; updated M1 shrink, M3 drag (Tosokchon Sat 9 Jan → Fri 8 Jan), M4 Trip Log acceptance, collab stop notes), pgTAP 73, SQL checks ok. Demo data moved to `a2b.fixture.v6` (sign in again).
+
+## Alignment: what data the migration removed
+- On the old seed in the local database the migration moved **20 list items** ("Maybe", "Other ski resorts", "Restaurants"…) to the end of the last day's Plan A (112 items before and after), then dropped the lists themselves. The new seed has no lists, so a fresh `db reset` has nothing to move.
+- Dropped columns: `days.notes`, `days.notes_ydoc`, `trips.notes` (2 notes exported as above), `items.list_id`.
+
+## Alignment: not done or different
+- There was no "Edit trip notes" field in the UI, so nothing to remove there.
+- Live hourly weather (readouts like "Partly cloudy, light snow 0.4 mm/h", feels-like from Open-Meteo) needs `NEXT_PUBLIC_PROVIDER_SET=open` and dates within 16 days; the trip is further out today, so graphs use normals, a diurnal curve and a wind-chill feels-like at a typical 9 km/h.
+- Japan has no city pack, so its Traffic graphs say "Away from the city: quiet roads".
+- Switching tabs keeps the pane's scroll position (unchanged from M0–M8).
 
 ## M8: what works
 - **Conditions tab**: tiles for coldest night, warmest day, expected snowy/wet days and earliest sunset; one row per day with the low–high bar on a shared scale (0° marked), "Forecast" or "Typical", chance of snow/rain, sunrise–sunset with daylight and "Dark from", a clothing hint, holidays ("Public holiday: New Year's Day") and crowd events (Bosingak bell-ringing on 31 Dec). Weather is fetched once per place; days sit at their own stops (D17 amendment).

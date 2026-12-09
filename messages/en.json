@@ -46,19 +46,15 @@
     "dayChips": "Jump to a day",
     "plan": "Plan {label}",
     "planHidden": "Hidden on map",
-    "lists": "Places to visit",
     "bookings": "Bookings",
     "noStops": "Nothing planned yet.",
     "typical": "typical",
     "snowChance": "snow {pct}%",
     "sunrise": "Sunrise {time}",
     "sunset": "Sunset {time}",
-    "skyLabel": "Sky for this day: sunrise {rise}, sun highest at {alt} degrees around {noon}, sunset {set}",
     "rushHour": "Rush hour {from}–{to}",
     "leg": "{minutes} · {distance}",
     "directions": "Directions",
-    "known": "Route checked on Kakao Map",
-    "estimate": "Estimate",
     "closedThatDay": "Closed on this weekday",
     "toBook": "To book",
     "booked": "Booked",
@@ -77,15 +73,21 @@
       "label": "Day totals",
       "stops": "{count, plural, one {# stop} other {# stops}}",
       "travel": "{time} travel · {distance}",
-      "fares": "{amount} fares",
-      "costs": "{amount} planned"
+      "fares": "<amount></amount> fares",
+      "costs": "<amount></amount> planned"
     },
     "sharedView": "Shared view · read-only",
     "viewAs": "Show the itinerary as",
     "asList": "List",
     "asCalendar": "Calendar",
     "calendarHint": "Drag a stop to change its time or day, or drag its bottom edge to change how long. With the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ moves a day. Dashed stops have no set time yet.",
-    "calendarHintReadOnly": "Dashed stops have no set time yet."
+    "calendarHintReadOnly": "Dashed stops have no set time yet.",
+    "free": "Free",
+    "showRoute": "{mode}, {minutes}. Show the route",
+    "hideRoute": "{mode}, {minutes}. Hide the route",
+    "rushFlag": "Rush hour",
+    "rushFlagTitle": "Leaves {time}, inside the weekday rush ({count} of {total} sources agree)",
+    "eventChip": "{label} {from}–{to}"
   },
   "map": {
     "label": "Trip map",
@@ -94,7 +96,6 @@
     "dropHint": "Click the map to drop a pin into {target}.",
     "cancel": "Cancel",
     "toggleDay": "Day {n}",
-    "saved": "Places to visit",
     "bookingsLayer": "Bookings",
     "fitDay": "Show day {n} on the map"
   },
@@ -217,8 +218,8 @@
     "apply": "Apply",
     "setDates": "Set dates",
     "shrinkTitle": "{count, plural, one {# day} other {# days}} will go",
-    "shrinkBody": "{items, plural, one {# thing is} other {# things are}} planned on {count, plural, one {that day} other {those days}}.",
-    "shrinkMove": "Move them to Places to visit",
+    "shrinkBody": "{items, plural, one {# stop is} other {# stops are}} planned on {count, plural, one {that day} other {those days}}.",
+    "shrinkMove": "Move their stops to the new last day",
     "shrinkDelete": "Delete them with the days",
     "money": "Money",
     "currency": "Trip currency",
@@ -286,7 +287,7 @@
     "directions": "Directions",
     "address": "Address",
     "coords": "Coordinates",
-    "approx": "Approximate location",
+    "approx": "Rough location (area only)",
     "moveTo": "Move to",
     "delete": "Remove from trip",
     "deleted": "Removed {name}.",
@@ -341,7 +342,7 @@
     "instructions": "To move a place, press Space, use the arrow keys, then press Space again to drop it, or Escape to cancel. The place's menu also has Move to day.",
     "picked": "Picked up {name}.",
     "over": "{name} is over {target}.",
-    "outside": "Not over a day or list.",
+    "outside": "Not over a day.",
     "dropped": "Dropped {name} on {target}.",
     "cancelled": "Move cancelled."
   },
@@ -366,20 +367,12 @@
     "reset": "Reset to the default"
   },
   "triplog": {
-    "toBook": "To book",
-    "toBookCount": "{n, plural, =0 {Nothing left to book} one {# place to book} other {# places to book}}",
-    "toBookHint": "Places marked “to book” on the itinerary.",
-    "toBookDone": "Everything on the itinerary that needs booking is booked.",
     "onDay": "Day {n}",
-    "inList": "{list}",
     "markBooked": "Booked",
     "markBookedFor": "Mark {name} as booked",
     "addBookingFor": "Add booking details for {name}",
     "addDetails": "Add details",
     "markedBooked": "{name} is booked",
-    "bookings": "Bookings",
-    "empty": "No bookings yet. Add flights, stays, trains and tables; they show up on the right days.",
-    "add": "Add booking",
     "edit": "Edit",
     "editFor": "Edit {title}",
     "deleteFor": "Delete {title}",
@@ -486,7 +479,47 @@
       "dropOff": "Drop-off",
       "starts": "Start",
       "ends": "End"
-    }
+    },
+    "flights": "Flights",
+    "flightsHint": "Flights, trains, buses, ferries, car hire and other bookings.",
+    "addFlight": "Add flight",
+    "noFlights": "No flights yet.",
+    "lodging": "Lodging",
+    "addLodging": "Add lodging",
+    "noLodging": "No lodging yet.",
+    "places": "Places",
+    "placesCount": "{n, plural, one {# place} other {# places}}",
+    "sortBy": "Sort places",
+    "sort": {
+      "category": "By category",
+      "day": "By day",
+      "name": "A–Z"
+    },
+    "groups": {
+      "food": "Food",
+      "cafe": "Cafés",
+      "sight": "Sights",
+      "outdoor": "Outdoors",
+      "activity": "Activities",
+      "event": "Events and markets",
+      "shop": "Shopping",
+      "night": "Nightlife"
+    },
+    "dayGroup": "Day {n}",
+    "allPlaces": "All places",
+    "leftOut": "Left out of the log",
+    "leftOutHint": "Getting around, lodging and stops that aren’t places of interest. Change a category to bring one back.",
+    "visit": "Day {n}",
+    "visitPlan": "Day {n} · Plan {plan}",
+    "booking": {
+      "booked": "Booked",
+      "todo": "Not booked yet",
+      "none": "No booking needed"
+    },
+    "categoryFor": "Category for {name}",
+    "hide": "{kind} (hide)",
+    "jumpTo": "{name}: show on the itinerary",
+    "noPlaces": "Nothing on the itinerary yet."
   },
   "live": {
     "here": "Also here now",
@@ -501,7 +534,6 @@
         "items": "added {label}",
         "days": "added {label}",
         "day_plans": "added a plan to a day",
-        "lists": "added the list {label}",
         "reservations": "added the booking {label}",
         "attachments": "attached {label}",
         "comments": "commented: “{label}”",
@@ -514,7 +546,6 @@
         "items": "edited {label}",
         "days": "edited {label}",
         "day_plans": "changed a plan",
-        "lists": "edited the list {label}",
         "reservations": "edited the booking {label}",
         "attachments": "changed {label}",
         "comments": "edited a comment",
@@ -530,7 +561,6 @@
         "items": "removed {label}",
         "days": "removed {label}",
         "day_plans": "removed a plan",
-        "lists": "removed the list {label}",
         "reservations": "removed the booking {label}",
         "attachments": "removed {label}",
         "comments": "deleted a comment",
@@ -568,13 +598,6 @@
   "shared": {
     "missing": "This link is off or doesn't exist.",
     "openA2B": "Open A2B"
-  },
-  "notes": {
-    "label": "Notes for day {n}",
-    "placeholder": "Shared notes for this day: everyone on the trip can type here at once.",
-    "show": "Notes",
-    "saved": "Saved",
-    "editing": "{names} also typing"
   },
   "budget": {
     "title": "Budget",
@@ -615,7 +638,7 @@
     "repaid": "Repayments made",
     "repaidLine": "{from} paid {to} {amount}",
     "undoRepaid": "Undo {from} paying {to}",
-    "homeRate": "1 {from} = {rate} {to}, rate from {date}. Home-currency amounts are approximate.",
+    "homeRate": "1 {from} = {rate} {to}, rate from {date}. Hover or focus an amount to see it in the other currency.",
     "noHomeRate": "No rate to {to} yet.",
     "refreshRate": "Use today's rate",
     "cat": {
@@ -713,16 +736,9 @@
   },
   "checklists": {
     "none": "No checklists yet.",
-    "kind": {
-      "packing": "Packing / to buy",
-      "todo": "To-do"
-    },
     "progress": "{done} of {total} done",
-    "stillToBuy": "Still to buy: {amount}",
+    "stillToBuy": "Still to buy: <amount></amount>",
     "deleteList": "Delete {name}",
-    "deleteTitle": "Delete “{name}”?",
-    "deleteBody": "{count, plural, =0 {It's empty.} one {Its # item goes too.} other {Its # items go too.}}",
-    "cancel": "Cancel",
     "delete": "Delete",
     "save": "Save",
     "edit": "Edit {name}",
@@ -734,9 +750,12 @@
     "nobody": "Nobody yet",
     "addTo": "Add to {name}",
     "addHint": "Add an item (a price after a comma is kept: “Sunscreen, ₩12,000”)",
-    "newName": "New list name",
-    "newKind": "Kind of list",
-    "newList": "Add list"
+    "newName": "New list",
+    "newList": "New list",
+    "rename": "Name of the list",
+    "deleted": "Deleted “{name}”",
+    "undo": "Undo",
+    "untitled": "Untitled list"
   },
   "calendar": {
     "day": "Day {n}",
@@ -777,7 +796,13 @@
     "forecastRange": "Forecasts reach 16 days ahead; later days show typical weather.",
     "scale": "Bars run from {min} to {max}; the thin line is 0°.",
     "range": "Low {lo}, high {hi}",
-    "snowDaysNote": "expected, from typical snowy days"
+    "snowDaysNote": "expected, from typical snowy days",
+    "sourcesTitle": "Sources and cross-checks",
+    "sunCalc": "Sun times are calculated for each day’s own location.",
+    "rushTitle": "Rush hours",
+    "rushSpan": "morning {am}, evening {pm}",
+    "rushConsensus": "Shown as rush where at least {n} of {of} sources agree: {windows}. Lighter tints mark hours fewer sources call busy. Weekends and public holidays have no commuter rush.",
+    "eventsTitle": "Crowd events"
   },
   "offline": {
     "offline": "You're offline. Showing what's saved on this device.",
@@ -803,5 +828,107 @@
     "copied": "Copied.",
     "noAddress": "No address saved",
     "close": "Close"
+  },
+  "route": {
+    "leaves": "Leaves {time}",
+    "knownTitle": "Fastest route on Kakao Map",
+    "knownMeta": "{changes, plural, =0 {no changes} one {# change} other {# changes}} · read {date}",
+    "walkStep": "Walk {distance}",
+    "walkChip": "Walk",
+    "hikeChip": "Hike",
+    "busChip": "Bus",
+    "lineStep": "{from} → {to}",
+    "stops": "{count, plural, one {# stop} other {# stops}}",
+    "bus": "Bus {line}",
+    "line": "Line {line}",
+    "transitTable": "Not looked up on Kakao Map yet: time from the distance at an average 20 km/h; fare from the Seoul Metro distance table: <fare></fare> for {distance}.",
+    "transitGeneric": "Time from the distance at an average 20 km/h.",
+    "taxi": "Seoul taxi meter, {band} rate: <base></base> for the first 1.6 km, then <step></step> every 131 m (Seoul City). Kakao T shows the live fare.",
+    "bands": {
+      "day": "day",
+      "night": "night (22:00–23:00 and 02:00–04:00)",
+      "late": "late-night (23:00–02:00)"
+    },
+    "bike": "Ttareungyi, Seoul’s public bike: <fee></fee> for each hour started (Seoul TOPIS).",
+    "walk": "Walking is free.",
+    "generic": "Time from the distance at an average {speed} km/h; no fare table for this city.",
+    "event": "{title}: {detail}",
+    "open": "Open in {app}"
+  },
+  "graph": {
+    "modesLabel": "Graph shows",
+    "modes": {
+      "weather": "Weather",
+      "temp": "Temperature",
+      "traffic": "Traffic"
+    },
+    "plotLabel": "Day {n} graph, {mode}. Use the arrow keys to read the hours (Shift for whole hours).",
+    "golden": "Golden light {from}–{to}",
+    "pinAt": "{t} at {at}",
+    "away": "Away from the city: quiet roads",
+    "noRushHoliday": "No commuter rush · {name}",
+    "noRushWeekend": "No commuter rush · weekend",
+    "rushLabel": "Rush {from}–{to}",
+    "eventLabel": "{label} {from}–{to}",
+    "read": {
+      "night": "Night",
+      "blueHour": "Blue hour",
+      "glow": "Twilight glow",
+      "golden": "Golden hour",
+      "sunUp": "Sun {deg}° up",
+      "sunrise": "Sunrise {at}",
+      "sunset": "Sunset {at}",
+      "dry": "Dry",
+      "typicalSnow": "Typical: snow on {pct}% of days",
+      "typicalRain": "Typical: above freezing, so rain or sleet if anything",
+      "noTemp": "No temperature data for this place",
+      "temp": "{t}",
+      "tempFeels": "{t}, feels {f}",
+      "event": "{title}: {detail}",
+      "away": "Away from the city",
+      "holidayQuiet": "{name}: no commuter rush",
+      "weekendQuiet": "Weekend: no commuter rush",
+      "rush": "Rush hour: trains packed ({c} of {n} sources)",
+      "busy": "Busy: {c} of {n} sources call it rush hour",
+      "quietTrains": "Quiet trains",
+      "at": "{label} {name}",
+      "leaving": "Leaving {name} {mode}",
+      "fSun": "sun up {rise}–{set}, golden light from {golden}",
+      "fLive": "live forecast",
+      "fSnow": "snow on about 1 day in {n}",
+      "fTemp": "{lo} around {loAt}, {hi} by {hiAt}",
+      "fNoRush": "no commuter rush",
+      "fRush": "trains packed {windows}",
+      "fEvent": "{title} {from}–{to}"
+    },
+    "sky": {
+      "clear": "Clear",
+      "partly": "Partly cloudy",
+      "mostly": "Mostly cloudy",
+      "overcast": "Overcast"
+    },
+    "fall": {
+      "snow": {
+        "flurries": "flurries {mm} mm/h",
+        "light": "light snow {mm} mm/h",
+        "moderate": "moderate snow {mm} mm/h",
+        "heavy": "heavy snow {mm} mm/h"
+      },
+      "rain": {
+        "flurries": "drizzle {mm} mm/h",
+        "light": "light rain {mm} mm/h",
+        "moderate": "moderate rain {mm} mm/h",
+        "heavy": "heavy rain {mm} mm/h"
+      }
+    },
+    "by": {
+      "walk": "on foot",
+      "transit": "by transit",
+      "drive": "by taxi",
+      "cycle": "by bike"
+    },
+    "pickDay": "Day",
+    "overview": "Whole trip",
+    "overviewLabel": "Whole trip, {mode}: one row per day from 05:00 to 24:00"
   }
 }

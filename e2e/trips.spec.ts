@@ -52,14 +52,16 @@ test("shortening a trip asks what to do with stops on the removed days", async (
   const dialog = page.getByRole("alertdialog");
   await expect(dialog).toContainText("2 days will go");
   await dialog
-    .getByRole("button", { name: "Move them to Places to visit" })
+    .getByRole("button", { name: "Move their stops to the new last day" })
     .click();
   await expect(page.getByText("Dates updated.")).toBeVisible();
   await page.getByRole("tab", { name: "Itinerary" }).click();
   await expect(page.locator("section[id^=day-]")).toHaveCount(3);
-  await expect(
-    page.getByRole("heading", { name: "Places to visit" }).last(),
-  ).toBeVisible();
+  // Kinkaku-ji (day 4) and Dotonbori (day 5) now end day 3
+  const last = page.locator("section[id^=day-]").nth(2);
+  await expect(last.getByRole("button", { name: "Kinkaku-ji", exact: true })).toBeVisible();
+  await expect(last.getByRole("button", { name: "Dotonbori", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Places to visit" })).toHaveCount(0);
 });
 
 test("a second user can't see the first user's new trip; viewers can't edit", async ({

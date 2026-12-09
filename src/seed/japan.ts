@@ -4,7 +4,7 @@
  */
 import { initialKeys } from "@/lib/order";
 import { addDays } from "@/lib/time";
-import type { Checklist, Day, DayPlan, Expense, Item, ItemKind, List, Member, Reservation, TripBundle } from "@/domain/types";
+import type { Checklist, Day, DayPlan, Expense, Item, ItemKind, Member, Reservation, TripBundle } from "@/domain/types";
 import { seedUuid } from "./ids";
 
 export const JAPAN_TRIP_ID = seedUuid("japan:trip");
@@ -45,36 +45,18 @@ const DAYS: { title: string; stops: P[] }[] = [
     ["Dotonbori", 34.6687, 135.5013, "night", "18:00", 120] ] },
 ];
 
-const MAYBE: P[] = [
-  ["teamLab Planets", 35.6491, 139.7898, "activity", null, 120],
-  ["Tsukiji Outer Market", 35.6654, 139.7707, "food", null, 90],
-  ["Nara Park", 34.685, 135.843, "outdoor", null, 180],
-  ["Umeda Sky Building", 34.7053, 135.4906, "sight", null, 60],
-  ["Philosopher's Path", 35.0269, 135.7948, "outdoor", null, 60],
-  ["Golden Gai", 35.6938, 139.7045, "night", null, 90],
-  ["Akihabara", 35.6984, 139.7731, "shop", null, 120],
-  ["Shinjuku Gyoen", 35.6852, 139.71, "outdoor", null, 90],
-];
-
-const RESTAURANTS: P[] = [
-  ["Sushi Dai", 35.6655, 139.7707, "food", null, 60],
-  ["Afuri Harajuku", 35.6707, 139.7053, "food", null, 45],
-  ["Okonomiyaki Kiji", 34.7055, 135.4983, "food", null, 60],
-  ["Gyukatsu Motomura", 35.6594, 139.6985, "food", null, 45],
-];
-
 const HOTELS = [
   { k: "h1", title: "Hotel Gracery Shinjuku", lat: 35.6948, lng: 139.7016, in: "2027-04-03T15:00", out: "2027-04-05T11:00" },
   { k: "h2", title: "Kyoto Machiya Inn, Gion", lat: 35.0029, lng: 135.7767, in: "2027-04-05T15:00", out: "2027-04-07T10:00" },
   { k: "h3", title: "Cross Hotel Osaka", lat: 34.6697, lng: 135.5016, in: "2027-04-07T14:00", out: "2027-04-08T09:00" },
 ];
 
-function place(p: P, key: string, sortKey: string, owner: { dayPlanId?: string; listId?: string }): Item {
+function place(p: P, key: string, sortKey: string, dayPlanId: string): Item {
   const [name, lat, lng, kind, start, minutes, notes] = p;
   return {
-    id: id(key), tripId: T, dayPlanId: owner.dayPlanId ?? null, listId: owner.listId ?? null,
+    id: id(key), tripId: T, dayPlanId,
     type: "place", kind, placeId: null, placeRef: null, name, lat, lng, address: "", approx: false, sortKey,
-    startTime: start, durationMinutes: minutes, notes: notes ?? "", cost: null, costCurrency: null, urls: [],
+    startTime: start, durationMinutes: minutes, notes: notes ?? "", notesYdoc: null, cost: null, costCurrency: null, urls: [],
     bookingStatus: "none", travelModeToNext: "transit", openingHoursText: "", closedWeekdays: [], locked: false, visited: false, reservationId: null, reservationRole: null,
   };
 }
@@ -92,18 +74,10 @@ export function buildJapanSeed(): TripBundle {
   DAYS.forEach((d, i) => {
     const dayId = id(`d${i}`);
     const planId = id(`d${i}:A`);
-    days.push({ id: dayId, tripId: T, dayIndex: i, date: addDays(START, i), title: d.title, colour: null, notes: "", notesYdoc: null, timezone: null, collapsed: false, hiddenOnMap: false, sortKey: dayKeys[i] });
+    days.push({ id: dayId, tripId: T, dayIndex: i, date: addDays(START, i), title: d.title, colour: null, timezone: null, collapsed: false, hiddenOnMap: false, sortKey: dayKeys[i] });
     plans.push({ id: planId, tripId: T, dayId, label: "A", title: "", isPrimary: true, hiddenOnMap: false, sortKey: "a0" });
     const keys = initialKeys(d.stops.length);
-    d.stops.forEach((p, k) => items.push(place(p, `d${i}s${k}`, keys[k], { dayPlanId: planId })));
-  });
-  const lists: List[] = [
-    { id: id("l0"), tripId: T, title: "Maybe", colour: null, icon: null, collapsed: false, sortKey: "a0" },
-    { id: id("l1"), tripId: T, title: "Restaurants", colour: "#EE7733", icon: "utensils", collapsed: false, sortKey: "a1" },
-  ];
-  [MAYBE, RESTAURANTS].forEach((ps, li) => {
-    const keys = initialKeys(ps.length);
-    ps.forEach((p, k) => items.push(place(p, `l${li}p${k}`, keys[k], { listId: lists[li].id })));
+    d.stops.forEach((p, k) => items.push(place(p, `d${i}s${k}`, keys[k], planId)));
   });
   const reservations: Reservation[] = [
     { id: id("f1"), tripId: T, type: "flight", title: "SQ 638 Singapore → Tokyo Narita", confirmationNo: "K7Q2ZP", providerName: "Singapore Airlines",
@@ -154,8 +128,8 @@ export function buildJapanSeed(): TripBundle {
       id: T, title: "5 days in Japan: Tokyo → Kyoto → Osaka", description: "", coverPath: null, destinationLabel: "Tokyo, Kyoto, Osaka",
       center: { lat: 35.0, lng: 137.5 }, startDate: START, endDate: addDays(START, 4), numDays: 5, timezone: "Asia/Tokyo",
       visibility: "private", shareToken: null, currency: "JPY", homeCurrency: "SGD", homeRate: 0.0089, homeRateDate: "2027-01-15", budgetAmount: 600000,
-      notes: "", cityPack: null,
+      cityPack: null,
     },
-    members, days, plans, lists, items, reservations, attachments: [], comments: [], expenses, settlements: [], checklists,
+    members, days, plans, items, reservations, attachments: [], comments: [], expenses, settlements: [], checklists,
   };
 }

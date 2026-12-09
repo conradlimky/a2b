@@ -5,7 +5,6 @@ import type {
   Day,
   DayPlan,
   Item,
-  List,
   Member,
   Reservation,
   ReservationDetails,
@@ -42,7 +41,6 @@ export const toTrip = (r: Row<"trips">): Trip => ({
   homeRate: r.home_rate,
   homeRateDate: r.home_rate_date,
   budgetAmount: r.budget_amount,
-  notes: r.notes,
   cityPack: r.city_pack,
 });
 
@@ -64,8 +62,6 @@ export const toDay = (r: Row<"days">): Day => ({
   date: r.date,
   title: r.title,
   colour: r.colour,
-  notes: r.notes,
-  notesYdoc: r.notes_ydoc,
   timezone: r.timezone,
   collapsed: r.collapsed,
   hiddenOnMap: r.hidden_on_map,
@@ -83,21 +79,10 @@ export const toPlan = (r: Row<"day_plans">): DayPlan => ({
   sortKey: r.sort_key,
 });
 
-export const toList = (r: Row<"lists">): List => ({
-  id: r.id,
-  tripId: r.trip_id,
-  title: r.title,
-  colour: r.colour,
-  icon: r.icon,
-  collapsed: r.collapsed,
-  sortKey: r.sort_key,
-});
-
 export const toItem = (r: Row<"items">): Item => ({
   id: r.id,
   tripId: r.trip_id,
   dayPlanId: r.day_plan_id,
-  listId: r.list_id,
   type: r.type,
   kind: r.kind,
   placeId: r.place_id, placeRef: r.place_ref,
@@ -110,6 +95,7 @@ export const toItem = (r: Row<"items">): Item => ({
   startTime: hm(r.start_time),
   durationMinutes: r.duration_minutes,
   notes: r.notes,
+  notesYdoc: r.notes_ydoc,
   cost: r.cost,
   costCurrency: r.cost_currency,
   urls: r.urls,
@@ -177,12 +163,6 @@ export const newTripPayload = (b: TripBundle) => ({
     sort_key: d.sortKey,
   })),
   plans: b.plans.map(planPayload),
-  lists: b.lists.map((l) => ({
-    id: l.id,
-    title: l.title,
-    colour: l.colour,
-    sort_key: l.sortKey,
-  })),
   invites: b.members
     .filter((m) => m.status === "pending")
     .map((m) => ({
@@ -218,12 +198,6 @@ export const changePayload = (c: TripChangeSet) => ({
     sort_key: d.sortKey,
   })),
   insert_plans: c.insertPlans.map(planPayload),
-  insert_lists: c.insertLists.map((l) => ({
-    id: l.id,
-    title: l.title,
-    colour: l.colour,
-    sort_key: l.sortKey,
-  })),
   update_days: c.updateDays.map((d) => ({
     id: d.id,
     date: d.date,
@@ -233,23 +207,22 @@ export const changePayload = (c: TripChangeSet) => ({
   move_items: c.moveItems.map((m) => ({
     id: m.id,
     day_plan_id: m.dayPlanId,
-    list_id: m.listId,
     sort_key: m.sortKey,
   })),
 });
 
 /** Item → insert row (snake_case). */
 export const itemRow = (i: Item) => ({
-  id: i.id, trip_id: i.tripId, day_plan_id: i.dayPlanId, list_id: i.listId, type: i.type, kind: i.kind, place_ref: i.placeRef,
+  id: i.id, trip_id: i.tripId, day_plan_id: i.dayPlanId, type: i.type, kind: i.kind, place_ref: i.placeRef,
   name: i.name, lat: i.lat, lng: i.lng, address: i.address, approx: i.approx, sort_key: i.sortKey, start_time: i.startTime,
-  duration_minutes: i.durationMinutes, notes: i.notes, cost: i.cost, cost_currency: i.costCurrency, urls: i.urls,
+  duration_minutes: i.durationMinutes, notes: i.notes, notes_ydoc: i.notesYdoc, cost: i.cost, cost_currency: i.costCurrency, urls: i.urls,
   booking_status: i.bookingStatus, travel_mode_to_next: i.travelModeToNext, opening_hours_text: i.openingHoursText,
   closed_weekdays: i.closedWeekdays, locked: i.locked, visited: i.visited,
   reservation_id: i.reservationId, reservation_role: i.reservationRole,
 });
 
 const ITEM_COLUMNS: Record<string, string> = {
-  dayPlanId: "day_plan_id", listId: "list_id", startTime: "start_time", durationMinutes: "duration_minutes",
+  dayPlanId: "day_plan_id", notesYdoc: "notes_ydoc", startTime: "start_time", durationMinutes: "duration_minutes",
   costCurrency: "cost_currency", bookingStatus: "booking_status", sortKey: "sort_key", travelModeToNext: "travel_mode_to_next",
 };
 /** ItemPatch → update row; unknown keys are dropped by the type. */

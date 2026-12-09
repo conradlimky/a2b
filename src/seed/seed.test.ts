@@ -73,6 +73,7 @@ describe("Japan seed", () => {
     expect([f.startTz, f.endTz]).toEqual(["Asia/Singapore", "Asia/Tokyo"]);
     expect(new Set(japan.expenses.map((e) => e.splitType))).toEqual(new Set(["equal", "exact", "shares", "percent"]));
     const places = japan.items.filter((i) => i.type === "place");
-    expect(places.length).toBeGreaterThanOrEqual(30);
+    expect(places.length).toBeGreaterThanOrEqual(20);
+    expect(places.every((i) => japan.plans.some((p) => p.id === i.dayPlanId))).toBe(true); // D60: every item on a day
   });
 });

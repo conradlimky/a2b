@@ -11,8 +11,10 @@ import { Overview } from "@/features/overview/Overview";
 import { ItemDrawer } from "@/features/places/ItemDrawer";
 import { Budget } from "@/features/budget/Budget";
 import { ExpenseSheet } from "@/features/budget/ExpenseForm";
+import { MoneyRates } from "@/features/budget/MoneyText";
 import { UndoBar } from "@/features/undo/Undo";
 import { Conditions } from "@/features/conditions/Conditions";
+import { TripWeather } from "@/features/conditions/trip-weather";
 import { Checklists } from "@/features/checklists/Checklists";
 import { TripLog } from "@/features/triplog/TripLog";
 import { Itinerary } from "./Itinerary";
@@ -83,6 +85,8 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
   const tab = tabs.some((x) => x.id === stored) ? stored : "itinerary";
   return (
     <ReadOnly.Provider value={shared}>
+      <MoneyRates trip={view.bundle.trip}>
+      <TripWeather view={view}>
       <SplitLayout
         plan={
           <>
@@ -131,6 +135,8 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
         }
         map={<TripMap view={view} />}
       />
+      </TripWeather>
+      </MoneyRates>
     </ReadOnly.Provider>
   );
 }

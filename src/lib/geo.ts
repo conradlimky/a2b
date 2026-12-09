@@ -16,7 +16,7 @@ export function haversineKm(a: LatLng, b: LatLng): number {
 export const hasLatLng = (p: { lat?: number | null; lng?: number | null } | null | undefined): p is LatLng =>
   !!p && typeof p.lat === "number" && typeof p.lng === "number" && Number.isFinite(p.lat) && Number.isFinite(p.lng);
 
-/** Key used for cached routes between two points (3 dp ≈ 100 m), as in the prototype. */
+/** Key used for cached routes between two points (3 dp: about 100 m), as in the prototype. */
 export const pointKey = (p: LatLng) => `${p.lat.toFixed(3)},${p.lng.toFixed(3)}`;
 export const routeKey = (a: LatLng, b: LatLng) => `${pointKey(a)}>${pointKey(b)}`;
 

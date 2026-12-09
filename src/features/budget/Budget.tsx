@@ -56,20 +56,20 @@ export function Budget({ bundle }: { bundle: TripBundle }) {
         )}
       </div>
       <Section title={t("title")} seed={seed("total")}>
-        <BudgetMeter s={s} show={money.show} />
+        <BudgetMeter s={s} show={money.show} node={money.node} />
         <HomeRate trip={trip} editable={editable} />
       </Section>
       <Section title={t("byCategory")} seed={seed("cat")}>
-        <CategoryBars s={s} show={money.show} />
+        <CategoryBars s={s} show={money.show} node={money.node} />
       </Section>
       <Section title={t("byDay")} seed={seed("day")}>
         <DayBars s={s} days={bundle.days} show={money.show} />
       </Section>
       <Section title={t("settle")} seed={seed("settle")}>
-        <SettleUp bundle={bundle} show={money.show} editable={editable} />
+        <SettleUp bundle={bundle} show={money.show} node={money.node} editable={editable} />
       </Section>
       <Section title={t("expenses")} seed={seed("list")}>
-        <Expenses bundle={bundle} show={money.show} editable={editable} />
+        <Expenses bundle={bundle} node={money.node} editable={editable} />
       </Section>
     </div>
   );

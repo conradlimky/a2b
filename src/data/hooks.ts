@@ -221,7 +221,8 @@ export function useTripMutation<V>(
       if (ctx?.prev) qc.setQueryData(key, ctx.prev);
       if (ctx?.undoId) useUndoStore.getState().drop(ctx.undoId);
     },
-    onSettled: () => qc.invalidateQueries({ queryKey: keys.trips }),
+    // a queued write reached nothing: reading the trip back would only bring back the device copy
+    onSettled: (res) => (res === QUEUED ? undefined : qc.invalidateQueries({ queryKey: keys.trips })),
   });
 }
 

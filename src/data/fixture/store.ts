@@ -9,7 +9,7 @@ import { buildSeeds, DEMO_USERS } from "@/seed";
 import type { AuthUser, Profile } from "../types";
 
 /** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
-export const STORE_KEY = "a2b.fixture.v5";
+export const STORE_KEY = "a2b.fixture.v6";
 /** this tab's signed-in user ("" = signed out); new tabs start from the last sign-in */
 const TAB_KEY = "a2b.fixture.tab-user";
 const BUS = "a2b-fixture";

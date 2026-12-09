@@ -13,8 +13,8 @@ begin
   select p.id into v_a from public.day_plans p where p.day_id = v_day and p.is_primary;
   -- swap the first two items of Plan A by giving them each other's keys (needs the two-pass RPC)
   select jsonb_build_array(
-           jsonb_build_object('id', x[1], 'day_plan_id', v_a, 'list_id', '', 'sort_key', k[2]),
-           jsonb_build_object('id', x[2], 'day_plan_id', v_a, 'list_id', '', 'sort_key', k[1]))
+           jsonb_build_object('id', x[1], 'day_plan_id', v_a, 'sort_key', k[2]),
+           jsonb_build_object('id', x[2], 'day_plan_id', v_a, 'sort_key', k[1]))
     into v_items
     from (select array_agg(id order by sort_key) x, array_agg(sort_key order by sort_key) k
             from public.items where day_plan_id = v_a) s;

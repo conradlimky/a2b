@@ -67,12 +67,11 @@ describe("map content", () => {
     expect(c.stops.some((s) => s.glyph.startsWith("B"))).toBe(false);
     expect(c.routes.some((r) => r.id === planB.id)).toBe(false);
   });
-  it("legend toggles hide a day's pins and route, saved places and bookings", () => {
+  it("legend toggles hide a day's pins and route, and bookings", () => {
     const d2 = seoul.days[1].day.id;
-    const c = mapContent(seoul, { hiddenDays: { [d2]: true }, hideSaved: true, hideBookings: true });
+    const c = mapContent(seoul, { hiddenDays: { [d2]: true }, hideBookings: true });
     expect(c.stops.some((s) => s.dayId === d2)).toBe(false);
     expect(c.routes.some((r) => r.dayId === d2)).toBe(false);
-    expect(c.saved).toEqual([]);
     expect(c.bookings).toEqual([]);
   });
   it("a day colour override reaches the pins and route at once (§4.9)", () => {
@@ -83,10 +82,10 @@ describe("map content", () => {
     expect(c.stops.filter((s) => s.dayId === d2.id).every((s) => s.colour === "#E11D48")).toBe(true);
     expect(c.routes.filter((r) => r.dayId === d2.id).every((r) => r.colour === "#E11D48")).toBe(true);
   });
-  it("puts list places on the map as dots", () => {
-    expect(
-      mapContent(deriveTrip(japanBundle), {}).saved.length,
-    ).toBeGreaterThan(5);
+  it("every Japan place is a numbered stop on a day (no list places, D60)", () => {
+    const c = mapContent(deriveTrip(japanBundle), {});
+    expect(c).not.toHaveProperty("saved");
+    expect(c.stops.length).toBe(japanBundle.items.filter((i) => i.type === "place" && i.lat != null).length);
   });
   it("has a tile-free fallback style", () => {
     const s = snowfieldStyle("dark", { lat: 37.5, lng: 127 });

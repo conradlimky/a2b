@@ -12,7 +12,7 @@ export interface DayTotals {
   faresPartial: boolean;
   /** stop costs in the trip currency */
   costs: number;
-  /** any leg is an estimate (≈) */
+  /** any leg is an estimate (straight line × 1.3), not a looked-up route */
   estimate: boolean;
 }
 

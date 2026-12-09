@@ -1,4 +1,5 @@
 import { cityPackAt } from "@/city-packs";
+import type { HourWeather } from "@/domain/day-graph";
 import type { LatLng } from "@/lib/geo";
 
 export interface DailyWeather {
@@ -13,9 +14,17 @@ export interface DailyWeather {
   source: string;
 }
 
+/** 24 hourly values (00:00–23:00 local) for one date, from a live forecast. */
+export interface HourlyWeather {
+  date: string;
+  hours: HourWeather[];
+}
+
 export interface WeatherProvider {
   readonly id: string;
   daily(at: LatLng, dates: string[]): Promise<DailyWeather[]>;
+  /** live hourly data for the dates in forecast range; none from normals */
+  hourly(at: LatLng, dates: string[]): Promise<HourlyWeather[]>;
 }
 
 /** Climate normals from the city pack (KMA first), with a snowy-day share as the chance. */
@@ -31,6 +40,9 @@ export const mockWeather: WeatherProvider = {
       const snow = city?.snowDays[month];
       return [{ date, hi: n.hi, lo: n.lo, precipChance: snow != null ? snow / days : null, snowCm: null, basis: "normal" as const, source: `${n.source} 1991–2020 normals` }];
     });
+  },
+  async hourly() {
+    return [];
   },
 };
 
@@ -79,4 +91,38 @@ export const openMeteoWeather: WeatherProvider = {
       return mockWeather.daily(at, dates);
     }
   },
+  async hourly(at, dates) {
+    const { forecast } = inForecastRange([...dates].sort(), new Date().toISOString().slice(0, 10));
+    if (!forecast.length) return [];
+    const u = new URL("https://api.open-meteo.com/v1/forecast");
+    u.search = new URLSearchParams({
+      latitude: at.lat.toFixed(4),
+      longitude: at.lng.toFixed(4),
+      hourly: "temperature_2m,apparent_temperature,precipitation,snowfall,cloud_cover",
+      timezone: "auto",
+      start_date: forecast[0],
+      end_date: forecast[forecast.length - 1],
+    }).toString();
+    try {
+      const r = await fetch(u);
+      if (!r.ok) return [];
+      const j = (await r.json()) as { hourly: Record<string, (number | string | null)[]> };
+      return hourlyFrom(j.hourly);
+    } catch {
+      return [];
+    }
+  },
 };
+
+/** Groups Open-Meteo's flat hourly arrays into days of 24 hours. */
+export function hourlyFrom(h: Record<string, (number | string | null)[]>): HourlyWeather[] {
+  const byDate = new Map<string, HourWeather[]>();
+  (h.time as string[]).forEach((iso, k) => {
+    const num = (key: string) => (h[key]?.[k] == null ? null : Number(h[key][k]));
+    const t = num("temperature_2m");
+    if (t == null) return;
+    const date = iso.slice(0, 10);
+    byDate.set(date, [...(byDate.get(date) ?? []), { t, feels: num("apparent_temperature"), p: num("precipitation") ?? 0, snow: num("snowfall"), cloud: num("cloud_cover") }]);
+  });
+  return [...byDate].filter(([, hs]) => hs.length === 24).map(([date, hours]) => ({ date, hours }));
+}

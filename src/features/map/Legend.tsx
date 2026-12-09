@@ -1,16 +1,15 @@
 "use client";
 /** Map legend: one toggle per day (its colour, its number), plus places to visit and bookings. */
-import { BedDouble, MapPin } from "lucide-react";
+import { BedDouble } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
-import { LIST_GREY, textOn } from "@/lib/colour";
+import { textOn } from "@/lib/colour";
 import { cn } from "@/lib/utils";
 
 export function Legend({ view }: { view: TripView }) {
   const t = useTranslations("map");
   const hiddenDays = usePlannerUi((s) => s.hiddenDays);
-  const hideSaved = usePlannerUi((s) => s.hideSaved);
   const hideBookings = usePlannerUi((s) => s.hideBookings);
   const { toggleDay, toggleLayer } = usePlannerUi.getState();
   const chip = "grid size-6 place-items-center rounded-full text-[11px] font-extrabold transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-action";
@@ -38,19 +37,6 @@ export function Legend({ view }: { view: TripView }) {
           </button>
         );
       })}
-      {view.lists.length > 0 && (
-        <button
-          type="button"
-          aria-pressed={!hideSaved}
-          aria-label={t("saved")}
-          title={t("saved")}
-          onClick={() => toggleLayer("saved")}
-          className={cn(chip, "border-2 border-white", hideSaved && "opacity-30")}
-          style={{ background: LIST_GREY, color: textOn(LIST_GREY) }}
-        >
-          <MapPin aria-hidden className="size-3.5" />
-        </button>
-      )}
       {view.reservations.some((r) => r.lat != null) && (
         <button
           type="button"

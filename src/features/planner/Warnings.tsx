@@ -7,8 +7,8 @@ import type { CityPack } from "@/city-packs";
 import type { Item } from "@/domain/types";
 import { severity, warningsFor, type Warning } from "@/domain/warnings";
 import { cn } from "@/lib/utils";
-import { rushWindows } from "@/lib/rush";
-import { fmtDuration, fmtHM, weekday } from "@/lib/time";
+import { rushOn } from "@/domain/traffic";
+import { fmtDuration, fmtHM } from "@/lib/time";
 import type { DayView } from "./derive";
 import type { Leg } from "./legs";
 
@@ -19,8 +19,6 @@ export function useWarnings(
   city: CityPack | null,
 ) {
   return useMemo(() => {
-    const wd = view.date ? weekday(view.date) : null;
-    const workday = wd != null && wd !== 0 && wd !== 6 && !view.holiday;
     return warningsFor({
       items,
       date: view.date,
@@ -35,10 +33,10 @@ export function useWarnings(
         ]),
       ),
       sunset: view.sun?.set ?? null,
-      rush: workday ? rushWindows(city) : [],
+      rush: rushOn(city, view.date),
       lastTransit: city?.lastTransit ?? null,
     });
-  }, [view.date, view.holiday, view.sun, items, legs, city]);
+  }, [view.date, view.sun, items, legs, city]);
 }
 
 export function useWarningText() {

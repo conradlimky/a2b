@@ -1,15 +1,10 @@
 "use client";
-import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
-import { SnowCap } from "@/design/SnowCap";
-import { AddPlace } from "@/features/places/AddPlace";
 import { fmtDay } from "@/lib/format";
-import type { LatLng } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 import { DayCard } from "./DayCard";
-import type { DayView, ListView, TripView } from "./derive";
+import type { DayView, TripView } from "./derive";
 import { PlannerDnd, useDropTarget } from "./dnd";
-import { ItemRow } from "./ItemRow";
 import { canEdit, useRole } from "./role";
 import { SelectionBar } from "./SelectionBar";
 import { Calendar } from "./Calendar";
@@ -36,48 +31,6 @@ function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
       </span>
       <span className="text-mute">{d.date ? fmtDay(d.date).split(" ").slice(1).join(" ") : t("day", { n: d.n })}</span>
     </a>
-  );
-}
-
-function ListCard({ l, view, editable, bias }: { l: ListView; view: TripView; editable: boolean; bias: LatLng | null }) {
-  const t = useTranslations("planner");
-  const target = { listId: l.list.id };
-  const { setNodeRef: dropRef, isOver } = useDropTarget(target, !editable);
-  return (
-    <section
-      ref={dropRef}
-      aria-labelledby={`list-${l.list.id}`}
-      className={cn("relative mt-5 rounded-xl border border-line bg-surface p-4", isOver && "ring-2 ring-action")}
-    >
-      <SnowCap seed={l.list.id} />
-      <h3 id={`list-${l.list.id}`} className="flex items-center gap-2 text-[16px] font-bold">
-        <i aria-hidden className="size-3 rounded-full" style={{ background: l.colour }} />
-        {l.list.title}
-        <span className="text-[13px] font-medium text-mute">{l.items.length}</span>
-      </h3>
-      <SortableContext items={l.items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
-        {l.items.length ? (
-          <ul className="mt-1 grid">
-            {l.items.map((it, k) => (
-              <ItemRow
-                key={it.id}
-                item={it}
-                label={undefined}
-                colour={l.colour}
-                currency={view.bundle.trip.currency}
-                target={target}
-                index={k}
-                count={l.items.length}
-                editable={editable}
-              />
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-2 rounded-lg border border-dashed border-line p-3 text-[14px] text-mute">{t("dropHere")}</p>
-        )}
-      </SortableContext>
-      {editable && <AddPlace tripId={view.bundle.trip.id} target={target} targetLabel={l.list.title} bias={bias} />}
-    </section>
   );
 }
 
@@ -124,14 +77,6 @@ export function Itinerary({ view }: { view: TripView }) {
             bias={bias}
           />
         ))}
-        {view.lists.length > 0 && (
-          <div className="mt-9">
-            <h2 className="a2b-title text-[22px]">{t("lists")}</h2>
-            {view.lists.map((l) => (
-              <ListCard key={l.list.id} l={l} view={view} editable={editable} bias={bias} />
-            ))}
-          </div>
-        )}
         {editable && <SelectionBar />}
       </div>
     </PlannerDnd>

@@ -29,17 +29,16 @@ const names = (b: TripBundle, pred: (i: TripBundle["items"][number]) => boolean)
 
 describe("placing items", () => {
   const sat = planA(seoul, dayOn(seoul, "2027-01-09").id);
-  const maybe = seoul.lists.find((l) => l.title === "Maybe")!;
+  const fri = planA(seoul, dayOn(seoul, "2027-01-08").id);
   const tosok = seoul.items.find((i) => i.name === "Tosokchon")!;
 
-  it("moves an item from a day into a list at an index, and back to the end of the day", () => {
-    const inList = applyItemUpdates(seoul, placeItems(seoul, [tosok.id], { listId: maybe.id }, 1));
-    expect(names(inList, (i) => i.listId === maybe.id)[1]).toBe("Tosokchon");
-    expect(names(inList, (i) => i.dayPlanId === sat.id)).not.toContain("Tosokchon");
-    const n = inList.items.filter((i) => i.dayPlanId === sat.id).length;
-    const back = applyItemUpdates(inList, placeItems(inList, [tosok.id], { dayPlanId: sat.id }, n));
+  it("moves an item from Sat 9 Jan onto Fri 8 Jan at an index, and back to the end of Saturday", () => {
+    const moved = applyItemUpdates(seoul, placeItems(seoul, [tosok.id], { dayPlanId: fri.id }, 1));
+    expect(names(moved, (i) => i.dayPlanId === fri.id)[1]).toBe("Tosokchon");
+    expect(names(moved, (i) => i.dayPlanId === sat.id)).not.toContain("Tosokchon");
+    const n = moved.items.filter((i) => i.dayPlanId === sat.id).length;
+    const back = applyItemUpdates(moved, placeItems(moved, [tosok.id], { dayPlanId: sat.id }, n));
     expect(names(back, (i) => i.dayPlanId === sat.id).at(-1)).toBe("Tosokchon");
-    expect(back.items.find((i) => i.id === tosok.id)!.listId).toBeNull();
   });
 
   it("reorders within a plan and keeps several moved items in order", () => {

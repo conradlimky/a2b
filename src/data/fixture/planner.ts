@@ -20,9 +20,8 @@ export const plannerMethods: PlannerMethods = {
       const item = b.items.find((x) => x.id === u.id);
       if (!item) throw new RepoError("not_found", "That item is gone.");
       const next = { ...item, ...u.patch };
-      const target = next.dayPlanId ? { dayPlanId: next.dayPlanId } : next.listId ? { listId: next.listId } : null;
-      if (!target || (next.dayPlanId && next.listId) || !targetExists(b, target))
-        throw new RepoError("invalid", "An item belongs to exactly one day or list.");
+      if (!next.dayPlanId || !targetExists(b, { dayPlanId: next.dayPlanId }))
+        throw new RepoError("invalid", "An item belongs to a day on this trip.");
     }
     write(s, i, applyItemUpdates(b, updates));
   },

@@ -1,5 +1,6 @@
 "use client";
 /** One checklist item (tick, edit text / price / who, delete) and the "add an item" box. */
+import { Money } from "@/features/budget/MoneyText";
 import { Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -9,11 +10,9 @@ import { Button } from "@/components/ui/button";
 import { useDeleteChecklistItem, useSaveChecklistItem } from "@/data/checklist-hooks";
 import { parsePriced } from "@/domain/checklist-ops";
 import type { Checklist, ChecklistItem, TripBundle } from "@/domain/types";
-import { fmtMoney } from "@/lib/format";
 import { keyBetween } from "@/lib/order";
 import { cn } from "@/lib/utils";
 
-const priceText = (i: ChecklistItem) => (i.amount != null && i.currency ? fmtMoney(i.amount, i.currency) : "");
 
 export function ChecklistRow({ bundle, listId, item, editable }: { bundle: TripBundle; listId: string; item: ChecklistItem; editable: boolean }) {
   const t = useTranslations("checklists");
@@ -32,7 +31,7 @@ export function ChecklistRow({ bundle, listId, item, editable }: { bundle: TripB
       <input key={String(item.done)} type="checkbox" className="size-5 shrink-0 accent-[var(--action)]" defaultChecked={item.done} disabled={!editable}
         aria-label={item.text} onChange={(e) => put({ ...item, done: e.target.checked })} />
       <span className={cn("min-w-0 flex-1", item.done && "text-mute line-through")}>{item.text}</span>
-      {item.amount != null && <span className="num text-[13.5px] text-mute">{priceText(item)}</span>}
+      {item.amount != null && item.currency && <Money amount={item.amount} currency={item.currency} className="text-[13.5px] text-mute" />}
       {who && <span className="rounded-full bg-sunk px-2 text-[12.5px] font-semibold" data-assignee>{who.displayName}</span>}
       {editable && (
         <span className="flex">

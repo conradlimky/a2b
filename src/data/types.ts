@@ -47,7 +47,6 @@ export type TripPatch = Partial<
     | "homeRate"
     | "homeRateDate"
     | "budgetAmount"
-    | "notes"
     | "timezone"
   >
 >;

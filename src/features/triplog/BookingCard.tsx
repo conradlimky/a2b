@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useDeleteReservation } from "@/data/triplog-hooks";
 import type { Attachment, Reservation } from "@/domain/types";
-import { fmtMoney } from "@/lib/format";
+import { Money } from "@/features/budget/MoneyText";
 import { Attachments } from "./Attachments";
 import { describeBooking } from "./describe";
 import { RES_ICON } from "./icons";
@@ -80,7 +80,7 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
           {lines?.detail && <span className="num">{lines.detail}</span>}
           {lines?.zones && <span>{lines.zones}</span>}
           {r.confirmationNo && <span className="num">{t("confirmation", { code: r.confirmationNo })}</span>}
-          {r.cost != null && <span className="num">{fmtMoney(r.cost, r.currency ?? currency)}</span>}
+          {r.cost != null && <Money amount={r.cost} currency={r.currency ?? currency} />}
           {r.status === "needs_review" && <span className="rounded bg-warnbg px-1.5 font-semibold text-warn">{t("needsReview")}</span>}
         </p>
         {r.notes && <p className="mt-1 line-clamp-3 text-[13px] text-mute">{r.notes}</p>}

@@ -129,7 +129,6 @@ const repo: TripRepository = {
       members,
       days,
       plans,
-      lists,
       items,
       reservations,
       attachments,
@@ -144,7 +143,6 @@ const repo: TripRepository = {
       c.from("trip_members").select("*").eq("trip_id", id),
       c.from("days").select("*").eq("trip_id", id),
       c.from("day_plans").select("*").eq("trip_id", id),
-      c.from("lists").select("*").eq("trip_id", id),
       c.from("items").select("*").eq("trip_id", id),
       c.from("reservations").select("*").eq("trip_id", id),
       c.from("attachments").select("*").eq("trip_id", id),
@@ -164,7 +162,6 @@ const repo: TripRepository = {
       members: rows(members).map(M.toMember),
       days: rows(days).map(M.toDay),
       plans: rows(plans).map(M.toPlan),
-      lists: rows(lists).map(M.toList),
       items: rows(items).map(M.toItem),
       reservations: rows(reservations).map(M.toReservation),
       attachments: rows(attachments).map(M.toAttachment),
@@ -194,7 +191,6 @@ const repo: TripRepository = {
       home_rate: patch.homeRate,
       home_rate_date: patch.homeRateDate,
       budget_amount: patch.budgetAmount,
-      notes: patch.notes,
       timezone: patch.timezone,
     });
     const done = rows(

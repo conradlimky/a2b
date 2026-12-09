@@ -6,14 +6,13 @@ import type { TripBundle } from "./types";
 
 export function redactForShare(b: TripBundle): TripBundle {
   return {
-    trip: { ...b.trip, shareToken: null, budgetAmount: null, notes: "" },
+    trip: { ...b.trip, shareToken: null, budgetAmount: null },
     members: b.members
       .filter((m) => m.status === "active")
       .map((m) => ({ ...m, userId: null, inviteEmail: null, inviteToken: null })),
-    days: b.days.map((d) => ({ ...d, notesYdoc: null })),
+    days: b.days,
     plans: b.plans,
-    lists: b.lists,
-    items: b.items.map((i) => ({ ...i, cost: null, costCurrency: null })),
+    items: b.items.map((i) => ({ ...i, cost: null, costCurrency: null, notesYdoc: null })),
     reservations: b.reservations.map((r) => ({ ...r, confirmationNo: "", cost: null, currency: null, notes: "" })),
     attachments: [],
     comments: [],

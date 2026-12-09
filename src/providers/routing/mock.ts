@@ -1,9 +1,8 @@
 import { cityPackAt } from "@/city-packs";
 import { haversineKm, routeKey, type LatLng } from "@/lib/geo";
-import type { RoutableMode, RouteResult, RoutingProvider } from "./types";
+import { SPEED_KMH, type RoutableMode, type RouteResult, type RoutingProvider } from "./types";
 
-/** Average door-to-door speeds (km/h), as in the prototype. */
-export const SPEED_KMH: Record<RoutableMode, number> = { walk: 4.5, cycle: 14, transit: 20, drive: 35 };
+export { SPEED_KMH };
 /** Streets are longer than straight lines. */
 export const DETOUR = 1.3;
 

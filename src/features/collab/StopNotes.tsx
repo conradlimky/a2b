@@ -1,22 +1,22 @@
 "use client";
 /**
- * A day's shared notes. Editors type together (Yjs over the trip channel, saved a moment after
- * the last keystroke); viewers read. On join, peers send what we're missing.
+ * A stop's shared notes (D47 → D61). Editors type together (Yjs over the trip channel, saved a
+ * moment after the last keystroke); viewers read. On join, peers send what we're missing.
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import * as Y from "yjs";
-import { useUpdateDay } from "@/data/planner-hooks";
-import type { Day } from "@/domain/types";
+import { useUpdateItem } from "@/data/hooks";
+import type { Item } from "@/domain/types";
 import { useLive } from "@/features/live/live-store";
 import { applyEdit, FIELD, fromB64, loadInto, mapIndex, toB64 } from "./ynote";
 
 const SAVE_MS = 700;
 
-export function DayNotes({ tripId, day, n, editable }: { tripId: string; day: Day; n: number; editable: boolean }) {
-  const t = useTranslations("notes");
+export function StopNotes({ item, editable }: { item: Item; editable: boolean }) {
+  const t = useTranslations("places");
   const channel = useLive((s) => s.channel);
-  const update = useUpdateDay(tripId);
+  const update = useUpdateItem(item.tripId);
   const save = useRef(update.mutate);
   useEffect(() => {
     save.current = update.mutate;
@@ -24,17 +24,16 @@ export function DayNotes({ tripId, day, n, editable }: { tripId: string; day: Da
   const area = useRef<HTMLTextAreaElement>(null);
   const [doc] = useState(() => {
     const d = new Y.Doc();
-    loadInto(d, day.notesYdoc, day.notes);
+    loadInto(d, item.notesYdoc, item.notes);
     return d;
   });
   const [text, setText] = useState(() => doc.getText(FIELD).toString());
-  const [open, setOpen] = useState(false);
-  const key = `day:${day.id}`;
+  const key = `item:${item.id}`;
 
   // state saved by someone else (after a refetch) merges in; Yjs ignores what we already have
   useEffect(() => {
-    if (day.notesYdoc) Y.applyUpdate(doc, fromB64(day.notesYdoc), "remote");
-  }, [doc, day.notesYdoc]);
+    if (item.notesYdoc) Y.applyUpdate(doc, fromB64(item.notesYdoc), "remote");
+  }, [doc, item.notesYdoc]);
 
   useEffect(() => {
     const yt = doc.getText(FIELD);
@@ -42,7 +41,7 @@ export function DayNotes({ tripId, day, n, editable }: { tripId: string; day: Da
     let pending = false;
     const flush = () => {
       pending = false;
-      save.current({ id: day.id, patch: { notes: yt.toString(), notesYdoc: toB64(Y.encodeStateAsUpdate(doc)) } });
+      save.current({ id: item.id, patch: { notes: yt.toString(), notesYdoc: toB64(Y.encodeStateAsUpdate(doc)) } });
     };
     // The text area is uncontrolled and updated in the same tick as the remote change, so its
     // value always equals the Y.Text when the next keystroke is diffed (no re-render race).
@@ -84,31 +83,25 @@ export function DayNotes({ tripId, day, n, editable }: { tripId: string; day: Da
       clearTimeout(timer);
       if (pending) flush();
     };
-  }, [doc, channel, key, day.id]);
+  }, [doc, channel, key, item.id]);
 
   if (!editable && !text) return null;
-  if (!text && !open)
-    return (
-      <button type="button" onClick={() => { setOpen(true); requestAnimationFrame(() => area.current?.focus()); }}
-        className="mt-1 min-h-9 text-[13px] font-semibold text-mute hover:text-ink" aria-label={t("label", { n })}>
-        + {t("show")}
-      </button>
-    );
   return (
-    <div className="mt-2">
-      <label htmlFor={`notes-${day.id}`} className="sr-only">
-        {t("label", { n })}
+    <div className="grid gap-1.5">
+      <label htmlFor={`notes-${item.id}`} className="text-[14px] font-semibold">
+        {t("notes")}
       </label>
       <textarea
-        id={`notes-${day.id}`}
+        id={`notes-${item.id}`}
         ref={area}
-        data-notes={day.id}
+        data-notes={item.id}
         readOnly={!editable}
-        rows={Math.min(8, Math.max(2, text.split("\n").length))}
+        maxLength={4000}
+        rows={Math.min(10, Math.max(4, text.split("\n").length + 1))}
         defaultValue={text}
-        placeholder={t("placeholder")}
+        placeholder={t("notesHint")}
         onChange={(e) => applyEdit(doc.getText(FIELD), e.target.value)}
-        className="w-full resize-y rounded-lg border border-dashed border-line bg-transparent px-3 py-2 text-[14px] leading-relaxed outline-none read-only:border-transparent read-only:px-0 focus-visible:border-solid focus-visible:border-action"
+        className="w-full resize-y rounded-lg border border-line bg-surface p-3 text-[15px] leading-relaxed outline-none read-only:border-transparent read-only:px-0 focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
       />
     </div>
   );

@@ -3,12 +3,11 @@
  * Both data sources apply the result (fixture in memory; Supabase in one RPC transaction).
  */
 import type { City } from "@/lib/cities";
-import { bySortKey, initialKeys, keyBetween, keysBetween } from "@/lib/order";
+import { bySortKey, initialKeys, keysBetween } from "@/lib/order";
 import { addDays, daysBetween } from "@/lib/time";
-import type { Day, DayPlan, Item, List, Member, Role, Trip, TripBundle } from "./types";
+import type { Day, DayPlan, Item, Member, Role, Trip, TripBundle } from "./types";
 
 export const MAX_DAYS = 120;
-export const DEFAULT_LIST_TITLE = "Places to visit";
 
 /** A destination: a known city, or free text with no coordinates. */
 export type Destination = Pick<City, "name"> & Partial<Omit<City, "name">>;
@@ -38,7 +37,7 @@ export function defaultTitle(destinations: Destination[], days: number): string 
 }
 
 function makeDay(tripId: string, newId: NewId, dayIndex: number, date: string | null, sortKey: string): { day: Day; plan: DayPlan } {
-  const day: Day = { id: newId(), tripId, dayIndex, date, title: "", colour: null, notes: "", notesYdoc: null, timezone: null, collapsed: false, hiddenOnMap: false, sortKey };
+  const day: Day = { id: newId(), tripId, dayIndex, date, title: "", colour: null, timezone: null, collapsed: false, hiddenOnMap: false, sortKey };
   const plan: DayPlan = { id: newId(), tripId, dayId: day.id, label: "A", title: "", isPrimary: true, hiddenOnMap: false, sortKey: "a0" };
   return { day, plan };
 }
@@ -64,12 +63,10 @@ export function buildNewTrip(input: NewTripInput, newId: NewId): TripBundle {
     homeRate: null,
     homeRateDate: null,
     budgetAmount: null,
-    notes: "",
     cityPack: first?.cityPack ?? null,
   };
   const keys = initialKeys(n);
   const made = keys.map((k, i) => makeDay(trip.id, newId, i, trip.startDate ? addDays(trip.startDate, i) : null, k));
-  const list: List = { id: newId(), tripId: trip.id, title: DEFAULT_LIST_TITLE, colour: null, icon: null, collapsed: false, sortKey: "a0" };
   const members: Member[] = [
     { id: newId(), tripId: trip.id, userId: input.owner.userId, displayName: input.owner.displayName, inviteEmail: null, role: "owner", status: "active" },
     ...input.invites.map((v) => ({
@@ -77,7 +74,7 @@ export function buildNewTrip(input: NewTripInput, newId: NewId): TripBundle {
     })),
   ];
   return {
-    trip, members, days: made.map((m) => m.day), plans: made.map((m) => m.plan), lists: [list],
+    trip, members, days: made.map((m) => m.day), plans: made.map((m) => m.plan),
     items: [], reservations: [], attachments: [], comments: [], expenses: [], settlements: [], checklists: [],
   };
 }
@@ -89,7 +86,7 @@ export interface DateChange {
   numDays: number;
 }
 
-/** What to do with items on days that disappear. */
+/** What to do with stops on days that disappear: delete them, or move them to the new last day (D60). */
 export type ShrinkStrategy = "delete" | "move";
 
 export interface TripChangeSet {
@@ -97,17 +94,16 @@ export interface TripChangeSet {
   trip: Pick<Trip, "startDate" | "endDate" | "numDays">;
   insertDays: Day[];
   insertPlans: DayPlan[];
-  insertLists: List[];
   updateDays: Pick<Day, "id" | "date" | "dayIndex">[];
   deleteDayIds: string[];
-  moveItems: Pick<Item, "id" | "dayPlanId" | "listId" | "sortKey">[];
+  moveItems: Pick<Item, "id" | "dayPlanId" | "sortKey">[];
 }
 
 /** Items that would be lost or moved if the trip shrinks to `numDays`. */
 export function itemsOnRemovedDays(b: TripBundle, numDays: number): Item[] {
   const removed = new Set(bySortKey(b.days).slice(numDays).map((d) => d.id));
   const plans = new Set(b.plans.filter((p) => removed.has(p.dayId)).map((p) => p.id));
-  return b.items.filter((i) => i.dayPlanId && plans.has(i.dayPlanId));
+  return b.items.filter((i) => plans.has(i.dayPlanId));
 }
 
 export function changeDates(b: TripBundle, change: DateChange, strategy: ShrinkStrategy, newId: NewId): TripChangeSet {
@@ -118,7 +114,7 @@ export function changeDates(b: TripBundle, change: DateChange, strategy: ShrinkS
   const out: TripChangeSet = {
     tripId: b.trip.id,
     trip: { startDate: start, endDate: start ? addDays(start, n - 1) : null, numDays: n },
-    insertDays: [], insertPlans: [], insertLists: [], updateDays: [], deleteDayIds: [], moveItems: [],
+    insertDays: [], insertPlans: [], updateDays: [], deleteDayIds: [], moveItems: [],
   };
   keep.forEach((d, i) => {
     const date = start ? addDays(start, i) : null;
@@ -136,19 +132,14 @@ export function changeDates(b: TripBundle, change: DateChange, strategy: ShrinkS
   const removed = days.slice(n);
   out.deleteDayIds = removed.map((d) => d.id);
   if (removed.length && strategy === "move") {
-    let list = bySortKey(b.lists).find((l) => l.title === DEFAULT_LIST_TITLE);
-    if (!list) {
-      const lastList = bySortKey(b.lists).at(-1)?.sortKey ?? null;
-      list = { id: newId(), tripId: b.trip.id, title: DEFAULT_LIST_TITLE, colour: null, icon: null, collapsed: false, sortKey: keyBetween(lastList, null) };
-      out.insertLists.push(list);
-    }
-    const inList = bySortKey(b.items.filter((i) => i.listId === list!.id));
+    const target = b.plans.find((p) => p.dayId === keep[keep.length - 1].id && p.isPrimary)!;
+    const there = bySortKey(b.items.filter((i) => i.dayPlanId === target.id));
     const moving = removed.flatMap((d) => {
       const plans = bySortKey(b.plans.filter((p) => p.dayId === d.id)).sort((x, y) => Number(y.isPrimary) - Number(x.isPrimary));
       return plans.flatMap((p) => bySortKey(b.items.filter((i) => i.dayPlanId === p.id)));
     });
-    const keys = keysBetween(inList.at(-1)?.sortKey ?? null, null, moving.length);
-    out.moveItems = moving.map((it, k) => ({ id: it.id, dayPlanId: null, listId: list!.id, sortKey: keys[k] }));
+    const keys = keysBetween(there.at(-1)?.sortKey ?? null, null, moving.length);
+    out.moveItems = moving.map((it, k) => ({ id: it.id, dayPlanId: target.id, sortKey: keys[k] }));
   }
   return out;
 }
@@ -164,10 +155,9 @@ export function applyChangeSet(b: TripBundle, c: TripChangeSet): TripBundle {
     trip: { ...b.trip, ...c.trip },
     days: [...b.days.filter((d) => !deleted.has(d.id)).map((d) => (upd.has(d.id) ? { ...d, ...upd.get(d.id)! } : d)), ...c.insertDays],
     plans: [...b.plans.filter((p) => !deletedPlans.has(p.id)), ...c.insertPlans],
-    lists: [...b.lists, ...c.insertLists],
     items: b.items
       .map((i) => (moved.has(i.id) ? { ...i, ...moved.get(i.id)! } : i))
-      .filter((i) => !(i.dayPlanId && deletedPlans.has(i.dayPlanId))),
+      .filter((i) => !deletedPlans.has(i.dayPlanId)),
     checklists: b.checklists.map((cl) => (cl.dayId && deleted.has(cl.dayId) ? { ...cl, dayId: null } : cl)),
   };
 }

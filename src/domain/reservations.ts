@@ -178,7 +178,6 @@ export function syncBookingItems(b: TripBundle, r: Reservation, newId: () => str
         id: newId(),
         tripId: b.trip.id,
         dayPlanId: planId,
-        listId: null,
         type: "reservation_ref",
         kind: KIND[r.type],
         placeId: null,
@@ -192,6 +191,7 @@ export function syncBookingItems(b: TripBundle, r: Reservation, newId: () => str
         startTime: ev.time,
         durationMinutes: ev.duration,
         notes: "",
+        notesYdoc: null,
         cost: null,
         costCurrency: null,
         urls: [],
@@ -209,7 +209,6 @@ export function syncBookingItems(b: TripBundle, r: Reservation, newId: () => str
     const patch: ItemUpdate["patch"] = {};
     if (have.dayPlanId !== planId) {
       patch.dayPlanId = planId;
-      patch.listId = null;
       patch.sortKey = timedKey(b, planId, ev.time, have.id);
     }
     if (have.startTime !== ev.time) patch.startTime = ev.time;
