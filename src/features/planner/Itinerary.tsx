@@ -10,6 +10,7 @@ import { SelectionBar } from "./SelectionBar";
 import { Calendar } from "./Calendar";
 import { usePlannerUi } from "./ui-store";
 import { Segmented } from "@/components/form";
+import { Ideas } from "@/features/guides/Ideas";
 
 /** A day chip: jump to the day; while dragging, drop here to add to the end of its Plan A. */
 function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
@@ -58,6 +59,7 @@ export function Itinerary({ view }: { view: TripView }) {
     <PlannerDnd view={view}>
       <div className="px-[max(3vw,14px)] pb-24">
         {toggle}
+        {editable && <Ideas view={view} />}
         <nav
           aria-label={t("dayChips")}
           className="sticky top-[45px] z-[5] -mx-[max(3vw,14px)] flex gap-1.5 print:hidden overflow-x-auto bg-bg/95 px-[max(3vw,14px)] pt-3 pb-2 backdrop-blur"

@@ -32,7 +32,8 @@
       "budget": "Budget",
       "checklists": "Checklists",
       "conditions": "Conditions",
-      "overview": "Overview"
+      "overview": "Overview",
+      "journal": "Journal"
     },
     "glance": {
       "days": "days",
@@ -260,7 +261,8 @@
     "shareLinkLabel": "Share link",
     "activity": "Activity",
     "activityEmpty": "Changes by anyone on the trip show up here.",
-    "export": "Export and import"
+    "export": "Export and import",
+    "guide": "Guide"
   },
   "places": {
     "add": "Add a place",
@@ -1088,6 +1090,105 @@
         "trip_soon": "A trip starts tomorrow (digest)"
       },
       "toggle": "{kind}: {channel}"
+    }
+  },
+  "guides": {
+    "publish": {
+      "what": "Publish this plan as a public guide anyone can read and copy. Guides show days, plans and stops with their notes and times; never dates, costs, bookings, links, files, comments or people.",
+      "live": "Live: {title}",
+      "copy": "Copy link",
+      "copied": "Guide link copied",
+      "summary": "Summary",
+      "summaryHint": "A line or two for the Explore page (up to 500 characters).",
+      "publish": "Publish guide",
+      "update": "Update guide",
+      "withdraw": "Unpublish",
+      "published": "Guide published",
+      "updated": "Guide updated with the current plan",
+      "withdrawn": "Guide unpublished",
+      "ownerOnly": "Only the trip's owner can publish it as a guide."
+    },
+    "page": {
+      "by": "Guide by {name}",
+      "someone": "a traveller",
+      "use": "Use this guide",
+      "copying": "Copying…",
+      "copied": "Copied into a new trip",
+      "signInToUse": "Sign in to use this guide",
+      "missing": "This guide isn't published any more.",
+      "explore": "Explore other guides"
+    },
+    "explore": {
+      "title": "Explore guides",
+      "intro": "Plans other travellers have published. Open one to read it, or copy it into a trip of your own.",
+      "search": "Search guides",
+      "empty": "No guides yet.",
+      "noMatch": "No guides match that search.",
+      "someone": "a traveller",
+      "meta": "{days, plural, one {# day} other {# days}} · {stops, plural, one {# stop} other {# stops}} · by {author}"
+    },
+    "ideas": {
+      "title": "Ideas for this trip",
+      "what": "From published guides for this city and well-known places nearby. Places already in your trip are left out.",
+      "failed": "Couldn't load ideas just now.",
+      "none": "No new ideas: everything we know of nearby is already in your trip.",
+      "fromGuides": "{count, plural, one {In “{title}”} other {In # guides}}",
+      "nearby": "Nearby",
+      "dayFor": "Day for {name}",
+      "dayN": "Day {n}",
+      "add": "Add {name}",
+      "addShort": "Add",
+      "added": "Added {name} to day {n}"
+    }
+  },
+  "journal": {
+    "intro": "Keep a record as you go: tick off the stops you made it to, write about the day and add photos.",
+    "pickDay": "Day",
+    "dayN": "Day {n}",
+    "share": {
+      "toggle": "Public journal link",
+      "what": "Anyone with the link sees your entries, photos and the routes you took. Not costs, bookings, comments or people.",
+      "link": "Journal link",
+      "copy": "Copy",
+      "copied": "Journal link copied"
+    },
+    "visited": {
+      "title": "Where you went",
+      "none": "No stops on this day."
+    },
+    "entry": {
+      "label": "{day} entry",
+      "placeholder": "What happened today?",
+      "saving": "Saving…",
+      "unsaved": "Saves when you leave the box",
+      "saved": "Saved",
+      "emptyViewer": "Nothing written for this day."
+    },
+    "photos": {
+      "title": "Photos",
+      "add": "Add photos",
+      "adding": "Adding…",
+      "hint": "Photos are shrunk to 1600 px before they upload.",
+      "remove": "Remove photo",
+      "alt": "{day}, photo {n}",
+      "notImage": "{name} isn't a photo.",
+      "tooLarge": "{name} is too large, even shrunk.",
+      "failed": "Couldn't add the photo: {message}"
+    },
+    "sketch": {
+      "label": "Route sketch: {planned} planned stops, {visited} visited, in order: {order}",
+      "none": "none yet",
+      "planned": "Plan A",
+      "taken": "Where you went"
+    },
+    "public": {
+      "kicker": "Travel journal",
+      "missing": "This journal isn't shared any more.",
+      "openA2B": "Open A2B",
+      "empty": "Nothing in this journal yet.",
+      "dayN": "Day {n}",
+      "photoAlt": "Day {day}, photo {n}",
+      "madeWith": "Kept with"
     }
   }
 }

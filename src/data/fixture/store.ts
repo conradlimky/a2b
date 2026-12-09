@@ -8,6 +8,9 @@ import type { ActivityEntry, TripBundle } from "@/domain/types";
 import { buildSeeds, DEMO_USERS } from "@/seed";
 import type { AuthUser, Profile } from "../types";
 import { DEFAULT_PREFS, type AppNotification } from "@/domain/notifications";
+import type { Guide } from "@/domain/guides";
+import type { Journal } from "@/domain/journal";
+import { DEMO_GUIDES } from "@/seed/guides";
 
 /** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
 export const STORE_KEY = "a2b.fixture.v6";
@@ -26,7 +29,13 @@ export interface FixtureState {
   activity: Record<string, ActivityEntry[]>;
   /** everyone's notifications, newest first (M10; missing in older saved state) */
   notifications?: StoredNotification[];
+  /** published guides (M11); missing in older saved state = the demo guide only */
+  guides?: StoredGuide[];
+  /** journal per trip (M11) */
+  journals?: Record<string, Journal>;
 }
+
+export type StoredGuide = Guide & { authorId: string };
 
 export interface StoredNotification extends AppNotification {
   userId: string;
@@ -56,6 +65,8 @@ export function freshState(): FixtureState {
     trips: buildSeeds(),
     sessionUserId: null,
     activity: {},
+    guides: DEMO_GUIDES,
+    journals: {},
   };
 }
 

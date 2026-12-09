@@ -19,6 +19,8 @@ import { collabMethods } from "./collab";
 import { budgetMethods } from "./budget";
 import { checklistMethods } from "./checklists";
 import { notificationMethods } from "./notifications";
+import { guideMethods } from "./guides";
+import { journalMethods } from "./journal";
 import { supabaseRealtime } from "./realtime";
 import * as M from "./mappers";
 
@@ -103,6 +105,8 @@ const repo: TripRepository = {
   ...budgetMethods,
   ...checklistMethods,
   ...notificationMethods,
+  ...guideMethods,
+  ...journalMethods,
   source: "supabase",
   async listTrips() {
     await userId();

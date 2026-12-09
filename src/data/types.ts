@@ -1,5 +1,7 @@
 import type { ChecklistHead } from "@/domain/checklist-ops";
 import type { AppNotification, NotificationPrefs } from "@/domain/notifications";
+import type { Guide, GuideSummary } from "@/domain/guides";
+import type { Journal, JournalPhoto, PublicJournal } from "@/domain/journal";
 import type { ItemPatch } from "@/domain/item-ops";
 import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
 import type { BookingSync } from "@/domain/reservations";
@@ -148,6 +150,27 @@ export interface TripRepository {
   deleteChecklist(tripId: string, id: string): Promise<void>;
   saveChecklistItem(tripId: string, checklistId: string, item: ChecklistItem): Promise<void>;
   deleteChecklistItem(tripId: string, id: string): Promise<void>;
+  // guides (M11): public copies of a trip's plan, built by the backend from an allow-list
+  /** owner only; returns the guide's slug (kept when republishing) */
+  publishGuide(tripId: string, summary: string): Promise<string>;
+  unpublishGuide(tripId: string): Promise<void>;
+  /** the trip's published guide, if any (members) */
+  guideForTrip(tripId: string): Promise<GuideSummary | null>;
+  /** published guides, newest first (no sign-in) */
+  listGuides(): Promise<GuideSummary[]>;
+  getGuide(slug: string): Promise<Guide | null>;
+  // journal (M11)
+  getJournal(tripId: string): Promise<Journal>;
+  /** editors; one entry per day ("" clears it) */
+  saveJournalEntry(tripId: string, dayId: string, body: string): Promise<void>;
+  /** editors; the image is already resized (`fitWithin`) */
+  addJournalPhoto(tripId: string, dayId: string, itemId: string | null, image: Blob, size: { width: number; height: number }): Promise<JournalPhoto>;
+  journalPhotoUrl(p: JournalPhoto): Promise<string>;
+  deleteJournalPhoto(tripId: string, id: string): Promise<void>;
+  /** owner turns the public journal link on (returns its token) or off */
+  setJournalSharing(tripId: string, on: boolean): Promise<string | null>;
+  /** read-only journal behind its link (no sign-in) */
+  getPublicJournal(token: string): Promise<PublicJournal | null>;
   // notifications (M10)
   /** the signed-in person's, newest first; adds a due "Trip starts tomorrow" first */
   listNotifications(): Promise<AppNotification[]>;

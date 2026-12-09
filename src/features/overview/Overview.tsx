@@ -14,6 +14,7 @@ import { Sharing } from "./Sharing";
 import { Activity } from "./Activity";
 import { Section } from "./Section";
 import { ExportPanel } from "@/features/export/ExportPanel";
+import { GuidePublish } from "@/features/guides/GuidePublish";
 import { deriveTrip } from "@/features/planner/derive";
 
 function AboutForm({
@@ -178,6 +179,9 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
       </Section>
       <Section title={t("share")} seed={`${bundle.trip.id}-share`}>
         <Sharing trip={bundle.trip} isOwner={me?.role === "owner"} />
+      </Section>
+      <Section title={t("guide")} seed={`${bundle.trip.id}-guide`}>
+        <GuidePublish tripId={bundle.trip.id} isOwner={me?.role === "owner"} />
       </Section>
       <Section title={t("export")} seed={`${bundle.trip.id}-export`}>
         <ExportPanel view={deriveTrip(bundle)} canEdit={canEdit} />

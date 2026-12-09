@@ -335,6 +335,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"guides": {
+                  Row: {
+                    "author_id": string,"author_name": string,"city_pack": string | null,"content": NonNullable<Json>,"day_count": number,"destination_label": string,"id": string,"published_at": string,"slug": string,"stop_count": number,"summary": string,"title": string,"trip_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"author_name"?: string,"city_pack"?: string | null,"content": NonNullable<Json>,"day_count"?: number,"destination_label"?: string,"id"?: string,"published_at"?: string,"slug": string,"stop_count"?: number,"summary"?: string,"title": string,"trip_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "author_id"?: string,"author_name"?: string,"city_pack"?: string | null,"content"?: NonNullable<Json>,"day_count"?: number,"destination_label"?: string,"id"?: string,"published_at"?: string,"slug"?: string,"stop_count"?: number,"summary"?: string,"title"?: string,"trip_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "guides_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: true
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "guides_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: true
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"inbound_addresses": {
                   Row: {
                     "created_at": string,"token": string,"user_id": string
@@ -413,6 +439,102 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "items_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"journal_entries": {
+                  Row: {
+                    "body": string,"day_id": string,"id": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"day_id": string,"id"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "body"?: string,"day_id"?: string,"id"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "journal_entries_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: true
+      referencedRelation: "days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_entries_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_entries_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"journal_links": {
+                  Row: {
+                    "token": string,"trip_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "token": string,"trip_id": string
+                  }
+                  Update: {
+                    "token"?: string,"trip_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "journal_links_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: true
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_links_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: true
+      referencedRelation: "trips"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"journal_photos": {
+                  Row: {
+                    "caption": string,"created_at": string,"created_by": string | null,"day_id": string,"height": number,"id": string,"item_id": string | null,"storage_path": string,"trip_id": string,"width": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "caption"?: string,"created_at"?: string,"created_by"?: string | null,"day_id": string,"height": number,"id"?: string,"item_id"?: string | null,"storage_path": string,"trip_id": string,"width": number
+                  }
+                  Update: {
+                    "caption"?: string,"created_at"?: string,"created_by"?: string | null,"day_id"?: string,"height"?: number,"id"?: string,"item_id"?: string | null,"storage_path"?: string,"trip_id"?: string,"width"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "journal_photos_day_id_fkey"
+      columns: ["day_id"]
+isOneToOne: false
+      referencedRelation: "days"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_photos_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_photos_trip_id_fkey"
+      columns: ["trip_id"]
+isOneToOne: false
+      referencedRelation: "trip_summaries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_photos_trip_id_fkey"
       columns: ["trip_id"]
 isOneToOne: false
       referencedRelation: "trips"
@@ -629,11 +751,17 @@ isOneToOne: false
 "get_shared_trip":
 { Args: { "p_token": string }; Returns: Json
                            },
+"guide_content":
+{ Args: { "p_trip": string }; Returns: Json
+                           },
 "invite_preview":
 { Args: { "p_token": string }; Returns: Json
                            },
 "is_member":
 { Args: { "min_role"?: Database["public"]['Enums']["member_role"],"p_trip": string }; Returns: boolean
+                           },
+"journal_day_ok":
+{ Args: { "p_day": string,"p_item"?: string,"p_trip": string }; Returns: boolean
                            },
 "leave_trip":
 { Args: { "p_trip": string }; Returns: undefined
@@ -662,11 +790,20 @@ isOneToOne: false
 "promote_plan":
 { Args: { "p_plan": string }; Returns: undefined
                            },
+"public_journal":
+{ Args: { "p_token": string }; Returns: Json
+                           },
+"publish_guide":
+{ Args: { "p_summary"?: string,"p_trip": string }; Returns: string
+                           },
 "role_rank":
 { Args: { "r": Database["public"]['Enums']["member_role"] }; Returns: number
                            },
 "save_expense":
 { Args: { "p": Json }; Returns: undefined
+                           },
+"set_journal_sharing":
+{ Args: { "p_on": boolean,"p_trip": string }; Returns: string
                            },
 "set_trip_sharing":
 { Args: { "p_on": boolean,"p_trip": string }; Returns: string
@@ -682,6 +819,9 @@ isOneToOne: false
                            },
 "trip_soon_payload":
 { Args: { "p_trip": string }; Returns: Json
+                           },
+"unpublish_guide":
+{ Args: { "p_trip": string }; Returns: undefined
                            }
           }
           Enums: {

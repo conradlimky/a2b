@@ -19,9 +19,8 @@ test.describe("Day graph (D66)", () => {
   });
 
   test("switching the mode on one card switches every card", async ({ page }) => {
-    const cards = page.locator('[data-graph="card"]');
-    const n = await cards.count();
-    expect(n).toBe(17);
+    const n = 17;
+    await expect(page.locator('[data-graph="card"]')).toHaveCount(n);
     await expect(page.locator('[data-graph="card"][data-mode="weather"]')).toHaveCount(n);
     await day(page, 3).getByRole("button", { name: "Temperature", exact: true }).click();
     await expect(page.locator('[data-graph="card"][data-mode="temp"]')).toHaveCount(n);

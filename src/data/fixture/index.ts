@@ -20,6 +20,8 @@ import { collabMethods } from "./collab";
 import { budgetMethods } from "./budget";
 import { checklistMethods } from "./checklists";
 import { notificationMethods } from "./notifications";
+import { guideMethods } from "./guides";
+import { journalMethods } from "./journal";
 import { fixtureRealtime } from "./realtime";
 import { isOnline, OfflineError } from "../offline/network";
 import { defaultProfile, load, save, type FixtureState } from "./store";
@@ -94,6 +96,8 @@ const repo: TripRepository = {
   ...budgetMethods,
   ...checklistMethods,
   ...notificationMethods,
+  ...guideMethods,
+  ...journalMethods,
   source: "fixture",
   async listTrips() {
     const s = load();

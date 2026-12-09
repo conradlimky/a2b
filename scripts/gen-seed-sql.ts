@@ -5,6 +5,7 @@
  * Demo accounts (local development only; password in DEMO_PASSWORD below):
  *   you@a2b.test (Seoul owner) · maya@a2b.test, ken@a2b.test, priya@a2b.test (Japan)
  */
+import { DEMO_GUIDES } from "../src/seed/guides";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildSeeds } from "../src/seed";
@@ -107,6 +108,14 @@ const sql = [
   ...users(),
   "",
   ...buildSeeds().flatMap(trip),
+  "",
+  ...DEMO_GUIDES.map((g) =>
+    row("guides", {
+      id: q(g.id), trip_id: q(g.tripId), author_id: q(g.authorId), author_name: q(g.authorName), slug: q(g.slug), title: q(g.title),
+      destination_label: q(g.destinationLabel), city_pack: q(g.cityPack), summary: q(g.summary), day_count: q(g.dayCount),
+      stop_count: q(g.stopCount), content: `${q(JSON.stringify(g.content))}::jsonb`, published_at: q(g.publishedAt),
+    }),
+  ),
   "",
 ].join("\n");
 

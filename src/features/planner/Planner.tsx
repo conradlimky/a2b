@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,7 @@ import { Conditions } from "@/features/conditions/Conditions";
 import { TripWeather } from "@/features/conditions/trip-weather";
 import { Checklists } from "@/features/checklists/Checklists";
 import { TripLog } from "@/features/triplog/TripLog";
+import { JournalTab } from "@/features/journal/JournalTab";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
@@ -39,6 +40,7 @@ const TABS: { id: PlannerTab }[] = [
   { id: "log" },
   { id: "budget" },
   { id: "checklists" },
+  { id: "journal" },
   { id: "conditions" },
 ];
 
@@ -78,8 +80,11 @@ export function Planner({ tripId }: { tripId: string }) {
 
 const SHARED_TABS: PlannerTab[] = ["itinerary", "log"];
 
-/** The planner for a loaded trip; `shared` = read-only page behind a share link. */
-export function PlannerBody({ view, shared = false }: { view: TripView; shared?: boolean }) {
+/**
+ * The planner for a loaded trip; `shared` = read-only (share link, guide page); `badge` replaces
+ * the hero's "Shared view" chip (e.g. the guide's author and "Use this guide").
+ */
+export function PlannerBody({ view, shared = false, badge }: { view: TripView; shared?: boolean; badge?: ReactNode }) {
   const t = useTranslations("planner");
   const stored = usePlannerUi((s) => s.tab);
   const setTab = usePlannerUi((s) => s.setTab);
@@ -92,7 +97,7 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
       <SplitLayout
         plan={
           <>
-            <TripHero view={view} shared={shared} />
+            <TripHero view={view} shared={shared} badge={badge} />
             <div className="hidden px-1 pb-2 print:block" data-print-header>
               <h1 className="text-[22px] font-bold">{view.bundle.trip.title}</h1>
               <p className="text-mute">{[view.bundle.trip.destinationLabel, fmtDateRange(view.bundle.trip.startDate, view.bundle.trip.endDate)].filter(Boolean).join(" · ")}</p>
@@ -134,6 +139,8 @@ export function PlannerBody({ view, shared = false }: { view: TripView; shared?:
                 <Budget bundle={view.bundle} />
               ) : tab === "checklists" ? (
                 <Checklists bundle={view.bundle} />
+              ) : tab === "journal" ? (
+                <JournalTab view={view} />
               ) : (
                 <Conditions view={view} />
               )}

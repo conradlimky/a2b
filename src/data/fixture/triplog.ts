@@ -10,43 +10,12 @@ import { isValidTz } from "@/lib/time";
 import { RepoError, type TripRepository } from "../types";
 import { tripFor, write } from "./access";
 import { load } from "./store";
+import { dataUrl, files, putFiles } from "./files";
 
 type TripLogMethods = Pick<
   TripRepository,
   "saveReservation" | "deleteReservation" | "addAttachment" | "attachmentUrl" | "deleteAttachment"
 >;
-
-const FILES_KEY = "a2b.fixture.files.v2";
-const memFiles = new Map<string, string>();
-const hasStorage = () => typeof window !== "undefined" && !!window.localStorage;
-
-function files(): Record<string, string> {
-  if (!hasStorage()) return Object.fromEntries(memFiles);
-  try {
-    return JSON.parse(localStorage.getItem(FILES_KEY) ?? "{}") as Record<string, string>;
-  } catch {
-    return {};
-  }
-}
-function putFiles(next: Record<string, string>) {
-  if (!hasStorage()) {
-    memFiles.clear();
-    Object.entries(next).forEach(([k, v]) => memFiles.set(k, v));
-    return;
-  }
-  try {
-    localStorage.setItem(FILES_KEY, JSON.stringify(next));
-  } catch {
-    throw new RepoError("invalid", "The demo's browser storage is full. Remove a file first.");
-  }
-}
-
-async function dataUrl(file: File): Promise<string> {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return `data:${file.type};base64,${btoa(bin)}`;
-}
 
 const PROBLEM = {
   type: "Only PDFs, images and text files can be attached.",

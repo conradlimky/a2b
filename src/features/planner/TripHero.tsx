@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { NotificationBell } from "@/features/notifications/Bell";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -16,7 +17,7 @@ const todayIn = (tz: string) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date());
 
 /** `shared` = the read-only page behind a share link (no account menu, no presence). */
-export function TripHero({ view, shared = false }: { view: TripView; shared?: boolean }) {
+export function TripHero({ view, shared = false, badge }: { view: TripView; shared?: boolean; badge?: ReactNode }) {
   const t = useTranslations("planner");
   const { trip, members } = view.bundle;
   const glance: [string, string][] = [];
@@ -53,7 +54,9 @@ export function TripHero({ view, shared = false }: { view: TripView; shared?: bo
         </Link>
         <LogoWord height={30} live />
         <div className="ml-auto flex items-center gap-2">
-          {shared ? (
+          {badge ? (
+            badge
+          ) : shared ? (
             <span className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-semibold">{t("sharedView")}</span>
           ) : (
             <>

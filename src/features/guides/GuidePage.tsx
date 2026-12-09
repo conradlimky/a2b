@@ -1,0 +1,61 @@
+"use client";
+/** /guides/[slug]: a published guide in the read-only planner, with its author and "Use this guide". */
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useMemo } from "react";
+import { toast } from "sonner";
+import { useCopyGuide, useGuide } from "@/data/guide-hooks";
+import { useSession } from "@/data/hooks";
+import { guideBundle, type Guide } from "@/domain/guides";
+import { deriveTrip } from "@/features/planner/derive";
+import { PlannerBody, PlannerSkeleton } from "@/features/planner/Planner";
+
+function Badge({ guide }: { guide: Guide }) {
+  const t = useTranslations("guides.page");
+  const s = useSession();
+  const router = useRouter();
+  const copy = useCopyGuide();
+  const signedIn = s.status === "ready" && !!s.user;
+  const use = () =>
+    copy.mutate(guide, {
+      onSuccess: (id) => {
+        toast.success(t("copied"));
+        router.push(`/trips/${id}`);
+      },
+      onError: (e) => toast.error(e.message),
+    });
+  return (
+    <span className="flex flex-wrap items-center justify-end gap-2" data-guide-badge>
+      <span className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-semibold">{t("by", { name: guide.authorName || t("someone") })}</span>
+      {signedIn ? (
+        <button type="button" onClick={use} disabled={copy.isPending}
+          className="min-h-10 rounded-full bg-action px-4 text-[14px] font-bold text-action-ink shadow hover:opacity-90 disabled:opacity-70">
+          {copy.isPending ? t("copying") : t("use")}
+        </button>
+      ) : (
+        <Link href={`/sign-in?next=${encodeURIComponent(`/guides/${guide.slug}`)}`}
+          className="inline-flex min-h-10 items-center rounded-full bg-action px-4 text-[14px] font-bold text-action-ink shadow hover:opacity-90">
+          {t("signInToUse")}
+        </Link>
+      )}
+    </span>
+  );
+}
+
+export function GuidePage({ slug }: { slug: string }) {
+  const t = useTranslations("guides.page");
+  const { data, isPending } = useGuide(slug);
+  const view = useMemo(() => (data ? deriveTrip(guideBundle(data)) : null), [data]);
+  if (isPending) return <PlannerSkeleton />;
+  if (!data || !view)
+    return (
+      <main className="grid min-h-dvh place-items-center p-8 text-center">
+        <div>
+          <p className="text-[17px]">{t("missing")}</p>
+          <Link href="/explore" className="mt-3 inline-block font-semibold text-action hover:underline">{t("explore")}</Link>
+        </div>
+      </main>
+    );
+  return <PlannerBody view={view} shared badge={<Badge guide={data} />} />;
+}

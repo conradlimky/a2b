@@ -13,6 +13,20 @@
 - **Alignment with the 7 Dec prototype (D60–D68)**: done 10 Dec 2026, committed (`b7db8e2`).
 - **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed (`9aaddab`).
 - **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a7ae4bd`).
+- **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (see `git log`).
+
+## M11: what works
+- **Publish as a guide** (Overview → Guide, owner): a summary line, Publish / Update / Unpublish, and a copyable link. The guide holds days, plans and stops with times, durations, notes and opening hours; never dates, costs, bookings or their itinerary entries, links, files, comments, people or emails (built by the database from an allow-list; the demo backend built identical JSON for the Seoul trip when compared, though no automated test keeps the two in step).
+- **Guide pages** (`/guides/<slug>`, no sign-in): the read-only planner (itinerary, map, day graphs, Trip Log) with "Guide by …" and **Use this guide**, which makes a new undated trip with the same days, Plan A stops and extra plans ("Too cold outside" as Plan B). **Explore** (`/explore`) lists guides with search; the demo has one, "Seoul in two winter days".
+- **Ideas** (Itinerary, editors, opens on demand): places from guides for the same city and well-known places nearby, without anything already in the trip; pick a day and Add.
+- **Journal tab**: pick a day; tick off where you went (all plans), the route sketch compares Plan A (dashed) with the stops you made in time order; write the day's entry (saves when you leave the box); add photos (shrunk to 1600 px in the browser before upload). The owner can turn on a **public journal link** (`/j/<token>`): days with an entry, photo or visited stop, with routes and photos only; turning it off ends the link.
+- **Checks**: Vitest 225 (+11: guide content allow-list, slug, guide as an undated trip, copy into a new trip, ideas ranking and hiding, photo fitting, actual route order, public journal, fixture guides and journal); Playwright 67 (+4, `m11.spec.ts`: publish → Explore → guide page signed out; Use this guide; Ideas add and hide; journal visited/entry/photo 1600 px/public link on and off); pgTAP 118 (+20, `guides_journal.test.sql`); also checked live on Supabase (publish, anon read, entry upsert, photo upload and path rule, public journal via the server with signed links, other users locked out).
+
+## M11: stubbed or not yet built
+- **The guide's copy is a snapshot**: editing the trip doesn't change the guide until "Update guide". No guide cover photos, likes, follows or comments; Explore lists the newest 100 with a text filter, no paging.
+- **Journal photos aren't tied to a stop** in the UI (the column exists) and have no captions yet; no EXIF reading (time or place) and no GPS track: "where you went" is the visited stops in time order, not a recorded path.
+- **The public journal on Supabase needs the server** (`SUPABASE_SECRET_KEY`) to sign photo links; `/api/journal/[token]` was not exercised in e2e (the RPC and signing were checked live).
+- Ideas come only from published guides and the places provider's nearby search (the mock gazetteer in demo mode): no ratings, opening-hours fit or "fits this day" ranking.
 
 ## M10: what works
 - **Export** (Overview → "Export and import", anyone on the trip): **KML** with 17 folders for Seoul, each in its day colour with numbered placemarks and the day's route; Plan B and later plans are subfolders ("Plan B: Indoor backup" with B1, B2…). **ICS** with Plan A's timed stops and the bookings in UTC (08:15 on Sat 9 Jan in Seoul is 23:15Z on the 8th), location and coordinates included. **PDF** (5 pages for Seoul): title, dates, bookings, then each day with colour swatch, numbered stops, times, addresses and notes, Korean set in Pretendard. **Print**: the itinerary as a list, without the map, tabs, graphs, menus or "Add a place".
