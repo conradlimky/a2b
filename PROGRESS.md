@@ -24,7 +24,7 @@
 - **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (`03a9af0`).
 - **M19 Day maps in the PDF (D94)**: done 11 Dec 2026, committed (`4e7d4be`).
 - **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (`fc9e5ec`).
-- **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (see `git log`).
+- **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (`d2217a5`).
 
 ## M21: what works
 - **Push on this device**: Settings → Notifications has a Push column (on by default where email is) and a "Push on this device" switch: turn on, send a test, turn off. Notifications show even with A2B closed; tapping one opens its trip.
