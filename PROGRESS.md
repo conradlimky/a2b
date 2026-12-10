@@ -20,7 +20,7 @@
 - **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
 - **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
 - **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
-- **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (see `git log`).
+- **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (`f3d2357`).
 
 ## M17: what works
 - **Plans**: adding a plan, deleting one (with its stops), making one the main plan and renaming it are in the undo history. Delete and "Make Plan B the main plan" offer Undo in a toast ("Deleted Plan B on Day 11").
