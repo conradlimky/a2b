@@ -23,7 +23,7 @@
 - **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (`f3d2357`).
 - **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (`03a9af0`).
 - **M19 Day maps in the PDF (D94)**: done 11 Dec 2026, committed (`4e7d4be`).
-- **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (see `git log`).
+- **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (`fc9e5ec`).
 
 ## M20: what works
 - **Pins are drawn by the map**: stop pins are one MapLibre layer instead of an HTML element each; they look as before (day colour, white edge, number), move with the map while panning and zooming, and still show without map tiles (snowfield).
