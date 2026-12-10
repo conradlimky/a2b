@@ -21,7 +21,7 @@
 - **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
 - **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
 - **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (`f3d2357`).
-- **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (see `git log`).
+- **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (`03a9af0`).
 
 ## M18: what works
 - **Press and hold to drag on a phone**: holding a stop for about a third of a second picks it up (a short vibration where supported); drag it within the day or to another day. A quick swipe over the itinerary scrolls as usual.
