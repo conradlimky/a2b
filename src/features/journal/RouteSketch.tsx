@@ -2,28 +2,16 @@
 /** A small drawing of a day: Plan A as planned (dashed) and the stops actually visited, in order (solid). */
 import { useTranslations } from "next-intl";
 import type { RoutePoint } from "@/domain/journal";
+import { fitPoints } from "@/lib/sketch";
 
 const W = 320;
 const H = 180;
 const PAD = 16;
 
-export function project(points: RoutePoint[]) {
-  if (!points.length) return () => ({ x: W / 2, y: H / 2 });
-  const lats = points.map((p) => p.lat);
-  const lngs = points.map((p) => p.lng);
-  const [lat0, lat1, lng0, lng1] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
-  const k = Math.cos(((lat0 + lat1) / 2) * (Math.PI / 180));
-  const span = Math.max((lng1 - lng0) * k, lat1 - lat0, 1e-4);
-  const s = Math.min((W - 2 * PAD) / span, (H - 2 * PAD) / span);
-  const cx = (lng0 + lng1) / 2;
-  const cy = (lat0 + lat1) / 2;
-  return (p: RoutePoint) => ({ x: W / 2 + (p.lng - cx) * k * s, y: H / 2 - (p.lat - cy) * s });
-}
-
 export function RouteSketch({ planned, route, colour }: { planned: RoutePoint[]; route: RoutePoint[]; colour: string }) {
   const t = useTranslations("journal.sketch");
   if (!planned.length && !route.length) return null;
-  const at = project([...planned, ...route]);
+  const at = fitPoints([...planned, ...route], { w: W, h: H, pad: PAD });
   const line = (pts: RoutePoint[]) => pts.map((p) => at(p)).map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ");
   const label = t("label", { planned: planned.length, visited: route.length, order: route.map((p) => p.name).join(", ") || t("none") });
   return (

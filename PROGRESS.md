@@ -22,6 +22,17 @@
 - **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
 - **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (`f3d2357`).
 - **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (`03a9af0`).
+- **M19 Day maps in the PDF (D94)**: done 11 Dec 2026, committed (see `git log`).
+
+## M19: what works
+- **Every day in the PDF has a map**: days with two or more located stops on Plan A get a drawing of the route in the day's colour with numbered pins, north up, true to scale, with a scale bar ("5 km"). Stops too close to tell apart share one pin ("4, 5, 6").
+- Nothing is fetched to make it: no map tiles, so the export works offline and needs no map service.
+- The journal's route sketch now uses the same projection (fills the box instead of a square fit).
+- **Checks**: Vitest +5 (`src/lib/sketch.test.ts` 4, `mapStops` 1). Checked by eye: rendered Day 1, Day 3 and Day 11 pages.
+
+## M19: stubbed or not yet built
+- No basemap (streets, water, labels) under the route.
+- Plan B and other plans are listed but not mapped.
 
 ## M18: what works
 - **Press and hold to drag on a phone**: holding a stop for about a third of a second picks it up (a short vibration where supported); drag it within the day or to another day. A quick swipe over the itinerary scrolls as usual.

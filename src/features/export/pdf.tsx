@@ -1,11 +1,24 @@
 /**
  * PDF export (M10, D11): built in the browser with @react-pdf/renderer (loaded only when asked
  * for). Cover with the bookings, then each day with its numbered stops in the day's colour.
- * Pretendard is served from /fonts so Korean names print. Static day maps are not drawn yet.
+ * Pretendard is served from /fonts so Korean names print. Each day with two or more located stops
+ * gets a map of Plan A drawn as vectors (D94): no tiles, so nothing to fetch or license.
  */
-import type { TripView } from "@/features/planner/derive";
+import type { DayView, TripView } from "@/features/planner/derive";
 import { fmtDateRange, fmtDay } from "@/lib/format";
 import { textOn } from "@/lib/colour";
+import { fitPoints, fmtKm, pinGroups, scaleBar } from "@/lib/sketch";
+
+const MAP = { w: 523, h: 150, pad: 18 };
+
+/** Plan A's located stops with their labels, in order. */
+export function mapStops(d: DayView) {
+  const a = d.plans.find((p) => p.plan.isPrimary) ?? d.plans[0];
+  if (!a) return [];
+  return a.items
+    .filter((i) => i.lat != null && i.lng != null)
+    .map((i) => ({ lat: i.lat!, lng: i.lng!, label: a.labels.get(i.id) ?? "" }));
+}
 
 export interface PdfText {
   days: (n: number) => string;
@@ -22,7 +35,7 @@ export interface PdfText {
 const when = (local: string) => `${fmtDay(local.slice(0, 10))} ${local.slice(11, 16)}`.trim();
 
 export async function tripPdf(v: TripView, t: PdfText, origin = window.location.origin): Promise<Blob> {
-  const { Document, Font, Page, StyleSheet, Text, View, pdf } = await import("@react-pdf/renderer");
+  const { Circle, Document, Font, G, Line, Page, Polyline, Rect, StyleSheet, Svg, Text, View, pdf } = await import("@react-pdf/renderer");
   Font.register({
     family: "Pretendard",
     fonts: [
@@ -48,6 +61,42 @@ export async function tripPdf(v: TripView, t: PdfText, origin = window.location.
     small: { fontSize: 8.5, color: "#5b6475", marginTop: 1 },
     footer: { position: "absolute", bottom: 20, left: 36, right: 36, fontSize: 8, color: "#8a93a3", textAlign: "right" },
   });
+  const dayMap = (d: DayView) => {
+    const pts = mapStops(d);
+    if (pts.length < 2) return null;
+    const at = fitPoints(pts, MAP);
+    const bar = scaleBar(pts, MAP, 110);
+    const ink = textOn(d.colour);
+    return (
+      <Svg width={MAP.w} height={MAP.h} viewBox={`0 0 ${MAP.w} ${MAP.h}`} style={{ marginTop: 6, marginBottom: 4 }}>
+        <Rect x={0} y={0} width={MAP.w} height={MAP.h} rx={6} fill="#f3f5f8" stroke="#e3e6ec" strokeWidth={0.75} />
+        <Polyline points={pts.map((p) => `${at(p).x.toFixed(1)},${at(p).y.toFixed(1)}`).join(" ")} fill="none" stroke={d.colour} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+        {pinGroups(pts.map((p) => ({ ...at(p), label: p.label })), 15).map((g, k) => {
+          const text = g.labels.join(", ");
+          const one = text.length === 1;
+          const w = one ? 15 : 6 + text.length * 4.4;
+          return (
+            <G key={k}>
+              {one ? (
+                <Circle cx={g.x} cy={g.y} r={7.5} fill={d.colour} stroke="#ffffff" strokeWidth={1.5} />
+              ) : (
+                <Rect x={g.x - w / 2} y={g.y - 7.5} width={w} height={15} rx={7.5} fill={d.colour} stroke="#ffffff" strokeWidth={1.5} />
+              )}
+              <Text x={g.x} y={g.y + 2.6} textAnchor="middle" style={{ fontSize: 7.5, fontWeight: 700, fontFamily: "Pretendard" }} fill={ink}>{text}</Text>
+            </G>
+          );
+        })}
+        {bar && (
+          <G>
+            <Line x1={10} y1={MAP.h - 10} x2={10 + bar.px} y2={MAP.h - 10} stroke="#5b6475" strokeWidth={1.25} />
+            <Line x1={10} y1={MAP.h - 13} x2={10} y2={MAP.h - 7} stroke="#5b6475" strokeWidth={1.25} />
+            <Line x1={10 + bar.px} y1={MAP.h - 13} x2={10 + bar.px} y2={MAP.h - 7} stroke="#5b6475" strokeWidth={1.25} />
+            <Text x={14 + bar.px} y={MAP.h - 7.5} style={{ fontSize: 7, fontFamily: "Pretendard" }} fill="#5b6475">{fmtKm(bar.km)}</Text>
+          </G>
+        )}
+      </Svg>
+    );
+  };
   const trip = v.bundle.trip;
   const doc = (
     <Document title={trip.title} author="A2B">
@@ -77,6 +126,7 @@ export async function tripPdf(v: TripView, t: PdfText, origin = window.location.
                 {d.day.title ? `  ·  ${d.day.title}` : ""}
               </Text>
             </View>
+            {dayMap(d)}
             {d.plans.map((p) => (
               <View key={p.plan.id}>
                 {d.plans.length > 1 && <Text style={s.plan}>{t.plan(p.plan.label, p.plan.title)}</Text>}

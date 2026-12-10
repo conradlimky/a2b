@@ -5,6 +5,7 @@ import { googleDirections, kakaoDirections } from "@/providers/directions";
 import { buildSeeds } from "@/seed";
 import { fold, tripIcs } from "./ics";
 import { kmlColour, tripKml } from "./kml";
+import { mapStops } from "./pdf";
 import { chunks, dayRouteLinks } from "./route-links";
 
 const seoul = () => deriveTrip(buildSeeds()[0]);
@@ -63,5 +64,17 @@ describe("day route links", () => {
     expect(g).toHaveLength(1);
     expect(new URL(g[0]).searchParams.get("waypoints")?.split("|")).toHaveLength(6);
     expect(dayRouteLinks(sat, kakaoDirections)).toHaveLength(2);
+  });
+});
+
+describe("PDF day maps (D94)", () => {
+  it("map Plan A's located stops with their labels; Plan B is listed, not mapped", () => {
+    const v = deriveTrip(buildSeeds()[0]);
+    expect(mapStops(v.days[2]).map((p) => p.label)).toEqual(["1", "2", "3", "4", "5", "6"]);
+    const d11 = v.days[10];
+    expect(d11.plans.length).toBe(2);
+    const a = d11.plans.find((p) => p.plan.isPrimary)!;
+    expect(mapStops(d11)).toHaveLength(a.items.filter((i) => i.lat != null).length);
+    expect(mapStops(d11).every((p) => !p.label.startsWith("B"))).toBe(true);
   });
 });
