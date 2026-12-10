@@ -363,7 +363,6 @@
     "rename": "Rename Plan {label}",
     "titleHint": "Plan name",
     "promote": "Make Plan {label} the main plan",
-    "promoted": "Plan {label} is now Plan A.",
     "delete": "Delete Plan {label}",
     "confirmDelete": "Delete Plan {label} and its {count, plural, one {# place} other {# places}}?",
     "onMap": "On map"
@@ -385,8 +384,6 @@
     "editFor": "Edit {title}",
     "deleteFor": "Delete {title}",
     "deleteTitle": "Delete this booking?",
-    "deleteBody": "“{title}” and its files will be removed for everyone on the trip, along with its entries on the itinerary.",
-    "deleted": "Booking deleted",
     "saved": "Booking saved",
     "cancel": "Cancel",
     "delete": "Delete",
@@ -550,7 +547,9 @@
     },
     "confirmReview": "Looks right",
     "confirmReviewFor": "Confirm {title}",
-    "reviewed": "{title} confirmed"
+    "reviewed": "{title} confirmed",
+    "deleteBodyUndo": "“{title}” and its entries on the itinerary will be removed for everyone on the trip. You can undo this.",
+    "deleteBodyFiles": "“{title}”, its entries on the itinerary and its {count, plural, one {# file} other {# files}} will be removed for everyone on the trip. Undo brings the booking back, but not the files."
   },
   "live": {
     "here": "Also here now",
@@ -750,7 +749,15 @@
       "optimise": "Optimised the route",
       "ai": "Applied the assistant's {count, plural, one {# change} other {# changes}}",
       "import": "Imported {count, plural, one {# stop} other {# stops}}",
-      "shift": "Moved {count, plural, one {# stop} other {# stops}} by {minutes} min"
+      "shift": "Moved {count, plural, one {# stop} other {# stops}} by {minutes} min",
+      "planAdd": "Added Plan {label} to Day {n}",
+      "planDelete": "Deleted Plan {label} on Day {n}",
+      "planPromote": "Made Plan {label} the main plan for Day {n}",
+      "planRename": "Renamed Plan {label} on Day {n}",
+      "dayEdit": "Changed Day {n}",
+      "bookingAdd": "Added {title}",
+      "bookingEdit": "Edited {title}",
+      "bookingDelete": "Deleted {title}"
     }
   },
   "optimise": {

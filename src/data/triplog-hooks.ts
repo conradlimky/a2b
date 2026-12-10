@@ -13,6 +13,7 @@ export function useSaveReservation(tripId: string) {
     tripId,
     (v) => repository().saveReservation(v.r, v.sync),
     (b, v) => applyBooking(b, v.r, v.sync),
+    (v, b) => ({ key: b.reservations.some((x) => x.id === v.r.id) ? "bookingEdit" : "bookingAdd", values: { title: v.r.title } }),
   );
   return {
     ...m,
@@ -30,6 +31,7 @@ export function useDeleteReservation(tripId: string) {
     tripId,
     (id) => repository().deleteReservation(tripId, id),
     withoutBooking,
+    (id, b) => ({ key: "bookingDelete", values: { title: b.reservations.find((r) => r.id === id)?.title ?? "" }, toast: true }),
   );
 }
 

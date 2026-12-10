@@ -9,21 +9,29 @@ import { Button } from "@/components/ui/button";
 import { keys, useTripMutation } from "@/data/hooks";
 import { repository } from "@/data/index";
 import { useUndoStore, type UndoEntry } from "@/data/undo-store";
-import { applyRestore, restore, type Restore } from "@/domain/undo";
+import { applyTripRestore, restoreTrip, type TripRestore } from "@/domain/undo-trip";
 import type { TripBundle } from "@/domain/types";
 
-async function write(tripId: string, r: Restore) {
+/** Bookings and plans before their items; removals of whole plans and bookings last. */
+async function write(tripId: string, r: TripRestore) {
   const repo = repository();
-  for (const id of r.remove) await repo.deleteItem(tripId, id);
-  for (const item of r.add) await repo.addItem(item);
-  if (r.place.length) await repo.updateItems(tripId, r.place);
-  if (r.patch.length) await repo.updateItems(tripId, r.patch);
+  for (const x of r.bookings) await repo.saveReservation(x.r, { add: x.add, update: [], remove: [] });
+  for (const p of r.plansAdd) await repo.addPlan(p);
+  for (const id of r.items.remove) await repo.deleteItem(tripId, id);
+  for (const item of r.items.add) await repo.addItem(item);
+  if (r.items.place.length) await repo.updateItems(tripId, r.items.place);
+  if (r.items.patch.length) await repo.updateItems(tripId, r.items.patch);
+  for (const id of r.promote) await repo.promotePlan(tripId, id);
+  for (const x of r.planPatch) await repo.updatePlan(tripId, x.id, x.patch);
+  for (const x of r.dayPatch) await repo.updateDay(tripId, x.id, x.patch);
+  for (const id of r.plansRemove) await repo.deletePlan(tripId, id);
+  for (const id of r.bookingsRemove) await repo.deleteReservation(tripId, id);
 }
 
 export function useUndo(tripId: string) {
   const qc = useQueryClient();
   const t = useTranslations("undo");
-  const m = useTripMutation<Restore>(tripId, (r) => write(tripId, r), (b, r) => ({ ...b, items: applyRestore(b.items, r) }));
+  const m = useTripMutation<TripRestore>(tripId, (r) => write(tripId, r), applyTripRestore);
   const canUndo = useUndoStore((s) => s.past.some((e) => e.tripId === tripId));
   const canRedo = useUndoStore((s) => s.future.some((e) => e.tripId === tripId));
   const label = (e: UndoEntry) => t(`labels.${e.label.key}`, e.label.values ?? {});
@@ -33,7 +41,7 @@ export function useUndo(tripId: string) {
       const b = qc.getQueryData<TripBundle>(keys.trip(tripId));
       const e = b && useUndoStore.getState().shift(tripId, from);
       if (!b || !e) return;
-      const r = restore(b.items, e.changes, from === "past" ? "before" : "after");
+      const r = restoreTrip(b, e.changes, from === "past" ? "before" : "after");
       m.mutate(r, {
         onSuccess: () => toast(from === "past" ? t("undone", { what: label(e) }) : t("redone", { what: label(e) })),
         onError: (err) => {

@@ -1,5 +1,5 @@
 "use client";
-import { diffItems } from "@/domain/undo";
+import { diffTrip, noChanges } from "@/domain/undo-trip";
 import { useUndoStore, type UndoLabel } from "./undo-store";
 import { buildPlaceItem, moveTo, type ItemPatch, type NewPlace, type Target } from "@/domain/item-ops";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -192,7 +192,7 @@ export function useTripMutation<V>(
   tripId: string,
   write: (v: V, b: TripBundle) => Promise<void>,
   apply: (b: TripBundle, v: V) => TripBundle,
-  /** record the item changes for undo, with this label */
+  /** record the changes (items, plans, day colour/title, bookings) for undo, with this label */
   undo?: (v: V, b: TripBundle) => UndoLabel,
 ) {
   const qc = useQueryClient();
@@ -209,8 +209,8 @@ export function useTripMutation<V>(
       if (prev) {
         const next = apply(prev, v);
         qc.setQueryData(key, next);
-        const changes = undo ? diffItems(prev.items, next.items) : [];
-        if (undo && changes.length) {
+        const changes = undo && diffTrip(prev, next);
+        if (undo && changes && !noChanges(changes)) {
           undoId = crypto.randomUUID();
           useUndoStore.getState().push({ id: undoId, tripId, label: undo(v, prev), changes });
         }

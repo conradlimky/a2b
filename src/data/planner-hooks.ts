@@ -16,6 +16,14 @@ import {
 import type { DayPlan, TripBundle } from "@/domain/types";
 import { keys, useTripMutation } from "./hooks";
 import { repository } from "./index";
+import { bySortKey } from "@/lib/order";
+
+/** "Day 3" for undo labels: the day's place in the trip. */
+const dayNumber = (b: TripBundle, dayId: string) => bySortKey(b.days).findIndex((d) => d.id === dayId) + 1;
+const planValues = (b: TripBundle, planId: string) => {
+  const p = b.plans.find((x) => x.id === planId);
+  return { label: p?.label ?? "", n: p ? dayNumber(b, p.dayId) : 0 };
+};
 
 /** Place items (in planner order) into a day plan at an index; one write for the batch. */
 export function usePlaceItems(tripId: string) {
@@ -55,6 +63,7 @@ export function useUpdateDay(tripId: string) {
     tripId,
     (v) => repository().updateDay(tripId, v.id, v.patch),
     (b, v) => ({ ...b, days: b.days.map((d) => (d.id === v.id ? { ...d, ...v.patch } : d)) }),
+    (v, b) => ({ key: "dayEdit", values: { n: dayNumber(b, v.id) } }),
   );
 }
 
@@ -64,6 +73,7 @@ export function useAddPlan(tripId: string) {
     tripId,
     (p) => repository().addPlan(p),
     (b, p) => ({ ...b, plans: [...b.plans, p] }),
+    (p, b) => ({ key: "planAdd", values: { label: p.label, n: dayNumber(b, p.dayId) } }),
   );
   return {
     ...m,
@@ -81,6 +91,7 @@ export function useUpdatePlan(tripId: string) {
     tripId,
     (v) => repository().updatePlan(tripId, v.id, v.patch),
     (b, v) => ({ ...b, plans: b.plans.map((p) => (p.id === v.id ? { ...p, ...v.patch } : p)) }),
+    (v, b) => ({ key: "planRename", values: planValues(b, v.id) }),
   );
 }
 
@@ -89,6 +100,7 @@ export function usePromotePlan(tripId: string) {
     tripId,
     (id) => repository().promotePlan(tripId, id),
     (b, id) => ({ ...b, plans: promotePlan(b.plans, id) }),
+    (id, b) => ({ key: "planPromote", values: planValues(b, id), toast: true }),
   );
 }
 
@@ -97,5 +109,6 @@ export function useDeletePlan(tripId: string) {
     tripId,
     (id) => repository().deletePlan(tripId, id),
     withoutPlan,
+    (id, b) => ({ key: "planDelete", values: planValues(b, id), toast: true }),
   );
 }

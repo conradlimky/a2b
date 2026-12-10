@@ -20,6 +20,18 @@
 - **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
 - **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
 - **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
+- **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (see `git log`).
+
+## M17: what works
+- **Plans**: adding a plan, deleting one (with its stops), making one the main plan and renaming it are in the undo history. Delete and "Make Plan B the main plan" offer Undo in a toast ("Deleted Plan B on Day 11").
+- **Days**: changing a day's colour is undoable (collapsing a day or hiding it on the map isn't: that's how you're looking, not an edit).
+- **Bookings**: adding, editing and deleting a booking are undoable; a deleted booking comes back with its itinerary entries. The delete dialog says "You can undo this", or, when the booking has files, that Undo brings the booking back but not the files.
+- **Checks**: Vitest +4 (`undo-trip.test.ts`); Playwright +3 (`e2e/undo.spec.ts`: delete Plan B, undo, redo, undo, reload; make Plan B main and undo; delete a booking, undo, reload).
+
+## M17: stubbed or not yet built
+- Days added or removed by changing the trip's dates aren't undoable (Settings asks first when stops would move).
+- Files attached to a deleted booking can't come back.
+- Undo history is per tab and lost on reload, as before.
 
 ## M16: what works
 - **Photos find their day and stop**: adding a JPEG reads when and where it was taken (EXIF) in the browser. A photo taken on another trip day goes there ("forest.jpg was taken on Day 3, so it's there."); it's put on the stop that was on at that time (or up to 30 minutes after), else the nearest stop within 300 m.

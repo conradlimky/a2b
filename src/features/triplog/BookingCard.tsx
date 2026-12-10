@@ -57,12 +57,12 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
                 <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
-                    <AlertDialogDescription>{t("deleteBody", { title: r.title })}</AlertDialogDescription>
+                    <AlertDialogDescription>{files.length ? t("deleteBodyFiles", { title: r.title, count: files.length }) : t("deleteBodyUndo", { title: r.title })}</AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
                     <AlertDialogAction
-                      onClick={() => del.mutate(r.id, { onSuccess: () => toast.success(t("deleted")), onError: (e) => toast.error(e.message) })}
+                      onClick={() => del.mutate(r.id, { onError: (e) => toast.error(e.message) })}
                     >
                       {t("delete")}
                     </AlertDialogAction>

@@ -149,6 +149,7 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D89 | *(M15)* **Free time is the space between timed stops** (and after the last one until 21:00), at least 60 minutes. An idea fits when travel there, its usual length by kind (`USUAL_MINUTES`) and travel on to the next stop fit the window, using straight line × 1.3 at the mode's speed (the routing mock's estimate), and when it's open: structured hours from the places provider, else the guide stop's free-text hours, else "opening hours unknown" (allowed, ranked after known ones). Ranked by minutes on the move. Adding one inserts it right after the stop before the gap, with that start and length. Editors only. | Uses the Ideas pool (guides + nearby) so there's one source of suggestions; no extra provider calls per window. |
 | D90 | *(M15)* **Import skips what's already there**: a row whose place is already on that day's plan (same name key, or within 60 m), or earlier in the same import, is skipped with "already on Day n" instead of added twice. | Closes M10's duplicate gap; the preview says what was left out. |
 | D91 | *(M16)* **Photos find their stop from EXIF, read on the device**: a small pure parser (`readExif`) reads the original JPEG's DateTimeOriginal and GPS in the browser; `matchPhoto` puts the photo on the trip day of that date (else the day it was added to) and on the stop running at that time (30 min grace, visited stops first, only when the dates agree), else the nearest stop within 300 m, else no stop. The upload is the canvas-resized copy, which has no EXIF: the location never leaves the device. Editors change only a photo's caption (≤ 500) and stop afterwards (column grants on `caption, item_id`; the stop must be on the trip); the public journal shows both. | Matching without uploading location data; no new dependency. |
+| D92 | *(M17)* **Undo covers plans, day edits and bookings**: `useTripMutation` diffs items, plans, days (colour and title only: collapsed and hidden are how someone is looking) and bookings before and after; `restoreTrip` writes one side back with the existing repository methods, bookings and plans before their items, whole-plan and whole-booking removals last (their rows go with them). A booking that comes back brings its itinerary entries in the same save. Files attached to a deleted booking are gone for good: the delete dialog says so, and Undo brings the booking back without them. Days added or removed by changing the trip's dates are not undoable. | One history for every planner edit, no new backend calls. |
 
 ---
 
@@ -330,6 +331,19 @@ Picked, in order:
 **M16 Photos on stops.** Read photo time and GPS from EXIF in the browser (a small pure parser, no dependency), match photos to visited stops by time and place, captions, and per-stop photos in the journal and the public journal.
 
 Parked: the real AI model, a mail service, Gmail and a scheduler (accounts: waiting for your OK); web push (free VAPID keys, but a new server dependency: ask first); a WebGL symbol layer for pins; long-press drag on touch; PDF day maps; rich-text notes; undo for days, plans and bookings.
+
+### After M16: the parked ideas that need no account (11 Dec 2026)
+
+Approved to carry on with the parked items that need neither an account nor a new dependency, in this order:
+
+**M17 Undo for plans, days and bookings.** The undo history records plans (add, delete with its stops, make main, rename), a day's colour and title, and bookings (add, edit, delete with its itinerary entries), next to the stop edits it already had. Deletes and "make main" offer Undo in a toast.
+- Delete Day 11's Plan B (six stops); "Undo" in the toast brings the plan and its stops back; Redo removes them again.
+
+**M18 Long-press drag on touch.** On a phone a stop is dragged by pressing and holding it (no handle to aim for); a short swipe still scrolls.
+
+**M19 Day maps in the PDF.** Each day page of the PDF export draws its stops and route as a vector sketch (no map tiles, so nothing to fetch or license), numbered like the itinerary.
+
+**M20 WebGL map pins.** Stop pins become a MapLibre layer instead of one DOM element each, so the 300-stop trip pans and zooms smoothly; pins keep their numbers, day colours, focus and screen-reader names.
 
 ---
 

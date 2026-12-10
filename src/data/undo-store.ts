@@ -1,10 +1,13 @@
-/** Per-trip undo/redo stacks of item changes (D55). Newest last; at most UNDO_LIMIT each. */
+/** Per-trip undo/redo stacks of trip changes (D55, D92). Newest last; at most UNDO_LIMIT each. */
 import { create } from "zustand";
-import { UNDO_LIMIT, type ItemChange } from "@/domain/undo";
+import { UNDO_LIMIT } from "@/domain/undo";
+import type { TripChanges } from "@/domain/undo-trip";
 
 export interface UndoLabel {
   /** message key under "undo.labels" */
-  key: "add" | "edit" | "move" | "delete" | "optimise" | "ai" | "import" | "shift";
+  key:
+    | "add" | "edit" | "move" | "delete" | "optimise" | "ai" | "import" | "shift"
+    | "planAdd" | "planDelete" | "planPromote" | "planRename" | "dayEdit" | "bookingAdd" | "bookingEdit" | "bookingDelete";
   values?: Record<string, string | number>;
   /** offer "Undo" in a toast right away (moves, deletes, optimise) */
   toast?: boolean;
@@ -14,7 +17,7 @@ export interface UndoEntry {
   id: string;
   tripId: string;
   label: UndoLabel;
-  changes: ItemChange[];
+  changes: TripChanges;
 }
 
 interface State {

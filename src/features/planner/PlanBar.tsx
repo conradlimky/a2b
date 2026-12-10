@@ -59,10 +59,7 @@ export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "edita
               <>
                 <DropdownMenuItem
                   onSelect={() =>
-                    promote.mutate(plan.id, {
-                      onSuccess: () => toast.success(t("promoted", { label: plan.label })),
-                      onError,
-                    })
+promote.mutate(plan.id, { onError })
                   }
                 >
                   <Star /> {t("promote", { label: plan.label })}
