@@ -1,10 +1,10 @@
 /**
  * Day stop pins as one MapLibre layer (M20, D95) instead of one HTML marker each: the numbered
- * pin images are drawn here on a canvas when MapLibre first asks for them (`styleimagemissing`),
+ * pin images are drawn here on a canvas when MapLibre first asks for them (the missing-image resolver),
  * so no glyph server is needed and the snowfield fallback shows them too. Hover and selection are
  * feature state (a ring under the pin); hovering a day dims the other days' pins.
  */
-import type { ExpressionSpecification, GeoJSONSource, Map as MLMap, MapStyleImageMissingEvent } from "maplibre-gl";
+import type { ExpressionSpecification, GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import { textOn } from "@/lib/colour";
 import type { MapPin } from "@/providers/map/types";
 
@@ -59,12 +59,16 @@ function drawPin(colour: string, glyph: string, ratio: number) {
 }
 
 /** Draws pin images on demand; call once per map (the handler survives style changes). */
+/**
+ * MapLibre 6 asks the resolver before laying out a tile; the old `styleimagemissing` event only
+ * fires after that pass (too late: every pin logged "could not be loaded" and drew one frame late).
+ */
 export function providePinImages(map: MLMap) {
-  map.on("styleimagemissing", (e: MapStyleImageMissingEvent) => {
-    if (!e.id.startsWith(PREFIX) || map.hasImage(e.id)) return;
-    const [colour, glyph] = e.id.slice(PREFIX.length).split("|");
+  map.setMissingStyleImageResolver((id) => {
+    if (!id.startsWith(PREFIX) || map.hasImage(id)) return;
+    const [colour, glyph] = id.slice(PREFIX.length).split("|");
     const ratio = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1)));
-    map.addImage(e.id, drawPin(colour, glyph ?? "", ratio), { pixelRatio: ratio });
+    map.addImage(id, drawPin(colour, glyph ?? "", ratio), { pixelRatio: ratio });
   });
 }
 
