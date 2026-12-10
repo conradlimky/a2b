@@ -142,6 +142,8 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D82 | *(M11)* **Journal**: one entry per day (`journal_entries`, ≤20,000 characters), photos shrunk in the browser to 1600 px JPEG (≤4 MB) and kept in the private attachments bucket under `<trip>/journal/`, "where you went" is the existing `items.visited` flag across all plans, ordered by start time. The public link lives in `journal_links` (so turning it on is not a trip edit); `public_journal(token)` is callable only by the server, which signs the photo links for an hour (`/api/journal/[token]`). | Photos never become public objects; the link can be turned off and the page stops working at once. |
 | D83 | *(M12)* **Accessibility is tested, not just reviewed**: `e2e/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on the sign-in, Explore, guide, trip list, settings and all seven planner tabs in light and dark, failing on serious or critical findings, plus a keyboard-only run (skip link, tab arrows, adding a stop from the keyboard, details drawer returning focus). Visible text is always part of a control's accessible name (WCAG 2.5.3): extra context goes in `sr-only` text after it, not in an `aria-label` that replaces it. | Catches regressions in CI; the label rule keeps voice control ("click Add details") working. |
 | D84 | *(M12)* **Drag performance by keeping dnd-kit subscribers thin**: `useSortable`/`useDroppable` live in small shells (`SortableRow`, `DropSection`) that take the row or card content as `children`, so a pointer move re-renders only the shells. MapLibre's `will-change: transform` on each HTML marker is turned off for A2B pins (300 compositor layers cost more per frame than painting them together). No list virtualisation: a 14-day, 300-stop trip opens in about a second and virtualising would break print, find-in-page and day anchors. | Measured with `src/seed/large.ts` (`e2e/perf.spec.ts`, `perf.test.ts`): the app's script during a drag is a few ms per second. |
+| D85 | *(M13)* **Today is its own tab, judged in each day's zone**: the day whose date matches now in that day's time zone; before or after the trip (or undated) it previews any day from a picker and never shows "now". During the trip a trip opens on Today the first time it's opened in a browser tab. "Leave by" = the next stop's start minus the leg into it (rounded up to the minute); "Been here" is the journal's `visited` flag. | One screen for the day you're in, without a separate mode; no new data. |
+| D86 | *(M13)* **Running late pushes, it doesn't re-plan**: the anchor stop (first unvisited, timed, unfixed stop that hasn't ended) and every later timed stop move by the same minutes, up to the first fixed stop (locked, or made from a booking), which keeps its time along with everything after it. Visited and untimed stops stay put; a push past midnight is refused. The row menu's "Shift times" does the same from any stop (±15, +30, +60). One write, undoable. | Predictable: people can say what moved and why; warnings already flag any overlap a push makes. Re-planning around slack is the optimiser's job. |
 
 ---
 
@@ -306,6 +308,23 @@ Every milestone ends with: lint, typecheck, Vitest, the relevant Playwright spec
 - A published guide contains no costs, reservations, attachments or emails.
 
 **M12 Polish.** Accessibility audit (axe, keyboard-only, screen-reader labels incl. the sun-slider theme control), performance (14 days / 150 items / 300 pins at 60 fps drag; virtualised lists; lazy photos), empty states, skeletons, README deploy guide.
+
+### After M12: ideas workshop (10 Dec 2026)
+
+The plan's 13 milestones are done. Ideas were weighed on three questions: does it help before or *during* the trip, does it build on data A2B already has, and can it run with no new account (security rules: no paid services without asking).
+
+Picked, in order:
+
+**M13 Today.** A trip-day companion tab: the day that matches today's date in the trip's zone (a day picker previews any day before the trip), what's on now and next, a "Leave by" time from the next leg, tonight's stay, "Been here" (feeds the journal) and "Running late" that pushes the rest of the day back. Pushing later stops also comes to the itinerary's row menu, closing M3's "times don't cascade" gap.
+- On 28 Dec 2026 at 10:00 KST the Seoul trip's Today tab shows Day 3; "Running late +30 min" moves every later unvisited, unlocked, non-booking stop by 30 minutes, and Undo puts them back.
+
+**M14 Ready check.** An Overview card listing what is still open before you leave, each with a link to fix it: nights with no stay, bookings still to do or needing review, days with no stops, closed or outside-hours warnings, flights with no attachment, unticked checklists. Plus packing suggestions from the forecast or normals and the bookings ("nights down to −9 °C: thermal layers"), added to a checklist in one go.
+
+**M15 Fill the gap.** Free windows in a day (between timed stops, or until sunset), with ideas that fit the window: the stop's usual length by kind, opening hours on that weekday, and distance from the stops either side. One click puts it in the gap with its time. Import stops adding places already on that day.
+
+**M16 Photos on stops.** Read photo time and GPS from EXIF in the browser (a small pure parser, no dependency), match photos to visited stops by time and place, captions, and per-stop photos in the journal and the public journal.
+
+Parked: the real AI model, a mail service, Gmail and a scheduler (accounts: waiting for your OK); web push (free VAPID keys, but a new server dependency: ask first); a WebGL symbol layer for pins; long-press drag on touch; PDF day maps; rich-text notes; undo for days, plans and bookings.
 
 ---
 

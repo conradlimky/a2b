@@ -1,0 +1,144 @@
+"use client";
+/** One day in the Today tab: conditions, tonight's stay, now and next, running late, the stops. */
+import { BedDouble, CloudSnow, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { Segmented } from "@/components/form";
+import { useUpdateItem } from "@/data/hooks";
+import { dayStatus } from "@/domain/today";
+import type { DayView, TripView } from "@/features/planner/derive";
+import { useLegs } from "@/features/planner/legs";
+import { canEdit, useRole } from "@/features/planner/role";
+import { usePlannerUi } from "@/features/planner/ui-store";
+import { useDayWeather } from "@/features/conditions/trip-weather";
+import { fmtDeg } from "@/lib/format";
+import { fmtHM } from "@/lib/time";
+import { cn } from "@/lib/utils";
+import { providers } from "@/providers/registry";
+import { NowNext } from "./NowNext";
+
+interface Props {
+  view: TripView;
+  d: DayView;
+  /** minutes after midnight when this day is today, else null (a preview) */
+  nowMin: number | null;
+}
+
+export function TodayDay({ view, d, nowMin }: Props) {
+  const t = useTranslations("today");
+  const editable = canEdit(useRole(view.bundle));
+  const activeId = usePlannerUi((s) => s.activePlan[d.day.id]);
+  const current = d.plans.find((p) => p.plan.id === activeId) ?? d.plans[0];
+  const items = current.items.filter((i) => i.type === "place");
+  const mode = view.city?.defaultMode === "transit" ? "transit" : "walk";
+  const legs = useLegs(current.plan.id, current.items, mode).data;
+  const stops = dayStatus(items, nowMin);
+  const w = useDayWeather(d.day.id);
+  const update = useUpdateItem(view.bundle.trip.id);
+  const { openDetails, showPlan } = usePlannerUi.getState();
+  const dir = providers().directions(view.city?.directions ?? "google");
+  const stay = d.stays.sleeping[0];
+  // the map follows the day on show
+  useEffect(() => usePlannerUi.getState().focusDay(d.day.id), [d.day.id]);
+
+  return (
+    <div className="grid gap-4">
+      <section aria-label={t("conditions")} className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+        <span className="inline-flex items-center gap-1.5 font-semibold">
+          <i className="inline-block size-2.5 rounded-full" style={{ background: d.colour }} aria-hidden />
+          {t("day", { n: d.n })}
+        </span>
+        {w?.daily && (
+          <span className="inline-flex items-center gap-1" data-today-weather>
+            <CloudSnow className="size-3.5 text-mute" aria-hidden />
+            {t("weather", { lo: fmtDeg(w.daily.lo), hi: fmtDeg(w.daily.hi), basis: w.daily.basis })}
+          </span>
+        )}
+        {d.sun && (
+          <span className="inline-flex items-center gap-1">
+            <Sun className="size-3.5 text-mute" aria-hidden />
+            {t("sun", { rise: fmtHM(d.sun.rise), set: fmtHM(d.sun.set) })}
+          </span>
+        )}
+      </section>
+
+      {d.plans.length > 1 && (
+        <Segmented
+          label={t("planPicker")}
+          value={current.plan.id}
+          options={d.plans.map((p) => ({ value: p.plan.id, label: t("plan", { label: p.plan.label }) }))}
+          onChange={(id) => showPlan(d.day.id, id)}
+        />
+      )}
+
+      {nowMin != null && (
+        <NowNext view={view} stops={stops} items={items} legs={legs} dir={dir} mode={mode} editable={editable} nowMin={nowMin} />
+      )}
+
+      <section aria-labelledby="today-stops" className="grid gap-1">
+        <h3 id="today-stops" className="font-semibold">{t("stops")}</h3>
+        {!stops.length && <p className="text-mute">{t("noStops")}</p>}
+        <ol className="grid gap-0.5">
+          {stops.map(({ item, start, end, status }) => (
+            <li key={item.id} data-today-stop={status} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-2", status === "now" && "bg-sunk")}>
+              <span className="num w-[92px] shrink-0 text-[13px] text-mute">
+                {start != null && end != null ? `${fmtHM(start)}–${fmtHM(end)}` : t("noTime")}
+              </span>
+              <span className="num w-7 shrink-0 text-center text-[13px] font-bold" style={{ color: d.colour }} aria-hidden>
+                {current.labels.get(item.id)}
+              </span>
+              <button type="button" onClick={() => openDetails(item.id)} className={cn("min-w-0 flex-1 truncate text-left hover:underline", status === "done" && "text-mute")}>
+                {item.name}
+              </button>
+              {(status === "now" || status === "next") && (
+                <span className="rounded bg-action px-1.5 text-[12px] font-semibold text-action-ink">{t(`status.${status}`)}</span>
+              )}
+              {editable && (
+                <button
+                  type="button"
+                  aria-pressed={item.visited}
+                  onClick={() => update.mutate({ id: item.id, patch: { visited: !item.visited } })}
+                  className={cn(
+                    "min-h-9 shrink-0 rounded-md border border-line px-2 text-[13px] font-semibold",
+                    item.visited ? "bg-[var(--action)] text-action-ink" : "text-mute hover:bg-sunk",
+                  )}
+                >
+                  {t("beenHere")}
+                  <span className="sr-only"> ({item.name})</span>
+                </button>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {(stay || d.stays.checkOut.length > 0) && (
+        <section aria-labelledby="today-stay" className="grid gap-1 rounded-xl border border-line p-3">
+          <h3 id="today-stay" className="inline-flex items-center gap-1.5 font-semibold">
+            <BedDouble className="size-4 text-mute" aria-hidden /> {t("tonight")}
+          </h3>
+          {d.stays.checkOut.map((r) => (
+            <p key={r.id} className="text-[14px]">{t("checkOut", { name: r.title })}</p>
+          ))}
+          {stay ? (
+            <p className="text-[14px]" data-today-stay>
+              {t("stay", { name: stay.reservation.title, night: stay.night, of: stay.of })}{" "}
+              {stay.reservation.lat != null && stay.reservation.lng != null && (
+                <a
+                  className="font-semibold text-action hover:underline"
+                  href={dir.placeUrl({ name: stay.reservation.title, lat: stay.reservation.lat, lng: stay.reservation.lng })}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("onMap")}
+                </a>
+              )}
+            </p>
+          ) : (
+            <p className="text-[14px] text-mute">{t("noStay")}</p>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

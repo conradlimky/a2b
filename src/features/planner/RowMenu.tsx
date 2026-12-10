@@ -1,6 +1,6 @@
 "use client";
 /** The ⋯ menu on an item row: details, select, move up/down, "Move to day ▸" (keyboard-friendly moves). */
-import { ArrowDown, ArrowUp, CheckSquare, Info, MoreHorizontal, Square } from "lucide-react";
+import { ArrowDown, ArrowUp, CheckSquare, Clock, Info, MoreHorizontal, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
@@ -19,6 +19,10 @@ import type { Item } from "@/domain/types";
 import { usePlannerView } from "./dnd";
 import { targetKey, type MoveTarget } from "./targets";
 import { usePlannerUi } from "./ui-store";
+import { isFixed } from "@/domain/today";
+import { usePushTimes } from "@/features/today/push";
+
+const SHIFTS = [-15, 15, 30, 60];
 
 /** Move-to choices as menu items, grouped by day. */
 export function MoveToItems({ current, onPick }: { current: string | null; onPick: (t: MoveTarget) => void }) {
@@ -47,6 +51,9 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
   const { openDetails, toggleMulti } = usePlannerUi.getState();
   const onError = (e: Error) => toast.error(e.message);
   const step = (to: number) => placer.place([item.id], target, to, { onError });
+  const push = usePushTimes(view.bundle.trip.id);
+  const planItems = view.days.flatMap((d) => d.plans).find((p) => p.plan.id === target.dayPlanId)?.items ?? [];
+  const shiftable = !!item.startTime && !isFixed(item);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -83,6 +90,21 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
             />
           </DropdownMenuSubContent>
         </DropdownMenuSub>
+        {shiftable && (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              <Clock className="size-4 text-mute" /> {t("shift")}
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent className="w-64">
+              <p className="px-2 py-1.5 text-[12.5px] text-mute">{t("shiftHint")}</p>
+              {SHIFTS.map((m) => (
+                <DropdownMenuItem key={m} onSelect={() => push(planItems, item.id, m)}>
+                  {t("shiftBy", { minutes: m })}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

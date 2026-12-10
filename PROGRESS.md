@@ -15,6 +15,21 @@
 - **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a7ae4bd`).
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
+- **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
+- **M13 Today (D85, D86)**: done 10 Dec 2026, committed (see `git log`).
+
+## M13: what works
+- **Today tab** (after Itinerary): during the trip it shows the day that matches today's date in that day's zone ("Day 3 of 17 · 10:00 in Seoul"), and a trip opens on Today the first time it's opened in a browser tab. Before or after the trip, or with no dates, a day picker previews any day ("Your trip starts in 16 days"), with no "now".
+- **Now and next**: what's on now and until when, the next stop with its time, **Leave by** (its start minus the leg into it: "Leave by 12:36 (in 2 h 36 min)") and a directions link (Kakao in Seoul, Google elsewhere). When the day is over: a link to the Journal.
+- **Running late** (+15/+30/+60 min) pushes the current stop and the later ones back, up to the first locked or booked stop, which keeps its time; it says what moved ("Moved 1 stop by 30 min. Class, Hanyang University keeps its time."). One undoable change.
+- **Shift times** in every stop's row menu (15 min earlier, 15/30/60 min later) does the same from any stop, closing M3's "times don't cascade" gap.
+- **Been here** on each stop ticks it off for the Journal. Conditions line (temperatures, sunrise and sunset), Plan A/B switcher, tonight's stay ("night 3 of 16") and check-outs. The map fits the day on show.
+- **Checks**: Vitest 236 (+9, `src/domain/today.test.ts`); Playwright 95 (+7: `e2e/today.spec.ts` 4; axe on Today in light and dark, and live).
+
+## M13: stubbed or not yet built
+- No reminder or notification when it's time to leave (that needs push; parked).
+- "Leave by" uses the leg from the stop before; before the day's first stop it doesn't count the trip from the hotel.
+- Running late moves times only: it doesn't drop or re-order stops to catch up (the optimiser and warnings are there for that).
 
 ## M12: what works
 - **Accessibility**: axe finds no serious or critical WCAG 2.1 A/AA issues on the sign-in, Explore, guide, trip list, settings and every planner tab, in light and dark (tested in `e2e/a11y.spec.ts`). Fixed on the way: leg rows, "Attach file", "Add details" / "Mark booked" and the map toggle now include their visible words in their names; budget bars are labelled images; rush and crowd chips and plan tabs have enough contrast.

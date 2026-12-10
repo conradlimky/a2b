@@ -20,6 +20,8 @@ import { TripWeather } from "@/features/conditions/trip-weather";
 import { Checklists } from "@/features/checklists/Checklists";
 import { TripLog } from "@/features/triplog/TripLog";
 import { JournalTab } from "@/features/journal/JournalTab";
+import { Today } from "@/features/today/Today";
+import { useOpenOnToday } from "@/features/today/open-on-today";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
@@ -37,6 +39,7 @@ const TripMap = dynamic(
 const TABS: { id: PlannerTab }[] = [
   { id: "overview" },
   { id: "itinerary" },
+  { id: "today" },
   { id: "log" },
   { id: "budget" },
   { id: "checklists" },
@@ -90,6 +93,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
   const setTab = usePlannerUi((s) => s.setTab);
   const tabs = shared ? TABS.filter((x) => SHARED_TABS.includes(x.id)) : TABS;
   const tab = tabs.some((x) => x.id === stored) ? stored : "itinerary";
+  useOpenOnToday(view, shared);
   return (
     <ReadOnly.Provider value={shared}>
       <MoneyRates trip={view.bundle.trip}>
@@ -147,6 +151,8 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
             <div role="tabpanel" id="planner-panel" aria-labelledby={`tab-${tab}`}>
               {tab === "itinerary" ? (
                 <Itinerary view={view} />
+              ) : tab === "today" ? (
+                <Today view={view} />
               ) : tab === "overview" ? (
                 <Overview bundle={view.bundle} />
               ) : tab === "log" ? (

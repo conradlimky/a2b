@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { Target } from "@/domain/item-ops";
 
 export type PlannerTab =
-  "overview" | "itinerary" | "log" | "budget" | "checklists" | "journal" | "conditions";
+  "overview" | "itinerary" | "today" | "log" | "budget" | "checklists" | "journal" | "conditions";
 
 interface PlannerUi {
   tab: PlannerTab;

@@ -31,6 +31,7 @@
     "backHome": "Back to all trips",
     "tabs": {
       "itinerary": "Itinerary",
+      "today": "Today",
       "log": "Trip Log",
       "budget": "Budget",
       "checklists": "Checklists",
@@ -350,7 +351,10 @@
     "over": "{name} is over {target}.",
     "outside": "Not over a day.",
     "dropped": "Dropped {name} on {target}.",
-    "cancelled": "Move cancelled."
+    "cancelled": "Move cancelled.",
+    "shift": "Shift times",
+    "shiftBy": "{minutes, plural, =-15 {15 min earlier} other {# min later}}",
+    "shiftHint": "Moves this stop and the ones after it, up to the next fixed stop."
   },
   "plans": {
     "menu": "Plans for day {n}",
@@ -744,7 +748,8 @@
       "delete": "Deleted {name}",
       "optimise": "Optimised the route",
       "ai": "Applied the assistant's {count, plural, one {# change} other {# changes}}",
-      "import": "Imported {count, plural, one {# stop} other {# stops}}"
+      "import": "Imported {count, plural, one {# stop} other {# stops}}",
+      "shift": "Moved {count, plural, one {# stop} other {# stops}} by {minutes} min"
     }
   },
   "optimise": {
@@ -1202,6 +1207,54 @@
       "civil": "Civil twilight",
       "blue": "Blue hour",
       "night": "Night"
+    }
+  },
+  "today": {
+    "noDays": "This trip has no days yet.",
+    "during": "Day {n} of {of} · {time} in {place}",
+    "before": "Your trip starts in {count, plural, one {# day} other {# days}}. Pick a day to see how it will run.",
+    "after": "The trip is over. Your days are in the Journal.",
+    "undated": "This trip has no dates yet. Pick a day to see how it will run.",
+    "dayPicker": "Day",
+    "day": "Day {n}",
+    "todayMark": "today",
+    "backToToday": "Back to today",
+    "preview": "Preview",
+    "conditions": "Conditions",
+    "weather": "{lo} to {hi}{basis, select, normal { (typical)} other {}}",
+    "sun": "Sunrise {rise}, sunset {set}",
+    "planPicker": "Plan",
+    "plan": "Plan {label}",
+    "stops": "Stops",
+    "noStops": "Nothing planned for this day yet.",
+    "noTime": "No time",
+    "status": {
+      "now": "Now",
+      "next": "Next"
+    },
+    "beenHere": "Been here",
+    "tonight": "Tonight",
+    "checkOut": "Check out of {name} today.",
+    "stay": "{name}, night {night} of {of}.",
+    "noStay": "No stay booked for tonight.",
+    "onMap": "Open in maps",
+    "nowNext": "Now and next",
+    "nowLabel": "Now:",
+    "nextLabel": "Next:",
+    "until": "until {time}",
+    "at": "at {time}",
+    "leaveBy": "Leave by {time} (in {wait})",
+    "leaveNow": "Leave now (the plan said {time})",
+    "directions": "Directions",
+    "allDone": "That's everything for today.",
+    "toJournal": "Write about it in the Journal",
+    "late": "Running late? Push {name} and the stops after it back.",
+    "lateBy": "+{minutes} min",
+    "pushed": "Moved {count, plural, one {# stop} other {# stops}} by {minutes} min.",
+    "keeps": "{name} keeps its time.",
+    "push": {
+      "pastMidnight": "That would run past midnight. Move or remove a stop instead.",
+      "nothing": "No stops with times to move."
     }
   }
 }

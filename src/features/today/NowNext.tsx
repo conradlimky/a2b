@@ -1,0 +1,115 @@
+"use client";
+/** What's on now, what's next and when to leave for it, and "Running late" (D85, D86). */
+import { Clock } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { isFixed, lateAnchor, leaveBy, type ScheduledStop } from "@/domain/today";
+import type { Item } from "@/domain/types";
+import type { TripView } from "@/features/planner/derive";
+import type { Leg } from "@/features/planner/legs";
+import { usePlannerUi } from "@/features/planner/ui-store";
+import { fmtDuration, fmtHM } from "@/lib/time";
+import type { DirectionsLinkProvider } from "@/providers/directions";
+import { usePushTimes } from "./push";
+
+interface Props {
+  view: TripView;
+  stops: ScheduledStop[];
+  items: Item[];
+  legs: Map<string, Leg> | undefined;
+  dir: DirectionsLinkProvider;
+  mode: "walk" | "transit";
+  editable: boolean;
+  nowMin: number;
+}
+
+const located = (i: Item): i is Item & { lat: number; lng: number } => i.lat != null && i.lng != null;
+const LATE = [15, 30, 60];
+
+export function NowNext({ view, stops, items, legs, dir, mode, editable, nowMin }: Props) {
+  const t = useTranslations("today");
+  const push = usePushTimes(view.bundle.trip.id);
+  const [said, setSaid] = useState("");
+  const now = stops.find((s) => s.status === "now");
+  const next = stops.find((s) => s.status === "next");
+  const anchor = lateAnchor(items, nowMin);
+
+  // the leg into the next stop starts at the located stop before it
+  let leave: number | null = null;
+  let link: string | null = null;
+  if (next && located(next.item)) {
+    const k = items.indexOf(next.item);
+    const prev = items.slice(0, k).reverse().find(located);
+    const leg = prev ? legs?.get(prev.id) : undefined;
+    if (leg && leg.toId === next.item.id && next.start != null) leave = leaveBy(next.start, leg.route.seconds);
+    link = prev ? dir.url(prev, next.item, leg?.mode ?? mode) : dir.placeUrl(next.item);
+  }
+
+  const late = (minutes: number) => {
+    if (!anchor) return;
+    const r = push(items, anchor.id, minutes);
+    if (r.ok)
+      setSaid(
+        [t("pushed", { count: r.updates.length, minutes }), r.stoppedAt && t("keeps", { name: r.stoppedAt.name })].filter(Boolean).join(" "),
+      );
+  };
+
+  return (
+    <section aria-labelledby="today-now" className="grid gap-3 rounded-xl border border-line p-3" data-now-next>
+      <h3 id="today-now" className="sr-only">{t("nowNext")}</h3>
+      {now ? (
+        <p data-now>
+          <span className="font-semibold">{t("nowLabel")}</span> {now.item.name}{" "}
+          <span className="text-mute">{t("until", { time: fmtHM(now.end!) })}</span>
+        </p>
+      ) : null}
+      {next ? (
+        <div className="grid gap-1" data-next>
+          <p>
+            <span className="font-semibold">{t("nextLabel")}</span> {next.item.name}{" "}
+            <span className="text-mute">{t("at", { time: fmtHM(next.start!) })}</span>
+          </p>
+          <p className="flex flex-wrap items-center gap-x-3 text-[14px]">
+            {leave != null && (
+              <span className="inline-flex items-center gap-1" data-leave-by>
+                <Clock className="size-3.5 text-mute" aria-hidden />
+                {leave > nowMin
+                  ? t("leaveBy", { time: fmtHM(leave), wait: fmtDuration(leave - nowMin) })
+                  : t("leaveNow", { time: fmtHM(leave) })}
+              </span>
+            )}
+            {link && (
+              <a href={link} target="_blank" rel="noreferrer" className="font-semibold text-action hover:underline">
+                {t("directions")}
+                <span className="sr-only"> ({next.item.name})</span>
+              </a>
+            )}
+          </p>
+        </div>
+      ) : (
+        !now && (
+          <p>
+            {t("allDone")}{" "}
+            <button type="button" className="font-semibold text-action hover:underline" onClick={() => usePlannerUi.getState().setTab("journal")}>
+              {t("toJournal")}
+            </button>
+          </p>
+        )
+      )}
+      {editable && anchor && !isFixed(anchor) && (
+        <div className="grid gap-1.5 border-t border-line pt-3">
+          <p className="text-[14px] font-semibold">{t("late", { name: anchor.name })}</p>
+          <div className="flex flex-wrap gap-2">
+            {LATE.map((m) => (
+              <button key={m} type="button" onClick={() => late(m)}
+                className="min-h-11 rounded-lg border border-line px-3 font-semibold hover:bg-sunk">
+                {t("lateBy", { minutes: m })}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <p aria-live="polite" className="text-[14px] text-mute empty:hidden" data-pushed>{said}</p>
+    </section>
+  );
+}

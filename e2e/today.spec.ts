@@ -1,0 +1,63 @@
+import { expect, test, type Page } from "@playwright/test";
+import { SEOUL, signIn } from "./helpers";
+
+/** Seoul time, as an instant for Playwright's clock */
+const kst = (date: string, time: string) => new Date(`${date}T${time}:00+09:00`);
+const stop = (page: Page, name: string) => page.locator("[data-today-stop]").filter({ hasText: name });
+
+test.describe("Today (M13)", () => {
+  test("during the trip: opens on Today, now and next, running late, undo", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-28", "10:00"));
+    await signIn(page, "You", SEOUL);
+    await expect(page.getByRole("tab", { name: "Today", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("[data-today-status]")).toHaveText("Day 3 of 17 · 10:00 in Seoul");
+    await expect(page.locator("[data-now]")).toContainText("Seoul Forest");
+    await expect(page.locator("[data-next]")).toContainText("Class, Hanyang University");
+    await expect(page.locator("[data-leave-by]")).toContainText(/^Leave by 1[12]:\d\d \(in /);
+    await expect(stop(page, "Seoul Forest")).toHaveAttribute("data-today-stop", "now");
+    await expect(stop(page, "Cafe Onion Seongsu")).toHaveAttribute("data-today-stop", "done");
+    await expect(page.locator("[data-today-stay]")).toContainText("JULI302, Jayang-dong, night 3 of 16");
+
+    await page.getByRole("button", { name: "+30 min" }).click();
+    await expect(page.locator("[data-pushed]")).toHaveText("Moved 1 stop by 30 min. Class, Hanyang University keeps its time.");
+    await expect(stop(page, "Seoul Forest")).toContainText("10:15–11:15");
+    await expect(stop(page, "Class, Hanyang University")).toContainText("13:00–17:30");
+
+    await page.getByRole("button", { name: "Undo", exact: true }).first().click();
+    await expect(stop(page, "Seoul Forest")).toContainText("09:45–10:45");
+  });
+
+  test("Been here ticks the stop off in the Journal", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-28", "10:00"));
+    await signIn(page, "You", SEOUL);
+    const been = page.getByRole("button", { name: "Been here (Cafe Onion Seongsu)" });
+    await been.click();
+    await expect(been).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("tab", { name: "Journal", exact: true }).click();
+    await expect(page.getByRole("checkbox", { name: /Cafe Onion Seongsu/ })).toBeChecked();
+  });
+
+  test("before the trip: a countdown and a preview of any day, no running late", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-10", "12:00"));
+    await signIn(page, "You", SEOUL);
+    await expect(page.getByRole("tab", { name: "Itinerary", exact: true })).toHaveAttribute("aria-selected", "true");
+    await page.getByRole("tab", { name: "Today", exact: true }).click();
+    await expect(page.locator("[data-today-status]")).toContainText("Your trip starts in 16 days.");
+    await expect(page.getByText("Preview", { exact: true })).toBeVisible();
+    await page.getByLabel("Day", { exact: true }).selectOption({ label: "Day 3 · Mon 28 Dec" });
+    await expect(stop(page, "Seoul Forest")).toHaveAttribute("data-today-stop", "later");
+    await expect(page.locator("[data-now-next]")).toHaveCount(0);
+  });
+
+  test("the row menu shifts a stop and the ones after it, up to the class", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-10", "12:00"));
+    await signIn(page, "You", SEOUL);
+    const day3 = page.locator("section[id^=day-]:visible").nth(2);
+    await day3.getByRole("button", { name: "More for Cafe Onion Seongsu" }).click();
+    await page.getByRole("menuitem", { name: "Shift times" }).click();
+    await page.getByRole("menuitem", { name: "15 min earlier" }).click();
+    await expect(day3.locator("li[data-item]").filter({ hasText: "Cafe Onion Seongsu" })).toContainText("08:15");
+    await expect(day3.locator("li[data-item]").filter({ hasText: "Seoul Forest" })).toContainText("09:30");
+    await expect(day3.locator("li[data-item]").filter({ hasText: "Hanyang University" })).toContainText("13:00");
+  });
+});

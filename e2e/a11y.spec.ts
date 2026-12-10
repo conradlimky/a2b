@@ -38,7 +38,7 @@ test.describe(`accessibility (axe, ${colorScheme})`, () => {
     await scan(page, `settings ${colorScheme}`);
   });
 
-  for (const tab of ["Overview", "Itinerary", "Trip Log", "Budget", "Checklists", "Journal", "Conditions"]) {
+  for (const tab of ["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Checklists", "Journal", "Conditions"]) {
     test(`planner: ${tab}`, async ({ page }) => {
       await signIn(page, "You", SEOUL);
       await page.getByRole("tab", { name: tab, exact: true }).click();
@@ -103,4 +103,16 @@ test.describe("keyboard only", () => {
     await page.keyboard.press("Home");
     await expect(sun).toHaveAttribute("aria-valuetext", /, light theme$/);
   });
+});
+
+test("accessibility (axe): Today during the trip, light and dark", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.clock.setFixedTime(new Date("2026-12-28T10:00:00+09:00"));
+  await signIn(page, "You", SEOUL);
+  await expect(page.locator("[data-now-next]")).toBeVisible();
+  await scan(page, "Today live light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  await expect(page.locator("[data-now-next]")).toBeVisible();
+  await scan(page, "Today live dark");
 });
