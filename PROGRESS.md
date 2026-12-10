@@ -16,7 +16,7 @@
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 - **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
-- **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (see `git log`).
+- **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
 - **M13 Today (D85, D86)**: done 10 Dec 2026, committed (`f134653`).
 
 ## M14: what works
