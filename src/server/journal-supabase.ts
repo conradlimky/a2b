@@ -7,7 +7,7 @@ import { dayColour } from "@/lib/colour";
 interface RawDay extends Omit<PublicJournalDay, "colour" | "photos"> {
   colour: string | null;
   dayIndex: number;
-  photos: { id: string; path: string; width: number; height: number; caption: string }[];
+  photos: { id: string; path: string; width: number; height: number; caption: string; stop?: string | null }[];
 }
 interface Raw {
   title: string;
@@ -39,7 +39,7 @@ export function journalReaderFromEnv(): ((token: string) => Promise<PublicJourna
         n: d.n, date: d.date, title: d.title, body: d.body,
         colour: dayColour({ colour: d.colour, dayIndex: d.dayIndex }),
         planned: pts(d.planned), route: pts(d.route),
-        photos: d.photos.map((p) => ({ id: p.id, url: urlFor.get(p.path) ?? "", width: p.width, height: p.height, caption: p.caption })),
+        photos: d.photos.map((p) => ({ id: p.id, url: urlFor.get(p.path) ?? "", width: p.width, height: p.height, caption: p.caption, stop: p.stop ?? null })),
       })),
     };
   };

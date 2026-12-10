@@ -1175,12 +1175,18 @@
       "title": "Photos",
       "add": "Add photos",
       "adding": "Adding…",
-      "hint": "Photos are shrunk to 1600 px before they upload.",
+      "hint": "Photos are shrunk to 1600 px before they upload. The time and place a photo was taken pick its day and stop; the location itself isn't uploaded.",
       "remove": "Remove photo",
       "alt": "{day}, photo {n}",
       "notImage": "{name} isn't a photo.",
       "tooLarge": "{name} is too large, even shrunk.",
-      "failed": "Couldn't add the photo: {message}"
+      "failed": "Couldn't add the photo: {message}",
+      "removeOne": "Remove {photo}",
+      "stopFor": "Stop for {photo}",
+      "noStop": "Not at a stop",
+      "caption": "Caption",
+      "captionFor": "Caption for {photo}",
+      "otherDay": "{name} was taken on {day}, so it's there."
     },
     "sketch": {
       "label": "Route sketch: {planned} planned stops, {visited} visited, in order: {order}",
@@ -1195,7 +1201,8 @@
       "empty": "Nothing in this journal yet.",
       "dayN": "Day {n}",
       "photoAlt": "Day {day}, photo {n}",
-      "madeWith": "Kept with"
+      "madeWith": "Kept with",
+      "at": "At {stop}"
     }
   },
   "theme": {

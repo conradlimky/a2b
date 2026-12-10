@@ -1,45 +1,105 @@
 "use client";
-/** A day's journal photos: resized in the browser, then uploaded; editors can remove them. */
-import { ImagePlus, Trash2 } from "lucide-react";
+/**
+ * A day's journal photos (M11, M16): the original's EXIF time and place pick the day and stop
+ * (read here, never uploaded: the resized copy has no EXIF), then it's resized and uploaded.
+ * Editors set a caption and the stop; everyone sees them.
+ */
+import { ImagePlus, MapPin, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
+import { NativeSelect, TextInput } from "@/components/form";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useAddPhoto, useDeletePhoto, usePhotoUrl } from "@/data/journal-hooks";
-import type { JournalPhoto } from "@/domain/journal";
+import { useAddPhoto, useDeletePhoto, usePhotoUrl, useUpdatePhoto } from "@/data/journal-hooks";
+import { MAX_CAPTION_CHARS, type JournalPhoto } from "@/domain/journal";
+import { matchPhoto, type MatchDay } from "@/domain/photo-match";
+import type { Item } from "@/domain/types";
+import { readExif, type PhotoMeta } from "@/lib/exif";
 import { resizePhoto } from "./resize";
 
-function Photo({ p, canEdit, alt }: { p: JournalPhoto; canEdit: boolean; alt: string }) {
+async function metaOf(f: File): Promise<PhotoMeta | null> {
+  if (f.type !== "image/jpeg") return null;
+  try {
+    return readExif(await f.slice(0, 256 * 1024).arrayBuffer());
+  } catch {
+    return null;
+  }
+}
+
+function Photo({ p, canEdit, alt, stops }: { p: JournalPhoto; canEdit: boolean; alt: string; stops: Item[] }) {
   const t = useTranslations("journal.photos");
   const { data: url } = usePhotoUrl(p);
   const del = useDeletePhoto(p.tripId);
+  const update = useUpdatePhoto(p.tripId);
+  const [caption, setCaption] = useState<string | null>(null);
+  const stop = stops.find((i) => i.id === p.itemId);
+  const save = (patch: Parameters<typeof update.mutate>[0]["patch"]) =>
+    update.mutate({ id: p.id, patch }, { onSuccess: () => setCaption(null), onError: (e) => toast.error(e.message) });
   return (
-    <li className="relative overflow-hidden rounded-lg border border-line bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }} data-journal-photo>
-      {url ? (
-        // eslint-disable-next-line @next/next/no-img-element -- signed or data URLs, already resized
-        <img src={url} alt={p.caption || alt} width={p.width} height={p.height} className="size-full object-cover" loading="lazy" />
+    <li className="grid content-start gap-1.5" data-journal-photo>
+      <div className="relative overflow-hidden rounded-lg border border-line bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
+        {url ? (
+          // eslint-disable-next-line @next/next/no-img-element -- signed or data URLs, already resized
+          <img src={url} alt={p.caption || alt} width={p.width} height={p.height} className="size-full object-cover" loading="lazy" />
+        ) : (
+          <Skeleton className="size-full" />
+        )}
+        {canEdit && (
+          <button type="button" aria-label={t("removeOne", { photo: alt })} onClick={() => del.mutate(p.id)}
+            className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75">
+            <Trash2 aria-hidden className="size-4" />
+          </button>
+        )}
+      </div>
+      {canEdit ? (
+        <>
+          <NativeSelect aria-label={t("stopFor", { photo: alt })} value={p.itemId ?? ""} className="h-10 text-[13.5px]" data-photo-stop
+            onChange={(e) => save({ itemId: e.target.value || null })}>
+            <option value="">{t("noStop")}</option>
+            {stops.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
+          </NativeSelect>
+          <TextInput aria-label={t("captionFor", { photo: alt })} placeholder={t("caption")} maxLength={MAX_CAPTION_CHARS}
+            value={caption ?? p.caption} className="h-10 text-[13.5px]"
+            onChange={(e) => setCaption(e.target.value)}
+            onBlur={() => (caption !== null && caption !== p.caption ? save({ caption }) : setCaption(null))} />
+        </>
       ) : (
-        <Skeleton className="size-full" />
-      )}
-      {canEdit && (
-        <button type="button" aria-label={t("remove")} onClick={() => del.mutate(p.id)}
-          className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75">
-          <Trash2 aria-hidden className="size-4" />
-        </button>
+        (p.caption || stop) && (
+          <p className="text-[13px]">
+            {p.caption && <span className="block">{p.caption}</span>}
+            {stop && <span className="inline-flex items-center gap-1 text-mute"><MapPin className="size-3" aria-hidden /> {stop.name}</span>}
+          </p>
+        )
       )}
     </li>
   );
 }
 
-export function Photos({ tripId, dayId, photos, canEdit, dayName }: { tripId: string; dayId: string; photos: JournalPhoto[]; canEdit: boolean; dayName: string }) {
+interface Props {
+  tripId: string;
+  dayId: string;
+  photos: JournalPhoto[];
+  canEdit: boolean;
+  dayName: string;
+  /** every day with its stops, for matching by date, time and place */
+  days: MatchDay[];
+  /** this day's stops (every plan) */
+  stops: Item[];
+  /** "Day 4" for a day id, for the "put on another day" message */
+  nameOf: (dayId: string) => string;
+}
+
+export function Photos({ tripId, dayId, photos, canEdit, dayName, days, stops, nameOf }: Props) {
   const t = useTranslations("journal.photos");
   const input = useRef<HTMLInputElement>(null);
   const add = useAddPhoto(tripId);
   const pick = async (list: FileList | null) => {
     for (const f of Array.from(list ?? [])) {
       try {
+        const m = matchPhoto(await metaOf(f), dayId, days);
         const { image, size } = await resizePhoto(f);
-        await add.mutateAsync({ dayId, itemId: null, image, size });
+        await add.mutateAsync({ dayId: m.dayId, itemId: m.itemId, image, size });
+        if (m.dayId !== dayId) toast(t("otherDay", { name: f.name, day: nameOf(m.dayId) }));
       } catch (e) {
         const m = e instanceof Error ? e.message : "";
         toast.error(m === "not-image" ? t("notImage", { name: f.name }) : m === "too-large" ? t("tooLarge", { name: f.name }) : t("failed", { message: m }));
@@ -50,8 +110,8 @@ export function Photos({ tripId, dayId, photos, canEdit, dayName }: { tripId: st
   return (
     <div className="grid gap-2">
       {photos.length > 0 && (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {photos.map((p, k) => <Photo key={p.id} p={p} canEdit={canEdit} alt={t("alt", { day: dayName, n: k + 1 })} />)}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {photos.map((p, k) => <Photo key={p.id} p={p} canEdit={canEdit} alt={t("alt", { day: dayName, n: k + 1 })} stops={stops} />)}
         </ul>
       )}
       {canEdit && (

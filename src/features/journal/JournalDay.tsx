@@ -63,7 +63,10 @@ export function JournalDay({ view, d, journal, canEdit }: { view: TripView; d: D
       <Entry tripId={tripId} dayId={d.day.id} body={journal.entries.find((e) => e.dayId === d.day.id)?.body ?? ""} canEdit={canEdit} label={t("entry.label", { day: dayName })} key={d.day.id} />
       <section aria-label={t("photos.title")} className="grid gap-2">
         <h3 className="font-semibold">{t("photos.title")}</h3>
-        <Photos tripId={tripId} dayId={d.day.id} photos={journal.photos.filter((p) => p.dayId === d.day.id)} canEdit={canEdit} dayName={dayName} />
+        <Photos tripId={tripId} dayId={d.day.id} photos={journal.photos.filter((p) => p.dayId === d.day.id)} canEdit={canEdit} dayName={dayName}
+          days={view.days.map((x) => ({ id: x.day.id, date: x.date, items: x.plans.flatMap((p) => p.items) }))}
+          stops={d.plans.flatMap((p) => p.items).filter((i) => i.type === "place")}
+          nameOf={(id) => t("dayN", { n: view.days.find((x) => x.day.id === id)?.n ?? 0 })} />
       </section>
     </div>
   );

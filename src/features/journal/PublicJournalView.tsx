@@ -43,9 +43,19 @@ export function PublicJournalView({ token }: { token: string }) {
               {d.photos.length > 0 && (
                 <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {d.photos.map((p, k) => (
-                    <li key={p.id} className="overflow-hidden rounded-lg bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- signed or data URLs */}
-                      <img src={p.url} alt={p.caption || t("photoAlt", { n: k + 1, day: d.n })} width={p.width} height={p.height} className="size-full object-cover" loading="lazy" />
+                    <li key={p.id} data-public-photo>
+                      <figure className="grid gap-1">
+                        <div className="overflow-hidden rounded-lg bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- signed or data URLs */}
+                          <img src={p.url} alt={p.caption || t("photoAlt", { n: k + 1, day: d.n })} width={p.width} height={p.height} className="size-full object-cover" loading="lazy" />
+                        </div>
+                        {(p.caption || p.stop) && (
+                          <figcaption className="text-[13px]">
+                            {p.caption && <span className="block">{p.caption}</span>}
+                            {p.stop && <span className="block text-mute">{t("at", { stop: p.stop })}</span>}
+                          </figcaption>
+                        )}
+                      </figure>
                     </li>
                   ))}
                 </ul>

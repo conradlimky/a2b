@@ -1,6 +1,6 @@
 /** Fixture journal: entries and photo records per trip in the state, photo files with the attachments. */
 import { newShareToken } from "@/domain/share";
-import { MAX_ENTRY_CHARS, MAX_PHOTO_BYTES, publicJournal, type Journal, type JournalPhoto } from "@/domain/journal";
+import { MAX_CAPTION_CHARS, MAX_ENTRY_CHARS, MAX_PHOTO_BYTES, publicJournal, type Journal, type JournalPhoto } from "@/domain/journal";
 import { RepoError, type TripRepository } from "../types";
 import { tripFor } from "./access";
 import { dataUrl, files, putFiles } from "./files";
@@ -8,7 +8,7 @@ import { load, save, type FixtureState } from "./store";
 
 type Methods = Pick<
   TripRepository,
-  "getJournal" | "saveJournalEntry" | "addJournalPhoto" | "journalPhotoUrl" | "deleteJournalPhoto" | "setJournalSharing" | "getPublicJournal"
+  "getJournal" | "saveJournalEntry" | "addJournalPhoto" | "journalPhotoUrl" | "deleteJournalPhoto" | "updateJournalPhoto" | "setJournalSharing" | "getPublicJournal"
 >;
 
 const empty = (): Journal => ({ entries: [], photos: [], shareToken: null });
@@ -39,6 +39,7 @@ export const journalMethods: Methods = {
     if (!b.days.some((d) => d.id === dayId)) throw new RepoError("not_found", "That day is gone.");
     if (!/^image\/(jpeg|png|webp)$/.test(image.type)) throw new RepoError("invalid", "Photos are JPEG, PNG or WebP.");
     if (image.size > MAX_PHOTO_BYTES) throw new RepoError("invalid", "That photo is too large.");
+    if (itemId && !b.items.some((i) => i.id === itemId)) throw new RepoError("not_found", "That stop is gone.");
     const id = crypto.randomUUID();
     const p: JournalPhoto = { id, tripId, dayId, itemId, path: `${tripId}/journal/${id}.jpg`, ...size, caption: "", createdAt: new Date().toISOString() };
     putFiles({ ...files(), [p.path]: await dataUrl(image) });
@@ -62,6 +63,15 @@ export const journalMethods: Methods = {
     const f = files();
     delete f[p.path];
     putFiles(f);
+  },
+  async updateJournalPhoto(tripId, id, patch) {
+    const s = load();
+    const { b } = tripFor(s, tripId, "editor");
+    const j = of(s, tripId);
+    if (!j.photos.some((x) => x.id === id)) throw new RepoError("not_found", "That photo is gone.");
+    if (patch.caption != null && patch.caption.length > MAX_CAPTION_CHARS) throw new RepoError("invalid", "That caption is too long.");
+    if (patch.itemId && !b.items.some((i) => i.id === patch.itemId)) throw new RepoError("not_found", "That stop is gone.");
+    put(s, tripId, { ...j, photos: j.photos.map((x) => (x.id === id ? { ...x, ...patch } : x)) });
   },
   async setJournalSharing(tripId, on) {
     const s = load();

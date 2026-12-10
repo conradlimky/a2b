@@ -1,7 +1,7 @@
 import type { ChecklistHead } from "@/domain/checklist-ops";
 import type { AppNotification, NotificationPrefs } from "@/domain/notifications";
 import type { Guide, GuideSummary } from "@/domain/guides";
-import type { Journal, JournalPhoto, PublicJournal } from "@/domain/journal";
+import type { Journal, JournalPhoto, PhotoPatch, PublicJournal } from "@/domain/journal";
 import type { ItemPatch } from "@/domain/item-ops";
 import type { DayPatch, ItemUpdate, PlanPatch } from "@/domain/plan-ops";
 import type { BookingSync } from "@/domain/reservations";
@@ -167,6 +167,8 @@ export interface TripRepository {
   addJournalPhoto(tripId: string, dayId: string, itemId: string | null, image: Blob, size: { width: number; height: number }): Promise<JournalPhoto>;
   journalPhotoUrl(p: JournalPhoto): Promise<string>;
   deleteJournalPhoto(tripId: string, id: string): Promise<void>;
+  /** caption and stop (M16); the stop must be on the photo's trip */
+  updateJournalPhoto(tripId: string, id: string, patch: PhotoPatch): Promise<void>;
   /** owner turns the public journal link on (returns its token) or off */
   setJournalSharing(tripId: string, on: boolean): Promise<string | null>;
   /** read-only journal behind its link (no sign-in) */

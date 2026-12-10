@@ -1,7 +1,7 @@
 "use client";
 /** Journal: entries (optimistic), photos (resized before upload), the public link, photo URLs. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { Journal, JournalPhoto } from "@/domain/journal";
+import type { Journal, JournalPhoto, PhotoPatch } from "@/domain/journal";
 import { repository } from "./index";
 
 export const journalKey = (tripId: string) => ["trips", tripId, "journal"] as const;
@@ -51,6 +51,13 @@ export const useAddPhoto = (tripId: string) =>
 
 export const useDeletePhoto = (tripId: string) =>
   useJournalMutation(tripId, (id: string) => repository().deleteJournalPhoto(tripId, id), (j, id) => ({ ...j, photos: j.photos.filter((p) => p.id !== id) }));
+
+export const useUpdatePhoto = (tripId: string) =>
+  useJournalMutation(
+    tripId,
+    (v: { id: string; patch: PhotoPatch }) => repository().updateJournalPhoto(tripId, v.id, v.patch),
+    (j, v) => ({ ...j, photos: j.photos.map((p) => (p.id === v.id ? { ...p, ...v.patch } : p)) }),
+  );
 
 export const useJournalSharing = (tripId: string) =>
   useJournalMutation(tripId, (on: boolean) => repository().setJournalSharing(tripId, on));

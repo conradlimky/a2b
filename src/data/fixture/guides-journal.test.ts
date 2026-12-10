@@ -60,4 +60,25 @@ describe("fixture journal", () => {
     await repo.setJournalSharing(JAPAN_TRIP_ID, false);
     expect(await repo.getPublicJournal(token)).toBeNull();
   });
+
+  it("editors set a photo's caption and stop; the stop must be on the trip; the public journal names it (M16)", async () => {
+    await as("maya@a2b.test");
+    const t = (await repo.getTrip(JAPAN_TRIP_ID))!;
+    const d1 = bySortKey(t.days)[0];
+    const stop = t.items.find((i) => t.plans.some((p) => p.dayId === d1.id && p.id === i.dayPlanId) && i.type === "place")!;
+    const other = (await repo.getTrip(SEOUL_TRIP_ID).catch(() => null))?.items[0];
+    const photo = await repo.addJournalPhoto(JAPAN_TRIP_ID, d1.id, stop.id, new Blob(["x"], { type: "image/jpeg" }), { width: 10, height: 10 });
+    expect(photo.itemId).toBe(stop.id);
+    await repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { caption: "First ramen" });
+    await expect(repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { caption: "x".repeat(501) })).rejects.toMatchObject({ code: "invalid" });
+    await expect(repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { itemId: other?.id ?? "nope" })).rejects.toMatchObject({ code: "not_found" });
+    const token = (await repo.setJournalSharing(JAPAN_TRIP_ID, true))!;
+    expect((await repo.getPublicJournal(token))!.days[0].photos[0]).toMatchObject({ caption: "First ramen", stop: stop.name });
+
+    await as("priya@a2b.test"); // viewer
+    await expect(repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { caption: "no" })).rejects.toMatchObject({ code: "forbidden" });
+    await as("maya@a2b.test");
+    await repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { itemId: null });
+    expect((await repo.getJournal(JAPAN_TRIP_ID)).photos[0]).toMatchObject({ itemId: null, caption: "First ramen" });
+  });
 });

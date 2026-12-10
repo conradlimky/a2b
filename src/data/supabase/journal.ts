@@ -5,7 +5,7 @@ import { db, fail, rows } from "./client";
 
 type Methods = Pick<
   TripRepository,
-  "getJournal" | "saveJournalEntry" | "addJournalPhoto" | "journalPhotoUrl" | "deleteJournalPhoto" | "setJournalSharing" | "getPublicJournal"
+  "getJournal" | "saveJournalEntry" | "addJournalPhoto" | "journalPhotoUrl" | "deleteJournalPhoto" | "updateJournalPhoto" | "setJournalSharing" | "getPublicJournal"
 >;
 
 const BUCKET = "attachments";
@@ -60,6 +60,13 @@ export const journalMethods: Methods = {
     const c = db();
     const done = rows(await c.from("journal_photos").delete().eq("trip_id", tripId).eq("id", id).select("storage_path")) as { storage_path: string }[];
     if (done[0]) await c.storage.from(BUCKET).remove([done[0].storage_path]);
+  },
+  async updateJournalPhoto(tripId, id, patch) {
+    const row: { caption?: string; item_id?: string | null } = {};
+    if (patch.caption != null) row.caption = patch.caption;
+    if (patch.itemId !== undefined) row.item_id = patch.itemId;
+    const done = rows(await db().from("journal_photos").update(row).eq("trip_id", tripId).eq("id", id).select("id"));
+    if (!done.length) throw new RepoError("not_found", "That photo is gone, or you can't change it.");
   },
   async setJournalSharing(tripId, on) {
     const { data, error } = await db().rpc("set_journal_sharing", { p_trip: tripId, p_on: on });

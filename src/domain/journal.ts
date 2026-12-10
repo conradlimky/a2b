@@ -37,6 +37,13 @@ export interface Journal {
 }
 
 export const MAX_ENTRY_CHARS = 20_000;
+export const MAX_CAPTION_CHARS = 500;
+
+/** What can change on a photo after it's added (M16): its caption and the stop it's from. */
+export interface PhotoPatch {
+  caption?: string;
+  itemId?: string | null;
+}
 export const PHOTO_MAX_EDGE = 1600;
 export const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
@@ -82,7 +89,8 @@ export interface PublicJournalDay {
   body: string;
   planned: RoutePoint[];
   route: RoutePoint[];
-  photos: { id: string; url: string; width: number; height: number; caption: string }[];
+  /** `stop`: the name of the stop it was taken at (M16), if set */
+  photos: { id: string; url: string; width: number; height: number; caption: string; stop: string | null }[];
 }
 export interface PublicJournal {
   title: string;
@@ -112,7 +120,7 @@ export function publicJournal(b: TripBundle, j: Journal, url: (p: JournalPhoto) 
         photos: j.photos
           .filter((p) => p.dayId === d.id)
           .sort((x, y) => x.createdAt.localeCompare(y.createdAt))
-          .map((p) => ({ id: p.id, url: url(p), width: p.width, height: p.height, caption: p.caption })),
+          .map((p) => ({ id: p.id, url: url(p), width: p.width, height: p.height, caption: p.caption, stop: b.items.find((i) => i.id === p.itemId)?.name ?? null })),
       }))
       .filter(dayHasJournal),
   };

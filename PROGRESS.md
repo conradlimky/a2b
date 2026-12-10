@@ -16,9 +16,22 @@
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 - **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
-- **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (see `git log`).
+- **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (see `git log`).
+- **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
 - **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
 - **M13 Today (D85, D86)**: done 10 Dec 2026, committed (`f134653`).
+
+## M16: what works
+- **Photos find their day and stop**: adding a JPEG reads when and where it was taken (EXIF) in the browser. A photo taken on another trip day goes there ("forest.jpg was taken on Day 3, so it's there."); it's put on the stop that was on at that time (or up to 30 minutes after), else the nearest stop within 300 m.
+- **Nothing about where you were is uploaded**: the resized copy has no EXIF (checked in e2e), so GPS stays on the device.
+- **Captions and stops**: each photo has a stop picker ("Not at a stop" or any of the day's stops) and a caption; viewers see both. The public journal shows the caption and "At Seoul Forest" under each photo.
+- **Supabase**: editors may change only a photo's caption and stop (column grants; the stop must be on the trip; captions ≤ 500); `public_journal` names the stop and is callable only by the server.
+- **Checks**: Vitest 259 (+9: `exif.test.ts` 4, `photo-match.test.ts` 4, fixture 1); pgTAP 127 (+9, `journal_photos.test.sql`); Playwright 101 (+1, `e2e/photos.spec.ts`).
+
+## M16: stubbed or not yet built
+- Only JPEG EXIF is read (not HEIC/PNG/WebP metadata), and the camera's clock is taken as the trip's local time (no zone in EXIF's DateTimeOriginal).
+- No GPS track from photos: "Where you went" is still the visited stops.
+- Photos can't be moved to another day after upload (delete and add again).
 
 ## M15: what works
 - **Free time** under each day's stops (editors): "Free 10:45–13:00 (2 h 15 min)" for every gap of an hour or more between timed stops, and after the last stop until 21:00. **Ideas** lists up to four places that fit: when you'd arrive, how long it usually takes, minutes there and on to the next stop, and "Opening hours unknown" when we can't check. **Add at 11:05** puts it straight into the gap with that time and length; Undo takes it back.
