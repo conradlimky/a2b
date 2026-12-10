@@ -21,6 +21,16 @@
 - **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
 - **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
 - **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (`f3d2357`).
+- **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (see `git log`).
+
+## M18: what works
+- **Press and hold to drag on a phone**: holding a stop for about a third of a second picks it up (a short vibration where supported); drag it within the day or to another day. A quick swipe over the itinerary scrolls as usual.
+- Mouse dragging still starts from the grip; keyboard dragging and "Move to" are unchanged.
+- **Checks**: Playwright +1 (`e2e/phone.spec.ts`: a swipe moves nothing, a hold-and-drag swaps the first two stops of Day 3, using real touch input over CDP).
+
+## M18: stubbed or not yet built
+- No auto-scroll tuning for long drags on small screens beyond dnd-kit's default; dragging to a far day is easier with "Move to".
+- Calendar blocks keep their own drag (pointer events, no hold), as before.
 
 ## M17: what works
 - **Plans**: adding a plan, deleting one (with its stops), making one the main plan and renaming it are in the undo history. Delete and "Make Plan B the main plan" offer Undo in a toast ("Deleted Plan B on Day 11").

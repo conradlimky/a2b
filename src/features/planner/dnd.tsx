@@ -10,7 +10,8 @@ import {
   DndContext,
   DragOverlay,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   pointerWithin,
   useDroppable,
   useSensor,
@@ -87,6 +88,8 @@ const snapshot = (items: Item[], ids: string[]): ItemUpdate[] =>
     return i ? [{ id, patch: { dayPlanId: i.dayPlanId, sortKey: i.sortKey } }] : [];
   });
 
+export const LONG_PRESS_MS = 350;
+
 export function PlannerDnd({ view, children }: { view: TripView; children: ReactNode }) {
   const t = useTranslations("dnd");
   const tp = useTranslations("places");
@@ -95,7 +98,9 @@ export function PlannerDnd({ view, children }: { view: TripView; children: React
   const [active, setActive] = useState<{ ids: string[]; item: Item } | null>(null);
   const [hint, setHint] = useState<Hint | null>(null);
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    // mouse and pen: the grip, after 6 px; touch: press and hold the row (a swipe still scrolls) (D93)
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: LONG_PRESS_MS, tolerance: 8 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   const items = view.bundle.items;
@@ -161,6 +166,7 @@ export function PlannerDnd({ view, children }: { view: TripView; children: React
       autoScroll={{ threshold: { x: 0, y: 0.05 } }}
       accessibility={{ announcements, screenReaderInstructions: { draggable: t("instructions") } }}
       onDragStart={(e) => {
+        if (typeof TouchEvent !== "undefined" && e.activatorEvent instanceof TouchEvent) navigator.vibrate?.(12);
         const id = String(e.active.id);
         const multi = usePlannerUi.getState().multi;
         const item = byId.get(id);

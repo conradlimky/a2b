@@ -37,6 +37,7 @@ test.describe("M9 email import and assistant", () => {
   test("'Fill Sat 9 Jan around existing stops' shows a diff; rejecting leaves the trip unchanged", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     const stops = day(page, SAT_9_JAN).locator("[data-item]");
+    await expect(stops.first()).toBeVisible(); // count() doesn't wait for the day to render
     const before = await stops.count();
     expect(before).toBeGreaterThan(0);
     await page.getByRole("button", { name: "Assistant" }).click();

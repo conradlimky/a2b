@@ -5,7 +5,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Check, GripVertical, Lock, MapPin, StickyNote } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import type { ReactNode, TouchEventHandler } from "react";
 import type { Target } from "@/domain/item-ops";
 import { visitSpan } from "@/domain/plan-ops";
 import type { Item } from "@/domain/types";
@@ -62,9 +62,12 @@ function SortableRow({ id, name, target, editable, picked, ring, editing, classN
   const hint = useDropHint();
   const line = hint?.cross && hint.overId === id ? (hint.below ? "after" : "before") : null;
   const { hover } = usePlannerUi.getState();
+  // touch drags start from a long press anywhere on the row; mouse and keyboard use the grip
+  const { onTouchStart, ...grip } = listeners ?? {};
   return (
     <li
       ref={setNodeRef}
+      onTouchStart={editable ? (onTouchStart as TouchEventHandler<HTMLLIElement>) : undefined}
       style={{ transform: CSS.Translate.toString(transform), transition, ...(ring && { boxShadow: `0 0 0 2px ${ring}` }) }}
       data-item={id}
       data-editing={editing}
@@ -73,6 +76,7 @@ function SortableRow({ id, name, target, editable, picked, ring, editing, classN
       className={cn(
         className,
         isDragging && "opacity-40",
+        editable && "pointer-coarse:select-none [-webkit-touch-callout:none]",
         line === "before" && "before:absolute before:inset-x-2 before:-top-px before:h-0.5 before:rounded before:bg-action",
         line === "after" && "after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded after:bg-action",
       )}
@@ -82,7 +86,7 @@ function SortableRow({ id, name, target, editable, picked, ring, editing, classN
           type="button"
           ref={setActivatorNodeRef}
           {...attributes}
-          {...listeners}
+          {...grip}
           aria-label={t("handle", { name })}
           className="-my-1 grid w-6 shrink-0 cursor-grab touch-none place-items-center rounded text-mute opacity-40 outline-none group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-action active:cursor-grabbing"
         >

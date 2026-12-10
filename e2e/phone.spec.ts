@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { SEOUL, signIn } from "./helpers";
 
 test("phone shows one pane at a time with a Plan/Map toggle", async ({
@@ -12,4 +12,44 @@ test("phone shows one pane at a time with a Plan/Map toggle", async ({
   await expect(page.locator("[data-pane=plan]")).toBeHidden();
   await page.getByRole("button", { name: "Plan", exact: true }).click();
   await expect(page.locator("[data-pane=plan]")).toBeVisible();
+});
+
+/** Real touch input through the DevTools protocol (Playwright has no touch-move API). */
+async function touchDrag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }, holdMs: number) {
+  const cdp = await page.context().newCDPSession(page);
+  const at = (p: { x: number; y: number }) => [{ x: Math.round(p.x), y: Math.round(p.y), id: 1 }];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(from) });
+  await page.waitForTimeout(holdMs);
+  for (let k = 1; k <= 12; k++) {
+    const p = { x: from.x + ((to.x - from.x) * k) / 12, y: from.y + ((to.y - from.y) * k) / 12 };
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(p) });
+    await page.waitForTimeout(16);
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+}
+
+test("phone: press and hold a stop to drag it; a quick swipe scrolls instead (M18)", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  const d3 = page.locator("section[id^=day-]").nth(2);
+  const names = () => d3.locator("li[data-item]").evaluateAll((lis) => lis.slice(0, 3).map((l) => l.querySelector("h3, [data-name]")?.textContent ?? l.textContent ?? ""));
+  const first = d3.locator("li[data-item]").first();
+  await first.scrollIntoViewIfNeeded();
+  const before = await names();
+  expect(before[0]).toContain("Cafe Onion Seongsu");
+  const a = (await first.boundingBox())!;
+  const b = (await d3.locator("li[data-item]").nth(1).boundingBox())!;
+  const start = { x: a.x + a.width * 0.6, y: a.y + a.height / 2 };
+
+  // a swipe with no hold: nothing moves
+  await touchDrag(page, start, { x: start.x, y: b.y + b.height * 0.9 }, 0);
+  await page.waitForTimeout(300);
+  expect(await names()).toEqual(before);
+
+  // hold, then drag below the second stop
+  await first.scrollIntoViewIfNeeded();
+  const a2 = (await first.boundingBox())!;
+  const b2 = (await d3.locator("li[data-item]").nth(1).boundingBox())!;
+  await touchDrag(page, { x: a2.x + a2.width * 0.6, y: a2.y + a2.height / 2 }, { x: a2.x + a2.width * 0.6, y: b2.y + b2.height * 0.85 }, 500);
+  await expect.poll(async () => (await names())[0]).toContain("Seoul Forest");
+  expect((await names())[1]).toContain("Cafe Onion Seongsu");
 });
