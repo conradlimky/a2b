@@ -3,6 +3,7 @@
  * A2B wordmark: "A" and "B" joined by an arc. In the live version the sun on the arc is a
  * slider (drag, click or arrow keys) that sets the theme from high sun to deep night.
  */
+import { useTranslations } from "next-intl";
 import { useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { setSun, useSun } from "./sun-store";
 import { knobPosition, sunTheme } from "./sun-theme";
@@ -45,6 +46,7 @@ export function LogoWord({ height = 30, ink = "#fff", live = false }: { height?:
   const id = useId().replace(/:/g, "");
   const ref = useRef<SVGSVGElement>(null);
   const dragging = useRef<number | null>(null);
+  const t = useTranslations("theme");
   const { p, altitude, phase } = useSun();
   const ring = ink === "#fff" ? "#2a2266" : "#fff";
   const { x, y } = knobPosition(p);
@@ -106,11 +108,11 @@ export function LogoWord({ height = 30, ink = "#fff", live = false }: { height?:
           transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
           role="slider"
           tabIndex={0}
-          aria-label="Theme: drag the sun. Left is bright day, right is night"
+          aria-label={t("slider")}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(p * 100)}
-          aria-valuetext={phase}
+          aria-valuetext={t("value", { phase: t(`phase.${phase}`), side: altitude > -1 ? "light" : "dark" })}
           onKeyDown={onKey}
           className="outline-none [&:focus-visible>.ring]:stroke-[var(--action)]"
         >

@@ -43,7 +43,7 @@ test.describe("Trip Log", () => {
     await expect(stay).toContainText("16 nights");
 
     // book Everland from the log: it shows as booked, on day 16 and under Flights (non-lodging bookings)
-    await page.getByRole("button", { name: "Add booking details for Everland" }).click();
+    await page.getByRole("button", { name: "Add details for Everland" }).click();
     const form = page.getByRole("dialog", { name: "New booking" });
     await form.getByLabel("Start time", { exact: true }).fill("10:00");
     await form.getByRole("button", { name: "Save booking" }).click();
@@ -113,6 +113,6 @@ test.describe("Trip Log", () => {
     await expect(page.locator("[data-booking]").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Add flight", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Edit / })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /^Attach a file/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Attach file/ })).toHaveCount(0);
   });
 });

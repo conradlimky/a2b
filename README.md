@@ -1,9 +1,31 @@
 # A2B trip planner
 
-Plan trips together: days in colour on a map, alternative plans per day, bookings, costs and
-the conditions on the ground. Grown from the single-file prototype `../a2b trip planner.html`.
+Plan trips together: days in colour on a map, alternative plans per day, bookings, costs, checklists,
+the conditions on the ground, and a journal of how it went. Grown from the single-file prototype
+`../a2b trip planner.html`.
 
-**Status:** M0 (scaffold). See `PLAN.md` for the plan and milestones, `PROGRESS.md` for where things stand.
+**Status:** M0–M12 done. `PLAN.md` has the plan, data model and decisions (D1–D82); `PROGRESS.md`
+says what works, what is stubbed and what is still to do, milestone by milestone.
+
+## What's in it
+
+- **Trips and days**: dated or undated trips, days in colour, Plan A / Plan B per day, drag and drop
+  (every drag also exists in the row menu), opening hours, warnings, route optimisation, a calendar
+  view, undo.
+- **Map**: MapLibre with OpenFreeMap tiles (or an offline "snowfield" fallback), numbered pins in
+  day colours, routes, an address list.
+- **Trip Log**: flights, stays and every place, with bookings, attachments and import from email.
+- **Budget**: expenses in any currency, splits, settle up, a budget line, CSV export.
+- **Together**: invites and roles, comments with mentions, live presence, shared notes, an activity
+  feed, a read-only share link, notifications and a "Trip starts tomorrow" digest.
+- **Conditions**: weather (forecast or normals), sunrise/sunset, rush hours, holidays and crowds,
+  the day graph.
+- **Assistant**: proposes changes you accept or reject (mock model until a key is approved).
+- **Export and import**: KML, ICS, PDF, print, per-day Google/Kakao route links; import names, CSV, KML.
+- **Guides, ideas, journal**: publish a plan as a public guide (never costs, bookings or people),
+  `/explore`, "Use this guide", ideas that skip places already in the trip, a per-day journal with
+  photos and a public journal link.
+- **Offline**: an installable PWA; trips you open are kept on the device, edits queue and sync.
 
 ## Run it (no accounts, no keys)
 
@@ -13,10 +35,11 @@ npm install
 npm run dev    # http://localhost:3000
 ```
 
-The app runs entirely on the built-in seed trips (Seoul winter school; 5 days in Japan) and mock
-providers. Nothing needs a `.env.local`; see `.env.example` for what can be switched on later.
+The app runs on the built-in seed trips (Seoul winter school; 5 days in Japan; a demo guide) and
+mock providers, with demo accounts on the sign-in page. Nothing needs a `.env.local`; see
+`.env.example` for what can be switched on.
 
-## Local backend (optional until M1)
+## Local backend (optional)
 
 Needs Docker.
 
@@ -25,24 +48,89 @@ npx supabase start      # Postgres, Auth, Storage, Studio on :54323, Mailpit on 
 npx supabase db reset   # applies supabase/migrations and supabase/seed.sql
 ```
 
-`supabase/seed.sql` is generated from `src/seed` by `npm run seed:sql`, so the database and the
-in-browser fixtures hold the same trips. Demo accounts are listed at the top of
-`scripts/gen-seed-sql.ts` (local use only).
+Then in `.env.local`: `NEXT_PUBLIC_DATA_SOURCE=supabase` and the URL and keys that
+`npx supabase status` prints. `supabase/seed.sql` is generated from `src/seed` by
+`npm run seed:sql`, so the database and the in-browser demo hold the same trips. Demo accounts and
+their local password are at the top of `scripts/gen-seed-sql.ts` (local use only).
 
 ## Checks
 
 | | |
 |---|---|
-| `npm run check` | lint + typecheck + unit and provider contract tests |
-| `npm run e2e` | Playwright smoke tests (starts its own server on :3100) |
+| `npm run check` | lint, typecheck, unit tests (Vitest) |
+| `npm run e2e` | Playwright: features, accessibility (axe, light and dark, keyboard-only) and a 300-stop performance run; builds and serves on :3100 |
+| `npx supabase test db` | pgTAP: row-level security and every RPC's guards |
+| `npm run e2e:supabase` | collaboration end to end against the local Supabase stack |
 
-CI (`.github/workflows/ci.yml`) runs the same, plus migrations, seed and an RLS check on a fresh Postgres.
+CI (`.github/workflows/ci.yml`) runs the same, plus migrations, a stale-seed check and the SQL checks
+on a fresh database.
+
+## Deploy
+
+A2B is a Next.js app plus a Supabase project. Any host that runs Node 22 works (Vercel, Netlify,
+Fly, a container). Both Supabase and most hosts have free tiers, but each needs an account.
+
+### 1. Supabase
+
+1. Create a project. Note its URL, the **publishable** key and the **secret** key
+   (Project settings → API keys).
+2. Apply the schema from this repo:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <your-project-ref>
+   npx supabase db push        # runs supabase/migrations, including the private "attachments" bucket
+   ```
+   Don't load `supabase/seed.sql` into production: it creates demo users with a shared password.
+3. **Auth → URL configuration**: set the Site URL to your app's address and add
+   `https://<your-domain>/auth/callback` to the redirect URLs (magic links and sign-up confirmation
+   come back there).
+4. **Auth → Email**: the built-in sender is rate-limited and meant for testing; add your own SMTP
+   for real use.
+
+### 2. The app
+
+Set these environment variables on the host (all documented in `.env.example`):
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_DATA_SOURCE` | `supabase` |
+| `NEXT_PUBLIC_SUPABASE_URL` | the project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | the publishable key (safe in the browser; RLS protects data) |
+| `SUPABASE_SECRET_KEY` | the secret key: **server only**, never `NEXT_PUBLIC_` |
+| `NEXT_PUBLIC_PROVIDER_SET` | `open` for real tiles, weather and exchange rates with no keys (`mock` keeps everything offline) |
+| `NEXT_PUBLIC_APP_URL` | the public address, for links in emails |
+
+Build with `npm run build` and serve with `npm start` (the `prebuild` step copies the MapLibre worker
+and PDF fonts into `public/`). On Vercel, importing the repository is enough: it detects Next.js.
+
+### 3. Optional pieces
+
+- **Digest and "Trip starts tomorrow"**: set `DIGEST_SECRET` and call
+  `POST /api/digest` hourly with the header `x-digest-secret: <value>` from any scheduler (Vercel Cron,
+  GitHub Actions, Supabase `pg_cron` + `pg_net`). Without it, reminders still appear when people open
+  the app. Emails go through the mock sender until a mail service is chosen.
+- **Import bookings by email**: set `INBOUND_EMAIL_SECRET` and `NEXT_PUBLIC_INBOUND_EMAIL_DOMAIN`,
+  then point a mail service's inbound webhook at `POST /api/inbound-email` with
+  `x-inbound-secret`.
+- **Public journals** need `SUPABASE_SECRET_KEY` on the server (it signs the photo links).
+- **Assistant**: the mock answers with no key. A real model needs `ANTHROPIC_API_KEY` and its
+  provider, which isn't added yet.
+- **Google Maps** is opt-in and billed; the open stack is the default.
+
+### 4. Check it
+
+Sign up, create a trip, add a few places, invite a second account, comment with a mention, publish a
+guide and open it signed out. `PROGRESS.md` lists what is still stubbed.
 
 ## Where things live
 
-- `src/app/`: routes only. `src/features/`: UI with its logic. `src/lib/`: pure logic + tests.
+- `src/app/`: routes only. `src/features/`: UI with its logic. `src/domain/` and `src/lib/`: pure
+  logic with tests next to it. `src/server/`: server-only code (the secret key is read only there).
 - `src/providers/`: every external service behind an interface, with a no-key mock (`registry.ts` picks).
-- `src/data/`: the `TripRepository` the UI reads through. `src/seed/`: seed trips. `src/city-packs/`: city data (Seoul).
-- `src/design/`: A2B's tokens, logo with the sun-slider theme, sky scene, snow caps.
+- `src/data/`: the `TripRepository` the UI reads through, with two backends: `fixture/` (in the
+  browser) and `supabase/`. `src/seed/`: seed trips and the demo guide. `src/city-packs/`: city data (Seoul).
+- `src/design/`: A2B's tokens, the logo with the sun-slider theme, sky scene, snow caps.
+- `supabase/`: migrations, generated seed, pgTAP tests, SQL checks.
 
-Map data © OpenStreetMap contributors, tiles by OpenFreeMap.
+Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Weather by Open-Meteo, exchange rates by
+Frankfurter (when `NEXT_PUBLIC_PROVIDER_SET=open`).

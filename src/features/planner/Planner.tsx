@@ -103,13 +103,29 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
               <p className="text-mute">{[view.bundle.trip.destinationLabel, fmtDateRange(view.bundle.trip.startDate, view.bundle.trip.endDate)].filter(Boolean).join(" · ")}</p>
             </div>
             <div className="sticky top-0 z-10 flex items-center border-b border-line bg-bg px-[max(3vw,10px)] print:hidden">
-            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto">
+            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto"
+              onKeyDown={(e) => {
+                // tab pattern: arrows, Home and End move between tabs and open them
+                const i = tabs.findIndex((x) => x.id === tab);
+                const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+                if (to == null) return;
+                e.preventDefault();
+                const next = tabs[(to + tabs.length) % tabs.length];
+                setTab(next.id);
+                const el = e.currentTarget.querySelector<HTMLElement>(`[data-tab="${next.id}"]`);
+                el?.focus();
+                el?.scrollIntoView({ block: "nearest", inline: "nearest" });
+              }}>
               {tabs.map((x) => (
                 <button
                   key={x.id}
                   role="tab"
                   type="button"
                   aria-selected={tab === x.id}
+                  tabIndex={tab === x.id ? 0 : -1}
+                  data-tab={x.id}
+                  id={`tab-${x.id}`}
+                  aria-controls="planner-panel"
                   onClick={(e) => {
                     setTab(x.id);
                     e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -128,7 +144,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
             </div>
             <ItemDrawer view={view} />
             {!shared && <ExpenseSheet bundle={view.bundle} />}
-            <div role="tabpanel">
+            <div role="tabpanel" id="planner-panel" aria-labelledby={`tab-${tab}`}>
               {tab === "itinerary" ? (
                 <Itinerary view={view} />
               ) : tab === "overview" ? (

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Field } from "@/components/form";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { usePublishGuide, useTripGuide, useUnpublishGuide } from "@/data/guide-hooks";
 
@@ -17,7 +18,7 @@ export function GuidePublish({ tripId, isOwner }: { tripId: string; isOwner: boo
   const publish = usePublishGuide(tripId);
   const unpublish = useUnpublishGuide(tripId);
   const [summary, setSummary] = useState<string | null>(null);
-  if (isPending) return null;
+  if (isPending) return <Skeleton className="h-24" />;
   const text = summary ?? guide?.summary ?? "";
   const onError = (e: Error) => toast.error(tc("error", { message: e.message }));
   const href = guide ? `/guides/${guide.slug}` : "";

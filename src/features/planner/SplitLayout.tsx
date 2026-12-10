@@ -32,15 +32,16 @@ export function SplitLayout({
       className="relative h-dvh min-[900px]:grid min-[900px]:grid-cols-[var(--pw)_8px_minmax(0,1fr)]"
       style={{ ["--pw" as string]: `${width}%` }}
     >
-      <div
+      <main
+        id="main"
         data-pane="plan"
         className={cn(
-          "h-full overflow-y-auto bg-bg",
+          "h-full overflow-y-auto bg-bg outline-none",
           mobileView === "map" && "max-[899px]:hidden",
         )}
       >
         {plan}
-      </div>
+      </main>
       <div
         role="separator"
         aria-orientation="vertical"

@@ -67,13 +67,13 @@ export function PlaceRow({ e, view, editable, onJump, onAddDetails }: Props) {
         </span>
         {editable && e.booking === "todo" && first && (
           <>
-            <Button variant="outline" size="sm" className="h-9" aria-label={t("addBookingFor", { name: e.name })} onClick={() => onAddDetails(first.id)}>
-              {t("addDetails")}
+            <Button variant="outline" size="sm" className="h-9" onClick={() => onAddDetails(first.id)}>
+              {t("addDetails")}<span className="sr-only"> {t("forName", { name: e.name })}</span>
             </Button>
-            <Button variant="ghost" size="sm" className="h-9" aria-label={t("markBookedFor", { name: e.name })}
+            <Button variant="ghost" size="sm" className="h-9"
               onClick={() => setKinds.mutate(e.itemIds.map((id) => ({ id, patch: { bookingStatus: "booked" } })),
                 { onSuccess: () => toast.success(t("markedBooked", { name: e.name })), onError: (err) => toast.error(err.message) })}>
-              <Check aria-hidden /> {t("markBooked")}
+              <Check aria-hidden /> {t("markBooked")}<span className="sr-only"> {t("forName", { name: e.name })}</span>
             </Button>
           </>
         )}

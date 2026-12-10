@@ -61,6 +61,15 @@ export const storedPaneWidth = (): number | null => {
   }
 };
 
+let opener: Element | null = null;
+
+/** The element that opened the details drawer, once (focus goes back there on close). */
+export function takeDetailsOpener(): HTMLElement | null {
+  const el = opener;
+  opener = null;
+  return el instanceof HTMLElement && el.isConnected ? el : null;
+}
+
 export const usePlannerUi = create<PlannerUi>((set) => ({
   tab: "itinerary",
   mobileView: "plan",
@@ -88,7 +97,11 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
     set((s) => ({ hiddenPlans: { ...s.hiddenPlans, [planId]: hidden } })),
   focusDay: (focusDayId) => set({ focusDayId }),
   detailsId: null,
-  openDetails: (detailsId) => set(detailsId ? { detailsId, selectedId: detailsId } : { detailsId }),
+  openDetails: (detailsId) => {
+    // remember what opened the drawer so closing it can hand focus back
+    if (detailsId && !usePlannerUi.getState().detailsId && typeof document !== "undefined") opener = document.activeElement;
+    set(detailsId ? { detailsId, selectedId: detailsId } : { detailsId });
+  },
   pinDrop: null,
   setPinDrop: (pinDrop) => set(pinDrop ? { pinDrop, mobileView: "map" } : { pinDrop }),
   multi: [],

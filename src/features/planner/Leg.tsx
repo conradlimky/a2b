@@ -92,13 +92,13 @@ export function LegRow({ tripId, fromId, mode, leg, from, to, city, date, curren
             type="button"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={t(open ? "hideRoute" : "showRoute", { mode: tm(shown), minutes })}
             className="flex min-h-7 flex-1 flex-wrap items-center gap-x-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-action"
             onClick={(e) => {
               e.stopPropagation();
               setOpen((o) => !o);
             }}
           >
+            <span className="sr-only">{tm(shown)}: </span>
             <span className="num" data-leg-figures>
               {t("leg", { minutes, distance: fmtKm(leg.route.meters) })}
             </span>
@@ -109,16 +109,17 @@ export function LegRow({ tripId, fromId, mode, leg, from, to, city, date, curren
               <span
                 data-flag="rush"
                 title={t("rushFlagTitle", { time: fmtHM(leg.depart!), count: rushCount(city, leg.depart!), total: city.rush.length })}
-                className="rounded-full bg-rush/15 px-1.5 text-[11.5px] font-semibold text-rush"
+                className="rounded-full bg-rush px-1.5 text-[11.5px] font-semibold text-action-ink"
               >
                 {t("rushFlag")}
               </span>
             )}
             {traffic.event && (
-              <span data-flag="event" title={traffic.event.detail} className="rounded-full bg-event/20 px-1.5 text-[11.5px] font-semibold text-event">
+              <span data-flag="event" title={traffic.event.detail} className="rounded-full bg-[var(--event-fill)] px-1.5 text-[11.5px] font-semibold text-[#0b1220]">
                 {traffic.event.short}
               </span>
             )}
+            <span className="sr-only">. {t("routeDetails")}</span>
             <ChevronDown aria-hidden className={cn("ml-auto size-3.5 transition-transform", open && "rotate-180")} />
           </button>
         )}

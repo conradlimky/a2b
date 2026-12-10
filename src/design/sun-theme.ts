@@ -23,14 +23,17 @@ export function altitudeOfP(p: number): number {
   return -18;
 }
 
-export function sunPhase(a: number): string {
-  if (a >= 20) return "High sun";
-  if (a >= 8) return "Afternoon";
-  if (a >= 2) return "Golden hour";
-  if (a >= -1) return "Sunset";
-  if (a >= -6) return "Civil twilight";
-  if (a >= -12) return "Blue hour";
-  return "Night";
+export type SunPhase = "high" | "afternoon" | "golden" | "sunset" | "civil" | "blue" | "night";
+
+/** The sky's phase at a sun altitude (a message key under `theme.phase`). */
+export function sunPhase(a: number): SunPhase {
+  if (a >= 20) return "high";
+  if (a >= 8) return "afternoon";
+  if (a >= 2) return "golden";
+  if (a >= -1) return "sunset";
+  if (a >= -6) return "civil";
+  if (a >= -12) return "blue";
+  return "night";
 }
 
 type Ramp = [number, string][];

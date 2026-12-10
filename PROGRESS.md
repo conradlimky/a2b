@@ -14,6 +14,22 @@
 - **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed (`9aaddab`).
 - **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a7ae4bd`).
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
+- **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (see `git log`).
+
+## M12: what works
+- **Accessibility**: axe finds no serious or critical WCAG 2.1 A/AA issues on the sign-in, Explore, guide, trip list, settings and every planner tab, in light and dark (tested in `e2e/a11y.spec.ts`). Fixed on the way: leg rows, "Attach file", "Add details" / "Mark booked" and the map toggle now include their visible words in their names; budget bars are labelled images; rush and crowd chips and plan tabs have enough contrast.
+- **Keyboard**: "Skip to content" is the first stop on every page; planner tabs move with the arrow keys, Home and End; stops can be added and opened from the keyboard, and closing the details drawer returns focus to the stop.
+- **Screen readers**: the sun-slider theme control is named and says which theme it gives ("Night, dark theme"); its words are translatable.
+- **Performance** (14 days, 300 stops, 300 pins; `src/seed/large.ts`): deriving the trip takes about 0.3 ms, the map 0.1 ms, warnings 0.3 ms. The trip opens in about 1 s. During a drag only thin shells re-render, and the app's script is a few ms per second. Map pins no longer get a compositor layer each, which took the idle page from about 45 to 57–60 fps in the test browser.
+- **Empty states and skeletons**: a first-run card on the trip list (New trip, Browse guides) and an "Explore guides" link; Checklists and Journal say what to do next; the guide section loads with a skeleton.
+- **README**: what's in the app, running locally, checks, and a deploy guide (Supabase project, `db push`, auth redirect, environment, optional digest, inbound email, journals).
+- **Checks**: Vitest 227 (+2 performance); Playwright 88 (+21: 18 axe scans, 2 keyboard, 1 performance); pgTAP 118; SQL checks OK.
+
+## M12: stubbed or not yet built
+- **Frame rate is measured in headless Chromium**, which paints without a GPU: a drag over the large trip measures about 48–50 fps there, and the test asserts more than 40. No real-device profiling was done.
+- **Lists are not virtualised** (D84). Pins are HTML markers, not a WebGL symbol layer; past a few hundred pins a symbol layer would be the next step.
+- **No screen-reader session** (VoiceOver/NVDA) was recorded: the checks are axe plus keyboard. Map pins can be reached and named, but the map itself has no text alternative beyond the address list.
+- After a client-side navigation, Chrome starts Tab from the last focused spot rather than the skip link (normal browser behaviour); a fresh page load starts at the skip link.
 
 ## M11: what works
 - **Publish as a guide** (Overview → Guide, owner): a summary line, Publish / Update / Unpublish, and a copyable link. The guide holds days, plans and stops with times, durations, notes and opening hours; never dates, costs, bookings or their itinerary entries, links, files, comments, people or emails (built by the database from an allow-list; the demo backend built identical JSON for the Seoul trip when compared, though no automated test keeps the two in step).

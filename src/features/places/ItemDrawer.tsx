@@ -15,7 +15,7 @@ import { Comments } from "@/features/collab/Comments";
 import { StopNotes } from "@/features/collab/StopNotes";
 import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import { moveTargets } from "@/features/planner/targets";
-import { usePlannerUi } from "@/features/planner/ui-store";
+import { usePlannerUi, takeDetailsOpener } from "@/features/planner/ui-store";
 import { TimeFields } from "./TimeFields";
 import { KIND_COLOUR } from "@/lib/kinds";
 import { providers } from "@/providers/registry";
@@ -188,7 +188,16 @@ export function ItemDrawer({ view }: { view: TripView }) {
   const item = id ? view.bundle.items.find((i) => i.id === id) : undefined;
   return (
     <Sheet open={!!item} onOpenChange={(o) => !o && usePlannerUi.getState().openDetails(null)}>
-      <SheetContent className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent
+        className="w-full overflow-y-auto sm:max-w-md"
+        onCloseAutoFocus={(e) => {
+          const back = takeDetailsOpener();
+          if (back) {
+            e.preventDefault();
+            back.focus();
+          }
+        }}
+      >
         {item && (
           <>
             <SheetHeader>

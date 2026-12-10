@@ -1,6 +1,7 @@
 "use client";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import type { CityPack } from "@/city-packs";
 import { SnowCap } from "@/design/SnowCap";
 import { Thermo } from "@/design/Thermo";
@@ -45,7 +46,6 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const current = plans.find((p) => p.plan.id === activeId) ?? plans[0];
   const { focusDay } = usePlannerUi.getState();
   const target = { dayPlanId: current.plan.id };
-  const { setNodeRef: dropRef, isOver } = useDropTarget(target, !editable);
   const mode = city?.defaultMode === "transit" ? "transit" : "walk";
   const legs = useLegs(current.plan.id, current.items, mode).data;
   const stops = current.items.filter(located);
@@ -56,15 +56,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const first = stops[0];
   const firstPoint = first ? { lat: first.lat!, lng: first.lng! } : null;
   return (
-    <section
-      ref={dropRef}
-      id={`day-${day.id}`}
-      aria-labelledby={`dayh-${day.id}`}
-      className={cn(
-        "relative mt-7 scroll-mt-28 rounded-xl border border-line bg-surface p-3.5 transition-shadow sm:p-4",
-        isOver && "ring-2 ring-action",
-      )}
-    >
+    <DropSection dayId={day.id} target={target} editable={editable}>
       <SnowCap seed={day.id} />
       <header className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <DayColour tripId={tripId} day={day} n={n} colour={colour} editable={editable} />
@@ -78,7 +70,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           <span className="rounded bg-sunk px-1.5 text-[12px] font-semibold text-violet">{view.holiday}</span>
         )}
         {crowds.map((e) => (
-          <span key={e.title} data-day-event title={e.detail} className="num rounded bg-event/20 px-1.5 text-[12px] font-semibold text-event">
+          <span key={e.title} data-day-event title={e.detail} className="num rounded bg-[var(--event-fill)] px-1.5 text-[12px] font-semibold text-[#0b1220]">
             {t("eventChip", { label: e.short, from: fmtHM(e.from), to: fmtHM(e.to) })}
           </span>
         ))}
@@ -180,6 +172,27 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           />
         </div>
       )}
+    </DropSection>
+  );
+}
+
+/**
+ * The day's drop target. dnd-kit re-renders every `useDroppable` user on each pointer move, so
+ * only this shell subscribes; the card's content comes in as `children` and is skipped (M12).
+ */
+function DropSection({ dayId, target, editable, children }: { dayId: string; target: { dayPlanId: string }; editable: boolean; children: ReactNode }) {
+  const { setNodeRef, isOver } = useDropTarget(target, !editable);
+  return (
+    <section
+      ref={setNodeRef}
+      id={`day-${dayId}`}
+      aria-labelledby={`dayh-${dayId}`}
+      className={cn(
+        "relative mt-7 scroll-mt-28 rounded-xl border border-line bg-surface p-3.5 transition-shadow sm:p-4",
+        isOver && "ring-2 ring-action",
+      )}
+    >
+      {children}
     </section>
   );
 }

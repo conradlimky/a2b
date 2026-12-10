@@ -1,5 +1,6 @@
 "use client";
 /** Plan A/B for one day: tabs, map visibility, and (editors) add, rename, make main, delete. */
+import { textOn } from "@/lib/colour";
 import { Eye, EyeOff, MoreHorizontal, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -129,9 +130,9 @@ export function PlanBar({ tripId, view, current, editable }: Props) {
               onClick={() => showPlan(day.id, p.plan.id)}
               className={cn(
                 "min-h-8 rounded-full border px-3 text-[13px] font-semibold",
-                on ? "border-transparent text-white" : "border-line text-mute hover:border-ink/40",
+                on ? "border-transparent" : "border-line text-mute hover:border-ink/40",
               )}
-              style={on ? { background: colour } : undefined}
+              style={on ? { background: colour, color: textOn(colour) } : undefined}
             >
               {tp("plan", { label: p.plan.label })}
               {p.plan.title ? `: ${p.plan.title}` : ""}
@@ -143,11 +144,11 @@ export function PlanBar({ tripId, view, current, editable }: Props) {
         type="button"
         onClick={() => togglePlan(plan.id, !hidden)}
         aria-pressed={!hidden}
-        aria-label={t(hidden ? "show" : "hide", { label: plan.label })}
         className="ml-auto inline-flex min-h-8 items-center gap-1 rounded-md px-1.5 text-[12.5px] text-mute hover:text-ink"
       >
         {hidden ? <EyeOff aria-hidden className="size-3.5" /> : <Eye aria-hidden className="size-3.5" />}
         {hidden ? tp("planHidden") : t("onMap")}
+        <span className="sr-only"> ({tp("plan", { label: plan.label })})</span>
       </button>
       {editable && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => setEditing(true)} />}
     </div>

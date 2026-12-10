@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D59) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D84) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -68,6 +68,8 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Notifications (D77, D78): kinds, prefs and the digest payload in `src/domain/notifications.ts`; wording in `src/features/notifications/notification-text.ts` (shared by the bell and the digest email); hooks `src/data/notification-hooks.ts`; UI `Bell.tsx` (next to the account menu) and `NotificationSettings.tsx` (Settings → Notifications). Supabase rows come only from triggers/`notify_trips_starting` (migration `20261219000000_notifications.sql`); keep `DEFAULT_PREFS` and `notif_default()` in step. Digest runner `src/server/digest.ts` + `/api/digest`.
 - Guides and journal (D79–D82): `src/domain/guides.ts` (`buildGuideContent` mirrors SQL `guide_content`; keep them in step, a guide stop has exactly `GUIDE_STOP_KEYS`), `guideBundle`, `copyGuideInto`; `src/domain/recommend.ts` (`recommend`, `guideCandidates`); `src/domain/journal.ts` (`fitWithin`, `actualRoute`, `publicJournal` mirrors SQL `public_journal`). Hooks `src/data/{guide,journal}-hooks.ts`. UI: `src/features/guides/` (`GuidePublish` in Overview, `GuidePage` at `/guides/[slug]`, `Explore` at `/explore`, `Ideas` in the Itinerary) and `src/features/journal/` (`JournalTab`, `JournalDay`, `Photos` + `resize.ts`, `RouteSketch`, `PublicJournalView` at `/j/[token]`). Supabase public journal: `src/server/journal-supabase.ts` + `/api/journal/[token]`. Migration `20261220000000_guides_journal.sql`; the demo guide is `src/seed/guides.ts` (also written to `seed.sql`).
 - E2E: Next keeps the previous page mounted but hidden after a client navigation, so match with `:visible` (e.g. `section[id^=day-]:visible`) after `router.push`.
+- Accessibility (D83): `e2e/a11y.spec.ts` (axe light + dark, keyboard-only) must stay green; keep visible text inside accessible names (add context with `sr-only` text, not an `aria-label` that drops the visible words). Planner tabs follow the tab pattern (arrows/Home/End, roving `tabIndex`, `tab-<id>` ↔ `planner-panel`); `SkipLink` (in providers) focuses the page's `<main>` (the planner's plan pane is `<main id="main">`). Drawers opened from the store hand focus back via `takeDetailsOpener()`.
+- Performance (D84): only thin shells subscribe to dnd-kit (`SortableRow` in `ItemRow.tsx`, `DropSection` in `DayCard.tsx`); pass heavy content as `children`. `src/seed/large.ts` builds a 14-day, 300-stop trip for `perf.test.ts` and `e2e/perf.spec.ts`.
 - Server-only code lives in `src/server/` (route handlers in `src/app/api/` stay thin). The Supabase secret key is read only there.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 

@@ -97,7 +97,7 @@ export function CategoryBars({ s, show, node }: { s: BudgetSummary; show: Show; 
         <li key={r.cat} className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 max-sm:grid-cols-[1fr_auto]" data-category={r.cat}>
           <span className="font-semibold">{t(`cat.${r.cat}`)}</span>
           <Tip content={<>{t("spent")}: {show(r.spent)} · {t("planned")}: {show(r.planned)}</>}>
-            <div tabIndex={0} aria-label={`${t(`cat.${r.cat}`)}: ${t("spent")} ${show(r.spent)}, ${t("planned")} ${show(r.planned)}`}
+            <div tabIndex={0} role="img" aria-label={`${t(`cat.${r.cat}`)}: ${t("spent")} ${show(r.spent)}, ${t("planned")} ${show(r.planned)}`}
               className="h-3 py-0 max-sm:order-3 max-sm:col-span-2">
               <Stack spent={r.spent} planned={r.planned} of={max} />
             </div>

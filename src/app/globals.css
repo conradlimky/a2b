@@ -110,7 +110,13 @@
   }
 }
 
-/* map pins (HTML markers; the outer element is positioned by MapLibre, the button scales) */
+/* map pins (HTML markers; the outer element is positioned by MapLibre, the button scales).
+   MapLibre gives every marker `will-change: transform`, one compositor layer each: with 300 pins
+   every frame (a drag in the list, a hover) paid for 300 layers. Painting them into one layer is
+   cheaper, panning included (M12). */
+.maplibregl-marker.a2b-pin {
+  will-change: auto;
+}
 .a2b-pin button {
   display: grid;
   place-items: center;

@@ -1,4 +1,5 @@
 "use client";
+import { SkipLink } from "@/components/SkipLink";
 import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import { Suspense, useState, type ReactNode } from "react";
@@ -31,6 +32,7 @@ export function Providers({ children }: { children: ReactNode }) {
           <Suspense fallback={null}>
             <OfflineSync />
           </Suspense>
+          <SkipLink />
           <OfflineBanner />
           {children}
           <Toaster position="bottom-center" />

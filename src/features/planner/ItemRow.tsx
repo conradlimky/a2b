@@ -5,6 +5,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Check, GripVertical, Lock, MapPin, StickyNote } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import type { Target } from "@/domain/item-ops";
 import { visitSpan } from "@/domain/plan-ops";
 import type { Item } from "@/domain/types";
@@ -48,36 +49,29 @@ interface RowProps {
   editable: boolean;
 }
 
-export function ItemRow({ item, label, colour, currency, warnings, target, index, count, editable }: RowProps) {
-  const t = useTranslations();
-  const hovered = usePlannerUi((s) => s.hoveredId === item.id);
-  const selected = usePlannerUi((s) => s.selectedId === item.id);
-  const picked = usePlannerUi((s) => s.multi.includes(item.id));
-  const { hover, openDetails, toggleMulti } = usePlannerUi.getState();
-  const { setNodeRef, setActivatorNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({ id: item.id, data: { kind: "item", target } satisfies DropData, disabled: !editable });
+/**
+ * The draggable shell of a row. dnd-kit re-renders every `useSortable` user on each pointer move,
+ * so only this shell subscribes; the row's content arrives as `children` (elements made by
+ * `ItemRow`, unchanged during a drag), which React skips. Keeps 300-stop trips smooth (M12).
+ */
+function SortableRow({ id, name, target, editable, picked, ring, editing, className, children }: {
+  id: string; name: string; target: Target; editable: boolean; picked: boolean; ring: string | null; editing: string | undefined; className: string; children: ReactNode;
+}) {
+  const t = useTranslations("dnd");
+  const { setNodeRef, setActivatorNodeRef, attributes, listeners, transform, transition, isDragging } = useSortable({ id, data: { kind: "item", target } satisfies DropData, disabled: !editable });
   const hint = useDropHint();
-  const line = hint?.cross && hint.overId === item.id ? (hint.below ? "after" : "before") : null;
-  const span = visitSpan(item);
-  const isNote = item.type === "note";
-  const { view } = usePlannerView();
-  const booking = item.reservationId ? view.bundle.reservations.find((r) => r.id === item.reservationId) : null;
-  const role = booking && item.reservationRole ? endWords(booking.type)[item.reservationRole === "start" ? 0 : 1] : null;
-  const editors = useEditors(item.id);
-  const ring = editors[0] ? personColour(editors[0].userId) : null;
-  const comments = view.bundle.comments.filter((c) => c.itemId === item.id).length;
+  const line = hint?.cross && hint.overId === id ? (hint.below ? "after" : "before") : null;
+  const { hover } = usePlannerUi.getState();
   return (
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition, ...(ring && { boxShadow: `0 0 0 2px ${ring}` }) }}
-      data-item={item.id}
-      data-editing={editors.map((p) => p.name).join(",") || undefined}
-      onMouseEnter={() => hover(item.id)}
+      data-item={id}
+      data-editing={editing}
+      onMouseEnter={() => hover(id)}
       onMouseLeave={() => hover(null)}
       className={cn(
-        "group relative flex gap-2 rounded-[10px] border border-transparent py-2 pr-1 pl-0.5 transition-colors",
-        hovered && "bg-sunk",
-        selected && "border-action bg-sunk",
-        picked && "border-action/60 bg-action/10",
+        className,
         isDragging && "opacity-40",
         line === "before" && "before:absolute before:inset-x-2 before:-top-px before:h-0.5 before:rounded before:bg-action",
         line === "after" && "after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded after:bg-action",
@@ -89,7 +83,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
           ref={setActivatorNodeRef}
           {...attributes}
           {...listeners}
-          aria-label={t("dnd.handle", { name: item.name })}
+          aria-label={t("handle", { name })}
           className="-my-1 grid w-6 shrink-0 cursor-grab touch-none place-items-center rounded text-mute opacity-40 outline-none group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-action active:cursor-grabbing"
         >
           {picked ? <Check className="size-4 text-action" /> : <GripVertical className="size-4" />}
@@ -97,6 +91,41 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
       ) : (
         <span aria-hidden className="w-1" />
       )}
+      {children}
+    </li>
+  );
+}
+
+export function ItemRow({ item, label, colour, currency, warnings, target, index, count, editable }: RowProps) {
+  const t = useTranslations();
+  const hovered = usePlannerUi((s) => s.hoveredId === item.id);
+  const selected = usePlannerUi((s) => s.selectedId === item.id);
+  const picked = usePlannerUi((s) => s.multi.includes(item.id));
+  const { openDetails, toggleMulti } = usePlannerUi.getState();
+  const span = visitSpan(item);
+  const isNote = item.type === "note";
+  const { view } = usePlannerView();
+  const booking = item.reservationId ? view.bundle.reservations.find((r) => r.id === item.reservationId) : null;
+  const role = booking && item.reservationRole ? endWords(booking.type)[item.reservationRole === "start" ? 0 : 1] : null;
+  const editors = useEditors(item.id);
+  const ring = editors[0] ? personColour(editors[0].userId) : null;
+  const comments = view.bundle.comments.filter((c) => c.itemId === item.id).length;
+  return (
+    <SortableRow
+      id={item.id}
+      name={item.name}
+      target={target}
+      editable={editable}
+      picked={picked}
+      ring={ring}
+      editing={editors.map((p) => p.name).join(",") || undefined}
+      className={cn(
+        "group relative flex gap-2 rounded-[10px] border border-transparent py-2 pr-1 pl-0.5 transition-colors",
+        hovered && "bg-sunk",
+        selected && "border-action bg-sunk",
+        picked && "border-action/60 bg-action/10",
+      )}
+    >
       {label ? (
         <StopBadge label={label} colour={colour} />
       ) : (
@@ -158,6 +187,6 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
         </span>
       )}
       {editable && <RowMenu item={item} target={target} index={index} count={count} picked={picked} />}
-    </li>
+    </SortableRow>
   );
 }

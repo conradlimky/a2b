@@ -11,7 +11,10 @@
     "stops": "{count, plural, one {# stop} other {# stops}}",
     "people": "{count, plural, one {# person} other {# people}}",
     "demoData": "Demo data: everything runs on the built-in seed, with no account or keys.",
-    "empty": "No trips yet. Start one: pick where you're going and for how long.",
+    "empty": "Pick where you're going and for how long, then add places day by day. Or start from a guide someone else has published.",
+    "emptyTitle": "No trips yet",
+    "emptyGuides": "Browse guides",
+    "explore": "Explore guides",
     "rename": "Rename",
     "delete": "Delete trip",
     "deleteTitle": "Delete “{title}”?",
@@ -84,8 +87,7 @@
     "calendarHint": "Drag a stop to change its time or day, or drag its bottom edge to change how long. With the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ moves a day. Dashed stops have no set time yet.",
     "calendarHintReadOnly": "Dashed stops have no set time yet.",
     "free": "Free",
-    "showRoute": "{mode}, {minutes}. Show the route",
-    "hideRoute": "{mode}, {minutes}. Hide the route",
+    "routeDetails": "Route details",
     "rushFlag": "Rush hour",
     "rushFlagTitle": "Leaves {time}, inside the weekday rush ({count} of {total} sources agree)",
     "eventChip": "{label} {from}–{to}"
@@ -122,6 +124,7 @@
     "close": "Close",
     "remove": "Remove",
     "error": "Something went wrong: {message}",
+    "skip": "Skip to content",
     "loading": "Loading…",
     "optional": "optional"
   },
@@ -358,8 +361,6 @@
     "promoted": "Plan {label} is now Plan A.",
     "delete": "Delete Plan {label}",
     "confirmDelete": "Delete Plan {label} and its {count, plural, one {# place} other {# places}}?",
-    "hide": "Hide Plan {label} on the map",
-    "show": "Show Plan {label} on the map",
     "onMap": "On map"
   },
   "dayColour": {
@@ -371,9 +372,8 @@
   },
   "triplog": {
     "onDay": "Day {n}",
-    "markBooked": "Booked",
-    "markBookedFor": "Mark {name} as booked",
-    "addBookingFor": "Add booking details for {name}",
+    "markBooked": "Mark booked",
+    "forName": "for {name}",
     "addDetails": "Add details",
     "markedBooked": "{name} is booked",
     "edit": "Edit",
@@ -465,7 +465,7 @@
     "files": {
       "label": "Files",
       "attach": "Attach file",
-      "attachFor": "Attach a file to {title}",
+      "attachFor": "Attach file to {title}",
       "open": "Open {name}",
       "remove": "Remove {name}",
       "uploading": "Uploading {name}…",
@@ -763,7 +763,7 @@
     "keepTimed": "Keep stops with a set time where they are"
   },
   "checklists": {
-    "none": "No checklists yet.",
+    "none": "No checklists yet. Make one for packing, shopping or anything the group needs to tick off; prices on items add up.",
     "progress": "{done} of {total} done",
     "stillToBuy": "Still to buy: <amount></amount>",
     "deleteList": "Delete {name}",
@@ -1154,7 +1154,7 @@
     },
     "visited": {
       "title": "Where you went",
-      "none": "No stops on this day."
+      "none": "No stops on this day. Add places in the Itinerary, then tick them off here as you go."
     },
     "entry": {
       "label": "{day} entry",
@@ -1189,6 +1189,19 @@
       "dayN": "Day {n}",
       "photoAlt": "Day {day}, photo {n}",
       "madeWith": "Kept with"
+    }
+  },
+  "theme": {
+    "slider": "Theme: drag the sun, or use the arrow keys. Left is bright day, right is night",
+    "value": "{phase}, {side, select, light {light theme} other {dark theme}}",
+    "phase": {
+      "high": "High sun",
+      "afternoon": "Afternoon",
+      "golden": "Golden hour",
+      "sunset": "Sunset",
+      "civil": "Civil twilight",
+      "blue": "Blue hour",
+      "night": "Night"
     }
   }
 }

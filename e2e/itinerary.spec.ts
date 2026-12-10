@@ -96,9 +96,9 @@ test.describe("editing the Seoul trip", () => {
     await expect(
       tue.locator(".num").filter({ hasText: /^B1$/ }).first(),
     ).toBeVisible();
-    await tue.getByRole("button", { name: "Hide Plan B on the map" }).click();
+    await tue.getByRole("button", { name: "On map (Plan B)" }).click();
     await expect(pins(page).filter({ hasText: /^B\d+$/ })).toHaveCount(0);
-    await tue.getByRole("button", { name: "Show Plan B on the map" }).click();
+    await tue.getByRole("button", { name: "Hidden on map (Plan B)" }).click();
     await expect(pins(page).filter({ hasText: /^B1$/ })).toHaveCount(1);
 
     await tue.getByRole("button", { name: "Plans for day 11" }).click();
