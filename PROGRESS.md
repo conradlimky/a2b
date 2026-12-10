@@ -16,7 +16,7 @@
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 - **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
-- **M13 Today (D85, D86)**: done 10 Dec 2026, committed (see `git log`).
+- **M13 Today (D85, D86)**: done 10 Dec 2026, committed (`f134653`).
 
 ## M13: what works
 - **Today tab** (after Itinerary): during the trip it shows the day that matches today's date in that day's zone ("Day 3 of 17 · 10:00 in Seoul"), and a trip opens on Today the first time it's opened in a browser tab. Before or after the trip, or with no dates, a day picker previews any day ("Your trip starts in 16 days"), with no "now".
