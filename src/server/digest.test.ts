@@ -20,7 +20,7 @@ function store(rows: PendingEmail[]) {
 describe("runDigest", () => {
   it("one email per person; respects email prefs; marks everything", async () => {
     sentMail.length = 0;
-    const off = { ...DEFAULT_PREFS, comment: { inApp: true, email: false } };
+    const off = { ...DEFAULT_PREFS, comment: { inApp: true, email: false, push: false } };
     const { s, emailed } = store([
       { id: "1", kind: "trip_soon", tripId: "t1", email: "you@a2b.test", prefs: {},
         payload: { trip: "Seoul winter", date: "2026-12-26", stops: 3, first: "Gyeongbokgung Palace", firstAt: "09:00", bookings: 1, booking: "SQ 600" } },

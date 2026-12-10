@@ -44,12 +44,12 @@ export const memoryLimiter: Limiter = async (who) => {
 };
 
 /** Postgres buckets (`take_token`), as the signed-in caller: also proves the session is real. */
-export const supabaseLimiter = (url: string, publishableKey: string): Limiter => async (bearer) => {
+export const supabaseLimiter = (url: string, publishableKey: string, bucket: "ai" | "push" = "ai"): Limiter => async (bearer) => {
   const c = createClient(url, publishableKey, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { headers: { Authorization: `Bearer ${bearer}` } },
   });
-  const { data, error } = await c.rpc("take_token", { p_bucket: "ai" });
+  const { data, error } = await c.rpc("take_token", { p_bucket: bucket });
   if (error) throw new Error("unauthorised");
   const r = data as { ok: boolean; remaining: number; retry_after: number };
   return { ok: r.ok, remaining: r.remaining, retryAfter: r.retry_after };

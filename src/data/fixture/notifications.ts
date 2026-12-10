@@ -5,7 +5,7 @@ import {
 } from "@/domain/notifications";
 import type { Comment, TripBundle } from "@/domain/types";
 import { bySortKey } from "@/lib/order";
-import type { TripRepository } from "../types";
+import { RepoError, type TripRepository } from "../types";
 import { me } from "./access";
 import { load, save, type FixtureState, type StoredNotification } from "./store";
 
@@ -42,7 +42,7 @@ export function joinedNotifications(s: FixtureState, b: TripBundle, userId: stri
   );
 }
 
-type Methods = Pick<TripRepository, "listNotifications" | "markNotificationsRead">;
+type Methods = Pick<TripRepository, "listNotifications" | "markNotificationsRead" | "savePushSubscription" | "deletePushSubscription">;
 
 export const notificationMethods: Methods = {
   async listNotifications() {
@@ -69,5 +69,18 @@ export const notificationMethods: Methods = {
     const hit = (n: StoredNotification) => n.userId === u.id && !n.readAt && (ids === "all" || ids.includes(n.id));
     if (!(s.notifications ?? []).some(hit)) return;
     save({ ...s, notifications: (s.notifications ?? []).map((n) => (hit(n) ? { ...n, readAt: at } : n)) });
+  },
+  // the demo keeps subscriptions (one per browser) but has no server to send from
+  async savePushSubscription(sub) {
+    const s = load();
+    const u = me(s);
+    if (!/^https:\/\//.test(sub.endpoint)) throw new RepoError("invalid", "That isn't a push subscription.");
+    const others = (s.pushSubscriptions ?? []).filter((x) => x.endpoint !== sub.endpoint);
+    save({ ...s, pushSubscriptions: [...others, { userId: u.id, endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth }] });
+  },
+  async deletePushSubscription(endpoint) {
+    const s = load();
+    const u = me(s);
+    save({ ...s, pushSubscriptions: (s.pushSubscriptions ?? []).filter((x) => !(x.endpoint === endpoint && x.userId === u.id)) });
   },
 };

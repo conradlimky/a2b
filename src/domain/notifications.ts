@@ -1,5 +1,5 @@
 /**
- * Notifications (M10): the kinds, per-kind preferences (in the app / by email) and the
+ * Notifications (M10, M21): the kinds, per-kind preferences (in the app / by email / push) and the
  * "Trip starts tomorrow" digest. Both backends create the same rows; wording lives in
  * messages/en.json under `notifications.kinds`.
  */
@@ -9,16 +9,17 @@ import type { TripBundle } from "./types";
 
 export const NOTIFICATION_KINDS = ["mention", "comment", "joined", "email_booking", "trip_soon"] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
-export type Channel = "inApp" | "email";
+export type Channel = "inApp" | "email" | "push";
+export const CHANNELS: Channel[] = ["inApp", "email", "push"];
 export type NotificationPrefs = Record<NotificationKind, Record<Channel, boolean>>;
 
-/** Mirrors `public.notif_default()` in the email_ai/notifications migration. */
+/** Mirrors `public.notif_default()` in the notifications migration (push follows email). */
 export const DEFAULT_PREFS: NotificationPrefs = {
-  mention: { inApp: true, email: true },
-  comment: { inApp: true, email: false },
-  joined: { inApp: true, email: false },
-  email_booking: { inApp: true, email: true },
-  trip_soon: { inApp: true, email: true },
+  mention: { inApp: true, email: true, push: true },
+  comment: { inApp: true, email: false, push: false },
+  joined: { inApp: true, email: false, push: false },
+  email_booking: { inApp: true, email: true, push: true },
+  trip_soon: { inApp: true, email: true, push: true },
 };
 
 /** Stored prefs may be partial or from an older version: fill the gaps with the defaults. */
@@ -27,10 +28,7 @@ export function readPrefs(stored: unknown): NotificationPrefs {
   return Object.fromEntries(
     NOTIFICATION_KINDS.map((k) => [
       k,
-      {
-        inApp: typeof s[k]?.inApp === "boolean" ? (s[k].inApp as boolean) : DEFAULT_PREFS[k].inApp,
-        email: typeof s[k]?.email === "boolean" ? (s[k].email as boolean) : DEFAULT_PREFS[k].email,
-      },
+      Object.fromEntries(CHANNELS.map((c) => [c, typeof s[k]?.[c] === "boolean" ? (s[k][c] as boolean) : DEFAULT_PREFS[k][c]])),
     ]),
   ) as NotificationPrefs;
 }

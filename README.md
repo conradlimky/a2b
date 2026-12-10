@@ -101,14 +101,26 @@ Set these environment variables on the host (all documented in `.env.example`):
 | `NEXT_PUBLIC_APP_URL` | the public address, for links in emails |
 
 Build with `npm run build` and serve with `npm start` (the `prebuild` step copies the MapLibre worker
-and PDF fonts into `public/`). On Vercel, importing the repository is enough: it detects Next.js.
+and PDF fonts into `public/`).
+
+**On Vercel**: import the repository (Vercel detects Next.js and runs the build), add the variables
+above plus the push and cron ones from step 3 under Project → Settings → Environment Variables, and
+deploy. From a terminal instead: `npx vercel link`, `npx vercel env add <NAME>` for each, then
+`npx vercel --prod`. `vercel.json` adds the daily cron.
 
 ### 3. Optional pieces
 
-- **Digest and "Trip starts tomorrow"**: set `DIGEST_SECRET` and call
-  `POST /api/digest` hourly with the header `x-digest-secret: <value>` from any scheduler (Vercel Cron,
-  GitHub Actions, Supabase `pg_cron` + `pg_net`). Without it, reminders still appear when people open
-  the app. Emails go through the mock sender until a mail service is chosen.
+- **Digest and "Trip starts tomorrow"**: on Vercel, set `CRON_SECRET` and `vercel.json`'s cron calls
+  `GET /api/digest` once a day (21:00 UTC; the free plan allows one run a day, Pro can make it hourly
+  with `"0 * * * *"`). Elsewhere, set `DIGEST_SECRET` and `POST /api/digest` hourly with the header
+  `x-digest-secret: <value>` from any scheduler (GitHub Actions, Supabase `pg_cron` + `pg_net`).
+  Without either, reminders still appear when people open the app. Emails go through the mock sender
+  until a mail service is chosen.
+- **Web push**: make a key pair
+  (`node --input-type=module -e 'import {generateVAPIDKeys} from "web-push"; console.log(generateVAPIDKeys())'`)
+  and set `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (server only) and `VAPID_SUBJECT`
+  (`mailto:` you, or the app's address). People then turn push on in Settings → Notifications. On
+  iPhone and iPad it works once A2B is added to the Home Screen. Push needs `SUPABASE_SECRET_KEY`.
 - **Import bookings by email**: set `INBOUND_EMAIL_SECRET` and `NEXT_PUBLIC_INBOUND_EMAIL_DOMAIN`,
   then point a mail service's inbound webhook at `POST /api/inbound-email` with
   `x-inbound-secret`.

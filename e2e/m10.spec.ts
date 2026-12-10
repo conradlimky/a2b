@@ -120,9 +120,20 @@ test.describe("M10 export, import, notifications", () => {
     await page.reload();
     await expect(page.getByLabel("New comments on your trips: Email")).toBeChecked();
     await expect(page.getByLabel("A trip starts tomorrow (digest): In A2B")).toBeChecked();
+    // push (M21): its own column, on by default where email is; the demo explains it has no server
+    await expect(page.getByLabel("Someone mentions you: Push")).toBeChecked();
+    const push = page.getByLabel("New comments on your trips: Push");
+    await expect(push).not.toBeChecked();
+    await push.check();
+    await page.reload();
+    await expect(page.getByLabel("New comments on your trips: Push")).toBeChecked();
+    await expect(page.locator("[data-push-device]")).toHaveAttribute("data-push-device", "notConfigured");
+    await expect(page.locator("[data-push-device]")).toContainText("The demo has no server to send from.");
   });
 
-  test("the digest endpoint refuses until it is set up", async ({ request }) => {
+  test("the digest, cron and push endpoints refuse until they are set up", async ({ request }) => {
     expect((await request.post("/api/digest")).status()).toBe(503);
+    expect((await request.get("/api/digest")).status()).toBe(503);
+    expect((await request.post("/api/push", { data: {} })).status()).toBe(503);
   });
 });

@@ -14,7 +14,7 @@ afterEach(() => vi.useRealTimers());
 describe("fixture notifications", () => {
   it("a comment mentions one person and tells the rest; prefs can turn a kind off; read marks stick", async () => {
     await as("priya@a2b.test");
-    await repo.updateProfile({ notificationPrefs: { ...DEFAULT_PREFS, comment: { inApp: false, email: false } } });
+    await repo.updateProfile({ notificationPrefs: { ...DEFAULT_PREFS, comment: { inApp: false, email: false, push: false } } });
     await as("maya@a2b.test");
     const t = (await repo.getTrip(JAPAN_TRIP_ID))!;
     const ken = t.members.find((m) => m.displayName === "Ken")!.id; // mentions hold member ids
@@ -52,5 +52,22 @@ describe("fixture notifications", () => {
     expect(soon).toHaveLength(1);
     expect(soon[0]).toMatchObject({ tripId: SEOUL, payload: { date: "2026-12-26" } });
     expect((await repo.listNotifications()).filter((x) => x.kind === "trip_soon")).toHaveLength(1);
+  });
+
+  it("a browser's push subscription is kept per person and moves to whoever saved it last (M21)", async () => {
+    const sub = { endpoint: "https://push.example/abc", p256dh: "p".repeat(40), auth: "a".repeat(16) };
+    await as("maya@a2b.test");
+    await repo.savePushSubscription(sub);
+    await expect(repo.savePushSubscription({ ...sub, endpoint: "http://insecure.example" })).rejects.toMatchObject({ code: "invalid" });
+    await as("ken@a2b.test");
+    await repo.savePushSubscription(sub);
+    const { load } = await import("./store");
+    expect(load().pushSubscriptions?.map((x) => x.endpoint)).toEqual(["https://push.example/abc"]);
+    await as("maya@a2b.test");
+    await repo.deletePushSubscription(sub.endpoint); // not Maya's any more: nothing happens
+    expect(load().pushSubscriptions).toHaveLength(1);
+    await as("ken@a2b.test");
+    await repo.deletePushSubscription(sub.endpoint);
+    expect(load().pushSubscriptions).toEqual([]);
   });
 });

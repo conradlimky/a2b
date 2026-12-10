@@ -1,12 +1,11 @@
 "use client";
-/** Settings → Notifications: a table of kinds × (in A2B, email); each box saves on change. */
+/** Settings → Notifications: a table of kinds × (in A2B, email, push); each box saves on change. Then this device's push switch. */
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useUpdateProfile } from "@/data/hooks";
 import type { Profile } from "@/data/types";
-import { NOTIFICATION_KINDS, type Channel, type NotificationKind } from "@/domain/notifications";
-
-const CHANNELS: Channel[] = ["inApp", "email"];
+import { CHANNELS, NOTIFICATION_KINDS, type Channel, type NotificationKind } from "@/domain/notifications";
+import { PushDevice } from "./PushDevice";
 
 export function NotificationSettings({ profile }: { profile: Profile }) {
   const t = useTranslations("notifications.settings");
@@ -53,6 +52,7 @@ export function NotificationSettings({ profile }: { profile: Profile }) {
         </tbody>
       </table>
       <p className="text-[13px] text-mute">{t("emailNote")}</p>
+      <PushDevice />
     </div>
   );
 }

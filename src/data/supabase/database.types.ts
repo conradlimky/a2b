@@ -543,14 +543,14 @@ isOneToOne: false
                   ]
                 },"notifications": {
                   Row: {
-                    "created_at": string,"dedupe_key": string | null,"emailed_at": string | null,"id": string,"kind": string,"payload": NonNullable<Json>,"read_at": string | null,"trip_id": string | null,"user_id": string
+                    "created_at": string,"dedupe_key": string | null,"emailed_at": string | null,"id": string,"kind": string,"payload": NonNullable<Json>,"pushed_at": string | null,"read_at": string | null,"trip_id": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"dedupe_key"?: string | null,"emailed_at"?: string | null,"id"?: string,"kind": string,"payload"?: NonNullable<Json>,"read_at"?: string | null,"trip_id"?: string | null,"user_id": string
+                    "created_at"?: string,"dedupe_key"?: string | null,"emailed_at"?: string | null,"id"?: string,"kind": string,"payload"?: NonNullable<Json>,"pushed_at"?: string | null,"read_at"?: string | null,"trip_id"?: string | null,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"dedupe_key"?: string | null,"emailed_at"?: string | null,"id"?: string,"kind"?: string,"payload"?: NonNullable<Json>,"read_at"?: string | null,"trip_id"?: string | null,"user_id"?: string
+                    "created_at"?: string,"dedupe_key"?: string | null,"emailed_at"?: string | null,"id"?: string,"kind"?: string,"payload"?: NonNullable<Json>,"pushed_at"?: string | null,"read_at"?: string | null,"trip_id"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -591,6 +591,20 @@ isOneToOne: false
                   }
                   Update: {
                     "avatar_path"?: string | null,"created_at"?: string,"date_format"?: string,"default_travel_mode"?: Database["public"]['Enums']["travel_mode"],"home_currency"?: string,"id"?: string,"name"?: string,"notification_prefs"?: NonNullable<Json>,"settings"?: NonNullable<Json>,"theme"?: string,"time_format"?: string,"units"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"push_subscriptions": {
+                  Row: {
+                    "auth": string,"created_at": string,"endpoint": string,"id": string,"p256dh": string,"user_agent": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auth": string,"created_at"?: string,"endpoint": string,"id"?: string,"p256dh": string,"user_agent"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "auth"?: string,"created_at"?: string,"endpoint"?: string,"id"?: string,"p256dh"?: string,"user_agent"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -801,6 +815,9 @@ isOneToOne: false
                            },
 "save_expense":
 { Args: { "p": Json }; Returns: undefined
+                           },
+"save_push_subscription":
+{ Args: { "p_auth": string,"p_endpoint": string,"p_p256dh": string,"p_user_agent"?: string }; Returns: undefined
                            },
 "set_journal_sharing":
 { Args: { "p_on": boolean,"p_trip": string }; Returns: string

@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D95) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D96) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -17,8 +17,8 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS, collaboration, budget, checklist, email-import, rate-limit and notification, guide and journal guards, photo edits (pgTAP, 127 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
-| Collaboration e2e on the local Supabase stack (opt-in, builds on :3200) | `npm run e2e:supabase` |
+| RLS, collaboration, budget, checklist, email-import, rate-limit and notification, guide and journal guards, photo edits, push subscriptions (pgTAP, 138 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
+| Collaboration and push e2e on the local Supabase stack (opt-in, builds on :3200; push uses `PUSH_PROVIDER=mock`) | `npm run e2e:supabase` |
 | RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
 Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
@@ -74,6 +74,7 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Ready check and packing ideas (D87, D88): pure `readiness(view)` in `src/features/overview/ready.ts` (findings carry `{ name, n }` concerns, never display text) shown by `ReadyCheck.tsx` at the top of Overview; pure `packingIdeas(bundle, weather)` + `covers()` in `src/features/checklists/packing.ts`, UI `PackingIdeas.tsx` at the top of Checklists (editors). New idea → an id in `PackingId`, keywords in `COVERED_BY`, messages `packing.items.*` and `packing.why.*`.
 - Fill the gap (D89, D90): pure `src/domain/gaps.ts` (`freeWindows`, `fitInto`, `openFor`, `gapIdeas`, `USUAL_MINUTES`); UI `src/features/planner/FreeTime.tsx` under each day's stops (editors), sharing the Ideas query (`["trips", id, "ideas"]`, `candidates()` from `features/guides/Ideas.tsx`). `Candidate` carries `hours` / `hoursText` / `closedWeekdays`. Import skips places already on the target plan (skip key `already`).
 - Photos on stops (D91): `readExif` in `src/lib/exif.ts` (test builder `exif.fixture.ts`, used by unit and e2e), `matchPhoto` in `src/domain/photo-match.ts`; `Photos.tsx` reads EXIF from the original before `resizePhoto` (whose output has none). `updateJournalPhoto(tripId, id, { caption?, itemId? })` in both backends, `useUpdatePhoto`; migration `20261221000000_journal_photo_edits.sql` (update policy, column grants, `public_journal` adds `stop`; keep `publicJournal()` in step).
+- Web push (D96): channel `push` in `src/domain/notifications.ts` (`CHANNELS`, defaults follow email); sender interface `src/providers/push/` (`mock.ts`, `web.ts` with `web-push`: server only, never import it from UI); `src/server/push.ts` (`runPush` claims once, `testPush`, `pushSenderFromEnv`), `push-supabase.ts`; route `/api/push`; the daily Vercel Cron hits `GET /api/digest` (`vercel.json`, `CRON_SECRET`), which also pushes. Browser side `src/features/notifications/push-client.ts` (`turnPushOn/Off`, `nudgePush` after every saved change from the `MutationCache`) and `PushDevice.tsx`; the service worker's `push`/`notificationclick` handlers in `public/sw.js`. Migration `20261222000000_web_push.sql`. Repository: `savePushSubscription`/`deletePushSubscription`.
 - Server-only code lives in `src/server/` (route handlers in `src/app/api/` stay thin). The Supabase secret key is read only there.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 - Map pins (D95): stop pins are the `a2b-stop-pin` symbol layer from `src/features/map/pin-layer.ts` (canvas-drawn images on `styleimagemissing`, hover/selected as feature state, `dimPinsExcept`); `PinList.tsx` gives each pin a focusable button (`[data-map-pin]`, its glyph `[data-pin-glyph]` carries the day colour). E2E reads pins through those buttons and counts drawn pins with `data-rendered-pins`. Booking pins stay HTML markers (`markers.ts`, `.a2b-pin`).

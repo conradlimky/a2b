@@ -6,7 +6,7 @@ describe("notification prefs", () => {
   it("fills gaps with the defaults and ignores junk", () => {
     expect(readPrefs(null)).toEqual(DEFAULT_PREFS);
     const p = readPrefs({ comment: { email: true }, mention: { inApp: "no" }, bogus: { inApp: false } });
-    expect(p.comment).toEqual({ inApp: true, email: true });
+    expect(p.comment).toEqual({ inApp: true, email: true, push: false });
     expect(p.mention).toEqual(DEFAULT_PREFS.mention);
     expect(Object.keys(p)).not.toContain("bogus");
   });

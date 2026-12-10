@@ -29,6 +29,8 @@ export interface FixtureState {
   activity: Record<string, ActivityEntry[]>;
   /** everyone's notifications, newest first (M10; missing in older saved state) */
   notifications?: StoredNotification[];
+  /** browsers that turned push on (M21); optional, so no STORE_KEY bump */
+  pushSubscriptions?: { userId: string; endpoint: string; p256dh: string; auth: string }[];
   /** published guides (M11); missing in older saved state = the demo guide only */
   guides?: StoredGuide[];
   /** journal per trip (M11) */

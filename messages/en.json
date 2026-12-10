@@ -1088,7 +1088,9 @@
       "dayN": "Day {n}",
       "someone": "Someone",
       "emailSubject": "{n, plural, one {# new notification} other {# new notifications}} from A2B",
-      "emailFooter": "Change what A2B emails you: {url}"
+      "emailFooter": "Change what A2B emails you: {url}",
+      "pushTestTitle": "Push works on this device",
+      "pushTestBody": "A2B will send what you chose under Push here."
     },
     "settings": {
       "title": "Notifications",
@@ -1096,7 +1098,7 @@
       "kind": "Notification",
       "inApp": "In A2B",
       "email": "Email",
-      "emailNote": "Emails go out once a mail service is connected; your choices are kept until then.",
+      "emailNote": "Emails go out once a mail service is connected; your choices are kept until then. Push reaches the devices where you turn it on below. Email and push only cover what you also get in A2B.",
       "labels": {
         "mention": "Someone mentions you",
         "comment": "New comments on your trips",
@@ -1104,7 +1106,22 @@
         "email_booking": "A booking arrives by email",
         "trip_soon": "A trip starts tomorrow (digest)"
       },
-      "toggle": "{kind}: {channel}"
+      "toggle": "{kind}: {channel}",
+      "push": "Push"
+    },
+    "push": {
+      "title": "Push on this device",
+      "off": "Turn on push to get what you ticked under Push on this device, even when A2B is closed.",
+      "on": "Push is on for this browser.",
+      "blocked": "Notifications are blocked for A2B in this browser. Allow them in the site settings, then reload this page.",
+      "unsupported": "This browser can't receive push. On an iPhone or iPad, add A2B to the Home Screen first (Share → Add to Home Screen) and open it from there.",
+      "notConfigured": "Push needs the hosted version of A2B (with push keys set). The demo has no server to send from.",
+      "turnOn": "Turn on push",
+      "turnOff": "Turn off",
+      "test": "Send a test",
+      "sent": "Sent. It should appear in a moment.",
+      "notSent": "Nothing was sent: this device isn't registered any more. Turn push off and on again.",
+      "failed": "Push didn't work: {message}"
     }
   },
   "guides": {

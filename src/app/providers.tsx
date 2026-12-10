@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QUEUED } from "@/data/hooks";
 import { pingPeers } from "@/features/live/live-store";
+import { nudgePush } from "@/features/notifications/push-client";
 import { OfflineBanner } from "@/features/offline/OfflineBanner";
 import { OfflineSync } from "@/features/offline/OfflineSync";
 import { LOCALE, messages } from "@/i18n";
@@ -20,7 +21,8 @@ export function Providers({ children }: { children: ReactNode }) {
         defaultOptions: { queries: { staleTime: 30_000, retry: 1, networkMode: "always" }, mutations: { networkMode: "always" } },
         // any saved write tells the people on the trip at once (see TripLive)
         // (not for changes waiting in the outbox: those ping when they're sent)
-        mutationCache: new MutationCache({ onSuccess: (data) => void (data !== QUEUED && pingPeers()) }),
+        // a saved change tells the people looking at the trip, and may notify someone by push
+        mutationCache: new MutationCache({ onSuccess: (data) => void (data !== QUEUED && (pingPeers(), nudgePush())) }),
       }),
   );
   return (

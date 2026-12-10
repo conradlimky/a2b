@@ -3,7 +3,7 @@ import { NOTIFICATION_KINDS, type AppNotification, type NotificationKind, type N
 import type { TripRepository } from "../types";
 import { db, fail, rows } from "./client";
 
-type Methods = Pick<TripRepository, "listNotifications" | "markNotificationsRead">;
+type Methods = Pick<TripRepository, "listNotifications" | "markNotificationsRead" | "savePushSubscription" | "deletePushSubscription">;
 
 const isKind = (k: string): k is NotificationKind => (NOTIFICATION_KINDS as readonly string[]).includes(k);
 
@@ -23,5 +23,11 @@ export const notificationMethods: Methods = {
   async markNotificationsRead(ids) {
     const q = db().from("notifications").update({ read_at: new Date().toISOString() }).is("read_at", null);
     fail((await (ids === "all" ? q.not("id", "is", null) : q.in("id", ids))).error);
+  },
+  async savePushSubscription(s) {
+    fail((await db().rpc("save_push_subscription", { p_endpoint: s.endpoint, p_p256dh: s.p256dh, p_auth: s.auth, p_user_agent: s.userAgent })).error);
+  },
+  async deletePushSubscription(endpoint) {
+    fail((await db().from("push_subscriptions").delete().eq("endpoint", endpoint)).error);
   },
 };

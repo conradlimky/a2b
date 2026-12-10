@@ -24,6 +24,23 @@
 - **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (`03a9af0`).
 - **M19 Day maps in the PDF (D94)**: done 11 Dec 2026, committed (`4e7d4be`).
 - **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (`fc9e5ec`).
+- **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (see `git log`).
+
+## M21: what works
+- **Push on this device**: Settings → Notifications has a Push column (on by default where email is) and a "Push on this device" switch: turn on, send a test, turn off. Notifications show even with A2B closed; tapping one opens its trip.
+- **Sent from the app's server** with its own VAPID keys (`web-push`, no vendor account): right after a change that notifies someone, and from the daily scheduled run, which also makes "Trip starts tomorrow". Each notification is pushed once; expired devices are dropped.
+- **Vercel**: `vercel.json` schedules `GET /api/digest` daily with Vercel's `CRON_SECRET`; README has the Vercel deploy steps and every variable.
+- **Supabase**: `push_subscriptions` (own rows only, saved through `save_push_subscription`), `notifications.pushed_at` (server only), a 'push' rate-limit bucket.
+- **Checks**: Vitest +4 (`src/server/push.test.ts` 3, fixture 1); pgTAP 138 (+11, `web_push.test.sql`); Playwright: settings and the closed endpoints in m10; `e2e-supabase/push.spec.ts` (opt-in) sends through `/api/push` on the local stack with the mock sender.
+- Local VAPID keys are in `.env.local` (not committed); production needs its own pair.
+
+## M21: stubbed or not yet built
+- **Not deployed**: deploying needs your Vercel and Supabase accounts (README → Deploy).
+- No automated test drives a real browser push service (headless browsers can't reach one); the mock sender stands in, and the service worker's handlers were written to the spec but only exercised by hand.
+- The demo has no server, so push there only stores the choice.
+- On the free Vercel plan the reminder run is once a day (21:00 UTC); hourly needs Pro or another scheduler.
+- Push, like email, only covers kinds that are also on "In A2B".
+- Found while running the opt-in Supabase suite: `e2e-supabase/collab.spec.ts` (from M5) still types into day notes, which the alignment milestone removed (D61), so it fails; the push spec next to it passes.
 
 ## M20: what works
 - **Pins are drawn by the map**: stop pins are one MapLibre layer instead of an HTML element each; they look as before (day colour, white edge, number), move with the map while panning and zooming, and still show without map tiles (snowfield).

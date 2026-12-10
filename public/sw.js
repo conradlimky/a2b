@@ -121,3 +121,40 @@ self.addEventListener("message", (e) => {
     })(),
   );
 });
+
+/* web push (M21, D96): the server sends {title, body, url, tag}; only same-origin paths are opened */
+self.addEventListener("push", (e) => {
+  let m = {};
+  try {
+    m = e.data ? e.data.json() : {};
+  } catch {
+    m = { title: e.data ? e.data.text() : "" };
+  }
+  const url = typeof m.url === "string" && m.url.startsWith("/") && !m.url.startsWith("//") ? m.url : "/";
+  e.waitUntil(
+    self.registration.showNotification(String(m.title || "A2B").slice(0, 120), {
+      body: String(m.body || "").slice(0, 300),
+      tag: typeof m.tag === "string" ? m.tag : undefined,
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      data: { url },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin).href;
+  e.waitUntil(
+    (async () => {
+      const open = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const same = open.find((c) => c.url === url) || open.find((c) => new URL(c.url).origin === self.location.origin);
+      if (same) {
+        await same.focus();
+        if (same.url !== url && "navigate" in same) await same.navigate(url).catch(() => {});
+        return;
+      }
+      await self.clients.openWindow(url);
+    })(),
+  );
+});

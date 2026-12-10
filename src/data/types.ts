@@ -1,5 +1,6 @@
 import type { ChecklistHead } from "@/domain/checklist-ops";
 import type { AppNotification, NotificationPrefs } from "@/domain/notifications";
+import type { PushTarget } from "@/providers/push/types";
 import type { Guide, GuideSummary } from "@/domain/guides";
 import type { Journal, JournalPhoto, PhotoPatch, PublicJournal } from "@/domain/journal";
 import type { ItemPatch } from "@/domain/item-ops";
@@ -177,6 +178,9 @@ export interface TripRepository {
   /** the signed-in person's, newest first; adds a due "Trip starts tomorrow" first */
   listNotifications(): Promise<AppNotification[]>;
   markNotificationsRead(ids: string[] | "all"): Promise<void>;
+  /** this browser's push subscription, for the signed-in person (M21); a browser moves to whoever saved it last */
+  savePushSubscription(s: PushTarget & { userAgent?: string }): Promise<void>;
+  deletePushSubscription(endpoint: string): Promise<void>;
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: ProfilePatch): Promise<void>;
 }
