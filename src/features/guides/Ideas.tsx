@@ -22,7 +22,7 @@ import type { TripView } from "@/features/planner/derive";
 const KINDS: ItemKind[] = ["sight", "food", "cafe", "outdoor"];
 const MAX_GUIDES = 4;
 
-async function candidates(b: TripBundle): Promise<Candidate[]> {
+export async function candidates(b: TripBundle): Promise<Candidate[]> {
   const pack = b.trip.cityPack;
   const label = b.trip.destinationLabel.toLowerCase();
   const all = await repository().listGuides();
@@ -35,7 +35,7 @@ async function candidates(b: TripBundle): Promise<Candidate[]> {
     : [];
   return [
     ...guideCandidates(guides),
-    ...near.map((p): Candidate => ({ name: p.name, kind: p.kind, lat: p.location.lat, lng: p.location.lng, address: p.address, source: "" })),
+    ...near.map((p): Candidate => ({ name: p.name, kind: p.kind, lat: p.location.lat, lng: p.location.lng, address: p.address, source: "", hours: p.openingHours })),
   ];
 }
 

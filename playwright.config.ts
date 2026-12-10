@@ -16,7 +16,7 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /phone\.spec|collab\.spec/,
+      testIgnore: /phone\.spec|collab\.spec|perf\.spec/,
     },
     // Two people in two tabs, timed (< 1 s): runs after the rest, alone, so CPU contention from
     // other browsers doesn't count against the realtime budget.
@@ -25,6 +25,13 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
       testMatch: /collab\.spec/,
       dependencies: ["desktop"],
+    },
+    // Frame rate on the 300-stop trip: last of all, alone, for the same reason.
+    {
+      name: "perf",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /perf\.spec/,
+      dependencies: ["collab"],
     },
     { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /phone\.spec/ },
   ],

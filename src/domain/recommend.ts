@@ -7,6 +7,7 @@ import { haversineKm } from "@/lib/geo";
 import type { GuideContent } from "./guides";
 import { nameKey, SAME_PLACE_KM } from "./trip-log";
 import type { ItemKind, TripBundle } from "./types";
+import type { OpeningHours } from "@/providers/places/types";
 
 export interface Candidate {
   name: string;
@@ -17,6 +18,11 @@ export interface Candidate {
   /** guide titles that include it ("" = from the places provider) */
   source: string;
   notes?: string;
+  /** structured hours from the places provider */
+  hours?: OpeningHours | null;
+  /** free-text hours from a guide stop, e.g. "08:00–22:00" */
+  hoursText?: string;
+  closedWeekdays?: number[];
 }
 
 export interface Recommendation extends Omit<Candidate, "source"> {
@@ -30,7 +36,7 @@ export const guideCandidates = (guides: GuideContent[]): Candidate[] =>
     g.days.flatMap((d) =>
       d.plans.flatMap((p) =>
         p.stops.flatMap((s) =>
-          s.lat != null && s.lng != null ? [{ name: s.name, kind: s.kind, lat: s.lat, lng: s.lng, address: s.address, source: g.title, notes: s.notes }] : [],
+          s.lat != null && s.lng != null ? [{ name: s.name, kind: s.kind, lat: s.lat, lng: s.lng, address: s.address, source: g.title, notes: s.notes, hoursText: s.openingHoursText, closedWeekdays: s.closedWeekdays }] : [],
         ),
       ),
     ),
@@ -52,6 +58,7 @@ export function recommend(b: TripBundle, candidates: Candidate[], limit = 12): R
     const centre = b.trip.center;
     merged.set(key, {
       name: c.name, kind: c.kind, lat: c.lat, lng: c.lng, address: c.address, notes: c.notes,
+      hours: c.hours, hoursText: c.hoursText, closedWeekdays: c.closedWeekdays,
       guides: c.source ? [c.source] : [],
       km: centre ? haversineKm(centre, c) : null,
     });

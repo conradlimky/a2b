@@ -76,12 +76,14 @@ test.describe("M10 export, import, notifications", () => {
     await dialog.getByLabel("Add to").selectOption({ label: "Day 15 · Sat 9 Jan" });
     await dialog.getByRole("button", { name: "Preview" }).click();
     const proposal = dialog.locator("[data-proposal=open]");
-    await expect(proposal.locator("[data-change=add]")).toHaveCount(2);
+    // the palace is already on that day, so it's skipped (D90)
+    await expect(proposal.locator("[data-change=add]")).toHaveCount(1);
+    await expect(proposal).toContainText("Skipped Gyeongbokgung Palace: it's already on Day 15.");
     await expect(proposal).toContainText("Couldn't find “Zzzz Nowhere Qqq” on the map.");
     await proposal.getByRole("button", { name: "Accept" }).click();
-    await expect(page.getByText("Imported 2 stops").first()).toBeVisible();
+    await expect(page.getByText("Imported 1 stop").first()).toBeVisible();
     await page.getByRole("tab", { name: "Itinerary" }).click();
-    await expect(palace).toHaveCount(p0 + 1);
+    await expect(palace).toHaveCount(p0);
     await expect(museum).toHaveCount(m0 + 1);
     await page.keyboard.press("ControlOrMeta+z");
     await expect(palace).toHaveCount(p0);

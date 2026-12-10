@@ -1000,7 +1000,8 @@
       "noPlan": "Skipped: that day has no Plan {plan}.",
       "noStop": "Skipped: no stop {stop} on this trip.",
       "notFound": "Couldn't find “{query}” on the map.",
-      "locked": "Left {name} alone: it's locked or booked."
+      "locked": "Left {name} alone: it's locked or booked.",
+      "already": "Skipped {name}: it's already on Day {n}."
     },
     "accept": "Accept",
     "reject": "Reject",
@@ -1317,5 +1318,16 @@
       "passport": "{count, plural, one {# flight or ferry} other {# flights or ferries}} booked",
       "laundry": "{count} nights away"
     }
+  },
+  "gaps": {
+    "free": "Free {from}–{to} ({length})",
+    "ideas": "Ideas",
+    "hide": "Hide ideas",
+    "none": "Nothing nearby fits this window.",
+    "slot": "{from}–{to}",
+    "travel": "{there} min there{next, select, yes {, {on} min on} other {}}",
+    "hoursUnknown": "Opening hours unknown",
+    "addAt": "Add at {time}",
+    "added": "Added {name} at {time}."
   }
 }

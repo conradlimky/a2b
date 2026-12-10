@@ -16,8 +16,20 @@
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 - **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
+- **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (see `git log`).
 - **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
 - **M13 Today (D85, D86)**: done 10 Dec 2026, committed (`f134653`).
+
+## M15: what works
+- **Free time** under each day's stops (editors): "Free 10:45–13:00 (2 h 15 min)" for every gap of an hour or more between timed stops, and after the last stop until 21:00. **Ideas** lists up to four places that fit: when you'd arrive, how long it usually takes, minutes there and on to the next stop, and "Opening hours unknown" when we can't check. **Add at 11:05** puts it straight into the gap with that time and length; Undo takes it back.
+- Ideas come from the same pool as Itinerary → Ideas (published guides for the city, places nearby) minus what's already in the trip, and respect opening hours and closed weekdays when known.
+- **Import no longer adds duplicates**: a place already on that day (or twice in one import) is skipped with "Skipped Gyeongbokgung Palace: it's already on Day 15."
+- **Checks**: Vitest 250 (+6: `gaps.test.ts` 5, import dedupe 1); Playwright 100 (+2, `e2e/gaps.spec.ts`; M10's import test updated for the skip). The 300-stop perf spec is now its own Playwright project that runs last and alone (under parallel load it measured 32 fps; alone 47–48).
+
+## M15: stubbed or not yet built
+- In demo mode the pool is small (the mock gazetteer and one guide), so many windows show one idea or "Nothing nearby fits". Mock places have no opening hours.
+- Travel into and out of the gap is a straight-line estimate, not a routed leg; the existing legs are recomputed after adding.
+- No free-time ideas in the Today tab yet, and gaps before the day's first stop aren't offered.
 
 ## M14: what works
 - **Ready check** at the top of Overview: "3 things to sort before you go." for the Seoul demo (3 places still to book, 2 tickets not attached, 20 checklist items not ticked), each with its names and an "Open …" button that switches to the tab that fixes it (and scrolls the itinerary to the first day concerned). Also checks: no dates, nights with nowhere to stay (or "No stays booked for 16 nights" once), bookings needing a check, days with no stops, stops on a closed day or outside opening hours, pending invites. "All set" when nothing is open; hidden after the trip.

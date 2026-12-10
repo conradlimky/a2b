@@ -5,6 +5,8 @@
 import { bySortKey } from "@/lib/order";
 import type { Change, Proposal, Resolve } from "./ai/proposal";
 import type { TripBundle } from "./types";
+import { haversineKm } from "@/lib/geo";
+import { nameKey, SAME_PLACE_KM } from "./trip-log";
 
 export interface ImportRow {
   name: string;
@@ -166,6 +168,14 @@ export async function importProposal(b: TripBundle, rows: ImportRow[], defaultDa
         : await resolve(r.address ? `${r.name} ${r.address}` : r.name, near).catch(() => null) ?? (r.address ? await resolve(r.name, near).catch(() => null) : null);
     if (!place) {
       skipped.push({ key: "notFound", values: { query: r.name } });
+      continue;
+    }
+    // already on that plan, or earlier in this import (D90)
+    const same = (x: { name: string; lat: number | null; lng: number | null }) =>
+      nameKey(x.name) === nameKey(place.name) || (x.lat != null && x.lng != null && place.lat != null && place.lng != null && haversineKm({ lat: x.lat, lng: x.lng }, { lat: place.lat, lng: place.lng }) <= SAME_PLACE_KM);
+    const there = b.items.some((i) => i.dayPlanId === plan.id && same(i)) || changes.some((c) => c.kind === "add" && c.planId === plan.id && same(c.place));
+    if (there) {
+      skipped.push({ key: "already", values: { name: place.name, n: String(days.indexOf(day) + 1) } });
       continue;
     }
     changes.push({ kind: "add", dayId: day.id, planId: plan.id, note: r.notes, place, start: r.start, minutes: r.minutes });

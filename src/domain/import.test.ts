@@ -50,16 +50,27 @@ describe("parsing", () => {
 });
 
 describe("importProposal", () => {
+  it("skips places already on that day's plan, and repeats within the import (D90)", async () => {
+    const b = buildSeeds()[0];
+    const day3 = b.days.find((d) => d.date === "2026-12-28")!;
+    const p = await importProposal(b, parseNames("Seoul Forest\nNational Museum of Korea\nNational Museum of Korea"), day3.id, resolve);
+    expect(p.changes.map((c) => c.kind === "add" && c.place.name)).toEqual(["National Museum of Korea"]);
+    expect(p.skipped).toEqual([
+      { key: "already", values: { name: expect.stringMatching(/^Seoul Forest/), n: "3" } },
+      { key: "already", values: { name: "National Museum of Korea", n: "3" } },
+    ]);
+  });
+
   it("adds resolved places in order to the default day, skipping unknown names", async () => {
     const b = buildSeeds()[0];
-    const sat = b.days.find((d) => d.date === "2027-01-09")!;
-    const p = await importProposal(b, parseNames("Gyeongbokgung\nZzzz Nowhere Qqq\nNational Museum of Korea"), sat.id, resolve);
+    const sun = b.days.find((d) => d.date === "2026-12-27")!;
+    const p = await importProposal(b, parseNames("Gyeongbokgung\nZzzz Nowhere Qqq\nNational Museum of Korea"), sun.id, resolve);
     expect(p.changes.map((c) => c.kind === "add" && c.place.name)).toEqual(["Gyeongbokgung Palace", "National Museum of Korea"]);
     expect(p.skipped).toEqual([{ key: "notFound", values: { query: "Zzzz Nowhere Qqq" } }]);
     const ops = proposalOps(b, p, ids);
     const diff = proposalDiff(b, ops);
     expect(diff).toHaveLength(1);
-    expect(diff[0].date).toBe("2027-01-09");
+    expect(diff[0].date).toBe("2026-12-27");
     const added = diff[0].plans[0].rows.filter((r) => r.state === "add").map((r) => r.name);
     expect(added).toEqual(["Gyeongbokgung Palace", "National Museum of Korea"]);
   });

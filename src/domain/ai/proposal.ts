@@ -27,7 +27,7 @@ export type Change =
 
 /** A call that couldn't become a change: message key under "assistant.skip" and its values. */
 export interface Skip {
-  key: "badCall" | "noDay" | "noPlan" | "noStop" | "notFound" | "locked";
+  key: "badCall" | "noDay" | "noPlan" | "noStop" | "notFound" | "locked" | "already";
   values?: Record<string, string>;
 }
 

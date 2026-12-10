@@ -1,4 +1,5 @@
 "use client";
+import { FreeTime } from "./FreeTime";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -137,6 +138,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           </ol>
         )}
       </SortableContext>
+      {editable && <FreeTime day={view} plan={current} mode={mode} />}
       <DayRouteLinks plan={current} kakao={city?.directions === "kakao"} />
 
       {editable && (
