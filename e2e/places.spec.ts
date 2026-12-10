@@ -22,7 +22,7 @@ test("searching 'Cafe Onion' finds the Seongsu café; adding it to a day gives a
   await page.getByRole("option", { name: /Cafe Onion Seongsu/ }).click();
   const day2 = page.locator("section[id^=day-]").nth(1);
   await expect(day2.getByRole("button", { name: "Cafe Onion Seongsu", exact: true })).toBeVisible();
-  const pin = page.locator(".a2b-pin button", { hasText: "1" });
+  const pin = page.locator("[data-map-pin] [data-pin-glyph]", { hasText: "1" });
   await expect(pin).toHaveCount(1, { timeout: 20_000 });
   await expect(pin).toHaveCSS("background-color", hexToRgb(PALETTE[1]));
   // details drawer: hours from the places provider; move it to another day
@@ -58,7 +58,8 @@ test("a pasted map link or 'lat, lng' adds a pin; dropping a pin on the map work
   await drawer.getByLabel("Name").blur();
   await page.keyboard.press("Escape");
   await expect(day1.getByRole("button", { name: "Our guesthouse", exact: true })).toBeVisible();
-  await expect(page.locator(".a2b-pin button")).toHaveCount(3);
+  await expect(page.locator("[data-map-pin]")).toHaveCount(3);
+  await expect(page.locator("[data-rendered-pins]")).toHaveAttribute("data-rendered-pins", "3", { timeout: 20_000 }); // drawn by the map layer
 });
 
 test("viewers get no add or edit controls", async ({ page }) => {

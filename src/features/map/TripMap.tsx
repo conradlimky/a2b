@@ -2,8 +2,9 @@
 /**
  * The trip map (MapLibre). Base style from the map provider (OpenFreeMap by default); if tiles
  * can't load it switches to the tile-free "snowfield" so pins and routes still read.
- * Day stops are numbered HTML pins in the day colour; routes are outlined lines; list places
- * are small dots; bookings get icon pins. Hover/select is shared with the plan pane.
+ * Day stops are numbered pins in the day colour, drawn by MapLibre as one layer (D95); each also
+ * has a button in `PinList` for keyboards and screen readers. Routes are outlined lines; bookings
+ * get HTML icon pins. Hover/select is shared with the plan pane.
  */
 import { AddressList } from "./AddressList";
 import {
@@ -29,7 +30,22 @@ import { providers } from "@/providers/registry";
 import { mapContent } from "./features";
 import { Legend } from "./Legend";
 import { addOverlay } from "./overlay";
-import { bookingMarkerEl, stopMarkerEl } from "./markers";
+import { bookingMarkerEl } from "./markers";
+import { addPinLayer, dimPinsExcept, movePinFlag, PIN_LAYER, providePinImages } from "./pin-layer";
+import { PinList } from "./PinList";
+
+/** A theme colour as MapLibre can read it (the token may be `light-dark(…)`). */
+function cssColour(v: string) {
+  const probe = document.createElement("span");
+  probe.style.color = `var(${v})`;
+  document.body.append(probe);
+  const c = getComputedStyle(probe).color;
+  probe.remove();
+  return c || "#d6336c";
+}
+
+/** Scroll the plan pane to a stop. */
+const reveal = (id: string) => document.querySelector(`[data-item="${id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
 
 const TILE_TIMEOUT_MS = 8000;
 
@@ -109,9 +125,34 @@ export function TripMap({ view }: { view: TripView }) {
     });
     // in pin-drop mode a click anywhere adds a pin
     map.on("click", (e) => onMapClick.current?.(e.lngLat.lat, e.lngLat.lng));
+    providePinImages(map);
+    const pinId = (e: { features?: { properties: Record<string, unknown> }[] }) => String(e.features?.[0]?.properties.id ?? "");
+    map.on("mousemove", PIN_LAYER, (e) => {
+      map.getCanvas().style.cursor = "pointer";
+      const id = pinId(e);
+      if (usePlannerUi.getState().hoveredId !== id) usePlannerUi.getState().hover(id);
+    });
+    map.on("mouseleave", PIN_LAYER, () => {
+      map.getCanvas().style.cursor = "";
+      usePlannerUi.getState().hover(null);
+    });
+    map.on("click", PIN_LAYER, (e) => {
+      if (onMapClick.current) return;
+      const id = pinId(e);
+      usePlannerUi.getState().select(id);
+      reveal(id);
+    });
     map.on("style.load", () => {
       addOverlay(map, contentRef.current);
+      addPinLayer(map, contentRef.current.stops, cssColour("--action"));
+      const s = usePlannerUi.getState();
+      movePinFlag(map, "hover", null, s.hoveredId);
+      movePinFlag(map, "selected", null, s.selectedId);
       setReady(true);
+    });
+    // for tests and the curious: how many stop pins are drawn right now
+    map.on("idle", () => {
+      if (box.current && map.getLayer(PIN_LAYER)) box.current.dataset.renderedPins = String(map.queryRenderedFeatures({ layers: [PIN_LAYER] }).length);
     });
     map.once("load", () => {
       loaded = true;
@@ -147,25 +188,22 @@ export function TripMap({ view }: { view: TripView }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme]);
 
-  // overlay data + HTML markers
+  // overlay data, the stop pin layer and the (few) booking markers
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
     addOverlay(map, content);
+    addPinLayer(map, content.stops, cssColour("--action"));
     const { select, hover } = usePlannerUi.getState();
     markers.current.forEach((m) => m.remove());
     markers.current.clear();
-    for (const pin of [...content.stops, ...content.bookings]) {
-      const el =
-        pin.variant === "stop" ? stopMarkerEl(pin) : bookingMarkerEl(pin);
-      if (pin.dayId) el.dataset.day = pin.dayId;
+    for (const pin of content.bookings) {
+      const el = bookingMarkerEl(pin);
       el.addEventListener("mouseenter", () => hover(pin.id));
       el.addEventListener("mouseleave", () => hover(null));
       el.addEventListener("click", () => {
         select(pin.id);
-        document
-          .querySelector(`[data-item="${pin.id}"]`)
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+        reveal(pin.id);
       });
       markers.current.set(
         pin.id,
@@ -180,16 +218,22 @@ export function TripMap({ view }: { view: TripView }) {
   // hovering a day stop dims the other days' pins and routes
   useEffect(
     () =>
-      usePlannerUi.subscribe((s) => {
-        const hoverDay = s.hoveredId ? markers.current.get(s.hoveredId)?.getElement().dataset.day : undefined;
+      usePlannerUi.subscribe((s, prev) => {
+        if (s.hoveredId === prev.hoveredId && s.selectedId === prev.selectedId) return;
+        const dayOf = (id: string | null) => (id ? contentRef.current.stops.find((p) => p.id === id)?.dayId : undefined);
+        const hoverDay = dayOf(s.hoveredId);
         markers.current.forEach((m, id) => {
           const el = m.getElement();
           el.classList.toggle("is-hover", s.hoveredId === id);
           el.classList.toggle("is-selected", s.selectedId === id);
-          el.classList.toggle("is-dim", !!hoverDay && !!el.dataset.day && el.dataset.day !== hoverDay);
         });
         const map = mapRef.current;
         if (!map?.getLayer("a2b-route")) return;
+        movePinFlag(map, "hover", prev.hoveredId, s.hoveredId);
+        movePinFlag(map, "selected", prev.selectedId, s.selectedId);
+        // dimming only changes when the hovered day does (moving along one day's rows costs nothing)
+        if (hoverDay === dayOf(prev.hoveredId)) return;
+        dimPinsExcept(map, hoverDay ?? null);
         const opacity = hoverDay ? ["case", ["==", ["get", "dayId"], hoverDay], 1, 0.25] : 1;
         for (const layer of ["a2b-route", "a2b-route-alt"])
           map.setPaintProperty(layer, "line-opacity", opacity as ExpressionSpecification);
@@ -227,6 +271,7 @@ export function TripMap({ view }: { view: TripView }) {
           {t("fallback")}
         </p>
       )}
+      <PinList stops={content.stops} />
       <Legend view={view} />
       <AddressList view={view} />
     </div>

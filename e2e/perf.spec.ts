@@ -19,8 +19,10 @@ test.describe("performance: 14 days, 300 stops, 300 pins", () => {
     const t0 = Date.now();
     await page.goto(`/trips/${b.trip.id}`);
     await expect(page.locator("section[id^=day-]:visible")).toHaveCount(14);
-    await expect(page.locator(".a2b-pin")).toHaveCount(300, { timeout: 20_000 }); // every plan is on the map
+    await expect(page.locator("[data-map-pin]")).toHaveCount(300, { timeout: 20_000 }); // every plan is on the map
     const openMs = Date.now() - t0;
+    // drawn by one WebGL layer (D95); "idle" waits for the base map's tiles, so it isn't timed
+    await expect(page.locator("[data-rendered-pins]")).toHaveAttribute("data-rendered-pins", "300", { timeout: 20_000 });
 
     // drag the first stop of day 1 down the list for ~1.5 s while counting frames
     const handle = page.getByRole("button", { name: "Drag Day 1 A stop 1", exact: true });

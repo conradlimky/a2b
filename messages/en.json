@@ -101,7 +101,8 @@
     "cancel": "Cancel",
     "toggleDay": "Day {n}",
     "bookingsLayer": "Bookings",
-    "fitDay": "Show day {n} on the map"
+    "fitDay": "Show day {n} on the map",
+    "pins": "Stops on the map"
   },
   "kinds": {
     "food": "Food",

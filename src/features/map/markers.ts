@@ -1,5 +1,4 @@
-/** DOM for HTML markers: numbered day pins and booking pins. Kept framework-free for MapLibre. */
-import { textOn } from "@/lib/colour";
+/** DOM for booking pins (HTML markers; stop pins are a map layer, D95). Kept framework-free for MapLibre. */
 import type { MapPin } from "@/providers/map/types";
 
 const ICON_PATH: Record<NonNullable<MapPin["icon"]>, string> = {
@@ -11,20 +10,6 @@ const ICON_PATH: Record<NonNullable<MapPin["icon"]>, string> = {
   car: "M5 17h14v-5l-2-5H7l-2 5zM7 17v2M17 17v2M5 12h14",
   ticket: "M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z",
 };
-
-export function stopMarkerEl(pin: MapPin): HTMLElement {
-  const el = document.createElement("div");
-  el.className = "a2b-pin";
-  el.dataset.id = pin.id;
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = pin.glyph;
-  b.setAttribute("aria-label", `${pin.glyph}. ${pin.label}`);
-  b.style.background = pin.colour;
-  b.style.color = textOn(pin.colour);
-  el.append(b);
-  return el;
-}
 
 export function bookingMarkerEl(pin: MapPin): HTMLElement {
   const el = document.createElement("div");

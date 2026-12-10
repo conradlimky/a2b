@@ -3,7 +3,8 @@ import { hexToRgb, SEOUL, signIn } from "./helpers";
 
 const day = (page: Page, n: number) =>
   page.locator("section[id^=day-]").nth(n - 1);
-const pins = (page: Page) => page.locator(".a2b-pin button");
+/** the map's stop pins (drawn by MapLibre) through their buttons; the glyph carries the colour */
+const pins = (page: Page) => page.locator("[data-map-pin] [data-pin-glyph]");
 
 /** Pointer drag with small steps so dnd-kit's sensor activates and collisions update. */
 async function drag(page: Page, from: Locator, to: Locator) {
@@ -45,7 +46,7 @@ test.describe("editing the Seoul trip", () => {
     await expect(row.locator(".num").first()).toHaveText(/^\d+$/);
     const n = await row.locator(".num").first().textContent();
     await expect(
-      page.locator(`.a2b-pin button[aria-label="${n}. Tosokchon"]`),
+      page.locator(`[data-map-pin][aria-label="${n}. Tosokchon"]`),
     ).toHaveCount(1);
     // the stop before it now has a connector to it, with a directions link
     await expect(fri.locator("li[data-leg]")).toHaveCount(Number(n) - 1);
@@ -74,15 +75,15 @@ test.describe("editing the Seoul trip", () => {
       page.getByRole("button", { name: "Day 2", exact: true }),
     ).toHaveCSS("background-color", red, fast);
     await expect(
-      page.locator('.a2b-pin button[aria-label="1. Daelim Changgo"]'),
+      page.locator('[data-map-pin][aria-label="1. Daelim Changgo"] [data-pin-glyph]'),
     ).toHaveCSS("background-color", red, fast);
     // white glyph on this red (luminance), as on the map pins
     await expect(
-      page.locator('.a2b-pin button[aria-label="1. Daelim Changgo"]'),
+      page.locator('[data-map-pin][aria-label="1. Daelim Changgo"] [data-pin-glyph]'),
     ).toHaveCSS("color", "rgb(255, 255, 255)");
     await page.getByRole("button", { name: "Reset to the default" }).click();
     await expect(
-      page.locator('.a2b-pin button[aria-label="1. Daelim Changgo"]'),
+      page.locator('[data-map-pin][aria-label="1. Daelim Changgo"] [data-pin-glyph]'),
     ).toHaveCSS("background-color", hexToRgb("#0077BB"), fast);
   });
 

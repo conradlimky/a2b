@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D94) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D95) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -76,6 +76,7 @@ Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26).
 - Photos on stops (D91): `readExif` in `src/lib/exif.ts` (test builder `exif.fixture.ts`, used by unit and e2e), `matchPhoto` in `src/domain/photo-match.ts`; `Photos.tsx` reads EXIF from the original before `resizePhoto` (whose output has none). `updateJournalPhoto(tripId, id, { caption?, itemId? })` in both backends, `useUpdatePhoto`; migration `20261221000000_journal_photo_edits.sql` (update policy, column grants, `public_journal` adds `stop`; keep `publicJournal()` in step).
 - Server-only code lives in `src/server/` (route handlers in `src/app/api/` stay thin). The Supabase secret key is read only there.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
+- Map pins (D95): stop pins are the `a2b-stop-pin` symbol layer from `src/features/map/pin-layer.ts` (canvas-drawn images on `styleimagemissing`, hover/selected as feature state, `dimPinsExcept`); `PinList.tsx` gives each pin a focusable button (`[data-map-pin]`, its glyph `[data-pin-glyph]` carries the day colour). E2E reads pins through those buttons and counts drawn pins with `data-rendered-pins`. Booking pins stay HTML markers (`markers.ts`, `.a2b-pin`).
 
 ## Key decisions (details in PLAN.md §2)
 - Name A2B. Open map stack (MapLibre + OpenFreeMap / "snowfield" fallback) by default; Google is opt-in. Directions links: Kakao in South Korea, Google elsewhere.

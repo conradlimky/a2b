@@ -60,10 +60,10 @@ test("Seoul trip: hero, 17 days, Plan B on 5 Jan, pins on the map", async ({
     .getByRole("tab", { name: /Plan B: Skip class: Seoraksan/ })
     .click();
   await expect(day11.getByRole("button", { name: /^Ulsanbawi/ })).toBeVisible();
-  await expect(page.locator(".a2b-pin").first()).toBeAttached({
+  await expect(page.locator("[data-map-pin]").first()).toBeAttached({
     timeout: 20_000,
   });
-  expect(await page.locator(".a2b-pin").count()).toBeGreaterThan(50);
+  expect(await page.locator("[data-map-pin]").count()).toBeGreaterThan(50);
   // route panels hold the directions link
   await page.locator("li[data-leg] [data-leg-figures]").first().click();
   await expect(
@@ -79,7 +79,8 @@ test("map falls back to the snowfield when tiles can't load", async ({
   await expect(page.getByText(/offline snowfield view/)).toBeVisible({
     timeout: 20_000,
   });
-  await expect(page.locator(".a2b-pin").first()).toBeAttached({
+  // the pins are drawn without a glyph server (pin images come from a canvas)
+  await expect(page.locator("[data-rendered-pins]")).toHaveAttribute("data-rendered-pins", /^[1-9]\d*$/, {
     timeout: 20_000,
   });
 });

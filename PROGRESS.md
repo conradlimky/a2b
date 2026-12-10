@@ -23,6 +23,17 @@
 - **M17 Undo for plans, days and bookings (D92)**: done 11 Dec 2026, committed (`f3d2357`).
 - **M18 Long-press drag on touch (D93)**: done 11 Dec 2026, committed (`03a9af0`).
 - **M19 Day maps in the PDF (D94)**: done 11 Dec 2026, committed (`4e7d4be`).
+- **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (see `git log`).
+
+## M20: what works
+- **Pins are drawn by the map**: stop pins are one MapLibre layer instead of an HTML element each; they look as before (day colour, white edge, number), move with the map while panning and zooming, and still show without map tiles (snowfield).
+- Hovering a pin highlights its row and dims the other days; hovering a row rings its pin; clicking a pin selects the stop and scrolls the plan to it.
+- **Keyboard and screen readers**: "Stops on the map" is a list of buttons, one per pin ("3. Seoul Forest"); tabbing to one shows it over the map and highlights the pin; Enter selects it.
+- **Checks**: Playwright map specs now read pins through those buttons and check the layer drew them (`data-rendered-pins`: 3 in the places test, 300 on the large trip, some on the snowfield).
+
+## M20: stubbed or not yet built
+- Selected and hovered pins get a ring, not the old grow animation.
+- Pins that overlap at low zoom still overlap (no clustering).
 
 ## M19: what works
 - **Every day in the PDF has a map**: days with two or more located stops on Plan A get a drawing of the route in the day's colour with numbered pins, north up, true to scale, with a scale bar ("5 km"). Stops too close to tell apart share one pin ("4, 5, 6").
