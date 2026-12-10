@@ -16,10 +16,10 @@
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 - **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
-- **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
-- **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
-- **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
 - **M13 Today (D85, D86)**: done 10 Dec 2026, committed (`f134653`).
+- **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (`aea428f`).
+- **M15 Fill the gap (D89, D90)**: done 10 Dec 2026, committed (`4749c7d`).
+- **M16 Photos on stops (D91)**: done 11 Dec 2026, committed (`7927b99`).
 
 ## M16: what works
 - **Photos find their day and stop**: adding a JPEG reads when and where it was taken (EXIF) in the browser. A photo taken on another trip day goes there ("forest.jpg was taken on Day 3, so it's there."); it's put on the stop that was on at that time (or up to 30 minutes after), else the nearest stop within 300 m.
