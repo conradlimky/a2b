@@ -14,7 +14,7 @@
 - **M9 Email import + AI (D69–D73)**: done 10 Dec 2026, committed (`9aaddab`).
 - **M10 Export/import/notifications (D74–D78)**: done 10 Dec 2026, committed (`a7ae4bd`).
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
-- **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (see `git log`).
+- **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 
 ## M12: what works
 - **Accessibility**: axe finds no serious or critical WCAG 2.1 A/AA issues on the sign-in, Explore, guide, trip list, settings and every planner tab, in light and dark (tested in `e2e/a11y.spec.ts`). Fixed on the way: leg rows, "Attach file", "Add details" / "Mark booked" and the map toggle now include their visible words in their names; budget bars are labelled images; rush and crowd chips and plan tabs have enough contrast.
