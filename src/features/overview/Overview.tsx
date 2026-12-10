@@ -16,6 +16,8 @@ import { Section } from "./Section";
 import { ExportPanel } from "@/features/export/ExportPanel";
 import { GuidePublish } from "@/features/guides/GuidePublish";
 import { deriveTrip } from "@/features/planner/derive";
+import { ReadyCheck } from "./ReadyCheck";
+import { useMemo } from "react";
 
 function AboutForm({
   bundle,
@@ -151,11 +153,15 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
   const user = useUser();
   const me = bundle.members.find((m) => m.userId === user.id);
   const canEdit = me?.role === "owner" || me?.role === "editor";
+  const view = useMemo(() => deriveTrip(bundle), [bundle]);
   return (
     <div className="grid gap-5 px-[max(3vw,14px)] pt-5 pb-16">
       {!canEdit && (
         <p className="rounded-lg bg-sunk p-3 text-[14px]">{t("viewerNote")}</p>
       )}
+      <Section title={t("ready")} seed={`${bundle.trip.id}-ready`}>
+        <ReadyCheck view={view} />
+      </Section>
       {/* key: reset the form when the saved trip changes */}
       <AboutForm
         key={`${bundle.trip.title}|${bundle.trip.currency}|${bundle.trip.budgetAmount}`}
@@ -184,7 +190,7 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
         <GuidePublish tripId={bundle.trip.id} isOwner={me?.role === "owner"} />
       </Section>
       <Section title={t("export")} seed={`${bundle.trip.id}-export`}>
-        <ExportPanel view={deriveTrip(bundle)} canEdit={canEdit} />
+        <ExportPanel view={view} canEdit={canEdit} />
       </Section>
       <Section title={t("activity")} seed={`${bundle.trip.id}-activity`}>
         <Activity tripId={bundle.trip.id} members={bundle.members} />

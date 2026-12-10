@@ -266,7 +266,8 @@
     "activity": "Activity",
     "activityEmpty": "Changes by anyone on the trip show up here.",
     "export": "Export and import",
-    "guide": "Guide"
+    "guide": "Guide",
+    "ready": "Ready check"
   },
   "places": {
     "add": "Add a place",
@@ -1255,6 +1256,66 @@
     "push": {
       "pastMidnight": "That would run past midnight. Move or remove a stop instead.",
       "nothing": "No stops with times to move."
+    }
+  },
+  "ready": {
+    "summary": "{count, plural, one {# thing} other {# things}} to sort before you go.",
+    "summaryDuring": "{count, plural, one {# thing} other {# things}} still open.",
+    "allSet": "All set: nothing left to sort.",
+    "day": "Day {n}",
+    "onDay": "{name} (Day {n})",
+    "more": "{list} and {count} more",
+    "kinds": {
+      "noDates": "No dates yet: add them to see the weather and opening days",
+      "noStays": "No stays booked for {count, plural, one {# night} other {# nights}}",
+      "noStay": "{count, plural, one {# night} other {# nights}} with nowhere to stay",
+      "toBook": "{count, plural, one {# place} other {# places}} still to book",
+      "review": "{count, plural, one {# booking needs} other {# bookings need}} a check",
+      "emptyDay": "{count, plural, one {# day} other {# days}} with no stops",
+      "closed": "{count, plural, one {# stop is} other {# stops are}} on a day it's closed",
+      "hours": "{count, plural, one {# stop is} other {# stops are}} outside opening hours",
+      "tickets": "{count, plural, one {# ticket} other {# tickets}} not attached",
+      "invites": "{count, plural, one {# invite} other {# invites}} not accepted yet",
+      "checklist": "{count, plural, one {# checklist item} other {# checklist items}} not ticked"
+    },
+    "go": {
+      "overview": "Open Overview",
+      "itinerary": "Open the day",
+      "log": "Open Trip Log",
+      "checklists": "Open Checklists",
+      "today": "Open Today",
+      "budget": "Open Budget",
+      "journal": "Open Journal",
+      "conditions": "Open Conditions"
+    }
+  },
+  "packing": {
+    "title": "Packing ideas for this trip",
+    "intro": "From the weather, your stops and your bookings. Untick what you don't need.",
+    "listTitle": "Packing",
+    "add": "Add {count} to {list}",
+    "added": "Added {count, plural, one {# item} other {# items}} to {list}.",
+    "items": {
+      "thermals": "Thermal base layers",
+      "hatGloves": "Warm hat and gloves",
+      "handWarmers": "Hand warmers",
+      "waterproofBoots": "Waterproof boots",
+      "umbrella": "Compact umbrella",
+      "sunscreen": "Sunscreen",
+      "traction": "Ice cleats or crampons",
+      "passport": "Passport",
+      "laundry": "Laundry bag and detergent sheets"
+    },
+    "why": {
+      "thermals": "Nights down to {lo}",
+      "hatGloves": "Lows of {lo}",
+      "handWarmers": "Nights down to {lo}",
+      "waterproofBoots": "Snow or slush likely on {count, plural, one {# day} other {# days}}",
+      "umbrella": "Rain likely on {count, plural, one {# day} other {# days}}",
+      "sunscreen": "Highs of {hi}",
+      "traction": "Icy trails: {first}{count, plural, one {} other { and # more}}",
+      "passport": "{count, plural, one {# flight or ferry} other {# flights or ferries}} booked",
+      "laundry": "{count} nights away"
     }
   }
 }

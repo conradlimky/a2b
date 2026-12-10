@@ -14,6 +14,7 @@ import { Money } from "@/features/budget/MoneyText";
 import { canEdit, useRole } from "@/features/planner/role";
 import { bySortKey, keyBetween } from "@/lib/order";
 import { AddItem, ChecklistRow } from "./ChecklistRow";
+import { PackingIdeas } from "./PackingIdeas";
 
 export function Checklists({ bundle }: { bundle: TripBundle }) {
   const t = useTranslations("checklists");
@@ -21,6 +22,7 @@ export function Checklists({ bundle }: { bundle: TripBundle }) {
   const lists = bySortKey(bundle.checklists);
   return (
     <div className="grid gap-5 px-[max(3vw,14px)] pt-5 pb-16">
+      {editable && <PackingIdeas bundle={bundle} />}
       {lists.length === 0 && <p className="text-mute">{t("none")}</p>}
       {lists.map((c) => (
         <List key={c.id} bundle={bundle} list={c} editable={editable} />

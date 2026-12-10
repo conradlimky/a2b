@@ -16,7 +16,18 @@
 - **M11 Guides, ideas, journal (D79–D82)**: done 10 Dec 2026, committed (`40215b1`).
 - **M12 Polish (D83, D84)**: done 10 Dec 2026, committed (`50e5a21`).
 - **Ideas workshop** (PLAN §6, "After M12"): picked M13 Today, M14 Ready check, M15 Fill the gap, M16 Photos on stops.
+- **M14 Ready check and packing ideas (D87, D88)**: done 10 Dec 2026, committed (see `git log`).
 - **M13 Today (D85, D86)**: done 10 Dec 2026, committed (`f134653`).
+
+## M14: what works
+- **Ready check** at the top of Overview: "3 things to sort before you go." for the Seoul demo (3 places still to book, 2 tickets not attached, 20 checklist items not ticked), each with its names and an "Open …" button that switches to the tab that fixes it (and scrolls the itinerary to the first day concerned). Also checks: no dates, nights with nowhere to stay (or "No stays booked for 16 nights" once), bookings needing a check, days with no stops, stops on a closed day or outside opening hours, pending invites. "All set" when nothing is open; hidden after the trip.
+- **Packing ideas** at the top of Checklists (editors): thermal layers, hat and gloves, hand warmers, waterproof boots, umbrella, sunscreen, ice cleats for winter trails, passport, laundry kit, each with its reason ("Nights down to −9°", "Icy trails: Seoraksan and 2 more"). Ideas already covered by a checklist item don't show. Untick what you don't need and add the rest in one go.
+- **Checks**: Vitest 244 (+8: `ready.test.ts` 4, `packing.test.ts` 4); Playwright 98 (+3, `e2e/ready.spec.ts`).
+
+## M14: stubbed or not yet built
+- Packing ideas don't know the destination's plugs, currency or customs (city packs could carry them; only Seoul has one).
+- The ready check reads each day's main plan for opening hours; Plan B stops aren't checked.
+- Nothing is sent: the ready check isn't part of the "Trip starts tomorrow" digest yet.
 
 ## M13: what works
 - **Today tab** (after Itinerary): during the trip it shows the day that matches today's date in that day's zone ("Day 3 of 17 · 10:00 in Seoul"), and a trip opens on Today the first time it's opened in a browser tab. Before or after the trip, or with no dates, a day picker previews any day ("Your trip starts in 16 days"), with no "now".
