@@ -21,7 +21,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Collaboration and push e2e on the local Supabase stack (opt-in, builds on :3200; push uses `PUSH_PROVIDER=mock`) | `npm run e2e:supabase` |
 | RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
-Node 22+ (works on 26). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
+Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still build). **npm**, not pnpm (corepack isn't shipped with Node 26). npm 11 blocks install scripts; nothing here needs them.
 
 ## Conventions
 - TypeScript strict. Files under ~300 lines. Colocate components with their logic in `src/features/<feature>/`.

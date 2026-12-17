@@ -30,7 +30,7 @@ says what works, what is stubbed and what is still to do, milestone by milestone
 ## Run it (no accounts, no keys)
 
 ```bash
-nvm use        # Node 22+
+nvm use        # Node 26 (.nvmrc); 22 or newer works
 npm install
 npm run dev    # http://localhost:3000
 ```
@@ -67,7 +67,7 @@ on a fresh database.
 
 ## Deploy
 
-A2B is a Next.js app plus a Supabase project. Any host that runs Node 22 works (Vercel, Netlify,
+A2B is a Next.js app plus a Supabase project. Any host that runs Node 22 or newer works (Vercel, Netlify,
 Fly, a container). Both Supabase and most hosts have free tiers, but each needs an account.
 
 ### 1. Supabase
