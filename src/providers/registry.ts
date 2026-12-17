@@ -1,6 +1,8 @@
 /**
  * Picks provider implementations from env. Everything defaults to a mock that needs no key.
- * PROVIDER_SET=mock|open|google sets the default; per-kind variables override it.
+ * NEXT_PUBLIC_PROVIDER_SET=mock|open|google sets the default; per-kind variables override it.
+ * These run in the browser, where Next.js only fills in variables written out in full
+ * (`process.env.NEXT_PUBLIC_X`): never look one up by a computed name.
  * Real implementations that need keys are added behind these switches in later milestones.
  */
 import { mockAi, type AiProvider } from "./ai";
@@ -38,10 +40,8 @@ export interface Providers {
   directions(kind: "google" | "kakao"): DirectionsLinkProvider;
 }
 
-const env = (k: string): string | undefined => (typeof process !== "undefined" ? process.env[k] : undefined) || undefined;
-
 export function providerSet(): ProviderSet {
-  const s = env("NEXT_PUBLIC_PROVIDER_SET") ?? env("PROVIDER_SET");
+  const s = process.env.NEXT_PUBLIC_PROVIDER_SET;
   return s === "open" || s === "google" ? s : "mock";
 }
 
@@ -55,8 +55,8 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
     places: mockPlaces,
     routing,
     optimiser: localOptimiser(routing),
-    fx: live && env("FX_PROVIDER") !== "mock" ? frankfurterFx : mockFx,
-    weather: live && env("WEATHER_PROVIDER") !== "mock" ? openMeteoWeather : mockWeather,
+    fx: live && process.env.NEXT_PUBLIC_FX_PROVIDER !== "mock" ? frankfurterFx : mockFx,
+    weather: live && process.env.NEXT_PUBLIC_WEATHER_PROVIDER !== "mock" ? openMeteoWeather : mockWeather,
     flights: mockFlights,
     ai: mockAi,
     emailParser: mockEmailParser,

@@ -61,8 +61,7 @@ export const openMeteoWeather: WeatherProvider = {
   async daily(at, dates) {
     if (!dates.length) return [];
     const { forecast, other } = inForecastRange([...dates].sort(), new Date().toISOString().slice(0, 10));
-    const normals = await mockWeather.daily(at, other);
-    if (!forecast.length) return normals;
+    if (!forecast.length) return mockWeather.daily(at, other);
     const u = new URL("https://api.open-meteo.com/v1/forecast");
     u.search = new URLSearchParams({
       latitude: at.lat.toFixed(4),
@@ -77,15 +76,17 @@ export const openMeteoWeather: WeatherProvider = {
       if (!r.ok) throw new Error(`open-meteo ${r.status}`);
       const j = (await r.json()) as { daily: Record<string, (number | string | null)[]> };
       const d = j.daily;
-      const live = (d.time as string[]).map((date, k) => ({
-        date,
-        hi: Number(d.temperature_2m_max[k]),
-        lo: Number(d.temperature_2m_min[k]),
-        precipChance: d.precipitation_probability_max[k] == null ? null : Number(d.precipitation_probability_max[k]) / 100,
-        snowCm: d.snowfall_sum[k] == null ? null : Number(d.snowfall_sum[k]),
-        basis: "forecast" as const,
-        source: "Open-Meteo",
-      }));
+      const live = (d.time as string[]).flatMap((date, k) => {
+        const hi = d.temperature_2m_max[k];
+        const lo = d.temperature_2m_min[k];
+        // the last day can come back empty (west of UTC it isn't fully forecast yet): not 0°
+        if (hi == null || lo == null) return [];
+        const p = d.precipitation_probability_max[k];
+        const snow = d.snowfall_sum[k];
+        return [{ date, hi: Number(hi), lo: Number(lo), precipChance: p == null ? null : Number(p) / 100, snowCm: snow == null ? null : Number(snow), basis: "forecast" as const, source: "Open-Meteo" }];
+      });
+      const got = new Set(live.map((w) => w.date));
+      const normals = await mockWeather.daily(at, [...forecast.filter((x) => !got.has(x)), ...other]);
       return [...live, ...normals].sort((x, y) => x.date.localeCompare(y.date));
     } catch {
       return mockWeather.daily(at, dates);

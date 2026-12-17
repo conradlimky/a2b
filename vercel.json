@@ -1,4 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "NEXT_PUBLIC_PROVIDER_SET=${NEXT_PUBLIC_PROVIDER_SET:-open} npm run build",
   "crons": [{ "path": "/api/digest", "schedule": "0 21 * * *" }]
 }

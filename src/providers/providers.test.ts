@@ -2,7 +2,7 @@ import { buildSeeds } from "@/seed";
 import { tripContext, systemPrompt } from "@/domain/ai/context";
 import { AI_TOOLS } from "@/domain/ai/tools";
 /** Contract tests: every mock provider honours its interface with no network and no keys. */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { seoulTaxiFare, seoulTransitFare } from "@/city-packs/seoul";
 import { createProviders } from "./registry";
 import { googleDirections, kakaoDirections } from "./directions";
@@ -122,5 +122,38 @@ describe("fx, weather, flights, ai, email (mocks)", () => {
   it("parses a flight confirmation", async () => {
     const [r] = await P.emailParser.parse("Booking reference: QX7P2L\nFlight MU 580 departs Incheon 2027-01-11 12:15");
     expect(r).toMatchObject({ type: "flight", flightNo: "MU580", confirmationNo: "QX7P2L", startAt: "2027-01-11T12:15" });
+  });
+});
+
+describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it("switches weather and exchange rates on, with a per-kind way back to the mock", () => {
+    vi.stubEnv("NEXT_PUBLIC_PROVIDER_SET", "open");
+    expect(createProviders()).toMatchObject({ set: "open", weather: { id: "open-meteo" }, fx: { id: "frankfurter" } });
+    vi.stubEnv("NEXT_PUBLIC_WEATHER_PROVIDER", "mock");
+    vi.stubEnv("NEXT_PUBLIC_FX_PROVIDER", "mock");
+    expect(createProviders()).toMatchObject({ set: "open", weather: { id: "mock" }, fx: { id: "mock" } });
+  });
+
+  it("a forecast day with no temperatures falls back to the normals, never 0°", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-17T12:00:00Z"));
+    const daily = {
+      time: ["2026-12-31", "2027-01-01"],
+      temperature_2m_max: [3.2, null],
+      temperature_2m_min: [-11.7, null],
+      precipitation_probability_max: [8, 10],
+      snowfall_sum: [0, 0],
+    };
+    vi.stubGlobal("fetch", async () => Response.json({ daily }));
+    const r = await createProviders("open").weather.daily(JULI302, ["2026-12-31", "2027-01-01", "2027-01-05"]);
+    expect(r.map((w) => [w.date, w.basis])).toEqual([["2026-12-31", "forecast"], ["2027-01-01", "normal"], ["2027-01-05", "normal"]]);
+    expect(r[0]).toMatchObject({ hi: 3.2, lo: -11.7, precipChance: 0.08 });
+    expect(r[1].lo).toBeLessThan(0);
   });
 });

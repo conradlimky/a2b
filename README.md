@@ -106,7 +106,9 @@ and PDF fonts into `public/`).
 **On Vercel**: import the repository (Vercel detects Next.js and runs the build), add the variables
 above plus the push and cron ones from step 3 under Project → Settings → Environment Variables, and
 deploy. From a terminal instead: `npx vercel link`, `npx vercel env add <NAME>` for each, then
-`npx vercel --prod`. `vercel.json` adds the daily cron.
+`npx vercel --prod`. `vercel.json` adds the daily cron and turns on the keyless live services
+(`NEXT_PUBLIC_PROVIDER_SET=open`) unless you set that variable yourself. With no variables at all you
+get the demo version: sample trips kept in each browser, with live weather and exchange rates.
 
 ### 3. Optional pieces
 

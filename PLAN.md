@@ -173,7 +173,7 @@ Next.js route handlers (server, keys stay here) ── Providers (server side): 
 Supabase: Postgres + RLS │ Auth │ Realtime │ Storage (signed URLs) │ Edge Functions (inbound-email, ai-assistant, notify)
 ```
 
-- **Provider pattern.** `src/providers/<kind>/types.ts` is the contract; `mock.ts`, `open.ts`, `google.ts`, `kakao.ts` implement it; `registry.ts` picks by env (`PROVIDER_SET=mock|open|google`, per-kind overrides) and by region where relevant. Contract tests run against every mock, and against real providers when keys exist.
+- **Provider pattern.** `src/providers/<kind>/types.ts` is the contract; `mock.ts`, `open.ts`, `google.ts`, `kakao.ts` implement it; `registry.ts` picks by env (`NEXT_PUBLIC_PROVIDER_SET=mock|open|google`, per-kind `NEXT_PUBLIC_WEATHER_PROVIDER` / `NEXT_PUBLIC_FX_PROVIDER`; `vercel.json` builds with `open`) and by region where relevant. Contract tests run against every mock, and against real providers when keys exist.
 - **Mutations** go through one `mutate(op)` layer: optimistic patch, inverse pushed to the undo stack, Dexie outbox, Supabase write, activity log (DB trigger), rollback on rejection.
 - **Conflicts**: last-write-wins per field; ordering via fractional keys; notes via Yjs.
 - **Route cache**: `route_cache` keyed by `(provider, mode, from_key, to_key)` with TTL (A2B already keys routes `from>to`); only changed adjacent pairs are recomputed.

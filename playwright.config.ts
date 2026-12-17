@@ -43,7 +43,7 @@ export default defineConfig({
         port: PORT,
         reuseExistingServer: !process.env.CI,
         timeout: 300_000,
-        // always the in-browser demo backend, whatever .env.local says
-        env: { NEXT_PUBLIC_DATA_SOURCE: "fixture" },
+        // always the in-browser demo backend and mock providers, whatever .env.local says
+        env: { NEXT_PUBLIC_DATA_SOURCE: "fixture", NEXT_PUBLIC_PROVIDER_SET: "mock" },
       },
 });

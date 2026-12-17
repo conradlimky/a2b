@@ -5,11 +5,11 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { CityPack } from "@/city-packs";
 import { SnowCap } from "@/design/SnowCap";
-import { Thermo } from "@/design/Thermo";
+import { DayWeatherChip } from "@/features/conditions/DayWeatherChip";
 import { AddPlace } from "@/features/places/AddPlace";
 import { DayGraph } from "@/features/graph/DayGraph";
 import { eventsOn } from "@/domain/traffic";
-import { fmtDay, fmtDeg, fmtKm } from "@/lib/format";
+import { fmtDay, fmtKm } from "@/lib/format";
 import { Money } from "@/features/budget/MoneyText";
 import type { LatLng } from "@/lib/geo";
 import { fmtDuration, fmtHM } from "@/lib/time";
@@ -76,16 +76,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           </span>
         ))}
         <span className="ml-auto flex items-center gap-1.5">
-          {view.normal && (
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute">
-              <Thermo lo={view.normal.lo} hi={view.normal.hi} />
-              <b className="num font-semibold text-ink">
-                {fmtDeg(view.normal.lo)} / {fmtDeg(view.normal.hi)}
-              </b>
-              {view.snowChance != null && <span>❄ {Math.round(view.snowChance * 100)}%</span>}
-              <span>{t("typical")}</span>
-            </span>
-          )}
+          <DayWeatherChip view={view} />
           {editable && plans.length < 2 && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => {}} />}
         </span>
       </header>

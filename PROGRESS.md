@@ -26,6 +26,12 @@
 - **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (`fc9e5ec`).
 - **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (`d2217a5`).
 
+## Fix, 17 Dec 2026: live weather and exchange rates
+- `NEXT_PUBLIC_PROVIDER_SET=open` never reached the browser (the registry looked variables up by a computed name, which Next.js doesn't fill in), so weather and rates were always the samples. Now read by full name, with a lint rule against computed names. Per-kind overrides are `NEXT_PUBLIC_WEATHER_PROVIDER` / `NEXT_PUBLIC_FX_PROVIDER`.
+- Day card headers show the live forecast (they always showed typical weather); a forecast day Open-Meteo leaves blank falls back to typical weather instead of 0°.
+- Vercel builds use the live services by default (`vercel.json`); local builds and e2e stay on the samples.
+- Still true: the European Central Bank rates have no TWD, VND or AED, so those rates are typed in by hand. Place search, routing, flights and the assistant are still samples.
+
 ## M21: what works
 - **Push on this device**: Settings → Notifications has a Push column (on by default where email is) and a "Push on this device" switch: turn on, send a test, turn off. Notifications show even with A2B closed; tapping one opens its trip.
 - **Sent from the app's server** with its own VAPID keys (`web-push`, no vendor account): right after a change that notifies someone, and from the daily scheduled run, which also makes "Trip starts tomorrow". Each notification is pushed once; expired devices are dropped.

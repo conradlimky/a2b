@@ -54,6 +54,8 @@
     "bookings": "Bookings",
     "noStops": "Nothing planned yet.",
     "typical": "typical",
+    "forecast": "forecast",
+    "wetChance": "Chance of rain or snow:",
     "snowChance": "snow {pct}%",
     "sunrise": "Sunrise {time}",
     "sunset": "Sunset {time}",
