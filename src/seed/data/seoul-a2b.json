@@ -2417,10 +2417,10 @@
     "trip doc and Seoul Metro line maps"
    ],
    "37.553,127.099>37.663,127.012": [
-    88,
+    82,
     1750,
     21,
-    3,
+    2,
     [
      [
       "h",
@@ -2431,38 +2431,25 @@
       "s",
       "5",
       "Achasan",
-      "Gunja",
-      2,
-      1
+      "Cheonggu",
+      15,
+      8
      ],
      [
       "s",
-      "7",
-      "Gunja",
-      "Konkuk Univ.",
-      4,
-      2
-     ],
-     [
-      "s",
-      "2",
-      "Konkuk Univ.",
-      "Sinseol-dong",
-      13,
-      5
-     ],
-     [
-      "w",
-      5,
-      300
+      "6",
+      "Cheonggu",
+      "Bomun",
+      7,
+      4
      ],
      [
       "s",
       "U",
-      "Sinseol-dong",
+      "Bomun",
       "Bukhansan Ui",
-      24,
-      12
+      22,
+      11
      ],
      [
       "w",
@@ -2619,10 +2606,10 @@
    "37.553,127.099>37.663,127.012": [
     [
      "Trip doc",
-     "Line 7 → Konkuk Univ → Line 2 Seongsu branch → Sinseol-dong → Ui-Sinseol Line"
+     "Line 5 → Cheonggu → Line 6 → Bomun → Ui-Sinseol Line"
     ],
     [
-     "Kakao Map, 6 Dec (Ui-Sinseol leg)",
+     "Kakao Map, 6 Dec (Ui-Sinseol Line from Sinseol-dong)",
      "24 min, 12 stations"
     ]
    ]
@@ -3374,7 +3361,7 @@
       "address": "",
       "startTime": "10:00",
       "durationMinutes": 10,
-      "notes": "Start by 10:00, straight from Achasan (Line 5, then Ui LRT).",
+      "notes": "Start by 10:00, straight from Achasan: leave the plaza by 08:30. Line 5 to Cheonggu, Line 6 to Bomun, then the Ui-Sinseol Line to the last stop (about 1 h 20 min with the walk down).",
       "cost": 0,
       "link": "",
       "openingHours": "",

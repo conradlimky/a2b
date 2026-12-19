@@ -206,6 +206,7 @@
 - **Conditions**: large graph with a day picker, the one-line finding (e.g. "Thu 31 Dec: trains packed 07:00–09:00 and 17:00–20:00; Bosingak bell-ringing 22:50–00:20"), the whole-trip overview (click a row to pick a day), the existing tiles and day rows, then "Sources and cross-checks" (weather, the four rush sources and their consensus, crowd-event sources). Sources appear nowhere else except route panels.
 - **Crowd events (D67)**: Bosingak bell-ringing (31 Dec 22:50–00:20) and New Year sunrise crowds (1 Jan 06:00–08:30) in the city pack, shown on the traffic graph, in the readout, in the day header and as leg flags. Holidays have no commuter rush; 31 Dec is a working day.
 - **Seed, Doc revision 538 (D68)**: 1 Jan starts with the Achasan sunrise festival, then Baegundae from Bukhansan Ui station by 10:00, then dinner near base; 9 Jan: breakfast, the full Achasan ridge from exit 2 at 09:00 to Yongmasan, lunch by Achasan station, Gyeongbokgung, Bukchon, Insadong/Ikseon-dong, Tosokchon.
+- **1 Jan route corrected**: Achasan → Bukhansan Ui is Line 5 to Cheonggu, Line 6 to Bomun, then the Ui-Sinseol Line (two changes, about 1 h 20 min with the walk down; times are estimates from the line maps). The old note said "Line 5, then Ui LRT", which don't meet.
 - **Bugs checked**: no footers or footnotes on any tab (a day card's temperature tooltip naming the source was removed); the sun slider shows no phase name (only its aria-valuetext); the tab is "Conditions". Also fixed: a change made offline no longer reappears when the trip is read back from the device copy (a queued write no longer triggers a re-read).
 - **Checks**: lint, typecheck, 168 Vitest tests (+trip-log 6, day-graph 8), 53 Playwright tests (new: `graph.spec.ts` 6, `align.spec.ts` 5; updated M1 shrink, M3 drag (Tosokchon Sat 9 Jan → Fri 8 Jan), M4 Trip Log acceptance, collab stop notes), pgTAP 73, SQL checks ok. Demo data moved to `a2b.fixture.v6` (sign in again).
 
@@ -370,7 +371,6 @@
 - CI workflow written but not yet run on GitHub (no remote configured).
 
 ## Known issues
-- The itinerary Doc lists the Ttukseom market under 26 Dec in "Planned visits" but 27 Dec in the day plan; the seed follows the day plan (27 Dec).
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.
 - The Supabase CLI suggests opting into an experimental stack; `supabase/config.jsonc` is left as generated.
 - Dragging on touch screens uses the handle (no long-press yet); the phone layout shows the plan and map one at a time, so drops onto the map aren't possible.
