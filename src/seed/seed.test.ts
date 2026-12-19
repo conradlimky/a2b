@@ -33,13 +33,15 @@ describe("Seoul seed (itinerary Doc, via the A2B prototype)", () => {
     expect(b.title).toBe("Skip class: Seoraksan");
     expect(seoul.items.filter((i) => i.dayPlanId === b.id).map((i) => i.name)).toContain("Ulsanbawi");
   });
-  it("puts the Achasan ridge hike on Sat 9 Jan and two 6 h ski days", () => {
+  it("puts the Achasan ridge on Fri 1 Jan, Baegundae on Sat 9 Jan and two 6 h ski days", () => {
     const names = (date: string) => {
       const d = seoul.days.find((x) => x.date === date)!;
       const plan = seoul.plans.find((p) => p.dayId === d.id && p.isPrimary)!;
       return seoul.items.filter((i) => i.dayPlanId === plan.id).map((i) => i.name);
     };
-    expect(names("2027-01-09")).toContain("Achasan ridge to Yongmasan");
+    expect(names("2027-01-01")).toEqual(expect.arrayContaining(["Achasan ridge to Yongmasan", "Gyeongbokgung Palace", "Tosokchon"]));
+    expect(names("2027-01-09")).toContain("Baegundae Peak, 836 m");
+    expect(names("2027-01-09")).not.toContain("Gyeongbokgung Palace");
     expect(names("2027-01-02")).toContain("Konjiam Resort, 6 h");
     expect(names("2027-01-03")).toContain("Konjiam Resort, 6 h");
   });

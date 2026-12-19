@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { SEOUL, signIn } from "./helpers";
 
 const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n - 1);
-const SAT_9_JAN = 15;
+const FRI_1_JAN = 7;
 
 async function exportPanel(page: Page) {
   await signIn(page, "You", SEOUL);
@@ -38,8 +38,8 @@ test.describe("M10 export, import, notifications", () => {
 
     const ics = await downloadText(page, () => panel.getByRole("button", { name: "Calendar (ICS)" }).click());
     expect(ics.body).toContain("BEGIN:VCALENDAR");
-    // 08:15 on Sat 9 Jan in Seoul is 23:15 UTC on the 8th
-    expect(ics.body).toMatch(/DTSTART:20270108T231500Z\r\nDTEND:20270108T234500Z\r\nSUMMARY:1\. Breakfast near JULI302/);
+    // 08:00 on Sat 9 Jan in Seoul is 23:00 UTC on the 8th
+    expect(ics.body).toMatch(/DTSTART:20270108T230000Z\r\nDTEND:20270108T233000Z\r\nSUMMARY:1\. Breakfast near JULI302/);
 
     const [pdf] = await Promise.all([page.waitForEvent("download"), panel.getByRole("button", { name: "PDF" }).click()]);
     expect(pdf.suggestedFilename()).toBe("winter-school-hanyang-university.pdf");
@@ -48,22 +48,22 @@ test.describe("M10 export, import, notifications", () => {
 
   test("each day links to its whole route; print shows the plan without the map", async ({ page }) => {
     await signIn(page, "You", SEOUL);
-    const links = day(page, SAT_9_JAN).locator("[data-day-route]");
+    const links = day(page, FRI_1_JAN).locator("[data-day-route]");
     await expect(links.locator("[data-route-link=google]")).toHaveCount(1);
     await expect(links.locator("[data-route-link=kakao]")).toHaveCount(2);
     expect(await links.locator("[data-route-link=google]").getAttribute("href")).toMatch(/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&/);
     await page.emulateMedia({ media: "print" });
     await expect(page.locator("[data-pane=map]")).toBeHidden();
     await expect(page.locator("[data-print-header]")).toBeVisible();
-    await expect(day(page, SAT_9_JAN)).toBeVisible();
+    await expect(day(page, FRI_1_JAN)).toBeVisible();
     await expect(links).toBeHidden();
   });
 
   test("importing names previews a diff; accepting adds the stops (and Undo takes them back)", async ({ page }) => {
     await signIn(page, "You", SEOUL);
-    const palace = day(page, SAT_9_JAN).getByRole("button", { name: "Gyeongbokgung Palace", exact: true });
-    const museum = day(page, SAT_9_JAN).getByRole("button", { name: "National Museum of Korea", exact: true });
-    // Sat 9 Jan already visits the palace (14:15) and not the museum
+    const palace = day(page, FRI_1_JAN).getByRole("button", { name: "Gyeongbokgung Palace", exact: true });
+    const museum = day(page, FRI_1_JAN).getByRole("button", { name: "National Museum of Korea", exact: true });
+    // Fri 1 Jan already visits the palace (14:00) and not the museum
     const [p0, m0] = [1, 0];
     await expect(palace).toHaveCount(p0);
     await expect(museum).toHaveCount(m0);
@@ -73,12 +73,12 @@ test.describe("M10 export, import, notifications", () => {
     const dialog = page.locator("[data-import]");
     await dialog.getByLabel("Places, CSV or KML").fill("- Gyeongbokgung\n2. National Museum of Korea\nZzzz Nowhere Qqq");
     await expect(dialog.locator("[data-import-found]")).toHaveText("Names: 3 rows");
-    await dialog.getByLabel("Add to").selectOption({ label: "Day 15 · Sat 9 Jan" });
+    await dialog.getByLabel("Add to").selectOption({ label: "Day 7 · Fri 1 Jan" });
     await dialog.getByRole("button", { name: "Preview" }).click();
     const proposal = dialog.locator("[data-proposal=open]");
     // the palace is already on that day, so it's skipped (D90)
     await expect(proposal.locator("[data-change=add]")).toHaveCount(1);
-    await expect(proposal).toContainText("Skipped Gyeongbokgung Palace: it's already on Day 15.");
+    await expect(proposal).toContainText("Skipped Gyeongbokgung Palace: it's already on Day 7.");
     await expect(proposal).toContainText("Couldn't find “Zzzz Nowhere Qqq” on the map.");
     await proposal.getByRole("button", { name: "Accept" }).click();
     await expect(page.getByText("Imported 1 stop").first()).toBeVisible();

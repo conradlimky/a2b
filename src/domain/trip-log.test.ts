@@ -30,7 +30,7 @@ describe("trip log index (D64)", () => {
   it("leaves out lodging, stations, airports, class and generic stops", () => {
     const { places, leftOut } = logEntries(seoul);
     const out = leftOut.map((e) => e.name);
-    for (const n of ["Check in at JULI302", "Incheon Airport Terminal 1", "Class, Hanyang University", "Lunch by Achasan station", "Bukhansan Ui station (trailhead)"])
+    for (const n of ["Check in at JULI302", "Incheon Airport Terminal 1", "Class, Hanyang University", "Lunch near Konkuk Univ station", "Bukhansan Ui station (trailhead)"])
       expect(out).toContain(n);
     expect(places.some((e) => /JULI302|^Class|exit 2|Ui station|Airport/.test(e.name))).toBe(false);
     // the class repeats on many days but is one entry

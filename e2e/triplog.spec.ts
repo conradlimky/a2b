@@ -33,7 +33,7 @@ test.describe("Trip Log", () => {
     await expect(everland.locator("[data-booking-state]")).toHaveText("Not booked yet");
     // grouped by category by default; JULI302, stations and class are left out (collapsed)
     await expect(page.locator('[data-log-group="activity"] [data-log-place="Everland"]')).toBeVisible();
-    for (const n of ["Check in at JULI302", "Class, Hanyang University", "Achasan station, exit 2 (trailhead)"])
+    for (const n of ["Check in at JULI302", "Class, Hanyang University", "Bukhansan Ui station (trailhead)"])
       await expect(page.locator(`[data-left-out] [data-log-place="${n}"]`)).toBeHidden();
     await expect(page.locator('[data-log-place*="JULI302"]:visible')).toHaveCount(0);
     await page.getByText("Left out of the log").click();

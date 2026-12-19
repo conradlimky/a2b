@@ -59,33 +59,33 @@ describe("mock assistant", () => {
     expect(findDay("day 2 please", ctx.days)?.n).toBe(2);
     expect(findDay("hello", ctx.days)).toBeNull();
   });
-  it("sees Sat 9 Jan's only free stretch: the evening after Tosokchon", () => {
+  it("sees Fri 1 Jan's only free stretch: the evening after Tosokchon", () => {
     const { ctx } = tripContext(seoul());
-    const stops = ctx.days.find((d) => d.date === "2027-01-09")!.plans[0].stops;
-    expect(freeStretches(stops).map((g) => [g.from, g.to, g.anchor?.name])).toEqual([[20 * 60 + 35, 22 * 60, "Tosokchon"]]);
+    const stops = ctx.days.find((d) => d.date === "2027-01-01")!.plans[0].stops;
+    expect(freeStretches(stops).map((g) => [g.from, g.to, g.anchor?.name])).toEqual([[20 * 60 + 5, 22 * 60, "Tosokchon"]]);
   });
-  it("'Fill Sat 9 Jan around existing stops' proposes a timed stop, resolved through places", async () => {
-    const { b, proposal, res } = await ask("Fill Sat 9 Jan around existing stops");
+  it("'Fill Fri 1 Jan around existing stops' proposes a timed stop, resolved through places", async () => {
+    const { b, proposal, res } = await ask("Fill Fri 1 Jan around existing stops");
     expect(res.usage.inputTokens).toBeGreaterThan(500);
     expect(proposal.skipped).toEqual([]);
     expect(proposal.changes).toHaveLength(1);
     const c = proposal.changes[0];
-    expect(c).toMatchObject({ kind: "add", start: "20:35", minutes: 60, place: { name: "Seochon Village" } });
+    expect(c).toMatchObject({ kind: "add", start: "20:05", minutes: 60, place: { name: "Seochon Village" } });
     expect(c.kind === "add" && c.place.placeRef).toMatch(/^mock:/);
     const ops = proposalOps(b, proposal, ids);
     const diff = proposalDiff(b, ops);
     expect(diff).toHaveLength(1);
-    expect(diff[0].date).toBe("2027-01-09");
+    expect(diff[0].date).toBe("2027-01-01");
     const rows = diff[0].plans[0].rows;
-    expect(rows.at(-1)).toMatchObject({ name: "Seochon Village", state: "add", time: "20:35" });
+    expect(rows.at(-1)).toMatchObject({ name: "Seochon Village", state: "add", time: "20:05" });
     expect(rows.filter((r) => r.state === "same")).toHaveLength(8);
   });
   it("building and rejecting a proposal leaves the trip as it was", async () => {
-    const { b } = await ask("Fill Sat 9 Jan around existing stops");
+    const { b } = await ask("Fill Fri 1 Jan around existing stops");
     expect(b).toEqual(seoul());
   });
   it("proposes a Plan B for a day as a new plan with indoor stops", async () => {
-    const { b, proposal } = await ask("Propose a Plan B for Sat 9 Jan");
+    const { b, proposal } = await ask("Propose a Plan B for Fri 1 Jan");
     expect(proposal.changes).toHaveLength(1);
     const ops = proposalOps(b, proposal, ids);
     expect(ops.plans).toHaveLength(1);
@@ -102,11 +102,11 @@ describe("proposal ops", () => {
   it("moves, retimes and removes by ref, in time order, and skips locked or unknown stops", async () => {
     const b = seoul();
     const { refs, ctx } = tripContext(b);
-    const jan9 = ctx.days.find((d) => d.date === "2027-01-09")!;
-    const palace = jan9.plans[0].stops.find((s) => s.name === "Gyeongbokgung Palace")!.ref;
-    const tosok = jan9.plans[0].stops.find((s) => s.name === "Tosokchon")!.ref;
+    const jan1 = ctx.days.find((d) => d.date === "2027-01-01")!;
+    const palace = jan1.plans[0].stops.find((s) => s.name === "Gyeongbokgung Palace")!.ref;
+    const tosok = jan1.plans[0].stops.find((s) => s.name === "Tosokchon")!.ref;
     const p = await buildProposal(b, [
-      { tool: "set_time", input: { stop: palace, start: "08:00" } },
+      { tool: "set_time", input: { stop: palace, start: "06:00" } },
       { tool: "remove_stop", input: { stop: tosok } },
       { tool: "remove_stop", input: { stop: "s9999" } },
       { tool: "move_stop", input: { stop: palace, day: 99 } },
@@ -114,12 +114,12 @@ describe("proposal ops", () => {
     expect(p.skipped.map((s) => s.key)).toEqual(["noStop", "noDay"]);
     const ops = proposalOps(b, p, ids);
     const after = applyOps(b, ops);
-    const plan = b.plans.find((x) => x.dayId === b.days.find((d) => d.date === "2027-01-09")!.id && x.isPrimary)!;
+    const plan = b.plans.find((x) => x.dayId === b.days.find((d) => d.date === "2027-01-01")!.id && x.isPrimary)!;
     const order = after.items.filter((i) => i.dayPlanId === plan.id).sort((x, y) => (x.sortKey < y.sortKey ? -1 : 1)).map((i) => i.name);
     expect(order[0]).toBe("Gyeongbokgung Palace");
     expect(order).not.toContain("Tosokchon");
     const rows = proposalDiff(b, ops)[0].plans[0].rows;
     expect(rows.find((r) => r.name === "Tosokchon")?.state).toBe("remove");
-    expect(rows.find((r) => r.name === "Gyeongbokgung Palace")).toMatchObject({ state: "time", time: "08:00", was: "14:15" });
+    expect(rows.find((r) => r.name === "Gyeongbokgung Palace")).toMatchObject({ state: "time", time: "06:00", was: "14:00" });
   });
 });

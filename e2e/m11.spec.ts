@@ -70,7 +70,7 @@ test.describe("M11 guides, ideas, journal", () => {
     await page.locator("[data-ideas] summary").click();
     const ideas = page.locator("[data-idea]");
     await expect(ideas.first()).toBeVisible();
-    await expect(page.locator('[data-idea="Gyeongbokgung Palace"]')).toHaveCount(0); // on day 15 already
+    await expect(page.locator('[data-idea="Gyeongbokgung Palace"]')).toHaveCount(0); // on day 7 already
     const seochon = page.locator('[data-idea="Seochon Village"]');
     await expect(seochon).toContainText("In “Seoul in two winter days”");
     await seochon.getByLabel("Day for Seochon Village").selectOption({ label: "Day 3" });

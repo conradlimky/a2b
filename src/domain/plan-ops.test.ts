@@ -28,23 +28,23 @@ const names = (b: TripBundle, pred: (i: TripBundle["items"][number]) => boolean)
   bySortKey(b.items.filter(pred)).map((i) => i.name);
 
 describe("placing items", () => {
-  const sat = planA(seoul, dayOn(seoul, "2027-01-09").id);
-  const fri = planA(seoul, dayOn(seoul, "2027-01-08").id);
+  const fri = planA(seoul, dayOn(seoul, "2027-01-01").id);
+  const sat = planA(seoul, dayOn(seoul, "2027-01-02").id);
   const tosok = seoul.items.find((i) => i.name === "Tosokchon")!;
 
-  it("moves an item from Sat 9 Jan onto Fri 8 Jan at an index, and back to the end of Saturday", () => {
-    const moved = applyItemUpdates(seoul, placeItems(seoul, [tosok.id], { dayPlanId: fri.id }, 1));
-    expect(names(moved, (i) => i.dayPlanId === fri.id)[1]).toBe("Tosokchon");
-    expect(names(moved, (i) => i.dayPlanId === sat.id)).not.toContain("Tosokchon");
-    const n = moved.items.filter((i) => i.dayPlanId === sat.id).length;
-    const back = applyItemUpdates(moved, placeItems(moved, [tosok.id], { dayPlanId: sat.id }, n));
-    expect(names(back, (i) => i.dayPlanId === sat.id).at(-1)).toBe("Tosokchon");
+  it("moves an item from Fri 1 Jan onto Sat 2 Jan at an index, and back to the end of Friday", () => {
+    const moved = applyItemUpdates(seoul, placeItems(seoul, [tosok.id], { dayPlanId: sat.id }, 1));
+    expect(names(moved, (i) => i.dayPlanId === sat.id)[1]).toBe("Tosokchon");
+    expect(names(moved, (i) => i.dayPlanId === fri.id)).not.toContain("Tosokchon");
+    const n = moved.items.filter((i) => i.dayPlanId === fri.id).length;
+    const back = applyItemUpdates(moved, placeItems(moved, [tosok.id], { dayPlanId: fri.id }, n));
+    expect(names(back, (i) => i.dayPlanId === fri.id).at(-1)).toBe("Tosokchon");
   });
 
   it("reorders within a plan and keeps several moved items in order", () => {
-    const before = names(seoul, (i) => i.dayPlanId === sat.id);
-    const ids = bySortKey(seoul.items.filter((i) => i.dayPlanId === sat.id)).slice(-2).map((i) => i.id);
-    const after = names(applyItemUpdates(seoul, placeItems(seoul, ids, { dayPlanId: sat.id }, 0)), (i) => i.dayPlanId === sat.id);
+    const before = names(seoul, (i) => i.dayPlanId === fri.id);
+    const ids = bySortKey(seoul.items.filter((i) => i.dayPlanId === fri.id)).slice(-2).map((i) => i.id);
+    const after = names(applyItemUpdates(seoul, placeItems(seoul, ids, { dayPlanId: fri.id }, 0)), (i) => i.dayPlanId === fri.id);
     expect(after).toEqual([...before.slice(-2), ...before.slice(0, -2)]);
   });
 

@@ -3,7 +3,7 @@ import { SAMPLE_FLIGHT } from "../src/providers/email/samples";
 import { SEOUL, signIn } from "./helpers";
 
 const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n - 1);
-const SAT_9_JAN = 15;
+const FRI_1_JAN = 7;
 
 test.describe("M9 email import and assistant", () => {
   test.beforeEach(async ({ page }) => {
@@ -34,18 +34,18 @@ test.describe("M9 email import and assistant", () => {
     await expect(card).not.toContainText("Needs review");
   });
 
-  test("'Fill Sat 9 Jan around existing stops' shows a diff; rejecting leaves the trip unchanged", async ({ page }) => {
+  test("'Fill Fri 1 Jan around existing stops' shows a diff; rejecting leaves the trip unchanged", async ({ page }) => {
     await signIn(page, "You", SEOUL);
-    const stops = day(page, SAT_9_JAN).locator("[data-item]");
+    const stops = day(page, FRI_1_JAN).locator("[data-item]");
     await expect(stops.first()).toBeVisible(); // count() doesn't wait for the day to render
     const before = await stops.count();
     expect(before).toBeGreaterThan(0);
     await page.getByRole("button", { name: "Assistant" }).click();
     const panel = page.locator("[data-assistant]");
-    await panel.getByLabel("Message the assistant").fill("Fill Sat 9 Jan around existing stops");
+    await panel.getByLabel("Message the assistant").fill("Fill Fri 1 Jan around existing stops");
     await panel.getByLabel("Message the assistant").press("Enter");
     const proposal = panel.locator('[data-proposal="open"]');
-    await expect(proposal.locator('[data-change="add"]')).toContainText("20:35");
+    await expect(proposal.locator('[data-change="add"]')).toContainText("20:05");
     await expect(proposal.locator('[data-change="add"]')).toContainText("Seochon Village");
     await expect(proposal.locator('[data-change="same"]').first()).toBeVisible();
     await expect(panel.locator("[data-token-meter]")).toContainText("1 calls");
@@ -53,15 +53,15 @@ test.describe("M9 email import and assistant", () => {
     await expect(panel.locator('[data-proposal="rejected"]')).toContainText("The trip is unchanged.");
     await page.keyboard.press("Escape");
     await expect(stops).toHaveCount(before);
-    await expect(day(page, SAT_9_JAN)).not.toContainText("Seochon Village");
+    await expect(day(page, FRI_1_JAN)).not.toContainText("Seochon Village");
   });
 
   test("the assistant proposes a Plan B for a day; accepting adds it", async ({ page }) => {
     await signIn(page, "You", SEOUL);
-    await expect(day(page, SAT_9_JAN).getByRole("tab", { name: /Plan B/ })).toHaveCount(0);
+    await expect(day(page, FRI_1_JAN).getByRole("tab", { name: /Plan B/ })).toHaveCount(0);
     await page.getByRole("button", { name: "Assistant" }).click();
     const panel = page.locator("[data-assistant]");
-    await panel.getByLabel("Message the assistant").fill("Propose a Plan B for Sat 9 Jan");
+    await panel.getByLabel("Message the assistant").fill("Propose a Plan B for Fri 1 Jan");
     await panel.getByRole("button", { name: "Send" }).click();
     const proposal = panel.locator('[data-proposal="open"]');
     await expect(proposal.locator('[data-diff-plan="B"]')).toHaveText("New Plan B: Indoor backup");
@@ -69,10 +69,10 @@ test.describe("M9 email import and assistant", () => {
     await proposal.getByRole("button", { name: "Accept" }).click();
     await expect(panel.locator('[data-proposal="accepted"]')).toBeVisible();
     await page.keyboard.press("Escape");
-    const tab = day(page, SAT_9_JAN).getByRole("tab", { name: /Plan B/ });
+    const tab = day(page, FRI_1_JAN).getByRole("tab", { name: /Plan B/ });
     await expect(tab).toBeVisible();
     await tab.click();
-    await expect(day(page, SAT_9_JAN).locator(".num").filter({ hasText: /^B3$/ }).first()).toBeVisible();
+    await expect(day(page, FRI_1_JAN).locator(".num").filter({ hasText: /^B3$/ }).first()).toBeVisible();
   });
 
   test("the assistant is rate limited; the email webhook refuses until it is set up", async ({ request }) => {

@@ -38,9 +38,9 @@ describe("guide as a trip", () => {
     const v = deriveTrip(guideBundle(g));
     expect(v.days).toHaveLength(17);
     expect(v.days.every((d) => d.date === null)).toBe(true);
-    const sat = v.days[14];
-    expect(sat.plans[0].items.map((i) => i.name)).toContain("Tosokchon");
-    expect([...sat.plans[0].labels.values()][0]).toBe("1");
+    const fri = v.days[6];
+    expect(fri.plans[0].items.map((i) => i.name)).toContain("Tosokchon");
+    expect([...fri.plans[0].labels.values()][0]).toBe("1");
   });
   it("copies into a new trip: day k to day k, Plan B added", () => {
     const g = DEMO_GUIDES[0];

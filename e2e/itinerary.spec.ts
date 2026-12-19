@@ -28,29 +28,29 @@ test.describe("editing the Seoul trip", () => {
     await expect(pins(page).first()).toBeAttached({ timeout: 20_000 });
   });
 
-  test("drag Tosokchon from Sat 9 Jan onto Fri 8 Jan: it gets a number, a pin and a connector there", async ({
+  test("drag Tosokchon from Fri 1 Jan onto Sat 2 Jan: it gets a number, a pin and a connector there", async ({
     page,
   }) => {
-    const sat = day(page, 15);
-    const fri = day(page, 14);
-    await expect(fri.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
-    const handle = sat.getByRole("button", { name: "Drag Tosokchon" });
+    const fri = day(page, 7);
+    const sat = day(page, 8);
+    await expect(sat.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
+    const handle = fri.getByRole("button", { name: "Drag Tosokchon" });
     await handle.scrollIntoViewIfNeeded();
-    const chip = page.locator("[data-day-chip='14']");
+    const chip = page.locator("[data-day-chip='8']");
     await chip.scrollIntoViewIfNeeded();
     await drag(page, handle, chip);
 
-    await expect(sat.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
-    await expect(fri.getByRole("button", { name: "Tosokchon", exact: true })).toBeVisible();
-    const row = fri.locator("li[data-item]", { hasText: "Tosokchon" });
+    await expect(fri.getByRole("button", { name: "Tosokchon", exact: true })).toHaveCount(0);
+    await expect(sat.getByRole("button", { name: "Tosokchon", exact: true })).toBeVisible();
+    const row = sat.locator("li[data-item]", { hasText: "Tosokchon" });
     await expect(row.locator(".num").first()).toHaveText(/^\d+$/);
     const n = await row.locator(".num").first().textContent();
     await expect(
       page.locator(`[data-map-pin][aria-label="${n}. Tosokchon"]`),
     ).toHaveCount(1);
     // the stop before it now has a connector to it, with a directions link
-    await expect(fri.locator("li[data-leg]")).toHaveCount(Number(n) - 1);
-    await expect(page.getByText(/Moved to Day 14/)).toBeVisible();
+    await expect(sat.locator("li[data-leg]")).toHaveCount(Number(n) - 1);
+    await expect(page.getByText(/Moved to Day 8/)).toBeVisible();
   });
 
   test("§4.9: Day 2 set to #E11D48 recolours pins, route, header dot, chip and legend within 1 s", async ({

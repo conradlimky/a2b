@@ -33,12 +33,12 @@ describe("KML", () => {
 });
 
 describe("ICS", () => {
-  it("writes Plan A stops in UTC, so 08:15 in Seoul is 23:15Z the day before", () => {
+  it("writes Plan A stops in UTC, so 08:00 in Seoul is 23:00Z the day before", () => {
     const ics = tripIcs(seoul(), Date.UTC(2026, 11, 10));
     expect(ics.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
     const breakfast = ics.split("BEGIN:VEVENT").find((e) => e.includes("Breakfast near JULI302"))!;
-    expect(breakfast).toContain("DTSTART:20270108T231500Z");
-    expect(breakfast).toContain("DTEND:20270108T234500Z");
+    expect(breakfast).toContain("DTSTART:20270108T230000Z");
+    expect(breakfast).toContain("DTEND:20270108T233000Z");
     // bookings once, not their itinerary entries
     expect(ics.match(/SUMMARY:MU-580/g)).toHaveLength(1);
     expect(ics).toContain("DTSTART:20270111T031500Z");
@@ -58,12 +58,12 @@ describe("day route links", () => {
     expect(chunks([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], 11)).toEqual([[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [11, 12, 13]]);
     expect(chunks([1], 11)).toEqual([]);
   });
-  it("Sat 9 Jan: one Google link with 6 waypoints, two Kakao links", () => {
-    const sat = seoul().days.find((d) => d.date === "2027-01-09")!.plans[0];
-    const g = dayRouteLinks(sat, googleDirections);
+  it("Fri 1 Jan: one Google link with 6 waypoints, two Kakao links", () => {
+    const fri = seoul().days.find((d) => d.date === "2027-01-01")!.plans[0];
+    const g = dayRouteLinks(fri, googleDirections);
     expect(g).toHaveLength(1);
     expect(new URL(g[0]).searchParams.get("waypoints")?.split("|")).toHaveLength(6);
-    expect(dayRouteLinks(sat, kakaoDirections)).toHaveLength(2);
+    expect(dayRouteLinks(fri, kakaoDirections)).toHaveLength(2);
   });
 });
 
