@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bySortKey } from "@/lib/order";
+import { mockRouting } from "@/providers/routing/mock";
 import { buildSeeds, JAPAN_TRIP_ID, SEOUL_TRIP_ID } from ".";
 import { seedUuid } from "./ids";
 
@@ -44,6 +45,16 @@ describe("Seoul seed (itinerary Doc, via the A2B prototype)", () => {
     expect(names("2027-01-09")).not.toContain("Gyeongbokgung Palace");
     expect(names("2027-01-02")).toContain("Konjiam Resort, 6 h");
     expect(names("2027-01-03")).toContain("Konjiam Resort, 6 h");
+  });
+  it("has stored routes for both transit legs of Sat 9 Jan, the walk down Baegundae included", async () => {
+    const day = seoul.days.find((d) => d.date === "2027-01-09")!;
+    const plan = seoul.plans.find((p) => p.dayId === day.id && p.isPrimary)!;
+    const stops = bySortKey(seoul.items.filter((i) => i.dayPlanId === plan.id));
+    const legs = stops.slice(0, -1).flatMap((a, k) => (a.travelModeToNext === "transit" ? [[a, stops[k + 1]]] : []));
+    const at = (i: (typeof stops)[number]) => ({ lat: i.lat!, lng: i.lng! });
+    const routes = await Promise.all(legs.map(([a, b]) => mockRouting.route({ from: at(a), to: at(b), mode: "transit" })));
+    expect(routes.map((r) => [r?.quality, r!.seconds / 60])).toEqual([["known", 52], ["known", 161]]);
+    expect(routes[1]?.steps[0]).toMatchObject({ kind: "hike", minutes: 90 });
   });
   it("adds up ski costs to about ₩190,000", () => {
     const lifts = seoul.items.filter((i) => i.name.startsWith("Konjiam")).reduce((s, i) => s + (i.cost ?? 0), 0);

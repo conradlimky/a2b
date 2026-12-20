@@ -2458,6 +2458,92 @@
      ]
     ],
     "trip doc and Seoul Metro line maps"
+   ],
+   "37.541,127.070>37.663,127.012": [
+    52,
+    1750,
+    20.3,
+    2,
+    [
+     [
+      "w",
+      4,
+      191
+     ],
+     [
+      "s",
+      "2",
+      "Konkuk Univ.",
+      "Dongdaemun History & Culture Park",
+      13,
+      7
+     ],
+     [
+      "s",
+      "4",
+      "Dongdaemun History & Culture Park",
+      "Sungshin Women’s Univ.",
+      8,
+      4
+     ],
+     [
+      "s",
+      "U",
+      "Sungshin Women’s Univ.",
+      "Bukhansan Ui",
+      20,
+      10
+     ],
+     [
+      "w",
+      4,
+      152
+     ]
+    ]
+   ],
+   "37.659,126.978>37.534,127.069": [
+    161,
+    1850,
+    25.6,
+    1,
+    [
+     [
+      "h",
+      90,
+      "Walk down the same trail to Bukhansan Ui station"
+     ],
+     [
+      "w",
+      1,
+      82
+     ],
+     [
+      "b",
+      "1167",
+      "Ui-dong terminus stop",
+      "Nowon Stn Exit 5 stop",
+      28,
+      16
+     ],
+     [
+      "w",
+      4,
+      204
+     ],
+     [
+      "s",
+      "7",
+      "Nowon",
+      "Jayang",
+      27,
+      15
+     ],
+     [
+      "w",
+      10,
+      520
+     ]
+    ]
    ]
   },
   "routeChecks": {

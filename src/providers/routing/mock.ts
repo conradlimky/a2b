@@ -28,7 +28,7 @@ export function estimate(from: LatLng, to: LatLng, mode: RoutableMode, departMin
 
 /**
  * Zero-key routing: stored real transit routes from the city pack when the pair is known
- * (Seoul: 62 routes read from Kakao Map), otherwise straight line × 1.3 at average speed.
+ * (Seoul: 64 routes read from Kakao Map), otherwise straight line × 1.3 at average speed.
  */
 export const mockRouting: RoutingProvider = {
   id: "mock",

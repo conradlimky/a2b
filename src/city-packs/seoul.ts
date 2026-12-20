@@ -1,7 +1,7 @@
 /**
  * Seoul city pack, from the A2B prototype's verified reference data (winter 2026–27):
- * holidays, multi-source rush hours, climate normals, crowd events, and 62 door-to-door
- * transit routes read from Kakao Map on 6 Dec 2026.
+ * holidays, multi-source rush hours, climate normals, crowd events, and 64 door-to-door
+ * transit routes read from Kakao Map on 6 Dec 2026 (the two for 9 Jan on 20 Dec).
  */
 import raw from "@/seed/data/seoul-a2b.json";
 import type { CityPack, CrowdEvent, KnownRoute, RouteStep, RushSource } from "./types";
