@@ -148,3 +148,8 @@ guide and open it signed out. `PROGRESS.md` lists what is still stubbed.
 
 Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Weather by Open-Meteo, exchange rates by
 Frankfurter (when `NEXT_PUBLIC_PROVIDER_SET=open`).
+
+## Licence
+
+Copyright © 2026 Conrad Lim. A2B is licensed under the [GNU Affero General Public License v3.0](LICENSE)
+(AGPL-3.0-only). If you run a changed version as a website or service, you must offer its users your source code.
