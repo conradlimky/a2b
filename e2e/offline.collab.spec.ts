@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { JAPAN, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { JAPAN, signIn, test } from "./helpers";
 import { setPageOffline, untilSavedOffline } from "./offline-helpers";
 
 test.use({ serviceWorkers: "allow" });

@@ -1,6 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { PALETTE } from "../src/lib/colour";
-import { hexToRgb, signIn } from "./helpers";
+import { hexToRgb, signIn, test } from "./helpers";
 
 const BUSAN_TRIP = async (page: import("@playwright/test").Page) => {
   await page.getByRole("button", { name: "New trip" }).click();

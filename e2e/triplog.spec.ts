@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { JAPAN, SEOUL, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n - 1);
 const tripLog = (page: Page) => page.getByRole("tab", { name: "Trip Log" }).click();

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 /** axe on WCAG 2.1 A/AA; serious and critical findings fail, the rest are printed. */
 async function scan(page: Page, label: string) {

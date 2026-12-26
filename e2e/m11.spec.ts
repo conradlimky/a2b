@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { SEOUL, signIn, signOut } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { SEOUL, signIn, signOut, test } from "./helpers";
 
 // Next keeps the previous page mounted but hidden, so match visible days only
 const day = (page: Page, n: number) => page.locator("section[id^=day-]:visible").nth(n - 1);

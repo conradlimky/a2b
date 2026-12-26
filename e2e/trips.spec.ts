@@ -1,6 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { PALETTE } from "../src/lib/colour";
-import { hexToRgb, JAPAN, signIn, signOut } from "./helpers";
+import { hexToRgb, JAPAN, signIn, signOut, test } from "./helpers";
 
 async function newTrip(page: Page, place: string, days: number) {
   await page.getByRole("button", { name: "New trip" }).click();

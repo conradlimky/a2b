@@ -43,6 +43,7 @@ next-env.d.ts
 # copied from node_modules by scripts/copy-maplibre-worker.mjs
 /public/maplibre/
 /public/fonts/
+/public/draco/
 !.env.example
 
 # playwright
@@ -52,3 +53,6 @@ next-env.d.ts
 
 # exports and scratch files
 tmp/
+
+# screenshots and notes sent from inside the dev build
+/notes/

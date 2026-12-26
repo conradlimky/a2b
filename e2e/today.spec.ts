@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 /** Seoul time, as an instant for Playwright's clock */
 const kst = (date: string, time: string) => new Date(`${date}T${time}:00+09:00`);

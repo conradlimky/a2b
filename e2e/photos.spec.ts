@@ -1,6 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { addExif } from "../src/lib/exif.fixture";
-import { SEOUL, signIn } from "./helpers";
+import { SEOUL, signIn, test } from "./helpers";
 
 /** A real JPEG from a canvas, with EXIF saying it was taken at Seoul Forest at 10:14 on 28 Dec. */
 async function photoAtSeoulForest(page: Page): Promise<Buffer> {

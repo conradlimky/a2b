@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 test("Conditions: extremes, typical weather, sun times, holidays and crowd events per day", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });

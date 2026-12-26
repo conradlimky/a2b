@@ -1,4 +1,13 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, test as base, type Page } from "@playwright/test";
+
+/** The seed trips have real dates, and a trip under way opens on Today (D85): every test starts two weeks before. */
+export const BEFORE_TRIP = new Date("2026-12-10T12:00:00+09:00");
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    await page.clock.setSystemTime(BEFORE_TRIP);
+    await use(page);
+  },
+});
 
 export const SEOUL = "/trips/5b38e009-0b96-47a3-98b2-7a05a96006e7";
 export const JAPAN = "/trips/5a368685-8938-4b47-9378-e23925aa85f3";

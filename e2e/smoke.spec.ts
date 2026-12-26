@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { JAPAN, SEOUL, signIn } from "./helpers";
+import { expect } from "@playwright/test";
+import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 test("signed-out visitors go to sign in, then back where they were", async ({
   page,

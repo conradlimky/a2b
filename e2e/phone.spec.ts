@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 test("phone shows one pane at a time with a Plan/Map toggle", async ({
   page,

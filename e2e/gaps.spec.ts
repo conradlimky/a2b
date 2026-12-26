@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 test.describe("Fill the gap (M15)", () => {
   test("Day 3's free window offers ideas that fit, and adding one puts it in the gap with its time", async ({ page }) => {

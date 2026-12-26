@@ -1,6 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { largeTrip } from "../src/seed/large";
-import { signIn } from "./helpers";
+import { signIn, test } from "./helpers";
 
 /** Put the large trip (14 days, 300 stops) into the demo store, as You's trip. */
 test.describe("performance: 14 days, 300 stops, 300 pins", () => {

@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { JAPAN, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { JAPAN, signIn, test } from "./helpers";
 
 const budget = (page: Page) => page.getByRole("tab", { name: "Budget" }).click();
 const balance = (page: Page, name: string) => page.locator(`[data-balance="${name}"]`);

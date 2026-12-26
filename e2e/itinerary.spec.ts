@@ -1,5 +1,5 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
-import { hexToRgb, SEOUL, signIn } from "./helpers";
+import { expect, type Locator, type Page } from "@playwright/test";
+import { hexToRgb, SEOUL, signIn, test } from "./helpers";
 
 const day = (page: Page, n: number) =>
   page.locator("section[id^=day-]").nth(n - 1);

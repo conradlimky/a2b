@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { hexToRgb, JAPAN, signIn, signOut } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { hexToRgb, JAPAN, signIn, signOut, test } from "./helpers";
 
 /**
  * Two tabs of one browser are two people in demo mode: each tab keeps its own signed-in user,

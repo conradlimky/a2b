@@ -155,6 +155,10 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D95 | *(M20)* **Stop pins are a MapLibre layer**: one GeoJSON source (`promoteId: "id"`) with a symbol layer whose icons are drawn on a canvas the first time MapLibre asks for them (`styleimagemissing`, keyed by colour and label), so there's no glyph server and the snowfield fallback shows them. A circle layer under it rings the hovered (feature state) and selected pin in `--action`; hovering a day dims the other days' pins through one paint expression. Keyboards and screen readers reach pins through `PinList`: one button per pin, hidden until focused, then shown over the map; focus highlights the pin and its row like hovering, Enter selects it. Booking pins (a handful) stay HTML markers. `data-rendered-pins` on the map container counts what the layer drew (for tests). | 300 DOM markers cost a compositor layer each and moved on every frame of a pan; a layer moves with the map. |
 | D96 | *(M21)* **Web push with our own VAPID keys, sent from the app's server**: browsers subscribe through the service worker (`public/sw.js` shows the message and opens its trip on tap); `save_push_subscription` stores one row per browser (`push_subscriptions`, RLS: own rows; a browser that signs in as someone else moves to them). The server (`/api/push`, secret key) claims notifications not yet pushed in one `update … returning` (so two runs never send one twice, and only the last 6 hours: no backlog for a new device), sends each to its person's devices if they want that kind by push, and drops subscriptions the push service says are gone (404/410). It runs when a signed-in browser nudges it after a saved change (debounced, 'push' rate-limit bucket) and from the daily cron (`GET /api/digest` with Vercel's `Authorization: Bearer CRON_SECRET`). Push follows the in-app rows, as email does: a kind switched off in A2B isn't pushed either. The demo (fixture) has no server, so it only stores the choice. | No push vendor or account; works on Vercel's free plan (one cron a day); the private key never leaves the server. |
 | D97 | **1 and 9 Jan swapped in the seed and the Doc** (replaces D68 for those days): the Achasan ridge follows the sunrise on 1 Jan and the palace afternoon moves with it; Baegundae is on 9 Jan. | The user asked for the swap. Baegundae ends about 15:00, an hour from a palace whose last entry is 16:00, so the palaces could not stay on 9 Jan. |
+| D98 | *(M22)* **The app is a suitcase.** Home is a baggage belt with one case per trip; opening a case shows the trip's sections as objects (map, phone, passport, wallet, clipboard, packing cubes, shopping bag, camera, umbrella, luggage tag). The tab row stays, so every section still works by keyboard, screen reader and test, and the case can be reopened from it. A trip opened by its address goes straight to the plan (Today during the trip, D85). | The owner picked this idea from three clickable mockups (27 Dec 2026). |
+| D99 | *(M22)* **3D = three.js, no React wrapper**, one small shared stage (`src/three/`). Models are made by our own Blender scripts (`art/`), merged with vertex colours and Draco-compressed (`public/models/`, under 2 MB in all). A scene draws only while something moves. Without WebGL the plain list is shown. | One new dependency; quick on phones; nothing copied from elsewhere. |
+| D100 | *(M23)* **The mini city is built from the trip's own stops**: true relative positions, nudged apart where buildings would overlap, one model per type of place. It is the map pane's first view; the street map stays one tap away and takes over for dropping pins. | Works for any destination without modelling each city. |
+| D101 | *(M24, M25)* **3D packing and the cart read the checklists** (new kinds and optional fields on the same items), and the plain list stays beside them. | One list, no copies to keep in step (D59, D65, D83, D88). |
 
 ---
 
@@ -352,6 +356,25 @@ Approved to carry on with the parked items that need neither an account nor a ne
 - Ken mentions Maya on the Japan trip; Maya's phone shows "Ken mentioned you on Japan" within seconds; tapping it opens the trip.
 
 **M20 WebGL map pins.** Stop pins become a MapLibre layer instead of one DOM element each, so the 300-stop trip pans and zooms smoothly; pins keep their numbers, day colours, focus and screen-reader names.
+
+### The suitcase redesign and the 3D plans (asked for 26 Dec 2026, started 27 Dec)
+
+The owner chose, from three clickable mockups: the suitcase for the whole app, with mini cities inside the Itinerary. Nothing from before may be lost (D98-D101).
+
+**M22 The suitcase.** Baggage-belt home (one case per trip, a new trip is a new case), the open case as the trip's menu, and the new look: flat bold colours, chunky ink outlines, Gabarito, toy-like 3D objects.
+- Open Seoul from the belt: the case opens; the map leads to the Itinerary, the phone to Today, and so on for all ten sections; the tab row does the same from the keyboard.
+
+**M23 The mini city.** The map pane opens on a 3D toy city made from the trip's stops, with routes and numbered pins in the day colours; the street map is one tap away.
+- Pick Day 3 in the city: only that day's route and pins stay lit, and tapping a pin scrolls the plan to the stop.
+
+**M24 3D packing.** The packing list becomes a 3D suitcase that opens into its compartments. You enter what you packed and where, the way you actually packed it, and the suitcase shows each item in its place.
+- Add "3 T-shirts", put them in the yellow cube: three folded T-shirts show there; reload and they're still there.
+
+**M25 3D shopping cart.** A shopping list shown as a 3D shopping cart, for things to buy at the destination. Tapping an item shows where to buy it, the price to expect, deals and similar details.
+- Add "Sheet masks" to Seoul's cart: tapping it names shops that sell them, a price to expect, and the tax refund rule.
+- Shop details come from a built-in guide behind `src/providers/shopping`; live prices would need an account, so ask first. No scraping.
+
+**M26 The other screens** (sign-in, settings, Explore, guides, journal page, invites) in the same look.
 
 ---
 

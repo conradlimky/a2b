@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { expect, test, type Page } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n - 1);
 const FRI_1_JAN = 7;

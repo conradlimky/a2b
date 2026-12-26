@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { SEOUL, signIn } from "./helpers";
+import { expect, type Page } from "@playwright/test";
+import { SEOUL, signIn, test } from "./helpers";
 
 const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n - 1);
 const undoToast = (page: Page, text: string) => page.locator("[data-sonner-toast]", { hasText: text }).getByRole("button", { name: "Undo" });

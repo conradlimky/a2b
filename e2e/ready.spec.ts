@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { JAPAN, SEOUL, signIn } from "./helpers";
+import { expect } from "@playwright/test";
+import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 test.describe("Ready check and packing ideas (M14)", () => {
   test.beforeEach(async ({ page }) => {

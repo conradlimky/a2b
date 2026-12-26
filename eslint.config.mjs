@@ -27,6 +27,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // generated or copied
     "public/maplibre/**",
+    "public/draco/**",
     "playwright-report/**",
     "test-results/**",
   ]),
