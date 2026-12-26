@@ -10,7 +10,7 @@ export const Toys = dynamic(() => import("@/three/Toys"), { ssr: false });
 
 export function PageHead({ place, title, toys, actions, children }: { place: Place; title?: ReactNode; toys?: Toy[]; actions?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="ground relative isolate overflow-hidden border-b-[2.5px] border-edge px-[max(5vw,16px)] pt-5 pb-7" style={groundStyle(place)}>
+    <header className="ground relative isolate shrink-0 overflow-hidden border-b-[2.5px] border-edge px-[max(5vw,16px)] pt-5 pb-7" style={groundStyle(place)}>
       {toys && <Toys toys={toys} width={5.8} height={3.4} className="absolute right-[max(3vw,0px)] bottom-0 -z-10 h-[150px] w-[210px] sm:h-[210px] sm:w-[400px]" />}
       <GroundBar>{actions}</GroundBar>
       <div className="grid min-h-[104px] content-end gap-1 pt-6 pr-[170px] sm:min-h-[132px] sm:pr-[400px]">
