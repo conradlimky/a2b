@@ -5,6 +5,8 @@ import type { Checklist, ChecklistItem, TripBundle } from "./types";
 /** A checklist without its items (what a save writes). */
 export type ChecklistHead = Omit<Checklist, "items">;
 
+export const headOf = ({ id, tripId, dayId, title, kind, sortKey, slotNames }: Checklist): ChecklistHead => ({ id, tripId, dayId, title, kind, sortKey, slotNames });
+
 export const withChecklist = (b: TripBundle, c: ChecklistHead): TripBundle => {
   const had = b.checklists.find((x) => x.id === c.id);
   const next = { ...c, items: had?.items ?? [] };
@@ -27,10 +29,10 @@ export const withoutChecklistItem = (b: TripBundle, id: string): TripBundle => (
   checklists: b.checklists.map((c) => ({ ...c, items: c.items.filter((i) => i.id !== id) })),
 });
 
-/** What's still to buy on a list, per currency: unticked items with an amount. */
+/** What's still to buy on a list, per currency: unticked items with an amount (each). */
 export function stillToBuy(c: Checklist): Map<string, number> {
   const out = new Map<string, number>();
-  for (const i of c.items) if (!i.done && i.amount != null && i.currency) out.set(i.currency, (out.get(i.currency) ?? 0) + i.amount);
+  for (const i of c.items) if (!i.done && i.amount != null && i.currency) out.set(i.currency, (out.get(i.currency) ?? 0) + i.amount * (i.qty ?? 1));
   return out;
 }
 

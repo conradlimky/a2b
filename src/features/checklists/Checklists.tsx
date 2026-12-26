@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { useDeleteChecklist, useSaveChecklist, useSaveChecklistItem } from "@/data/checklist-hooks";
-import { stillToBuy, type ChecklistHead } from "@/domain/checklist-ops";
+import { headOf, stillToBuy } from "@/domain/checklist-ops";
 import type { Checklist, TripBundle } from "@/domain/types";
 import { SnowCap } from "@/design/SnowCap";
 import { Money } from "@/features/budget/MoneyText";
@@ -31,8 +31,6 @@ export function Checklists({ bundle }: { bundle: TripBundle }) {
     </div>
   );
 }
-
-const headOf = ({ id, tripId, dayId, title, kind, sortKey }: Checklist): ChecklistHead => ({ id, tripId, dayId, title, kind, sortKey });
 
 function Title({ bundle, list, editable }: { bundle: TripBundle; list: Checklist; editable: boolean }) {
   const t = useTranslations("checklists");

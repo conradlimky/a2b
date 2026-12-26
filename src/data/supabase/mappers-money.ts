@@ -43,6 +43,7 @@ export const toChecklist = (
   title: r.title,
   kind: r.kind,
   sortKey: r.sort_key,
+  slotNames: (r.slot_names ?? {}) as Record<string, string>,
   items: items
     .filter((i) => i.checklist_id === r.id)
     .map((i) => ({
@@ -53,5 +54,8 @@ export const toChecklist = (
       amount: i.amount,
       currency: i.currency,
       sortKey: i.sort_key,
+      qty: i.qty,
+      slot: i.slot,
+      shop: i.shop,
     })),
 });

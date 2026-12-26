@@ -26,7 +26,13 @@
 - **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (`fc9e5ec`).
 - **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (`d2217a5`).
 - **M22 The suitcase (D98, D99)**: done 27 Dec 2026, committed (`3b7ddab`).
-- **M23 The mini city (D100)**: done 27 Dec 2026.
+- **M23 The mini city (D100)**: done 27 Dec 2026, committed (`fd08450`).
+- **M24 3D packing (D101)**: done 27 Dec 2026.
+
+## M24: what works
+- **The Packing section is the open suitcase** (`src/features/packing/`): cubes A–D, lid pocket, shoes, wash bag, loose, and a backpack for hand luggage. Tap a compartment: it opens, shows what's in it, and takes new things ("3 T-shirts"). Drag a thing from the floor into a compartment, or tap the thing and then the compartment; dragging it back out unpacks it. Compartments can be renamed.
+- The list beside it has the count and place of everything, and the packing ideas. Same data as the Checklists tab: ticking there packs it "loose". 32 3D things are picked from an item's name, with colours read from it too ("black jeans").
+- Data: `checklist_items.qty`, `.slot`, `.shop`, `checklists.slot_names`, kind `shopping` (migration `20261227000000`). Prices on lists are per piece: totals multiply by the count.
 
 ## M23: what works
 - **The map pane opens as a 3D toy city** built from the trip's own stops (`src/features/city/`): each place stands where it really is relative to the others (day trips drawn closer, neighbours nudged apart), as a model chosen from its name, then its kind. A place visited on several days is one building. Snow and snowy trees when the coldest typical night is below 0 °C, blossom in March and April.

@@ -3,6 +3,7 @@
  * day trips drawn closer and neighbours nudged apart so each keeps its own plot. Pure.
  */
 import type { ItemKind } from "@/domain/types";
+import { seeded } from "@/lib/seeded";
 import { modelFor, roomFor, type CityModel } from "./models";
 
 export interface CityStop {
@@ -38,16 +39,6 @@ export interface CityPlan {
   fillers: Filler[];
   /** half-width and half-depth of the board */
   half: { x: number; z: number };
-}
-
-/** small seeded random numbers, so a trip's city looks the same every time */
-export function seeded(text: string): () => number {
-  let s = 2166136261;
-  for (const c of text) s = Math.imul(s ^ c.charCodeAt(0), 16777619);
-  return () => {
-    s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9;
-    return ((s ^ (s >>> 13)) >>> 0) / 4294967296;
-  };
 }
 
 const nameKey = (s: string) => s.toLowerCase().replace(/^(check in at|back at|leave|return to)\s+/, "").replace(/\(.*?\)/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();

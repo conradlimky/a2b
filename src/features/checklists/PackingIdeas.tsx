@@ -6,7 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useSaveChecklist, useSaveChecklistItem } from "@/data/checklist-hooks";
-import type { TripBundle } from "@/domain/types";
+import type { Checklist, TripBundle } from "@/domain/types";
 import { useTripWeather } from "@/features/conditions/trip-weather";
 import { fmtDeg } from "@/lib/format";
 import { bySortKey, keyBetween } from "@/lib/order";
@@ -16,7 +16,8 @@ import { packingIdeas, type PackingId, type WeatherDay } from "./packing";
 const deg = (why: Record<string, string | number>) =>
   Object.fromEntries(Object.entries(why).filter(([k, v]) => (k === "lo" || k === "hi") && typeof v === "number").map(([k, v]) => [k, fmtDeg(v as number)]));
 
-export function PackingIdeas({ bundle }: { bundle: TripBundle }) {
+/** `into` = the list to add to (null = make a packing list); by default the first that looks like one */
+export function PackingIdeas({ bundle, into }: { bundle: TripBundle; into?: Checklist | null }) {
   const t = useTranslations("packing");
   const { byDay } = useTripWeather();
   const weather = [...byDay.values()].flatMap((w): WeatherDay[] => (w.daily ? [w.daily] : []));
@@ -27,7 +28,7 @@ export function PackingIdeas({ bundle }: { bundle: TripBundle }) {
   if (!ideas.length) return null;
 
   const lists = bySortKey(bundle.checklists);
-  const target = lists.find((c) => /pack/i.test(c.title)) ?? lists.find((c) => c.kind === "packing");
+  const target = into !== undefined ? (into ?? undefined) : lists.find((c) => /pack/i.test(c.title)) ?? lists.find((c) => c.kind === "packing");
   const chosen = ideas.filter((x) => !off.has(x.id));
   const listName = target?.title ?? t("listTitle");
 

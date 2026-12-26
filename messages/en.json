@@ -72,6 +72,9 @@
     "toBook": "To book",
     "booked": "Booked",
     "locked": "Locked in place",
+    "showCase": "Suitcase",
+    "showCart": "Cart",
+    "showList": "List",
     "showMap": "Map",
     "showPlan": "Plan",
     "resize": "Resize the plan and map panes",
@@ -1335,6 +1338,43 @@
       "budget": "Open Budget",
       "journal": "Open Journal",
       "conditions": "Open Conditions"
+    }
+  },
+  "goods": {
+    "more": "One more {name}",
+    "less": "One less {name}",
+    "remove": "Remove {name}",
+    "list": "List"
+  },
+  "suitcase": {
+    "label": "Packed suitcase",
+    "packed": "{done} of {total} packed",
+    "toPack": "Still to pack",
+    "allPacked": "Everything's packed",
+    "add": "Add something to pack",
+    "addHint": "3 T-shirts",
+    "addTo": "Add to {name}",
+    "addButton": "Add",
+    "where": "Where {name} is packed",
+    "notPacked": "Not packed",
+    "open": "Open {name}",
+    "close": "Close",
+    "rename": "Name of this compartment",
+    "putHere": "Put {name} here",
+    "holding": "Where does it go? {name}",
+    "takeOut": "Take out {name}",
+    "empty": "Empty",
+    "show": "Suitcase",
+    "slots": {
+      "A": "Cube A",
+      "B": "Cube B",
+      "C": "Cube C",
+      "D": "Cube D",
+      "pocket": "Lid pocket",
+      "shoes": "Shoes",
+      "wash": "Wash bag",
+      "loose": "Loose",
+      "hand": "Hand luggage"
     }
   },
   "packing": {

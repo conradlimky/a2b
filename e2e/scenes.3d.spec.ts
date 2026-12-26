@@ -1,6 +1,6 @@
 /** The 3D scenes on a real graphics chip: they load, answer to clicks, and don't report errors. */
 import { expect } from "@playwright/test";
-import { SEOUL, signIn, test } from "./helpers";
+import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 test("belt to case to section, clicking the things themselves", async ({ page }) => {
   const errors: string[] = [];
@@ -36,5 +36,26 @@ test("the mini city shares hover, days and the street map with the plan", async 
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await page.getByRole("button", { name: "City", exact: true }).click();
   await expect(page.locator("[data-city=ready]")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("a thing dragged from the floor lands in the cube it's dropped on", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await signIn(page, "Maya", JAPAN);
+  await page.getByRole("tab", { name: "Packing" }).click();
+  await expect(page.locator("[data-pack-scene=ready]")).toBeVisible();
+  await page.waitForTimeout(1500); // the lid opens and everything settles
+  const bag = (await page.locator('[data-slot="hand"]').boundingBox())!;
+  const c = (await page.locator('[data-slot="C"]').boundingBox())!;
+  const before = await page.locator('section[aria-labelledby="to-pack"] li').count();
+  // the first thing lies just right of the hand luggage
+  await page.mouse.move(bag.x + bag.width + 80, bag.y - 45);
+  await page.mouse.down();
+  await page.mouse.move(c.x + 60, c.y - 60, { steps: 12 });
+  await page.mouse.up();
+  await expect(page.locator('[data-slot-list="C"] li')).toHaveCount(1);
+  await expect(page.locator('section[aria-labelledby="to-pack"] li')).toHaveCount(before - 1);
   expect(errors).toEqual([]);
 });

@@ -18,6 +18,7 @@ import { Assistant } from "@/features/assistant/Assistant";
 import { Conditions } from "@/features/conditions/Conditions";
 import { TripWeather } from "@/features/conditions/trip-weather";
 import { Checklists } from "@/features/checklists/Checklists";
+import { Packing } from "@/features/packing/Packing";
 import { TripLog } from "@/features/triplog/TripLog";
 import { JournalTab } from "@/features/journal/JournalTab";
 import { Today } from "@/features/today/Today";
@@ -39,6 +40,8 @@ const MapPane = dynamic(
   () => import("@/features/map/MapPane").then((m) => m.MapPane),
   { ssr: false, loading: () => <div className="h-full bg-field" /> },
 );
+
+const PackPane = dynamic(() => import("@/features/packing/PackPane").then((m) => m.PackPane), { ssr: false, loading: () => <div className="h-full bg-field" /> });
 
 export function PlannerSkeleton() {
   return (
@@ -160,7 +163,9 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                 <TripLog view={view} />
               ) : tab === "budget" ? (
                 <Budget bundle={view.bundle} />
-              ) : tab === "checklists" || tab === "packing" || tab === "shopping" ? (
+              ) : tab === "packing" ? (
+                <Packing bundle={view.bundle} />
+              ) : tab === "checklists" || tab === "shopping" ? (
                 <Checklists bundle={view.bundle} />
               ) : tab === "journal" ? (
                 <JournalTab view={view} />
@@ -170,7 +175,8 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
             </div>
           </>
         }
-        map={<MapPane view={view} />}
+        map={tab === "packing" ? <PackPane bundle={view.bundle} /> : <MapPane view={view} />}
+        labels={tab === "packing" ? { plan: t("showList"), map: t("showCase") } : undefined}
       />
       </TripWeather>
       </MoneyRates>

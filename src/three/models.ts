@@ -10,7 +10,7 @@ import { NIGHT } from "./night";
 
 export type ModelFile = "case" | "goods" | "city";
 /** bump when a model file changes: the service worker keeps old addresses for good */
-const VERSION = 2;
+const VERSION = 3;
 
 const plain = {
   matte: new MeshStandardMaterial({ vertexColors: true, roughness: 0.78 }),

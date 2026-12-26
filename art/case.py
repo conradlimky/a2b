@@ -77,6 +77,12 @@ def cube(name, w, d, h):
     """Packing cube, colour set by the app; its flap is hinged at the back."""
     g = part(name); shell(w, d, h * .9, 'tint', g, corner=.3, edge=.14, th=.05); rim(w - .04, d - .04, h * .9, .045, mat('#14163a', .5), g, .3); tube([(-.4, -d/2 + .03, h*.45), (-.36, -d/2 - .2, h*.5), (.36, -d/2 - .2, h*.5), (.4, -d/2 + .03, h*.45)], .055, mat('#14163a', .7), g)
     f = part(name + 'Flap', (0, d / 2 - .04, h * .9), parent=g); soft((w - .04, d - .08, .16), mat('tint', .8), f, (0, -d / 2 + .04, -.02), puff=.5, lumps=.03, seed=3); box((w - .7, d - .8, .02), mat('#14163a', .9), f, (0, -d / 2 + .04, .19), r=.004, corner=.15); card(.9, .9, '@label', f, (0, -d / 2 + .04, .21), t=.02, corner=.12); return g
+def backpack():
+    """Hand luggage: a small backpack standing open, so what's in it looks out of the top."""
+    g = part('backpack'); shell(2.0, 1.3, 2.1, 'tint', g, corner=.4, edge=.3, th=.07); rim(1.98, 1.28, 2.1, .07, mat('#14163a', .5), g, .4); box((1.8, 1.1, .06), mat('#14163a', .9), g, (0, 0, 1.35), r=.01, corner=.3)
+    soft((1.5, .45, 1.05), mat('tint2', .7), g, (0, -.78, .2), puff=.25, lumps=.02, seed=2); box((1.2, .05, .07), mat('#ffd23f', .4), g, (0, -1.02, 1.02), r=.02)
+    for x in (-.55, .55): tube([(x, .62, 2.0), (x * 1.1, 1.0, 1.7), (x * 1.15, 1.02, .9), (x, .64, .3)], .1, mat('#14163a', .7), g)
+    tube([(-.3, .6, 2.08), (-.26, .7, 2.5), (.26, .7, 2.5), (.3, .6, 2.08)], .07, mat('#14163a', .6), g); return g
 def sticker(name):
     g = part(name); w = mat('#ffffff', .4)
     if name == 'stickSun': cyl(.62, .02, w, g); cyl(.53, .03, '#ffd23f', g); [box((.07, .13, .035), '#ff7a3c', g, (.4 * math.cos(a), .4 * math.sin(a), 0), (0, 0, math.degrees(a) - 90), r=.004) for a in [i * math.pi / 4 for i in range(8)]]; cyl(.24, .036, '#ff7a3c', g)
@@ -87,4 +93,4 @@ def sticker(name):
         for k, c, z in ((1.18, w, .02), (1, mat('#ef2f86', .4), .03)): o = add(mesh([(x * k, y * k, z) for x, y in p], [tuple(range(40))[::-1]]), c, g, smooth=False)
     return g
 reset()
-ship([case(), tag(), phone(), passport(), wallet(), umbrella(), camera(), board(), bag(), pad(), cube('cube', 2.2, 2.9, 1.0), *[sticker(n) for n in ('stickSun', 'stickPeak', 'stickBar', 'stickHeart')]], sys.argv[-1] + '/case.glb')
+ship([case(), tag(), phone(), passport(), wallet(), umbrella(), camera(), board(), bag(), pad(), cube('cube', 2.2, 2.9, 1.0), backpack(), *[sticker(n) for n in ('stickSun', 'stickPeak', 'stickBar', 'stickHeart')]], sys.argv[-1] + '/case.glb')

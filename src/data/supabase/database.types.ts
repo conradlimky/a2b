@@ -89,14 +89,14 @@ isOneToOne: false
                   ]
                 },"checklist_items": {
                   Row: {
-                    "amount": number | null,"assignee_id": string | null,"checklist_id": string,"created_at": string,"currency": string | null,"done": boolean,"id": string,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                    "amount": number | null,"assignee_id": string | null,"checklist_id": string,"created_at": string,"currency": string | null,"done": boolean,"id": string,"qty": number,"shop": string | null,"slot": string | null,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"qty"?: number,"shop"?: string | null,"slot"?: string | null,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"qty"?: number,"shop"?: string | null,"slot"?: string | null,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -127,14 +127,14 @@ isOneToOne: false
                   ]
                 },"checklists": {
                   Row: {
-                    "created_at": string,"day_id": string | null,"id": string,"kind": Database["public"]['Enums']["checklist_kind"],"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                    "created_at": string,"day_id": string | null,"id": string,"kind": Database["public"]['Enums']["checklist_kind"],"slot_names": NonNullable<Json>,"sort_key": string,"title": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"day_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["checklist_kind"],"sort_key": string,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                    "created_at"?: string,"day_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["checklist_kind"],"slot_names"?: NonNullable<Json>,"sort_key": string,"title"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"day_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["checklist_kind"],"sort_key"?: string,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "created_at"?: string,"day_id"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["checklist_kind"],"slot_names"?: NonNullable<Json>,"sort_key"?: string,"title"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -842,7 +842,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "booking_status": "none"|"todo"|"booked","checklist_kind": "packing"|"todo","expense_category": "lodging"|"food"|"transport"|"activities"|"shopping"|"other","item_kind": "food"|"cafe"|"sight"|"outdoor"|"activity"|"event"|"shop"|"night"|"lodging"|"transit"|"other","item_type": "place"|"note"|"checklist"|"reservation_ref","member_role": "owner"|"editor"|"viewer","member_status": "pending"|"active","reservation_status": "confirmed"|"needs_review","reservation_type": "flight"|"lodging"|"car_rental"|"restaurant"|"train"|"bus"|"ferry"|"activity"|"other","split_type": "equal"|"exact"|"percent"|"shares","travel_mode": "walk"|"drive"|"transit"|"cycle"|"flight"|"none","trip_visibility": "private"|"link"|"public_guide"
+            "booking_status": "none"|"todo"|"booked","checklist_kind": "packing"|"todo"|"shopping","expense_category": "lodging"|"food"|"transport"|"activities"|"shopping"|"other","item_kind": "food"|"cafe"|"sight"|"outdoor"|"activity"|"event"|"shop"|"night"|"lodging"|"transit"|"other","item_type": "place"|"note"|"checklist"|"reservation_ref","member_role": "owner"|"editor"|"viewer","member_status": "pending"|"active","reservation_status": "confirmed"|"needs_review","reservation_type": "flight"|"lodging"|"car_rental"|"restaurant"|"train"|"bus"|"ferry"|"activity"|"other","split_type": "equal"|"exact"|"percent"|"shares","travel_mode": "walk"|"drive"|"transit"|"cycle"|"flight"|"none","trip_visibility": "private"|"link"|"public_guide"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -962,7 +962,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "booking_status": ["none", "todo", "booked"],"checklist_kind": ["packing", "todo"],"expense_category": ["lodging", "food", "transport", "activities", "shopping", "other"],"item_kind": ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"],"item_type": ["place", "note", "checklist", "reservation_ref"],"member_role": ["owner", "editor", "viewer"],"member_status": ["pending", "active"],"reservation_status": ["confirmed", "needs_review"],"reservation_type": ["flight", "lodging", "car_rental", "restaurant", "train", "bus", "ferry", "activity", "other"],"split_type": ["equal", "exact", "percent", "shares"],"travel_mode": ["walk", "drive", "transit", "cycle", "flight", "none"],"trip_visibility": ["private", "link", "public_guide"]
+            "booking_status": ["none", "todo", "booked"],"checklist_kind": ["packing", "todo", "shopping"],"expense_category": ["lodging", "food", "transport", "activities", "shopping", "other"],"item_kind": ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"],"item_type": ["place", "note", "checklist", "reservation_ref"],"member_role": ["owner", "editor", "viewer"],"member_status": ["pending", "active"],"reservation_status": ["confirmed", "needs_review"],"reservation_type": ["flight", "lodging", "car_rental", "restaurant", "train", "bus", "ferry", "activity", "other"],"split_type": ["equal", "exact", "percent", "shares"],"travel_mode": ["walk", "drive", "transit", "cycle", "flight", "none"],"trip_visibility": ["private", "link", "public_guide"]
           }
         }
 } as const

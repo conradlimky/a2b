@@ -219,6 +219,12 @@ export interface ChecklistItem {
   amount: number | null;
   currency: string | null;
   sortKey: SortKey;
+  /** how many (none = 1) */
+  qty?: number;
+  /** the suitcase compartment it's packed in (M24) */
+  slot?: string | null;
+  /** the shop it's to be bought from (M25) */
+  shop?: string | null;
 }
 
 export interface Checklist {
@@ -226,8 +232,10 @@ export interface Checklist {
   tripId: string;
   dayId: string | null;
   title: string;
-  kind: "packing" | "todo";
+  kind: "packing" | "todo" | "shopping";
   sortKey: SortKey;
+  /** names people gave the compartments, by slot */
+  slotNames?: Record<string, string>;
   items: ChecklistItem[];
 }
 

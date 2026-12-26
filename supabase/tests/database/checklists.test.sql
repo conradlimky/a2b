@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(6);
+select plan(8);
 
 create function pg_temp.claims(p_email text) returns text language sql as $$
   select json_build_object('sub', id::text, 'role', 'authenticated')::text from auth.users where email = p_email
@@ -30,6 +30,10 @@ select throws_ok(format($$insert into public.checklist_items (trip_id, checklist
   '22023', null, 'editor: cannot put an item on another trip''s checklist');
 select throws_ok(format($$insert into public.checklist_items (trip_id, checklist_id, text, sort_key, amount) values (%L, %L, 'x', 'zw', -5)$$, :japan, current_setting('test.list')),
   '23514', null, 'amounts are never negative');
+select lives_ok(format($$insert into public.checklist_items (trip_id, checklist_id, text, sort_key, done, qty, slot) values (%L, %L, 'T-shirts', 'zv', true, 3, 'A')$$, :japan, current_setting('test.list')),
+  'editor: packs three of a thing into a compartment');
+select throws_ok(format($$insert into public.checklist_items (trip_id, checklist_id, text, sort_key, qty) values (%L, %L, 'x', 'zu', 0)$$, :japan, current_setting('test.list')),
+  '23514', null, 'quantities start at one');
 reset role;
 
 select * from finish();

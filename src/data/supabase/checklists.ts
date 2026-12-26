@@ -10,7 +10,7 @@ const gone = (done: unknown[]) => {
 
 export const checklistMethods: Methods = {
   async saveChecklist(c) {
-    const { error } = await db().from("checklists").upsert({ id: c.id, trip_id: c.tripId, day_id: c.dayId, title: c.title, kind: c.kind, sort_key: c.sortKey });
+    const { error } = await db().from("checklists").upsert({ id: c.id, trip_id: c.tripId, day_id: c.dayId, title: c.title, kind: c.kind, sort_key: c.sortKey, slot_names: c.slotNames ?? {} });
     fail(error);
   },
   async deleteChecklist(tripId, id) {
@@ -19,7 +19,7 @@ export const checklistMethods: Methods = {
   async saveChecklistItem(tripId, checklistId, i) {
     const { error } = await db().from("checklist_items").upsert({
       id: i.id, trip_id: tripId, checklist_id: checklistId, text: i.text, done: i.done, assignee_id: i.assigneeId,
-      amount: i.amount, currency: i.currency, sort_key: i.sortKey,
+      amount: i.amount, currency: i.currency, sort_key: i.sortKey, qty: i.qty ?? 1, slot: i.slot ?? null, shop: i.shop ?? null,
     });
     fail(error);
   },

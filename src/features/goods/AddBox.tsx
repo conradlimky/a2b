@@ -1,0 +1,26 @@
+"use client";
+/** A one-line "add a thing" box. */
+import { Plus } from "lucide-react";
+import { useState } from "react";
+import { TextInput } from "@/components/form";
+import { Button } from "@/components/ui/button";
+
+export function AddBox({ label, hint, button, onAdd }: { label: string; hint: string; button: string; onAdd: (text: string) => void }) {
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="flex gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!text.trim()) return;
+        onAdd(text);
+        setText("");
+      }}
+    >
+      <TextInput aria-label={label} placeholder={hint} value={text} maxLength={120} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1" />
+      <Button type="submit" className="h-11">
+        <Plus /> {button}
+      </Button>
+    </form>
+  );
+}

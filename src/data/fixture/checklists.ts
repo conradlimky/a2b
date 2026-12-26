@@ -28,6 +28,7 @@ export const checklistMethods: Methods = {
     if (item.assigneeId && !b.members.some((m) => m.id === item.assigneeId)) throw new RepoError("invalid", "The assignee must be on the trip.");
     if (item.amount != null && !(item.amount >= 0)) throw new RepoError("invalid", "Amounts are never negative.");
     if (item.currency != null && !CODE.test(item.currency)) throw new RepoError("invalid", "Currencies are 3-letter codes.");
+    if (item.qty != null && !(Number.isInteger(item.qty) && item.qty >= 1 && item.qty <= 99)) throw new RepoError("invalid", "Quantities go from 1 to 99.");
     write(s, i, withChecklistItem(b, { checklistId, item }));
   },
   async deleteChecklistItem(tripId, id) {

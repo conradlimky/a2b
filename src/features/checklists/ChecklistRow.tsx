@@ -30,8 +30,11 @@ export function ChecklistRow({ bundle, listId, item, editable }: { bundle: TripB
       {/* uncontrolled: a controlled box would snap back for a frame before the optimistic update lands */}
       <input key={String(item.done)} type="checkbox" className="size-5 shrink-0 accent-[var(--action)]" defaultChecked={item.done} disabled={!editable}
         aria-label={item.text} onChange={(e) => put({ ...item, done: e.target.checked })} />
-      <span className={cn("min-w-0 flex-1", item.done && "text-mute line-through")}>{item.text}</span>
-      {item.amount != null && item.currency && <Money amount={item.amount} currency={item.currency} className="text-[13.5px] text-mute" />}
+      <span className={cn("min-w-0 flex-1", item.done && "text-mute line-through")}>
+        {(item.qty ?? 1) > 1 && <span className="num font-semibold">{item.qty} × </span>}
+        {item.text}
+      </span>
+      {item.amount != null && item.currency && <Money amount={item.amount * (item.qty ?? 1)} currency={item.currency} className="text-[13.5px] text-mute" />}
       {who && <span className="rounded-full bg-sunk px-2 text-[12.5px] font-semibold" data-assignee>{who.displayName}</span>}
       {editable && (
         <span className="flex">

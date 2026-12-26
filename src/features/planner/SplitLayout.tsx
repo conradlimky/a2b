@@ -12,9 +12,12 @@ import { PANE_MAX, PANE_MIN, storedPaneWidth, usePlannerUi } from "./ui-store";
 export function SplitLayout({
   plan,
   map,
+  labels,
 }: {
   plan: ReactNode;
   map: ReactNode;
+  /** what the phone's toggle calls the two panes (default Plan / Map) */
+  labels?: { plan: string; map: string };
 }) {
   const t = useTranslations("planner");
   const width = usePlannerUi((s) => s.paneWidth);
@@ -89,7 +92,7 @@ export function SplitLayout({
         ) : (
           <List className="size-4" />
         )}
-        {mobileView === "plan" ? t("showMap") : t("showPlan")}
+        {mobileView === "plan" ? (labels?.map ?? t("showMap")) : (labels?.plan ?? t("showPlan"))}
       </button>
     </div>
   );
