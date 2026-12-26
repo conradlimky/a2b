@@ -110,7 +110,14 @@
     "toggleDay": "Day {n}",
     "bookingsLayer": "Bookings",
     "fitDay": "Show day {n} on the map",
-    "pins": "Stops on the map"
+    "pins": "Stops on the map",
+    "cityLabel": "Mini city of the trip",
+    "viewAs": "Show the places as",
+    "city": "City",
+    "streets": "Street map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "whole": "Whole trip"
   },
   "kinds": {
     "food": "Food",

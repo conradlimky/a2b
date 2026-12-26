@@ -21,6 +21,9 @@ interface PlannerUi {
   setCaseOpen(open: boolean): void;
   /** phone layout shows one pane at a time */
   mobileView: "plan" | "map";
+  /** the right pane as the 3D mini city or the street map */
+  mapView: "city" | "streets";
+  setMapView(v: "city" | "streets"): void;
   /** plan pane width, % of the window (desktop) */
   paneWidth: number;
   hoveredId: string | null;
@@ -87,6 +90,8 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   caseOpen: false,
   setCaseOpen: (caseOpen) => set({ caseOpen }),
   mobileView: "plan",
+  mapView: "city",
+  setMapView: (mapView) => set({ mapView }),
   paneWidth: 45,
   hoveredId: null,
   selectedId: null,

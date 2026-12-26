@@ -47,6 +47,7 @@ export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): M
           glyph: p.labels.get(it.id) ?? "",
           label: it.name,
           dayId: d.day.id,
+          planId: p.plan.id,
         });
         path.push([it.lat, it.lng]);
         (dayPoints[d.day.id] ??= []).push(location);

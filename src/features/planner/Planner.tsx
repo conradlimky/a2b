@@ -34,9 +34,9 @@ import { TripLive } from "@/features/live/TripLive";
 import { ReadOnly } from "./role";
 import type { TripView } from "./derive";
 
-// MapLibre touches window and WebGL: client only
-const TripMap = dynamic(
-  () => import("@/features/map/TripMap").then((m) => m.TripMap),
+// WebGL: client only
+const MapPane = dynamic(
+  () => import("@/features/map/MapPane").then((m) => m.MapPane),
   { ssr: false, loading: () => <div className="h-full bg-field" /> },
 );
 
@@ -170,7 +170,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
             </div>
           </>
         }
-        map={<TripMap view={view} />}
+        map={<MapPane view={view} />}
       />
       </TripWeather>
       </MoneyRates>

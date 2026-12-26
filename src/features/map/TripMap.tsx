@@ -33,6 +33,7 @@ import { addOverlay } from "./overlay";
 import { bookingMarkerEl } from "./markers";
 import { addPinLayer, dimPinsExcept, movePinFlag, PIN_LAYER, providePinImages } from "./pin-layer";
 import { PinList } from "./PinList";
+import { reveal } from "./reveal";
 
 /** A theme colour as MapLibre can read it (the token may be `light-dark(…)`). */
 function cssColour(v: string) {
@@ -43,9 +44,6 @@ function cssColour(v: string) {
   probe.remove();
   return c || "#d6336c";
 }
-
-/** Scroll the plan pane to a stop. */
-const reveal = (id: string) => document.querySelector(`[data-item="${id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
 
 const TILE_TIMEOUT_MS = 8000;
 

@@ -25,6 +25,21 @@
 - **M19 Day maps in the PDF (D94)**: done 11 Dec 2026, committed (`4e7d4be`).
 - **M20 WebGL map pins (D95)**: done 11 Dec 2026, committed (`fc9e5ec`).
 - **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (`d2217a5`).
+- **M22 The suitcase (D98, D99)**: done 27 Dec 2026, committed (`3b7ddab`).
+- **M23 The mini city (D100)**: done 27 Dec 2026.
+
+## M23: what works
+- **The map pane opens as a 3D toy city** built from the trip's own stops (`src/features/city/`): each place stands where it really is relative to the others (day trips drawn closer, neighbours nudged apart), as a model chosen from its name, then its kind. A place visited on several days is one building. Snow and snowy trees when the coldest typical night is below 0 °C, blossom in March and April.
+- Routes and numbered pins in the day colours; one pin a place in the overview, all of a day's pins when a day is focused. Focusing a day flies there, grows its buildings, shrinks the rest and walks its route.
+- Hover, selection, hidden days and plans, bookings and the address list are shared with the plan, exactly as on the street map. **City / Street map** switch; dropping a pin always uses the street map; without a graphics chip there is only the street map.
+- 300 stops: ready in about 1.3 s, pans at 60 frames a second (Mac with its own graphics).
+- Checks: 19 unit tests (ground plan, model choice), a 3D test on the Mac's graphics chip.
+
+## M22: what works
+- **Home is a baggage belt** (`src/features/belt/`, `src/features/trips/TripList.tsx`): a case per trip with its tag; scroll, drag or arrow keys move the belt; an empty case makes a new trip.
+- **Opening a case shows its sections as objects** (`src/features/suitcase/`): click the object or its label. The tab row stays; "Open the suitcase" goes back; the browser's Back works.
+- New look: Gabarito, a flat ground colour per section (`src/design/places.ts`), ink outlines, yellow hover.
+- Without a graphics chip (or WebGL) every scene has a flat version with the same buttons.
 
 ## Fix, 17 Dec 2026: live weather and exchange rates
 - `NEXT_PUBLIC_PROVIDER_SET=open` never reached the browser (the registry looked variables up by a computed name, which Next.js doesn't fill in), so weather and rates were always the samples. Now read by full name, with a lint rule against computed names. Per-kind overrides are `NEXT_PUBLIC_WEATHER_PROVIDER` / `NEXT_PUBLIC_FX_PROVIDER`.

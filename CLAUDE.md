@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D96) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D101) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -78,6 +78,10 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Server-only code lives in `src/server/` (route handlers in `src/app/api/` stay thin). The Supabase secret key is read only there.
 - Planner view-model: `deriveTrip()` in `src/features/planner/derive.ts` (pure, tested); map content: `mapContent()` in `src/features/map/features.ts`.
 - Map pins (D95): stop pins are the `a2b-stop-pin` symbol layer from `src/features/map/pin-layer.ts` (canvas-drawn images from `setMissingStyleImageResolver`, hover/selected as feature state, `dimPinsExcept`); `PinList.tsx` gives each pin a focusable button (`[data-map-pin]`, its glyph `[data-pin-glyph]` carries the day colour). E2E reads pins through those buttons and counts drawn pins with `data-rendered-pins`. Booking pins stay HTML markers (`markers.ts`, `.a2b-pin`).
+
+- 3D (D98–D100): models come from our Blender scripts (`sh art/run.sh [case goods city]` → `public/models/*.glb`; bump `VERSION` in `src/three/models.ts` after a rebuild; Blender x/y/z = three x/−z/y). Scenes are plain three.js on the shared `Stage` (`src/three/stage.ts`: draws only while a ticker returns true, call `wake()` after a change) through `useStage(box, build, key)`. `failed` is true without a graphics chip: **every scene needs a flat version with the same controls** (normal e2e always sees that one; `e2e/*.3d.spec.ts` runs on the Mac's graphics chip, project `3d`).
+- Look (D98): section and trip ground colours in `src/design/places.ts` (`groundStyle`, class `ground`), `panel`/`panel-flat`/`knob`/`case-label` in `globals.css`, tokens `--edge`, `--pop`. Planner sections are listed in `src/features/planner/tabs.ts`; `caseOpen` in the UI store shows the suitcase menu.
+- Mini city (D100): pure `src/features/city/{layout,models}.ts` (`cityPlan`, `modelFor`), scene `cityScene.ts`, panel `CityMap.tsx`; `src/features/map/MapPane.tsx` picks city or street map (`mapView` in the UI store).
 
 ## Key decisions (details in PLAN.md §2)
 - Name A2B. Open map stack (MapLibre + OpenFreeMap / "snowfield" fallback) by default; Google is opt-in. Directions links: Kakao in South Korea, Google elsewhere.

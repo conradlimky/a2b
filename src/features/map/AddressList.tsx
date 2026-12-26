@@ -27,13 +27,13 @@ export function AddressList({ view, open: startOpen = false }: { view: TripView;
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="absolute right-3 bottom-9 flex min-h-10 items-center gap-1.5 rounded-full bg-surface px-3 text-[13px] font-semibold shadow-md hover:text-action"
+        className="absolute right-3 bottom-9 flex min-h-10 items-center gap-1.5 rounded-full border-[2.5px] border-edge bg-surface px-3 text-[13px] font-bold text-ink hover:bg-pop hover:text-pop-ink"
       >
         <List aria-hidden className="size-4" /> {t("addresses")}
       </button>
     );
   return (
-    <section aria-label={t("addressesTitle")} className="absolute inset-3 z-10 flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
+    <section aria-label={t("addressesTitle")} className="absolute inset-3 z-10 flex flex-col overflow-hidden rounded-2xl border-[2.5px] border-edge bg-surface text-ink">
       <header className="flex items-start gap-2 border-b border-line p-3">
         <div className="flex-1">
           <h2 className="font-semibold">{t("addressesTitle")}</h2>

@@ -18,7 +18,7 @@ export function Legend({ view }: { view: TripView }) {
       role="group"
       aria-label={t("legend")}
       data-legend
-      className="absolute top-3 left-3 flex max-w-[calc(100%-70px)] flex-wrap gap-1 rounded-lg bg-surface/90 p-1.5 shadow"
+      className="absolute top-3 left-3 flex max-w-[calc(100%-70px)] flex-wrap gap-1 rounded-2xl border-[2.5px] border-edge bg-surface p-1.5"
     >
       {view.days.map((d) => {
         const shown = !(hiddenDays[d.day.id] ?? d.day.hiddenOnMap);

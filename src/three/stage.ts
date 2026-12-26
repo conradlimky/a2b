@@ -22,7 +22,8 @@ export const spring = (x: number) => {
 };
 
 let graphics: boolean | null = null;
-function hasGraphics(): boolean {
+/** Can this machine draw 3D without stalling? */
+export function hasGraphics(): boolean {
   if (graphics == null) {
     const gl = document.createElement("canvas").getContext("webgl2");
     const info = gl?.getExtension("WEBGL_debug_renderer_info");
@@ -50,6 +51,7 @@ export class Stage {
   private readonly ray = new Raycaster();
   private readonly ro: ResizeObserver;
   private frame = 0;
+  private again = false;
   private last = 0;
   private slow = 0;
   private ratio = Math.min(devicePixelRatio, 2);
@@ -84,6 +86,11 @@ export class Stage {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(box);
     this.resize();
+  }
+
+  /** Height of the floor that catches shadows. */
+  setFloor(y: number) {
+    this.floor.position.y = y;
   }
 
   /** Half-size of the area that gets shadows, around `at`. */
@@ -151,13 +158,15 @@ export class Stage {
   }
 
   wake() {
+    this.again = true;
     if (this.frame || this.dead) return;
     this.last = performance.now();
     this.frame = requestAnimationFrame(this.loop);
   }
 
   private loop = (now: number) => {
-    this.frame = 0;
+    // `frame` stays set while drawing, so a wake() from inside a ticker can't start a second loop
+    this.again = false;
     const raw = (now - this.last) / 1000;
     const dt = Math.min(0.05, Math.max(0.001, raw));
     this.last = now;
@@ -165,7 +174,11 @@ export class Stage {
     for (const f of [...this.tickers]) if (f(dt, now / 1000)) busy = true;
     this.renderer.render(this.scene, this.camera);
     this.place();
-    if (!busy) return;
+    if (this.dead) return;
+    if (!busy) {
+      this.frame = this.again ? requestAnimationFrame(this.loop) : 0;
+      return;
+    }
     // too slow for the machine: draw fewer pixels
     this.slow = raw > 0.034 ? this.slow + 1 : Math.max(0, this.slow - 1);
     if (this.slow > 14 && this.ratio > 0.7) {
@@ -194,11 +207,16 @@ export class Stage {
     }
   }
 
-  /** The nearest object under a pointer, walking up to the first one with `userData.id`. */
-  pick(e: { clientX: number; clientY: number }, among: Object3D[]): Object3D | null {
+  /** What's under a pointer, nearest first (instance numbers included). */
+  hit(e: { clientX: number; clientY: number }, among: Object3D[]) {
     const b = this.box.getBoundingClientRect();
     this.ray.setFromCamera(new Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2), this.camera);
-    let o: Object3D | null = this.ray.intersectObjects(among, true)[0]?.object ?? null;
+    return this.ray.intersectObjects(among, true);
+  }
+
+  /** The nearest object under a pointer, walking up to the first one with `userData.id`. */
+  pick(e: { clientX: number; clientY: number }, among: Object3D[]): Object3D | null {
+    let o: Object3D | null = this.hit(e, among)[0]?.object ?? null;
     while (o && o.userData.id == null) o = o.parent;
     return o;
   }

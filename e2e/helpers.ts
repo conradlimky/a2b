@@ -3,9 +3,9 @@ import { expect, test as base, type Page } from "@playwright/test";
 /** The seed trips have real dates, and a trip under way opens on Today (D85): every test starts two weeks before. */
 export const BEFORE_TRIP = new Date("2026-12-10T12:00:00+09:00");
 export const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page }, run) => {
     await page.clock.setSystemTime(BEFORE_TRIP);
-    await use(page);
+    await run(page);
   },
 });
 

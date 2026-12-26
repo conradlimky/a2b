@@ -25,6 +25,7 @@ export interface MapPin {
   glyph: string;
   label: string;
   dayId?: string;
+  planId?: string;
   icon?: "bed" | "plane" | "train" | "car" | "ticket";
   /** saved places are coloured by kind (stops always use the day colour, D23) */
   kindColour?: string;
