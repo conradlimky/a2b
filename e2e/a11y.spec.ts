@@ -5,6 +5,8 @@ import { SEOUL, signIn, test } from "./helpers";
 /** axe on WCAG 2.1 A/AA; serious and critical findings fail, the rest are printed. */
 async function scan(page: Page, label: string) {
   await page.waitForLoadState("networkidle");
+  // a header halfway through its colour change is not what people read
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getComputedTiming().iterations === Infinity));
   const r = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .exclude(".maplibregl-canvas")

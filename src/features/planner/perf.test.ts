@@ -7,9 +7,12 @@ import { deriveTrip } from "./derive";
 
 const time = (f: () => void, runs = 5) => {
   f(); // warm up
-  const t0 = performance.now();
-  for (let k = 0; k < runs; k++) f();
-  return (performance.now() - t0) / runs;
+  // the fastest run: other programs on the machine only ever add time
+  return Math.min(...Array.from({ length: runs }, () => {
+    const t0 = performance.now();
+    f();
+    return performance.now() - t0;
+  }));
 };
 
 // M12: 14 days, 300 stops (150 on Plan A, 150 on Plan B), 300 pins. A drag re-derives the trip

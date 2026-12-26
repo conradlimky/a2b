@@ -688,7 +688,7 @@
     "repaid": "Repayments made",
     "repaidLine": "{from} paid {to} {amount}",
     "undoRepaid": "Undo {from} paying {to}",
-    "homeRate": "1 {from} = {rate} {to}, rate from {date}. Hover or focus an amount to see it in the other currency.",
+    "homeRate": "1 {from} = {rate} {to}, rate from {date}.",
     "noHomeRate": "No rate to {to} yet.",
     "refreshRate": "Use today's rate",
     "cat": {
@@ -1113,7 +1113,6 @@
     },
     "settings": {
       "title": "Notifications",
-      "intro": "Choose what reaches you, and how.",
       "kind": "Notification",
       "inApp": "In A2B",
       "email": "Email",
@@ -1192,7 +1191,6 @@
     }
   },
   "journal": {
-    "intro": "Keep a record as you go: tick off the stops you made it to, write about the day and add photos.",
     "pickDay": "Day",
     "dayN": "Day {n}",
     "share": {
@@ -1409,7 +1407,6 @@
   },
   "packing": {
     "title": "Packing ideas for this trip",
-    "intro": "From the weather, your stops and your bookings. Untick what you don't need.",
     "listTitle": "Packing",
     "add": "Add {count} to {list}",
     "added": "Added {count, plural, one {# item} other {# items}} to {list}.",

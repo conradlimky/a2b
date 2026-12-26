@@ -19,7 +19,6 @@ export function NotificationSettings({ profile }: { profile: Profile }) {
     );
   return (
     <div className="grid gap-3">
-      <p className="text-[14px] text-mute">{t("intro")}</p>
       <table className="w-full text-left text-[14px]" data-notification-prefs>
         <thead>
           <tr className="border-b border-line text-[12.5px] text-mute">

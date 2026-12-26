@@ -23,9 +23,11 @@ test("notes take bold, lists and links, read that way everywhere, and stay after
   await expect(view.getByRole("listitem")).toHaveText("matcha");
   await expect(view.getByRole("link")).toHaveAttribute("href", "https://example.com/tea");
 
-  await page.waitForTimeout(900); // saved a moment after the last keystroke
+  // saved a moment after the last keystroke: the plan behind the drawer shows it then
+  const onPlan = () => expect(day(page, 3)).toContainText("Go early https://example.com/tea. matcha");
+  await onPlan();
   await page.reload();
-  await expect(day(page, 3)).toContainText("Go early https://example.com/tea. matcha");
+  await onPlan();
   await open();
   await expect(view.locator("b")).toHaveText("early");
   await box.getByRole("button", { name: "Edit notes" }).click();

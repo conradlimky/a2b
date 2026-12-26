@@ -26,6 +26,7 @@ import { usePlannerUi } from "@/features/planner/ui-store";
 import type { LatLng } from "@/lib/geo";
 import { snowfield } from "@/providers/map/styles";
 import type { MapTheme } from "@/providers/map/types";
+import { redraws } from "@/dev/redraws";
 import { providers } from "@/providers/registry";
 import { mapContent } from "./features";
 import { Legend } from "./Legend";
@@ -106,6 +107,8 @@ export function TripMap({ view }: { view: TripView }) {
       attributionControl: { compact: true },
     });
     mapRef.current = map;
+    const redraw = () => void map.redraw();
+    if (process.env.NODE_ENV === "development") redraws.add(redraw);
     map.addControl(new NavigationControl({ showCompass: false }), "top-right");
     let loaded = false;
     const toSnow = () => {
@@ -165,6 +168,7 @@ export function TripMap({ view }: { view: TripView }) {
     return () => {
       clearTimeout(timer);
       ro.disconnect();
+      redraws.delete(redraw);
       map.remove();
       mapRef.current = null;
     };

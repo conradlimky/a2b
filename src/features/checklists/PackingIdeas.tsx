@@ -62,7 +62,6 @@ export function PackingIdeas({ bundle, into }: { bundle: TripBundle; into?: Chec
         <h2 id="packing-ideas" className="inline-flex items-center gap-2 font-semibold">
           <Luggage className="size-4 text-mute" aria-hidden /> {t("title")}
         </h2>
-        <p className="text-[14px] text-mute">{t("intro")}</p>
       </div>
       <ul className="grid gap-0.5">
         {ideas.map((x) => (

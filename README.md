@@ -143,11 +143,13 @@ guide and open it signed out. `PROGRESS.md` lists what is still stubbed.
 - `src/providers/`: every external service behind an interface, with a no-key mock (`registry.ts` picks).
 - `src/data/`: the `TripRepository` the UI reads through, with two backends: `fixture/` (in the
   browser) and `supabase/`. `src/seed/`: seed trips and the demo guide. `src/city-packs/`: city data (Seoul).
-- `src/design/`: A2B's tokens, the logo with the sun-slider theme, sky scene, snow caps.
+- `src/design/`: A2B's tokens, the logo with the sun-slider theme, page headers. `src/three/`: the shared 3D stage.
+- `art/`: Blender scripts that make the 3D models in `public/models/` (`sh art/run.sh`).
 - `supabase/`: migrations, generated seed, pgTAP tests, SQL checks.
 
 Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Weather by Open-Meteo, exchange rates by
-Frankfurter (when `NEXT_PUBLIC_PROVIDER_SET=open`).
+Frankfurter (when `NEXT_PUBLIC_PROVIDER_SET=open`). The Gabarito typeface is under the SIL Open Font
+License 1.1; three.js is MIT and its Draco decoder Apache 2.0.
 
 ## Licence
 

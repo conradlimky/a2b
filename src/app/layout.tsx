@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SUN_BOOT_SCRIPT } from "@/design/sun-theme";
+import { DevNotes } from "@/dev/DevNotes";
 import { serverT } from "@/i18n";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-bg text-ink">
         <Providers>{children}</Providers>
+        <DevNotes />
       </body>
     </html>
   );

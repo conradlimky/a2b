@@ -8,6 +8,7 @@ import {
   PMREMGenerator, Raycaster, Scene, ShadowMaterial, Vector2, Vector3, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { redraws } from "@/dev/redraws";
 import { NIGHT } from "./night";
 
 /** Runs every frame while the stage is awake; return true to stay awake. */
@@ -86,7 +87,10 @@ export class Stage {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(box);
     this.resize();
+    if (process.env.NODE_ENV === "development") redraws.add(this.draw);
   }
+
+  private readonly draw = () => this.renderer.render(this.scene, this.camera);
 
   /** Height of the floor that catches shadows. */
   setFloor(y: number) {
@@ -228,6 +232,7 @@ export class Stage {
 
   dispose() {
     this.dead = true;
+    redraws.delete(this.draw);
     cancelAnimationFrame(this.frame);
     this.ro.disconnect();
     this.tickers.clear();

@@ -14,7 +14,7 @@ async function as(browser: Browser, email: string): Promise<Page> {
 const day = (p: Page, n: number) => p.locator("section[id^=day-]").nth(n - 1);
 /**
  * Collaboration against the local Supabase stack: separate browsers, real sessions, Realtime,
- * RLS. Run with `npm run e2e:supabase` (needs `npx supabase start`). It leaves a day note and a comment behind: `npx supabase db reset` clears them.
+ * RLS. Run with `npm run e2e:supabase` (needs `npx supabase start`). It leaves a stop note and a comment behind: `npx supabase db reset` clears them.
  */
 test("supabase: realtime, presence, notes, comments, share", async ({ browser }) => {
   test.setTimeout(120_000);
@@ -37,21 +37,25 @@ test("supabase: realtime, presence, notes, comments, share", async ({ browser })
   await name.press("Tab");
   await ken.keyboard.press("Escape");
 
-  // notes, both typing
-  const open = day(maya, 3).getByRole("button", { name: "Notes for day 3" });
-  if (await open.count()) await open.click();
-  const mine = day(maya, 3).getByRole("textbox", { name: "Notes for day 3" });
-  await mine.click();
-  await mine.press("ControlOrMeta+End");
-  await mine.pressSequentially(" [maya-sb]");
-  const his = day(ken, 3).getByRole("textbox", { name: "Notes for day 3" });
+  // stop notes, both typing (written notes open as they read: press Edit first)
+  const notes = async (p: Page) => {
+    await day(p, 3).getByRole("button", { name: "Kiyomizu-dera", exact: true }).click();
+    const box = p.getByRole("dialog");
+    await expect(box.getByRole("group", { name: "Notes" })).toBeVisible();
+    const edit = box.getByRole("button", { name: "Edit notes" });
+    if (await edit.count()) await edit.click();
+    return box.getByRole("textbox", { name: "Notes" });
+  };
+  const mine = await notes(maya);
+  const his = await notes(ken);
+  await mine.pressSequentially("[maya-sb]");
   await expect(his).toHaveValue(/\[maya-sb\]/);
-  await his.click();
-  await his.press("ControlOrMeta+Home");
-  await mine.press("ControlOrMeta+End");
+  await his.evaluate((el: HTMLTextAreaElement) => (el.focus(), el.setSelectionRange(0, 0)));
+  await mine.evaluate((el: HTMLTextAreaElement) => (el.focus(), el.setSelectionRange(el.value.length, el.value.length)));
   await Promise.all([mine.pressSequentially(" M2", { delay: 25 }), his.pressSequentially("K2 ", { delay: 25 })]);
   for (const p of [mine, his]) { await expect(p).toHaveValue(/ M2/); await expect(p).toHaveValue(/K2 /); }
-  await maya.waitForTimeout(1500); // save
+  await expect(day(maya, 3)).toContainText("K2 "); // saved: the plan behind shows it
+  for (const p of [maya, ken]) await p.keyboard.press("Escape");
   // comment from Ken mentioning Maya
   await day(ken, 1).getByRole("button", { name: first, exact: true }).click();
   const box = ken.getByRole("combobox", { name: "New comment" });
