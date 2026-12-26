@@ -118,9 +118,10 @@ test.describe("collaboration", () => {
     // saved: a fresh tab loads the merged text
     const third = await context.newPage();
     await signIn(third, "Priya", JAPAN);
-    const saved = await notes(third);
-    await expect(saved).toHaveValue(/Ken: JR pass\. /);
-    await expect(saved).toHaveValue(/\[M\] /);
+    await day(third, 3).getByRole("button", { name: "Kiyomizu-dera", exact: true }).click();
+    const saved = third.locator("[data-notes-view]");
+    await expect(saved).toContainText("Ken: JR pass.");
+    await expect(saved).toContainText("[M]");
   });
 
   test("a viewer comments with an @mention; Ken sees it flagged", async ({ page, context }) => {

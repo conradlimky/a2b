@@ -2,6 +2,7 @@
  * Calendar export (M10, RFC 5545): Plan A's timed stops and the bookings, in UTC so any calendar
  * shows them at the right local time. Stops made from bookings are left out (the booking is in).
  */
+import { plainText } from "@/lib/rich";
 import type { Reservation } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
 import { parseHM, zonedToUtc } from "@/lib/time";
@@ -70,7 +71,7 @@ export function tripIcs(v: TripView, now = Date.now()): string {
         end: start + (i.durationMinutes ?? 60) * 60_000,
         summary: label ? `${label}. ${i.name}` : i.name,
         location: i.address || undefined,
-        description: i.notes || undefined,
+        description: plainText(i.notes) || undefined,
         geo: i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : undefined,
       });
     }

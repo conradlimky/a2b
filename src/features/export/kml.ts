@@ -2,6 +2,7 @@
  * KML export (M10): one folder per day in the day's colour, Plan A's stops numbered 1, 2… with
  * its route as a line, other plans as subfolders (B1, B2…). Opens in Google My Maps and Earth.
  */
+import { plainText } from "@/lib/rich";
 import type { DayView, PlanView, TripView } from "@/features/planner/derive";
 import { fmtDay } from "@/lib/format";
 
@@ -19,7 +20,7 @@ function placemarks(p: PlanView, style: string): string {
   return located(p)
     .map((i) => {
       const label = p.labels.get(i.id);
-      const desc = [i.startTime && `${i.startTime}${i.durationMinutes ? ` · ${i.durationMinutes} min` : ""}`, i.address, i.notes]
+      const desc = [i.startTime && `${i.startTime}${i.durationMinutes ? ` · ${i.durationMinutes} min` : ""}`, i.address, plainText(i.notes)]
         .filter(Boolean)
         .join("\n");
       return `<Placemark><name>${esc(label ? `${label}. ${i.name}` : i.name)}</name>${desc ? `<description>${esc(desc)}</description>` : ""}<styleUrl>#${style}</styleUrl><Point><coordinates>${i.lng},${i.lat},0</coordinates></Point></Placemark>`;

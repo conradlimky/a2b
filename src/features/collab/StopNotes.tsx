@@ -3,15 +3,19 @@
  * A stop's shared notes (D47 → D61). Editors type together (Yjs over the trip channel, saved a
  * moment after the last keystroke); viewers read. On join, peers send what we're missing.
  */
+import { Bold, List } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import * as Y from "yjs";
+import { RichText } from "@/components/RichText";
 import { useUpdateItem } from "@/data/hooks";
 import type { Item } from "@/domain/types";
 import { useLive } from "@/features/live/live-store";
+import { toggleBold, toggleList, type Edit } from "@/lib/rich";
 import { applyEdit, FIELD, fromB64, loadInto, mapIndex, toB64 } from "./ynote";
 
 const SAVE_MS = 700;
+const MAX = 4000;
 
 export function StopNotes({ item, editable }: { item: Item; editable: boolean }) {
   const t = useTranslations("places");
@@ -28,6 +32,8 @@ export function StopNotes({ item, editable }: { item: Item; editable: boolean })
     return d;
   });
   const [text, setText] = useState(() => doc.getText(FIELD).toString());
+  // new notes open ready to type; written ones open as they read (someone else typing never flips it)
+  const [editing, setEditing] = useState(!text);
   const key = `item:${item.id}`;
 
   // state saved by someone else (after a refetch) merges in; Yjs ignores what we already have
@@ -85,24 +91,55 @@ export function StopNotes({ item, editable }: { item: Item; editable: boolean })
     };
   }, [doc, channel, key, item.id]);
 
+  const format = (change: (e: Edit) => Edit) => {
+    const el = area.current;
+    if (!el) return;
+    const next = change({ text: el.value, from: el.selectionStart, to: el.selectionEnd });
+    if (next.text.length > MAX) return;
+    el.value = next.text;
+    el.focus();
+    el.setSelectionRange(next.from, next.to);
+    applyEdit(doc.getText(FIELD), next.text);
+  };
+
   if (!editable && !text) return null;
+  const tool = "grid size-9 place-items-center rounded-full hover:bg-pop hover:text-pop-ink";
   return (
-    <div className="grid gap-1.5">
-      <label htmlFor={`notes-${item.id}`} className="text-[14px] font-semibold">
-        {t("notes")}
-      </label>
-      <textarea
-        id={`notes-${item.id}`}
-        ref={area}
-        data-notes={item.id}
-        readOnly={!editable}
-        maxLength={4000}
-        rows={Math.min(10, Math.max(4, text.split("\n").length + 1))}
-        defaultValue={text}
-        placeholder={t("notesHint")}
-        onChange={(e) => applyEdit(doc.getText(FIELD), e.target.value)}
-        className="w-full resize-y rounded-lg border border-line bg-surface p-3 text-[15px] leading-relaxed outline-none read-only:border-transparent read-only:px-0 focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
-      />
+    <div className="grid gap-1.5" role="group" aria-labelledby={`notes-h-${item.id}`}>
+      <div className="flex min-h-9 items-center gap-1">
+        <span id={`notes-h-${item.id}`} className="flex-1 text-[14px] font-semibold">{t("notes")}</span>
+        {editable && editing && (
+          <>
+            <button type="button" className={tool} aria-label={t("bold")} onClick={() => format(toggleBold)}><Bold aria-hidden className="size-4" /></button>
+            <button type="button" className={tool} aria-label={t("bullets")} onClick={() => format(toggleList)}><List aria-hidden className="size-4" /></button>
+          </>
+        )}
+        {editable && text && (
+          <button type="button" className="min-h-9 rounded-full px-3 text-[14px] font-semibold text-action hover:bg-pop hover:text-pop-ink" onClick={() => setEditing(!editing)}>
+            {t(editing ? "notesDone" : "notesEdit")}
+          </button>
+        )}
+      </div>
+      {editable && (editing || !text) ? (
+        <textarea
+          ref={area}
+          aria-label={t("notes")}
+          data-notes={item.id}
+          maxLength={MAX}
+          rows={Math.min(10, Math.max(4, text.split("\n").length + 1))}
+          defaultValue={text}
+          placeholder={t("notesHint")}
+          onChange={(e) => applyEdit(doc.getText(FIELD), e.target.value)}
+          onKeyDown={(e) => {
+            if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "b") return;
+            e.preventDefault();
+            format(toggleBold);
+          }}
+          className="w-full resize-y rounded-2xl border-2 border-line bg-surface p-3 text-[15px] leading-relaxed outline-none hover:border-edge focus-visible:border-edge focus-visible:ring-3 focus-visible:ring-action/40"
+        />
+      ) : (
+        <div data-notes-view={item.id} className="grid gap-1.5 text-[15px] leading-relaxed"><RichText text={text} /></div>
+      )}
     </div>
   );
 }

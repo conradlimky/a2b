@@ -1,5 +1,6 @@
 "use client";
 import type { Warning } from "@/domain/warnings";
+import { RichText } from "@/components/RichText";
 import { WarningChips } from "./Warnings";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -183,7 +184,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
           {item.approx && <MapPin aria-hidden className="size-3.5 opacity-60" />}
           <WarningChips warnings={warnings} />
         </div>
-        {item.notes && !isNote && <p className="mt-1 line-clamp-2 text-[13px] text-mute">{item.notes}</p>}
+        {item.notes && !isNote && <p className="mt-1 line-clamp-2 text-[13px] text-mute"><RichText text={item.notes} inline /></p>}
       </div>
       {ring && (
         <span aria-hidden className="absolute -top-2 right-2 rounded px-1.5 text-[11px] leading-4 font-bold text-white" style={{ background: ring }}>

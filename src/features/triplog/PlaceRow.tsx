@@ -1,5 +1,6 @@
 "use client";
 /** One place in the Trip Log index (D64): name (jumps to the stop), visits, cost, booking state, notes, category. */
+import { RichText } from "@/components/RichText";
 import { Check, Ticket, TicketCheck, TicketX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -43,7 +44,7 @@ export function PlaceRow({ e, view, editable, onJump, onAddDetails }: Props) {
           {e.visits.map((v) => {
             const colour = view.days[v.day - 1]?.colour;
             return (
-              <span key={`${v.dayId}${v.plan}${v.time}`} data-visit={v.day} className="num inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5">
+              <span key={`${v.dayId}${v.plan}${v.time}`} data-visit={v.day} className="num inline-flex items-center gap-1 rounded-full border-2 border-line px-2 py-0.5">
                 <i aria-hidden className="size-2 rounded-full" style={{ background: colour }} />
                 {v.plan ? t("visitPlan", { n: v.day, plan: v.plan }) : t("visit", { n: v.day })}
                 {v.date && <span>{fmtDay(v.date).split(" ").slice(1).join(" ")}</span>}
@@ -54,7 +55,7 @@ export function PlaceRow({ e, view, editable, onJump, onAddDetails }: Props) {
           {e.hours && <span>{e.hours}</span>}
         </div>
         {e.notes.map((n) => (
-          <p key={n} className="mt-1 text-[13.5px] whitespace-pre-line">{n}</p>
+          <div key={n} className="mt-1 grid gap-1 text-[13.5px]"><RichText text={n} /></div>
         ))}
       </div>
       <div className="ml-auto flex flex-wrap items-center justify-end gap-2">

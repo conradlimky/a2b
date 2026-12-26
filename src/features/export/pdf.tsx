@@ -4,6 +4,7 @@
  * Pretendard is served from /fonts so Korean names print. Each day with two or more located stops
  * gets a map of Plan A drawn as vectors (D94): no tiles, so nothing to fetch or license.
  */
+import { plainText } from "@/lib/rich";
 import type { DayView, TripView } from "@/features/planner/derive";
 import { fmtDateRange, fmtDay } from "@/lib/format";
 import { textOn } from "@/lib/colour";
@@ -141,7 +142,7 @@ export async function tripPdf(v: TripView, t: PdfText, origin = window.location.
                     <Text style={s.time}>{i.startTime ?? ""}</Text>
                     <View style={s.body}>
                       <Text style={s.name}>{i.name}</Text>
-                      {(i.address || i.notes) && <Text style={s.small}>{[i.address, i.notes].filter(Boolean).join(" · ")}</Text>}
+                      {(i.address || i.notes) && <Text style={s.small}>{[i.address, plainText(i.notes)].filter(Boolean).join(" · ")}</Text>}
                     </View>
                   </View>
                 ))}
