@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useSaveChecklist, useSaveChecklistItem } from "@/data/checklist-hooks";
+import { packingLists } from "@/domain/packing";
 import type { Checklist, TripBundle } from "@/domain/types";
 import { useTripWeather } from "@/features/conditions/trip-weather";
 import { fmtDeg } from "@/lib/format";
@@ -28,7 +29,7 @@ export function PackingIdeas({ bundle, into }: { bundle: TripBundle; into?: Chec
   if (!ideas.length) return null;
 
   const lists = bySortKey(bundle.checklists);
-  const target = into !== undefined ? (into ?? undefined) : lists.find((c) => /pack/i.test(c.title)) ?? lists.find((c) => c.kind === "packing");
+  const target = into !== undefined ? (into ?? undefined) : packingLists(bundle)[0];
   const chosen = ideas.filter((x) => !off.has(x.id));
   const listName = target?.title ?? t("listTitle");
 

@@ -29,6 +29,7 @@ export const checklistMethods: Methods = {
     if (item.amount != null && !(item.amount >= 0)) throw new RepoError("invalid", "Amounts are never negative.");
     if (item.currency != null && !CODE.test(item.currency)) throw new RepoError("invalid", "Currencies are 3-letter codes.");
     if (item.qty != null && !(Number.isInteger(item.qty) && item.qty >= 1 && item.qty <= 99)) throw new RepoError("invalid", "Quantities go from 1 to 99.");
+    if (item.shop != null && !(item.shop.length >= 1 && item.shop.length <= 200)) throw new RepoError("invalid", "A shop's name has up to 200 characters.");
     write(s, i, withChecklistItem(b, { checklistId, item }));
   },
   async deleteChecklistItem(tripId, id) {

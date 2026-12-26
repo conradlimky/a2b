@@ -40,8 +40,14 @@ export async function buildCart(stage: Stage): Promise<{ scene: CartScene; dispo
   let free = { top: 0, bottom: 0 };
 
   const arrange = () => {
-    const inCart = things.filter((t) => !t.done).slice(0, LAYER * LAYERS);
-    const bought = things.filter((t) => t.done).slice(0, FLOOR);
+    // the open thing is always there, in place of the last one that fits
+    const fit = (done: boolean, n: number) => {
+      const all = things.filter((t) => t.done === done);
+      const late = all.slice(n).find((t) => t.id === opened);
+      return late ? [...all.slice(0, n - 1), late] : all.slice(0, n);
+    };
+    const inCart = fit(false, LAYER * LAYERS);
+    const bought = fit(true, FLOOR);
     const perRow = tall ? 4 : 7;
     const seen = new Set<string>();
     const put = (t: CartThing, to: Vector3, room: number, high: number, turn: number) => {
@@ -160,7 +166,7 @@ export async function buildCart(stage: Stage): Promise<{ scene: CartScene; dispo
       },
       open(id) {
         opened = id;
-        aim();
+        arrange();
       },
       hover(id) {
         if (hot === id) return;

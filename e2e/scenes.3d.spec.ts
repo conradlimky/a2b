@@ -78,3 +78,34 @@ test("things drop into the 3D cart and open when tapped", async ({ page }) => {
   }).toPass({ timeout: 4000 });
   expect(errors).toEqual([]);
 });
+
+test("the belt still has its cases after coming back from a trip", async ({ page }) => {
+  await signIn(page, "You", "/");
+  await expect(page.locator("[data-belt=ready]:visible")).toBeVisible();
+  await page.getByRole("link", { name: /Winter School/ }).click();
+  await expect(page.locator("[data-case=open]")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("[data-belt=ready]:visible")).toBeVisible();
+  await expect(page.locator("[data-trips]:visible")).toHaveCSS("opacity", "1");
+});
+
+test("a thing beyond what the cart draws still shows when it's opened", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await signIn(page, "Maya", JAPAN);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  await expect(page.locator("[data-cart-scene=ready]")).toBeVisible();
+  const add = page.getByLabel("Add something to buy");
+  for (let i = 1; i <= 32; i++) {
+    await add.fill(`Umbrella ${i}`);
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByRole("button", { name: "Umbrella 32", exact: false }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Umbrella 32", exact: false }).first().click();
+  await expect(page.locator("[data-item-card]")).toBeVisible();
+  await page.waitForTimeout(1500);
+  // it floats in the middle of what's free above its card
+  const box = (await page.locator("[data-cart-scene]").boundingBox())!;
+  const card = (await page.locator("[data-item-card]").boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + (card.y - box.y) / 2);
+  await expect(page.locator("[data-cart-scene] .cursor-pointer")).toBeAttached();
+});

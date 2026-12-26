@@ -10,6 +10,12 @@ describe("built-in shopping guide", () => {
   });
   it.each([["Neck warmer", "Daiso"], ["Shell pants", "Decathlon"], ["Hiking shoes", "Decathlon"], ["Crampons (aijen)", "Jongno 5-ga outdoor shops"], ["Down jacket", "Uniqlo"], ["Inner thermal wear", "Uniqlo"], ["Waterproof hiking boots", "Decathlon"]])("%s: %s", async (text, shop) =>
     expect((await G.tip({ text, country: "KR" })).shops.map((s) => s.name)).toContain(shop));
+  it.each([["Slippers", "KR"], ["Flip flops", "KR"], ["Hair clips", "KR"], ["Ice cream", "KR"], ["Painting", "KR"], ["Pillow", "KR"], ["Skirt", "JP"], ["Skipping rope", "JP"]])("%s (%s) isn't taken for the word inside it", async (text, country) => {
+    const names = (await G.tip({ text, country })).shops.map((s) => s.name);
+    for (const wrong of ["Olive Young", "Pharmacy", "Matsumoto Kiyoshi", "Montbell"]) expect(names).not.toContain(wrong);
+  });
+  it.each([["Lip balm", "KR", "Olive Young"], ["Lipstick", "JP", "Matsumoto Kiyoshi"], ["Hand cream", "KR", "Olive Young"], ["Pain relief patches", "KR", "Pharmacy"], ["Ski jacket", "JP", "Montbell"], ["Tshirts", "JP", "Uniqlo"], ["Raincoat", "JP", "Montbell"]])("%s (%s): %s", async (text, country, shop) =>
+    expect((await G.tip({ text, country })).shops.map((s) => s.name)).toContain(shop));
   it("knows each country's refund, and stays quiet where it knows nothing", async () => {
     expect(G.refund("KR")).toMatchObject({ min: 15000, currency: "KRW" });
     expect(G.refund("JP")).toMatchObject({ min: 5000, currency: "JPY" });

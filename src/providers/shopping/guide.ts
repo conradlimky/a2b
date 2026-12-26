@@ -5,6 +5,7 @@
 import type { Shop, ShoppingProvider, ShoppingTip, TaxRefund } from "./types";
 
 interface Entry {
+  /** read from the start of a word: "lip" is lipstick, not slippers */
   match: RegExp;
   shops: Shop[];
   price?: [low: number, high: number, per: string];
@@ -37,20 +38,21 @@ const KOREA: Country = {
   entries: [
     { match: /sheet ?masks?|face ?masks?|mask ?packs?/i, shops: [KR_.olive, KR_.daiso, KR_.lotte], price: [1000, 4000, "a sheet"], deals: ["Boxes of 10 cost less a sheet, often 1+1", OLIVE_SALE] },
     { match: /sun ?(screen|cream|block|stick)/i, shops: [KR_.olive, KR_.daiso], price: [10000, 25000, "a tube"], deals: ["Look for 1+1 boxes", OLIVE_SALE] },
-    { match: /serum|toner|cream|cushion|essence|lip|make-?up|cosmetic|skin ?care|cleanser|perfume|lotion/i, shops: [KR_.olive, KR_.daiso], price: [10000, 35000, "each"], deals: ["Look for 1+1 boxes", OLIVE_SALE] },
+    { match: /serum|toner|(?<!ice[ -])cream|cushion|essence|lip|make-?up|cosmetic|skin ?care|cleanser|perfume|lotion/i, shops: [KR_.olive, KR_.daiso], price: [10000, 35000, "each"], deals: ["Look for 1+1 boxes", OLIVE_SALE] },
     { match: /hand ?warmers?|hot ?packs?|heat ?packs?/i, shops: [KR_.daiso, KR_.cu, KR_.gs], price: [500, 1500, "each"], deals: ["Packs of 10 at Daiso or a supermarket cost less each", DAISO] },
     { match: /crampon|aizen|aijen|spikes?\b/i, shops: [KR_.jongno, KR_.decathlon, KR_.daiso], price: [5000, 30000, "a pair"], deals: [OUTDOOR] },
     { match: /trekking pole|hiking pole|walking pole/i, shops: [KR_.decathlon, KR_.jongno], price: [15000, 60000, "a pair"], deals: [OUTDOOR] },
     { match: /helmet|goggles/i, shops: [KR_.decathlon, KR_.jongno], price: [30000, 150000, "each"], deals: ["Ski resorts and the rental shops near them hire these by the day", OUTDOOR] },
     { match: /head ?lamp|torch/i, shops: [KR_.decathlon, KR_.jongno, KR_.daiso], price: [5000, 40000, "each"], deals: [DAISO] },
     { match: /hiking (shoe|boot)|\bboots?\b/i, shops: [KR_.decathlon, KR_.jongno, KR_.abc], price: [60000, 200000, "a pair"], deals: [OUTDOOR] },
-    { match: /shoes?\b|sneakers?|trainers|slippers/i, shops: [KR_.abc, KR_.musinsa], price: [50000, 140000, "a pair"] },
+    { match: /slippers?|flip.?flops?/i, shops: [KR_.daiso, KR_.abc], price: [3000, 30000, "a pair"], deals: [DAISO] },
+    { match: /shoes?\b|sneakers?|trainers/i, shops: [KR_.abc, KR_.musinsa], price: [50000, 140000, "a pair"] },
     { match: /thermal|heattech|base ?layer|long johns/i, shops: [KR_.uniqlo, KR_.spao, KR_.musinsa], price: [13000, 30000, "each"], deals: ["Uniqlo drops a few prices every week"] },
     { match: /shell|ski (jacket|pants)|waterproof|gore/i, shops: [KR_.decathlon, KR_.jongno], price: [60000, 250000, "each"], deals: [OUTDOOR] },
     { match: /\bdown\b|puffer|parka|padding|\bcoat|jacket|fleece/i, shops: [KR_.uniqlo, KR_.spao, KR_.musinsa], price: [50000, 200000, "each"], deals: [OUTDOOR] },
     { match: /gloves?|beanie|\bhats?\b|\bcaps?\b|scarf|neck ?warmer|earmuff/i, shops: [KR_.daiso, KR_.uniqlo, KR_.artbox], price: [3000, 25000, "each"], deals: [DAISO] },
     { match: /socks?\b/i, shops: [KR_.daiso, KR_.artbox, KR_.uniqlo], price: [1000, 5000, "a pair"], deals: ["Street stalls in Myeongdong and Hongdae sell them in bundles"] },
-    { match: /shirts?\b|\btees?\b|hoodie|sweat|sweater|jumper|jeans|trousers|pants|dress|skirt/i, shops: [KR_.musinsa, KR_.spao, KR_.uniqlo], price: [15000, 60000, "each"] },
+    { match: /t?shirts?\b|\btees?\b|hoodie|sweat|sweater|jumper|jeans|trousers|pants|dress|skirt/i, shops: [KR_.musinsa, KR_.spao, KR_.uniqlo], price: [15000, 60000, "each"] },
     // almonds: https://koreaexperience.com/blog/mart-attack-lotte-mart-snacks-2026
     { match: /almonds?|hbaf/i, shops: [KR_.lotte, KR_.hbaf, KR_.cu], price: [7900, 8900, "a 190 g bag"], deals: ["Cheaper at Lotte Mart than in Myeongdong", SUNDAYS], src: "koreaexperience.com" },
     { match: /ramen|ramyeon|ramyun|noodle|buldak/i, shops: [KR_.lotte, KR_.emart, KR_.cu], price: [4000, 6500, "a 5-pack"], deals: [CVS, SUNDAYS], src: "koreaexperience.com (Shin Ramyun, ₩4,200)" },
@@ -62,7 +64,7 @@ const KOREA: Country = {
     { match: /charger|power ?bank|cable|adapt|plug|earbuds|headphones/i, shops: [KR_.daiso, KR_.himart, KR_.cu], price: [3000, 40000, "each"], deals: [DAISO] },
     { match: /thermos|flask|tumbler|bottle/i, shops: [KR_.daiso, KR_.lotte, KR_.artbox], price: [5000, 35000, "each"], deals: [DAISO] },
     { match: /umbrella/i, shops: [KR_.daiso, KR_.cu, KR_.gs], price: [3000, 12000, "each"], deals: [DAISO] },
-    { match: /medicine|paracetamol|plaster|pain|cold relief|pills?/i, shops: [KR_.pharmacy, KR_.olive], price: [3000, 8000, "a pack"], deals: ["Convenience stores sell a few basics at night"] },
+    { match: /medicine|paracetamol|plaster|pain\b|painkiller|cold relief|pills?\b/i, shops: [KR_.pharmacy, KR_.olive], price: [3000, 8000, "a pack"], deals: ["Convenience stores sell a few basics at night"] },
     { match: /album|photocard|book|notebook|stationery|pens?\b/i, shops: [KR_.kyobo, KR_.artbox, KR_.daiso], price: [3000, 25000, "each"] },
     { match: /souvenir|gift|keyring|magnet|plush|doll|toy/i, shops: [KR_.artbox, KR_.daiso, s("Kakao Friends", "카카오프렌즈")], price: [3000, 30000, "each"], deals: [DAISO] },
   ],
@@ -83,23 +85,25 @@ const JAPAN: Country = {
     // https://www.funliday.com/posts/japanese-drugstore-products/ · https://tedasuke-lab.vercel.app/shopping-checklist
     { match: /sheet ?masks?|face ?masks?|mask ?packs?/i, shops: [JP_.matsukiyo, JP_.donki, JP_.loft], price: [300, 1800, "a pack"], deals: ["Packs of 30 or more cost far less a sheet", DONKI], src: "funliday.com, tedasuke-lab" },
     { match: /sun ?(screen|cream|block|stick)|anessa|biore/i, shops: [JP_.matsukiyo, JP_.donki], price: [800, 3000, "a tube"], deals: [DONKI], src: "funliday.com, tedasuke-lab" },
-    { match: /serum|toner|cream|essence|lip|make-?up|cosmetic|skin ?care|cleanser|lotion/i, shops: [JP_.matsukiyo, JP_.loft, JP_.donki], price: [700, 3500, "each"], deals: [DONKI] },
+    { match: /serum|toner|(?<!ice[ -])cream|essence|lip|make-?up|cosmetic|skin ?care|cleanser|lotion/i, shops: [JP_.matsukiyo, JP_.loft, JP_.donki], price: [700, 3500, "each"], deals: [DONKI] },
     { match: /kit ?kat/i, shops: [JP_.donki, JP_.seven, JP_.airport], price: [200, 400, "a small bag"], deals: ["Regional flavours sell in their own region and at airports", DONKI], src: "tedasuke-lab" },
     { match: /snack|crisps|chips|biscuit|cookie|chocolate|candy|sweets|pocky|mochi|matcha|tea\b|coffee/i, shops: [JP_.donki, JP_.seven, JP_.airport], price: [200, 1500, "a pack"], deals: [DONKI] },
     { match: /ramen|noodle/i, shops: [JP_.donki, JP_.seven], price: [200, 600, "each"], deals: [DONKI] },
     { match: /sake|whisk|umeshu|beer|wine/i, shops: [JP_.donki, JP_.bic, JP_.airport], price: [500, 6000, "a bottle"], deals: [DONKI] },
     { match: /hand ?warmers?|hot ?packs?|kairo/i, shops: [JP_.matsukiyo, JP_.donki, JP_.daiso], price: [30, 80, "each, in packs of 10"] },
     { match: /thermal|heattech|base ?layer/i, shops: [JP_.uniqlo, JP_.workman], price: [1000, 3000, "each"], deals: ["Uniqlo drops a few prices every week"] },
-    { match: /shell|waterproof|hiking|trekking|ski|crampon|down|puffer|jacket|fleece|coat/i, shops: [JP_.montbell, JP_.workman, JP_.uniqlo], price: [4000, 30000, "each"] },
-    { match: /shoes?\b|sneakers?|boots?\b|slippers/i, shops: [JP_.abc, JP_.workman], price: [3000, 15000, "a pair"] },
-    { match: /socks?\b|gloves?|beanie|\bhats?\b|scarf|shirts?\b|\btees?\b|hoodie|sweater|jeans|trousers|pants|dress|skirt/i, shops: [JP_.uniqlo, JP_.gu, JP_.donki], price: [500, 5000, "each"] },
+    { match: /shell|waterproof|hiking|trekking|ski\b|crampon|down\b|puffer|jacket|fleece|(rain|over)?coat/i, shops: [JP_.montbell, JP_.workman, JP_.uniqlo], price: [4000, 30000, "each"] },
+    { match: /(snow)?(shoes?|boots?)\b|sneakers?|slippers?|flip.?flops?/i, shops: [JP_.abc, JP_.workman], price: [3000, 15000, "a pair"] },
+    { match: /socks?\b|gloves?|beanie|\bhats?\b|scarf|t?shirts?\b|\btees?\b|hoodie|sweat|jeans|trousers|pants|dress|skirt/i, shops: [JP_.uniqlo, JP_.gu, JP_.donki], price: [500, 5000, "each"] },
     { match: /charger|power ?bank|cable|adapt|plug|earbuds|headphones|camera|lens|game/i, shops: [JP_.bic, JP_.yodobashi, JP_.donki], price: [1500, 10000, "each"], deals: [BIC] },
     { match: /umbrella|thermos|flask|tumbler|bottle/i, shops: [JP_.loft, JP_.hands, JP_.daiso], price: [500, 4000, "each"] },
-    { match: /medicine|eye ?drops|paracetamol|plaster|pain|pills?/i, shops: [JP_.matsukiyo, JP_.donki], price: [400, 2000, "a pack"], deals: [DONKI] },
+    { match: /medicine|eye ?drops|paracetamol|plaster|pain\b|painkiller|pills?\b/i, shops: [JP_.matsukiyo, JP_.donki], price: [400, 2000, "a pack"], deals: [DONKI] },
     { match: /book|notebook|stationery|pens?\b|manga/i, shops: [JP_.kino, JP_.loft, JP_.daiso], price: [150, 2000, "each"] },
     { match: /souvenir|gift|keyring|magnet|plush|doll|toy|figure/i, shops: [JP_.donki, JP_.loft, JP_.airport], price: [500, 4000, "each"], deals: [DONKI] },
   ],
 };
+
+const matches = (e: Entry, text: string) => new RegExp(`\\b(?:${e.match.source})`, "i").test(text);
 
 const COUNTRIES: Record<string, Country> = { KR: KOREA, JP: JAPAN };
 /** booked ahead, not bought in a shop */
@@ -109,7 +113,7 @@ export const guideShopping: ShoppingProvider = {
   id: "guide",
   async tip({ text, country }): Promise<ShoppingTip> {
     const c = country ? COUNTRIES[country] : undefined;
-    const e = NOT_GOODS.test(text) ? undefined : c?.entries.find((x) => x.match.test(text));
+    const e = NOT_GOODS.test(text) ? undefined : c?.entries.find((x) => matches(x, text));
     return {
       shops: e?.shops ?? [],
       price: c && e?.price ? { low: e.price[0], high: e.price[1], per: e.price[2], currency: c.currency } : null,

@@ -1,7 +1,6 @@
 "use client";
 /** The shopping list on show, the thing that's open, and the writes. */
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
 import { create } from "zustand";
 import { parsePriced } from "@/domain/checklist-ops";
 import { parseCount, shoppingLists } from "@/domain/packing";
@@ -18,8 +17,7 @@ export const useCartUi = create<CartUi>((set) => ({ listId: null, open: null, se
 export function useShopping(bundle: TripBundle) {
   const t = useTranslations("cart");
   const listId = useCartUi((s) => s.listId);
-  const lists = useMemo(() => shoppingLists(bundle), [bundle]);
-  const goods = useGoodsList(bundle, lists, listId, { title: t("listTitle"), kind: "shopping" });
+  const goods = useGoodsList(bundle, shoppingLists, listId, { title: t("listTitle"), kind: "shopping" });
   return {
     ...goods,
     /** "2 Sheet masks, 3000" */

@@ -30,6 +30,8 @@ describe("fixture checklists", () => {
     const after = (await repo.getTrip(JAPAN_TRIP_ID))!.checklists[0].items.find((i) => i.id === item.id);
     expect(after).toMatchObject({ done: true, assigneeId: ken, amount: 4200 });
     expect(await code(repo.saveChecklistItem(JAPAN_TRIP_ID, list.id, { ...item, id: crypto.randomUUID(), assigneeId: crypto.randomUUID() }))).toBe("invalid");
+    expect(await code(repo.saveChecklistItem(JAPAN_TRIP_ID, list.id, { ...item, shop: "x".repeat(200) }))).toBe("ok");
+    expect(await code(repo.saveChecklistItem(JAPAN_TRIP_ID, list.id, { ...item, shop: "x".repeat(201) }))).toBe("invalid");
     expect(await code(repo.saveChecklist({ id: crypto.randomUUID(), tripId: JAPAN_TRIP_ID, dayId: null, title: "Day bag", kind: "packing", sortKey: "b0" }))).toBe("ok");
 
     await as("priya@a2b.test");

@@ -24,7 +24,7 @@ const RULES: [RegExp, Good][] = [
   [/scarf|scarves|neck ?warmer|gaiter|shawl|towel|blanket/i, "scarf"],
   [/umbrella|brolly|poles?\b|tripod|selfie stick/i, "brolly"],
   [/toiletr|wash ?bag|toothbrush|razor|make-?up|hair ?dryer/i, "washbag"],
-  [/sun ?screen|sun ?block|cream|lotion|serum|toner|cushion|moisturi|shampoo|conditioner|toothpaste|cleanser|lip|cosmetic|perfume|essence|skin ?care|\bgel\b/i, "cream"],
+  [/sun ?screen|sun ?block|cream|lotion|serum|toner|cushion|moisturi|shampoo|conditioner|toothpaste|cleanser|\blip|cosmetic|perfume|essence|skin ?care|\bgel\b/i, "cream"],
   [/soju|sake|beer|wine|whisk|makgeolli|umeshu|\bcola\b|juice/i, "drink"],
   [/thermos|flask|bottle|tumbler|water/i, "bottle"],
   [/charger|power ?bank|adapt|cables?\b|plug|batter(y|ies)|usb/i, "charger"],

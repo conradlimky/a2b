@@ -25,11 +25,15 @@ test.describe("Ready check and packing ideas (M14)", () => {
     await expect(ideas.getByText("2 flights or ferries booked")).toBeVisible();
     await expect(ideas.getByText("Thermal base layers")).toHaveCount(0); // "Inner thermal wear" is listed
     await ideas.getByRole("checkbox", { name: /Laundry bag/ }).uncheck();
-    await ideas.getByRole("button", { name: "Add 1 to To buy/book" }).click();
-    await expect(page.getByText("Added 1 item to To buy/book.")).toBeVisible();
+    await ideas.getByRole("button", { name: "Add 1 to Packing" }).click();
+    await expect(page.getByText("Added 1 item to Packing.")).toBeVisible();
     await expect(page.locator('input[value="Passport"], li:has-text("Passport")').first()).toBeVisible();
     await expect(ideas.getByText("Passport", { exact: true })).toHaveCount(0);
     await expect(ideas.getByText("Laundry bag and detergent sheets")).toBeVisible();
+
+    // they're things to pack, not to buy
+    await page.getByRole("tab", { name: "Packing", exact: true }).click();
+    await expect(page.locator('[data-pack="Passport"]')).toBeVisible();
 
     await page.getByRole("tab", { name: "Overview", exact: true }).click();
     await expect(page.locator('[data-ready-kind="checklist"]')).toContainText("21 checklist items not ticked");

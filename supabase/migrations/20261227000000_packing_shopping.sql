@@ -6,7 +6,7 @@ alter type public.checklist_kind add value if not exists 'shopping';
 alter table public.checklist_items
   add column qty smallint not null default 1 check (qty between 1 and 99),
   add column slot text check (slot is null or char_length(slot) between 1 and 20),
-  add column shop text check (shop is null or char_length(shop) between 1 and 80);
+  add column shop text check (shop is null or char_length(shop) between 1 and 200);
 
 alter table public.checklists
   add column slot_names jsonb not null default '{}'::jsonb

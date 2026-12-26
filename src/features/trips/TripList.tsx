@@ -62,6 +62,8 @@ export function TripList() {
 
   // a trip opens as its case only from the belt; links and new trips go straight to the plan
   useEffect(() => usePlannerUi.setState({ caseOpen: false }), []);
+  // Next keeps this page, hidden, behind the trip: put the cards back for when it's shown again
+  useEffect(() => () => setGoing(null), []);
 
   const open = (trip: TripSummary) => {
     usePlannerUi.setState({ caseOpen: true });

@@ -29,7 +29,14 @@
 - **M23 The mini city (D100)**: done 27 Dec 2026, committed (`fd08450`).
 - **M24 3D packing (D101)**: done 27 Dec 2026, committed (`c26da9b`).
 - **M25 3D shopping cart (D102)** and **M26 The other screens**: done 27 Dec 2026, committed together.
-- **M27 Formatted notes (D103)**: done 27 Dec 2026.
+- **M27 Formatted notes (D103)**: done 27 Dec 2026, committed (`f709f82`).
+- **Review of M22–M27**: done 27 Dec 2026.
+
+## Review of M22–M27: what changed
+- Going Back to Home shows the cases again; a day chip jumps to its day instead of opening the suitcase; the open thing in the cart is always drawn, however long the list.
+- Quick adds and compartment names start from the newest copy (`useGoodsList`); an untouched price field follows a tripmate's price; packing ideas on the Checklists tab go to the packing list, never to shopping.
+- Notes: bold over several lines, bullets on an empty first line, links ending in a bracket. The shopping guide reads words from their start ("slippers" isn't "lip"). A shop's name may have 200 characters, like a stop's.
+- The dev server listens on this computer only, because it takes fix notes: press backtick in the dev build to mark up the page; notes land in `notes/new/` (`src/dev/`, not in the release build).
 
 ## M27: what works
 - Stop notes take **bold** (button or Cmd/Ctrl+B), lists and web links. Written notes open as they read; "Edit notes" and "Done" switch. Two people can still type at once.

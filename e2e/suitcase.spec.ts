@@ -31,3 +31,20 @@ test("a trip opened by its address goes straight to the plan, and its case is on
   await page.getByRole("button", { name: "Trip Log" }).click();
   await expect(page.getByRole("tab", { name: "Trip Log", exact: true })).toHaveAttribute("aria-selected", "true");
 });
+
+test("a day's chip jumps to that day, and Back stays in the plan until the case", async ({ page }) => {
+  await signIn(page, "You", "/");
+  await page.getByRole("link", { name: /Winter School/ }).click();
+  const things = page.getByRole("navigation", { name: "In this suitcase" }).getByRole("button");
+  await things.filter({ hasText: "Itinerary" }).click();
+  const plan = page.getByRole("tab", { name: "Itinerary", exact: true });
+  await page.locator("[data-day-chip='8']").click();
+  await expect(page).toHaveURL(/#day-/);
+  await expect(plan).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("section[id^=day-]:visible").nth(7)).toBeInViewport();
+  await page.goBack();
+  await expect(page).not.toHaveURL(/#day-/);
+  await expect(plan).toHaveAttribute("aria-selected", "true");
+  await page.goBack();
+  await expect(things.first()).toBeVisible();
+});

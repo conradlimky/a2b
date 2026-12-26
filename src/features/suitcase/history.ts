@@ -17,9 +17,14 @@ export function backToCase() {
 
 /** Back and Forward inside one trip; call from an effect. */
 export function followHistory(tripId: string): () => void {
+  let hash = location.hash;
   const on = () => {
+    const jumped = location.hash !== hash;
+    hash = location.hash;
     if (location.pathname !== `/trips/${tripId}`) return;
     const tab = inSection();
+    // a link to a day on this page (#day-…) is a history step too, but not one out of the section
+    if (!tab && jumped) return;
     usePlannerUi.setState(tab ? { tab, caseOpen: false } : { caseOpen: true });
   };
   addEventListener("popstate", on);

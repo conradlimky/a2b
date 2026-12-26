@@ -11,19 +11,26 @@ import type { Checklist, ChecklistItem, TripBundle } from "@/domain/types";
 import { canEdit, useRole } from "@/features/planner/role";
 import { bySortKey, keyBetween } from "@/lib/order";
 
-export function useGoodsList(bundle: TripBundle, lists: Checklist[], listId: string | null, fresh: { title: string; kind: Checklist["kind"] }) {
+/** lists being made, by trip and kind, so a second quick thing joins the first one's list */
+const starting = new Map<string, Promise<string>>();
+/** the last sort key given out on each list: a save reaches the cache a moment later */
+const given = new Map<string, string>();
+
+export function useGoodsList(bundle: TripBundle, pick: (b: TripBundle) => Checklist[], listId: string | null, fresh: { title: string; kind: Checklist["kind"] }) {
   const editable = canEdit(useRole(bundle));
   const tripId = bundle.trip.id;
   const qc = useQueryClient();
   const saveList = useSaveChecklist(tripId);
   const saveItem = useSaveChecklistItem(tripId);
   const del = useDeleteChecklistItem(tripId);
-  const list = lists.find((l) => l.id === listId) ?? lists[0] ?? null;
+  const lists = useMemo(() => pick(bundle), [pick, bundle]);
+  const shown = (from: Checklist[]) => from.find((l) => l.id === listId) ?? from[0] ?? null;
+  const list = shown(lists);
   const items = useMemo(() => bySortKey(list?.items ?? []), [list]);
   const onError = (e: Error) => toast.error(e.message);
   // the newest copy, not the one on screen: two quick edits can both come before the page redraws
-  const latest = (item: ChecklistItem) =>
-    qc.getQueryData<TripBundle>(keys.trip(tripId))?.checklists.flatMap((l) => l.items).find((i) => i.id === item.id) ?? item;
+  const now = () => qc.getQueryData<TripBundle>(keys.trip(tripId)) ?? bundle;
+  const latest = (item: ChecklistItem) => now().checklists.flatMap((l) => l.items).find((i) => i.id === item.id) ?? item;
   const save = (item: ChecklistItem, change: Partial<ChecklistItem>) =>
     list && saveItem.mutate({ checklistId: list.id, item: { ...latest(item), ...change } }, { onError });
   return {
@@ -41,18 +48,32 @@ export function useGoodsList(bundle: TripBundle, lists: Checklist[], listId: str
     async addItem(fields: Partial<ChecklistItem> & { text: string }) {
       if (!fields.text.trim()) return;
       try {
-        let id = list?.id;
-        if (!id) {
-          id = crypto.randomUUID();
-          const after = bySortKey(bundle.checklists).at(-1)?.sortKey ?? null;
-          await saveList.mutateAsync({ id, tripId, dayId: null, ...fresh, sortKey: keyBetween(after, null) });
+        const key = `${tripId} ${fresh.kind}`;
+        let made = starting.get(key);
+        let id = shown(pick(now()))?.id;
+        if (!made && !id) {
+          const fresher = crypto.randomUUID();
+          const after = bySortKey(now().checklists).at(-1)?.sortKey ?? null;
+          made = saveList.mutateAsync({ id: fresher, tripId, dayId: null, ...fresh, sortKey: keyBetween(after, null) }).then(() => fresher).finally(() => starting.delete(key));
+          starting.set(key, made);
         }
-        const item: ChecklistItem = { id: crypto.randomUUID(), done: false, assigneeId: null, amount: null, currency: null, sortKey: keyBetween(items.at(-1)?.sortKey ?? null, null), ...fields };
+        if (made) id = await made;
+        if (!id) return;
+        const last = bySortKey(now().checklists.find((l) => l.id === id)?.items ?? []).at(-1)?.sortKey ?? null;
+        const before = given.get(id);
+        const sortKey = keyBetween(before && (!last || before > last) ? before : last, null);
+        given.set(id, sortKey);
+        const item: ChecklistItem = { id: crypto.randomUUID(), done: false, assigneeId: null, amount: null, currency: null, sortKey, ...fields };
         saveItem.mutate({ checklistId: id, item }, { onError });
       } catch (e) {
         onError(e as Error);
       }
     },
-    saveHead: (change: Partial<ChecklistHead>) => list && saveList.mutate({ ...headOf(list), ...change }, { onError }),
+    /** `change` gets the newest copy of the list; null = nothing to save */
+    saveHead(change: (l: Checklist) => Partial<ChecklistHead> | null) {
+      const l = shown(pick(now()));
+      const to = l && change(l);
+      if (to) saveList.mutate({ ...headOf(l), ...to }, { onError });
+    },
   };
 }
