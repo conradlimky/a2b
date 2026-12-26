@@ -72,5 +72,8 @@ export function searchCities(q: string, limit = 6): City[] {
     .map((x) => x.c);
 }
 
+/** the country a trip is in, by its time zone (KR, JP…); null when no city we know shares it */
+export const countryOf = (timezone: string): string | null => CITIES.find((c) => c.timezone === timezone)?.countryCode ?? null;
+
 /** ISO currencies offered in settings and trip setup. */
 export const CURRENCIES = ["SGD", "KRW", "JPY", "USD", "EUR", "GBP", "AUD", "NZD", "CAD", "CHF", "CNY", "HKD", "TWD", "MYR", "THB", "IDR", "VND", "PHP", "INR", "AED", "TRY", "MXN"];

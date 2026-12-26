@@ -8,6 +8,7 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { NIGHT } from "./night";
 
+export type Parts = Map<string, Object3D>;
 export type ModelFile = "case" | "goods" | "city";
 /** bump when a model file changes: the service worker keeps old addresses for good */
 const VERSION = 3;

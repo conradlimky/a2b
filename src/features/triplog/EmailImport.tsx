@@ -116,7 +116,7 @@ export function EmailImport({ bundle, open, onClose }: { bundle: TripBundle; ope
             {found.map((f) => {
               const lines = describeBooking(f.r, (k, v) => tl(k, v), bundle.trip.timezone);
               return (
-                <li key={f.r.id} className="rounded-lg border border-line p-3" data-found={f.r.type}>
+                <li key={f.r.id} className="rounded-lg border-2 border-line p-3" data-found={f.r.type}>
                   <p className="font-semibold">{f.r.title} <span className="text-[12.5px] font-medium text-mute">{tl(`types.${f.r.type}`)}</span></p>
                   {lines && <p className="num text-[14px]">{lines.main}{lines.detail ? ` · ${lines.detail}` : ""}</p>}
                   {f.r.confirmationNo && <p className="num text-[13px] text-mute">{tl("confirmation", { code: f.r.confirmationNo })}</p>}

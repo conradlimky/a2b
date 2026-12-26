@@ -61,9 +61,9 @@ export function DayColour({ tripId, day, n, colour, editable }: { tripId: string
             onKeyDown={(e) => e.key === "Enter" && commit()}
             spellCheck={false}
             maxLength={7}
-            className="num h-9 w-28 rounded-md border border-line bg-surface px-2 uppercase outline-none focus-visible:border-action"
+            className="num h-9 w-28 rounded-md border-2 border-line bg-surface px-2 uppercase outline-none focus-visible:border-action"
           />
-          <i aria-hidden className="size-6 rounded-full border border-line" style={{ background: HEX6.test(hex.trim()) ? norm(hex.trim()) : colour }} />
+          <i aria-hidden className="size-6 rounded-full border-2 border-line" style={{ background: HEX6.test(hex.trim()) ? norm(hex.trim()) : colour }} />
         </label>
         <button
           type="button"

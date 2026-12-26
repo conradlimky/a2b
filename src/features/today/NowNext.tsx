@@ -55,7 +55,7 @@ export function NowNext({ view, stops, items, legs, dir, mode, editable, nowMin 
   };
 
   return (
-    <section aria-labelledby="today-now" className="grid gap-3 rounded-xl border border-line p-3" data-now-next>
+    <section aria-labelledby="today-now" className="grid gap-3 rounded-2xl border-2 border-line p-3" data-now-next>
       <h3 id="today-now" className="sr-only">{t("nowNext")}</h3>
       {now ? (
         <p data-now>
@@ -102,7 +102,7 @@ export function NowNext({ view, stops, items, legs, dir, mode, editable, nowMin 
           <div className="flex flex-wrap gap-2">
             {LATE.map((m) => (
               <button key={m} type="button" onClick={() => late(m)}
-                className="min-h-11 rounded-lg border border-line px-3 font-semibold hover:bg-sunk">
+                className="min-h-11 rounded-lg border-2 border-line px-3 font-semibold hover:bg-sunk">
                 {t("lateBy", { minutes: m })}
               </button>
             ))}

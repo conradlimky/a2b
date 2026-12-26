@@ -159,6 +159,8 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D99 | *(M22)* **3D = three.js, no React wrapper**, one small shared stage (`src/three/`). Models are made by our own Blender scripts (`art/`), merged with vertex colours and Draco-compressed (`public/models/`, under 2 MB in all). A scene draws only while something moves. Without WebGL the plain list is shown. | One new dependency; quick on phones; nothing copied from elsewhere. |
 | D100 | *(M23)* **The mini city is built from the trip's own stops**: true relative positions, nudged apart where buildings would overlap, one model per type of place. It is the map pane's first view; the street map stays one tap away and takes over for dropping pins. | Works for any destination without modelling each city. |
 | D101 | *(M24, M25)* **3D packing and the cart read the checklists** (new kinds and optional fields on the same items), and the plain list stays beside them. | One list, no copies to keep in step (D59, D65, D83, D88). |
+| D102 | *(M25)* **Shop details come from a built-in guide** (`src/providers/shopping`), picked by the trip's time zone: South Korea and Japan, elsewhere a map search. Prices with a source carry it in `src`; the rest are our own ranges. | No scraping and no account; live prices can replace the guide behind the same interface. |
+| D103 | *(M27)* **Formatted notes are plain text with light marks** (`**bold**`, `- ` lists, web links; `src/lib/rich.ts`), not Tiptap (replaces D8). Written notes open as they read, with an Edit button; exports drop the marks. | Keeps the shared plain-text model (D47) and every old note, with no new dependency. |
 
 ---
 
@@ -375,6 +377,9 @@ The owner chose, from three clickable mockups: the suitcase for the whole app, w
 - Shop details come from a built-in guide behind `src/providers/shopping`; live prices would need an account, so ask first. No scraping.
 
 **M26 The other screens** (sign-in, settings, Explore, guides, journal page, invites) in the same look.
+
+**M27 Formatted notes.** Bold, lists and clickable links in stop notes, still typed together live (D103).
+- Select a word in a stop's notes, press Bold, then Done: it reads bold in the drawer, the day card and the Trip Log, and still does after a reload.
 
 ---
 

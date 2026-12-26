@@ -22,7 +22,7 @@ describe("packing", () => {
     expect(slotOf(item("a", { done: true }))).toBe("loose");
     expect(slotOf(item("a", { done: true, slot: "gone" }))).toBe("loose");
     expect(slotOf(item("a", { slot: "B" }))).toBeNull();
-    expect(packedInto(packedInto(item("a"), "wash"), null)).toMatchObject({ done: false, slot: null });
+    expect({ ...item("a"), ...packedInto("wash"), ...packedInto(null) }).toMatchObject({ done: false, slot: null });
     const c = contents([item("b", { done: true, slot: "A" }), item("a", { done: true, slot: "A" }), item("c")]);
     expect(c.get("A")!.map((i) => i.id)).toEqual(["a", "b"]);
     expect(c.get(null)!.map((i) => i.id)).toEqual(["c"]);

@@ -33,7 +33,7 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
   const Icon = RES_ICON[r.type];
   const lines = describeBooking(r, (k, v) => t(k, v), tripTz);
   return (
-    <li data-booking={r.id} className="flex gap-3 rounded-xl border border-line bg-surface p-3.5">
+    <li data-booking={r.id} className="flex gap-3 panel-flat p-3.5">
       <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-sunk text-violet">
         <Icon className="size-[18px]" />
       </span>

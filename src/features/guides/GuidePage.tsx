@@ -9,6 +9,8 @@ import { useCopyGuide, useGuide } from "@/data/guide-hooks";
 import { useSession } from "@/data/hooks";
 import { guideBundle, type Guide } from "@/domain/guides";
 import { deriveTrip } from "@/features/planner/derive";
+import { PageCard } from "@/design/PageHead";
+import { PAGE } from "@/design/places";
 import { PlannerBody, PlannerSkeleton } from "@/features/planner/Planner";
 
 function Badge({ guide }: { guide: Guide }) {
@@ -50,12 +52,12 @@ export function GuidePage({ slug }: { slug: string }) {
   if (isPending) return <PlannerSkeleton />;
   if (!data || !view)
     return (
-      <main className="grid min-h-dvh place-items-center p-8 text-center">
+      <PageCard place={PAGE.lost}>
         <div>
           <p className="text-[17px]">{t("missing")}</p>
           <Link href="/explore" className="mt-3 inline-block font-semibold text-action hover:underline">{t("explore")}</Link>
         </div>
-      </main>
+      </PageCard>
     );
   return <PlannerBody view={view} shared badge={<Badge guide={data} />} />;
 }

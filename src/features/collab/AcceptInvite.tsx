@@ -7,6 +7,15 @@ import { Button } from "@/components/ui/button";
 import { useAcceptInvite, useInvitePreview } from "@/data/collab-hooks";
 import { useSession } from "@/data/hooks";
 import { LogoMark } from "@/design/Logo";
+import { PageCard } from "@/design/PageHead";
+import { PAGE } from "@/design/places";
+import type { Toy } from "@/three/toysScene";
+
+const TOYS: Toy[] = [
+  { file: "case", name: "backpack", at: [-1.7, 0], size: 1.1, turn: 20, look: { tint: "#1f7fd6", tint2: "#ffc629" } },
+  { file: "goods", name: "ticket", at: [0.4, 1], size: 1.5, turn: -12, look: { tint: "#ff7a3c" } },
+  { file: "goods", name: "gift", at: [2, 0], size: 1.5, turn: 14, look: { tint: "#5a43cf" } },
+];
 
 /** /invite/<token>: who invited you to what; join with one click when signed in as the invitee. */
 export function AcceptInvite({ token }: { token: string }) {
@@ -21,8 +30,7 @@ export function AcceptInvite({ token }: { token: string }) {
   const next = `/invite/${token}`;
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-bg p-6">
-      <div className="grid w-full max-w-md gap-4 rounded-2xl border border-line bg-surface p-6 text-center">
+    <PageCard place={PAGE.invite} toys={TOYS}>
         <div className="mx-auto"><LogoMark size={44} /></div>
         {preview.isPending || s.status === "loading" ? (
           <p className="text-mute">…</p>
@@ -63,7 +71,6 @@ export function AcceptInvite({ token }: { token: string }) {
             )}
           </>
         )}
-      </div>
-    </main>
+    </PageCard>
   );
 }

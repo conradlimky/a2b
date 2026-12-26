@@ -4,7 +4,6 @@ import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { CityPack } from "@/city-packs";
-import { SnowCap } from "@/design/SnowCap";
 import { DayWeatherChip } from "@/features/conditions/DayWeatherChip";
 import { AddPlace } from "@/features/places/AddPlace";
 import { DayGraph } from "@/features/graph/DayGraph";
@@ -58,7 +57,6 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const firstPoint = first ? { lat: first.lat!, lng: first.lng! } : null;
   return (
     <DropSection dayId={day.id} target={target} editable={editable}>
-      <SnowCap seed={day.id} />
       <header className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <DayColour tripId={tripId} day={day} n={n} colour={colour} editable={editable} />
         <button type="button" onClick={() => focusDay(day.id)} className="text-left outline-none focus-visible:underline">
@@ -89,7 +87,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
 
       <SortableContext items={current.items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
         {current.items.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-dashed border-line p-3 text-[14px] text-mute">
+          <p className="mt-3 rounded-2xl border-2 border-dashed border-line p-3 text-[14px] text-mute">
             {editable ? t("dropHere") : t("noStops")}
           </p>
         ) : (
@@ -181,7 +179,7 @@ function DropSection({ dayId, target, editable, children }: { dayId: string; tar
       id={`day-${dayId}`}
       aria-labelledby={`dayh-${dayId}`}
       className={cn(
-        "relative mt-7 scroll-mt-28 rounded-xl border border-line bg-surface p-3.5 transition-shadow sm:p-4",
+        "relative mt-7 scroll-mt-28 panel-flat p-3.5 transition-shadow sm:p-4",
         isOver && "ring-2 ring-action",
       )}
     >

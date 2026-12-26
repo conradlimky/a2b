@@ -15,6 +15,15 @@ const dark = (ground: string): Place => ({ ground, ink: "#ffffff" });
 const light = (ground: string): Place => ({ ground, ink: INK });
 
 export const BELT = light("#ffc629");
+/** pages outside a trip */
+export const PAGE = {
+  signIn: light("#ffc629"),
+  settings: light("#b9a5ff"),
+  explore: light("#7cc8ff"),
+  journal: light("#ffd23f"),
+  invite: light("#ff9cc2"),
+  lost: light("#ff9a4d"),
+} satisfies Record<string, Place>;
 export const SECTION: Record<PlannerTab, Place> = {
   overview: light("#ff9a4d"),
   itinerary: dark("#5a43cf"),

@@ -40,7 +40,7 @@ export function Sharing({ trip, isOwner }: { trip: Trip; isOwner: boolean }) {
       {on && (
         <div className="flex gap-2">
           <input readOnly aria-label={t("shareLinkLabel")} value={url} onFocus={(e) => e.target.select()}
-            className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-sunk px-3 text-[14px]" />
+            className="h-11 min-w-0 flex-1 rounded-lg border-2 border-line bg-sunk px-3 text-[14px]" />
           <Button variant="outline" className="h-11" onClick={() => navigator.clipboard.writeText(url).then(() => toast.success(t("linkCopied")), () => toast.message(url))}>
             <Copy /> {t("copyLink")}
           </Button>

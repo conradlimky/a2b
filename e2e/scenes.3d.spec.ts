@@ -59,3 +59,22 @@ test("a thing dragged from the floor lands in the cube it's dropped on", async (
   await expect(page.locator('section[aria-labelledby="to-pack"] li')).toHaveCount(before - 1);
   expect(errors).toEqual([]);
 });
+
+test("things drop into the 3D cart and open when tapped", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await signIn(page, "Maya", JAPAN);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  await expect(page.locator("[data-cart-scene=ready]")).toBeVisible();
+  await page.getByLabel("Add something to buy").fill("Umbrella");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(2500);
+  const box = (await page.locator("[data-cart-scene]").boundingBox())!;
+  // alone in the cart, so it lies in the middle of the basket
+  await expect(async () => {
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 - 10);
+    await expect(page.locator("[data-item-card]")).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 4000 });
+  expect(errors).toEqual([]);
+});

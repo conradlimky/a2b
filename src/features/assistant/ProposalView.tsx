@@ -30,7 +30,7 @@ export function ProposalView({ diff, skipped, status, busy, onAccept, onReject }
 }) {
   const t = useTranslations("assistant");
   return (
-    <div className="mt-2 rounded-lg border border-line bg-surface p-3" data-proposal={status}>
+    <div className="mt-2 rounded-lg border-2 border-line bg-surface p-3" data-proposal={status}>
       <p className="text-[12.5px] font-bold tracking-wide text-mute uppercase">{t("proposal")}</p>
       {diff.map((d) => (
         <div key={d.dayId} className="mt-2" data-diff-day={d.date ?? d.n}>

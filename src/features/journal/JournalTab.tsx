@@ -18,7 +18,7 @@ function ShareJournal({ tripId, token }: { tripId: string; token: string | null 
   const set = useJournalSharing(tripId);
   const url = token ? `${typeof window === "undefined" ? "" : window.location.origin}/j/${token}` : "";
   return (
-    <div className="grid gap-2 rounded-lg border border-line p-3" data-journal-share={token ? "on" : "off"}>
+    <div className="grid gap-2 rounded-lg border-2 border-line p-3" data-journal-share={token ? "on" : "off"}>
       <label className="flex min-h-11 items-center gap-3">
         <input key={String(!!token)} type="checkbox" defaultChecked={!!token} className="size-5 accent-[var(--action)]"
           onChange={(e) => set.mutate(e.target.checked, { onError: (err) => toast.error(err.message) })} />

@@ -27,7 +27,22 @@
 - **M21 Web push, ready for Vercel (D96)**: done 11 Dec 2026, committed (`d2217a5`).
 - **M22 The suitcase (D98, D99)**: done 27 Dec 2026, committed (`3b7ddab`).
 - **M23 The mini city (D100)**: done 27 Dec 2026, committed (`fd08450`).
-- **M24 3D packing (D101)**: done 27 Dec 2026.
+- **M24 3D packing (D101)**: done 27 Dec 2026, committed (`c26da9b`).
+- **M25 3D shopping cart (D102)** and **M26 The other screens**: done 27 Dec 2026, committed together.
+- **M27 Formatted notes (D103)**: done 27 Dec 2026.
+
+## M27: what works
+- Stop notes take **bold** (button or Cmd/Ctrl+B), lists and web links. Written notes open as they read; "Edit notes" and "Done" switch. Two people can still type at once.
+- The day card and the Trip Log show the formatting; the map file, calendar and PDF get the plain words.
+
+## M26: what works
+- Sign-in, Settings, Explore, the public journal, invites, the offline page and every "not found" page share the new look: a coloured ground (`PAGE` in `src/design/places.ts`), `PageHead` / `PageCard` (`src/design/PageHead.tsx`) and a few 3D things that lean after the pointer and hop when touched (`src/three/toysScene.ts`; nothing without a graphics chip).
+- Cards, switches, fields, menus and dialogs across the planner have the ink outline. The old sky band, snow caps and sky scene are gone.
+- Fixed on the way: two quick edits to one packing or shopping item could undo the first (each started from the copy on screen); they now start from the newest copy (`useGoodsList`).
+
+## M25: what works
+- **The Shopping section is a 3D cart** (`src/features/shopping/`): things still to buy lie in it, bought ones stand beside it, and a tapped one floats up with its card: shops that sell it (map search links, "Buy it here"), shopping stops already on the plan, a price to expect, your own price, deals, and the tourist tax refund. First thing added starts a "Shopping" list; Seoul uses its "To buy/book".
+- **Data**: `src/providers/shopping/guide.ts`, built in, no key: South Korea and Japan. Tax rules from VisitKorea and the Japan Tourism Agency (the refund-at-departure system from 1 Nov 2026); entries with `src` have sourced prices, the others are our own ranges. Elsewhere the card offers a map search only. **Needs you:** live prices and deals would need a paid service or an account.
 
 ## M24: what works
 - **The Packing section is the open suitcase** (`src/features/packing/`): cubes A–D, lid pocket, shoes, wash bag, loose, and a backpack for hand luggage. Tap a compartment: it opens, shows what's in it, and takes new things ("3 T-shirts"). Drag a thing from the floor into a compartment, or tap the thing and then the compartment; dragging it back out unpacks it. Compartments can be renamed.

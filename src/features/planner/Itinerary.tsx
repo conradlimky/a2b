@@ -22,7 +22,7 @@ function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
       href={`#day-${d.day.id}`}
       data-day-chip={d.n}
       className={cn(
-        "grid min-w-[62px] shrink-0 rounded-lg border border-line bg-surface px-2 py-1 text-[12px] hover:border-action",
+        "grid min-w-[62px] shrink-0 rounded-lg border-2 border-line bg-surface px-2 py-1 text-[12px] hover:border-action",
         isOver && "border-action ring-2 ring-action",
       )}
     >

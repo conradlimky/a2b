@@ -43,7 +43,7 @@ export function Calendar({ view, editable }: { view: TripView; editable: boolean
   }
 
   return (
-    <div className="mt-3 overflow-auto rounded-xl border border-line bg-surface" style={{ maxHeight: "75vh" }} data-calendar>
+    <div className="mt-3 overflow-auto panel-flat" style={{ maxHeight: "75vh" }} data-calendar>
       <div className="relative flex" style={{ width: 56 + cols.length * COL }}>
         <div className="sticky left-0 z-[3] w-14 shrink-0 border-r border-line bg-surface">
           <div className="sticky top-0 h-14 border-b border-line bg-surface" />

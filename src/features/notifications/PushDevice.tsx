@@ -42,7 +42,7 @@ export function PushDevice() {
   };
   if (!state) return null;
   return (
-    <section className="grid gap-2 rounded-lg border border-line p-3" data-push-device={state} aria-labelledby="push-device-title">
+    <section className="grid gap-2 rounded-lg border-2 border-line p-3" data-push-device={state} aria-labelledby="push-device-title">
       <h3 id="push-device-title" className="flex items-center gap-2 font-semibold">
         <BellRing aria-hidden className="size-4" /> {t("title")}
       </h3>

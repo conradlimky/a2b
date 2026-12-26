@@ -18,6 +18,7 @@ import { mockPlaces } from "./places/mock";
 import type { PlacesProvider } from "./places/types";
 import { mockRouting } from "./routing/mock";
 import type { RoutingProvider } from "./routing/types";
+import { guideShopping, type ShoppingProvider } from "./shopping";
 import { mockWeather, openMeteoWeather, type WeatherProvider } from "./weather";
 
 export type ProviderSet = "mock" | "open" | "google";
@@ -36,6 +37,8 @@ export interface Providers {
   emailSender: EmailSender;
   /** confirmations from a connected mailbox (Gmail, behind NEXT_PUBLIC_GMAIL_IMPORT; mock only so far) */
   mailbox: MailboxSource;
+  /** where to buy things, prices to expect, tax refunds (built-in guide; live prices would need an account) */
+  shopping: ShoppingProvider;
   /** deep-link directions; Kakao in South Korea, Google elsewhere (no key either way) */
   directions(kind: "google" | "kakao"): DirectionsLinkProvider;
 }
@@ -62,6 +65,7 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
     emailParser: mockEmailParser,
     emailSender: mockEmailSender,
     mailbox: mockMailbox,
+    shopping: guideShopping,
     directions: directionsFor,
   };
 }

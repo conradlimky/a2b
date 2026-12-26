@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D101) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D103) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -17,7 +17,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Local backend | `npx supabase start` · `npx supabase stop` · `npx supabase db reset` (re-applies migrations + `supabase/seed.sql`) |
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS, collaboration, budget, checklist, email-import, rate-limit and notification, guide and journal guards, photo edits, push subscriptions (pgTAP, 138 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
+| RLS, collaboration, budget, checklist, email-import, rate-limit and notification, guide and journal guards, photo edits, push subscriptions (pgTAP, 140 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
 | Collaboration and push e2e on the local Supabase stack (opt-in, builds on :3200; push uses `PUSH_PROVIDER=mock`) | `npm run e2e:supabase` |
 | RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
@@ -81,6 +81,9 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 
 - 3D (D98–D100): models come from our Blender scripts (`sh art/run.sh [case goods city]` → `public/models/*.glb`; bump `VERSION` in `src/three/models.ts` after a rebuild; Blender x/y/z = three x/−z/y). Scenes are plain three.js on the shared `Stage` (`src/three/stage.ts`: draws only while a ticker returns true, call `wake()` after a change) through `useStage(box, build, key)`. `failed` is true without a graphics chip: **every scene needs a flat version with the same controls** (normal e2e always sees that one; `e2e/*.3d.spec.ts` runs on the Mac's graphics chip, project `3d`).
 - Look (D98): section and trip ground colours in `src/design/places.ts` (`groundStyle`, class `ground`), `panel`/`panel-flat`/`knob`/`case-label` in `globals.css`, tokens `--edge`, `--pop`. Planner sections are listed in `src/features/planner/tabs.ts`; `caseOpen` in the UI store shows the suitcase menu.
+- Things on lists (D101, D102): the suitcase (`src/features/packing/`) and the cart (`src/features/shopping/`) are views of checklists: `packingLists`/`shoppingLists`, `slotOf`, `parseCount` in `src/domain/packing.ts`; shared list writes `useGoodsList`, models by name `goodFor`/`tintFor` and `makeThing` in `src/features/goods/`. New kind of thing → a rule in `goods.ts` and, for shops and prices, an entry in `src/providers/shopping/guide.ts` (`src` when the price has a source).
+- Pages outside the planner use `PageHead` / `PageCard` (`src/design/PageHead.tsx`, ground from `PAGE` in `places.ts`, optional 3D `toys`). A quick second write must start from the newest cached copy, not from props (`latest` in `useGoodsList`).
+- Notes (D103): `src/lib/rich.ts` (`parseRich`, `plainText`, `toggleBold`, `toggleList`), shown with `<RichText>`; use `plainText()` in anything exported.
 - Mini city (D100): pure `src/features/city/{layout,models}.ts` (`cityPlan`, `modelFor`), scene `cityScene.ts`, panel `CityMap.tsx`; `src/features/map/MapPane.tsx` picks city or street map (`mapView` in the UI store).
 
 ## Key decisions (details in PLAN.md §2)

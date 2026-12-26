@@ -26,7 +26,6 @@ export function Budget({ bundle }: { bundle: TripBundle }) {
   const trip = bundle.trip;
   const money = moneyFor(trip, wantHome);
   const open = useExpenseSheet((x) => x.show);
-  const seed = (k: string) => `${trip.id}-budget-${k}`;
 
   function download() {
     const blob = new Blob([expensesCsv(bundle)], { type: "text/csv;charset=utf-8" });
@@ -55,20 +54,20 @@ export function Budget({ bundle }: { bundle: TripBundle }) {
           </div>
         )}
       </div>
-      <Section title={t("title")} seed={seed("total")}>
+      <Section title={t("title")}>
         <BudgetMeter s={s} show={money.show} node={money.node} />
         <HomeRate trip={trip} editable={editable} />
       </Section>
-      <Section title={t("byCategory")} seed={seed("cat")}>
+      <Section title={t("byCategory")}>
         <CategoryBars s={s} show={money.show} node={money.node} />
       </Section>
-      <Section title={t("byDay")} seed={seed("day")}>
+      <Section title={t("byDay")}>
         <DayBars s={s} days={bundle.days} show={money.show} />
       </Section>
-      <Section title={t("settle")} seed={seed("settle")}>
+      <Section title={t("settle")}>
         <SettleUp bundle={bundle} show={money.show} node={money.node} editable={editable} />
       </Section>
-      <Section title={t("expenses")} seed={seed("list")}>
+      <Section title={t("expenses")}>
         <Expenses bundle={bundle} node={money.node} editable={editable} />
       </Section>
     </div>

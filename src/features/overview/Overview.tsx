@@ -63,7 +63,7 @@ function AboutForm({
   ];
   return (
     <form onSubmit={submit} className="grid gap-5">
-      <Section title={t("about")} seed={`${trip.id}-about`}>
+      <Section title={t("about")}>
         <fieldset disabled={!canEdit} className="grid gap-3">
           <Field label={t("titleLabel")}>
             {(id) => (
@@ -84,13 +84,13 @@ function AboutForm({
                 maxLength={4000}
                 value={f.description}
                 onChange={(e) => setF({ ...f, description: e.target.value })}
-                className="rounded-lg border border-line bg-surface p-3 text-[15px] outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
+                className="rounded-lg border-2 border-line bg-surface p-3 text-[15px] outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
               />
             )}
           </Field>
         </fieldset>
       </Section>
-      <Section title={t("money")} seed={`${trip.id}-money`}>
+      <Section title={t("money")}>
         <fieldset disabled={!canEdit} className="flex flex-wrap gap-3">
           <Field label={t("currency")}>
             {(id) => (
@@ -159,7 +159,7 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
       {!canEdit && (
         <p className="rounded-lg bg-sunk p-3 text-[14px]">{t("viewerNote")}</p>
       )}
-      <Section title={t("ready")} seed={`${bundle.trip.id}-ready`}>
+      <Section title={t("ready")}>
         <ReadyCheck view={view} />
       </Section>
       {/* key: reset the form when the saved trip changes */}
@@ -168,14 +168,14 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
         bundle={bundle}
         canEdit={canEdit}
       />
-      <Section title={t("dates")} seed={`${bundle.trip.id}-dates`}>
+      <Section title={t("dates")}>
         <DatesEditor
           key={`${bundle.trip.startDate}|${bundle.trip.numDays}`}
           bundle={bundle}
           canEdit={canEdit}
         />
       </Section>
-      <Section title={t("people")} seed={`${bundle.trip.id}-people`}>
+      <Section title={t("people")}>
         <People
           tripId={bundle.trip.id}
           members={bundle.members}
@@ -183,16 +183,16 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
           isOwner={me?.role === "owner"}
         />
       </Section>
-      <Section title={t("share")} seed={`${bundle.trip.id}-share`}>
+      <Section title={t("share")}>
         <Sharing trip={bundle.trip} isOwner={me?.role === "owner"} />
       </Section>
-      <Section title={t("guide")} seed={`${bundle.trip.id}-guide`}>
+      <Section title={t("guide")}>
         <GuidePublish tripId={bundle.trip.id} isOwner={me?.role === "owner"} />
       </Section>
-      <Section title={t("export")} seed={`${bundle.trip.id}-export`}>
+      <Section title={t("export")}>
         <ExportPanel view={view} canEdit={canEdit} />
       </Section>
-      <Section title={t("activity")} seed={`${bundle.trip.id}-activity`}>
+      <Section title={t("activity")}>
         <Activity tripId={bundle.trip.id} members={bundle.members} />
       </Section>
     </div>

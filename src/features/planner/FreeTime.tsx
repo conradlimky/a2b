@@ -40,7 +40,7 @@ function Window({ w, day, plan, mode, label }: { w: FreeWindow; day: DayView; pl
   const t = useTranslations("gaps");
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-lg border border-dashed border-line px-3 py-1.5" data-window={fmtHM(w.from)}>
+    <div className="rounded-2xl border-2 border-dashed border-line px-3 py-1.5" data-window={fmtHM(w.from)}>
       <div className="flex flex-wrap items-center gap-2">
         <Hourglass className="size-3.5 text-mute" aria-hidden />
         <span className="num text-[13.5px]">{label}</span>

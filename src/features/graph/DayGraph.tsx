@@ -36,12 +36,12 @@ export function ModeSwitch({ place }: { place: GraphPlace }) {
   const mode = useGraphStore((s) => s[place]);
   const set = useGraphStore((s) => s.set);
   return (
-    <div role="group" aria-label={t("modesLabel")} className="inline-flex rounded-lg border border-line bg-sunk p-0.5" data-graph-modes>
+    <div role="group" aria-label={t("modesLabel")} className="inline-flex w-fit rounded-full border-[2.5px] border-edge bg-surface p-0.5" data-graph-modes>
       {GRAPH_MODES.map((m) => {
         const Icon = ICON[m];
         return (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => set(place, m)}
-            className={cn("inline-flex min-h-9 items-center gap-1 rounded-md px-2 text-[12.5px] font-semibold text-mute", mode === m && "bg-surface text-ink shadow-sm")}>
+            className={cn("inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-[12.5px] font-bold text-ink hover:bg-pop hover:text-pop-ink", mode === m && "bg-ink text-surface hover:bg-ink hover:text-surface")}>
             <Icon aria-hidden className="size-3.5" />
             {t(`modes.${m}`)}
           </button>
@@ -171,7 +171,7 @@ export function DayGraph({ day, plan, legs, city, place, big = false }: Props) {
           aria-live="polite"
           data-readout
           className={cn(
-            "pointer-events-none absolute top-1 rounded-md border border-line bg-surface/95 px-1.5 py-0.5 leading-snug shadow-sm",
+            "pointer-events-none absolute top-1 rounded-md border-2 border-line bg-surface/95 px-1.5 py-0.5 leading-snug shadow-sm",
             big ? "max-w-[70%] text-[13.5px]" : "max-w-[60%] text-[11.5px]",
             at == null && "sr-only",
           )}

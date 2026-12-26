@@ -127,10 +127,10 @@ export function Comments({ bundle, itemId }: { bundle: TripBundle; itemId: strin
               }
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) post();
             }}
-            className="rounded-lg border border-line bg-surface px-3 py-2 text-[14.5px] outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
+            className="rounded-lg border-2 border-line bg-surface px-3 py-2 text-[14.5px] outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30"
           />
           {options.length > 0 && (
-            <ul id={`mention-${itemId}`} role="listbox" aria-label={t("mentionList")} className="absolute top-full left-0 z-20 mt-1 min-w-48 rounded-lg border border-line bg-surface p-1 shadow-lg">
+            <ul id={`mention-${itemId}`} role="listbox" aria-label={t("mentionList")} className="absolute top-full left-0 z-20 mt-1 min-w-48 rounded-lg border-2 border-line bg-surface p-1 shadow-lg">
               {options.map((m, k) => (
                 <li key={m.id} role="option" aria-selected={k === pick}
                   onMouseDown={(e) => { e.preventDefault(); insert(m.displayName); }}

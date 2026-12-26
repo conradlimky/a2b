@@ -44,7 +44,7 @@ function Idea({ r, view }: { r: Recommendation; view: TripView }) {
   const add = useAddPlace(view.bundle.trip.id);
   const [day, setDay] = useState(view.days[0]?.plans[0]?.plan.id ?? "");
   return (
-    <li className="grid gap-1.5 rounded-lg border border-line bg-surface p-3" data-idea={r.name}>
+    <li className="grid gap-1.5 rounded-lg border-2 border-line bg-surface p-3" data-idea={r.name}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-2">
         <span className="font-semibold">{r.name}</span>
         <span className="text-[13px] text-mute">{r.guides.length ? t("fromGuides", { count: r.guides.length, title: r.guides[0] }) : t("nearby")}</span>
@@ -85,7 +85,7 @@ export function Ideas({ view }: { view: TripView }) {
   const t = useTranslations("guides.ideas");
   const [open, setOpen] = useState(false);
   return (
-    <details className="mt-3 rounded-[14px] border border-line bg-sunk/50 print:hidden" onToggle={(e) => setOpen(e.currentTarget.open)} data-ideas>
+    <details className="mt-3 rounded-2xl border-2 border-line bg-sunk/50 print:hidden" onToggle={(e) => setOpen(e.currentTarget.open)} data-ideas>
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 font-semibold">
         <Lightbulb aria-hidden className="size-4 text-action" /> {t("title")}
       </summary>

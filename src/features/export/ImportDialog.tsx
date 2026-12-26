@@ -112,7 +112,7 @@ export function ImportDialog({ view }: { view: TripView }) {
                 onChange={(e) => { setText(e.target.value); setPreview(null); }} className="font-mono text-[13px]" />
             )}
           </Field>
-          <label className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-md border border-line px-3 font-semibold hover:bg-sunk focus-within:ring-2 focus-within:ring-action">
+          <label className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-md border-2 border-line px-3 font-semibold hover:bg-sunk focus-within:ring-2 focus-within:ring-action">
             <Upload aria-hidden className="size-4" /> {t("file")}
             <input type="file" accept=".csv,.kml,.txt,text/csv,application/vnd.google-earth.kml+xml" className="sr-only"
               onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />

@@ -25,11 +25,17 @@ import { resetFixture } from "@/data/fixture/store";
 import { useProfile, useUpdateProfile } from "@/data/hooks";
 import type { Profile } from "@/data/types";
 import { useQueryClient } from "@tanstack/react-query";
-import { SnowCap } from "@/design/SnowCap";
+import { PageHead } from "@/design/PageHead";
+import { PAGE } from "@/design/places";
+import type { Toy } from "@/three/toysScene";
 import { CURRENCIES } from "@/lib/cities";
-import { SkyBand } from "./SkyBand";
 import { UserMenu } from "./UserMenu";
 
+const TOYS: Toy[] = [
+  { file: "goods", name: "gadget", at: [-2, 0.2], size: 1.5, turn: 24, look: { tint: "#ff7a3c" } },
+  { file: "goods", name: "charger", at: [0.1, 0.7], size: 1.5, turn: -14, look: { tint: "#1f7fd6" } },
+  { file: "goods", name: "book", at: [2, 0], size: 1.5, turn: -22, look: { tint: "#ef2f86" } },
+];
 const MODES = ["transit", "walk", "drive", "cycle"] as const;
 
 function ProfileForm({ profile }: { profile: Profile }) {
@@ -66,11 +72,10 @@ function ProfileForm({ profile }: { profile: Profile }) {
           />
         )}
       </Field>
-      <Field label={t("homeCurrency")} hint={t("homeCurrencyHint")}>
-        {(id, hint) => (
+      <Field label={t("homeCurrency")}>
+        {(id) => (
           <NativeSelect
             id={id}
-            aria-describedby={hint}
             value={p.homeCurrency}
             onChange={(e) => setP({ ...p, homeCurrency: e.target.value })}
             className="w-40"
@@ -143,8 +148,7 @@ function DemoReset() {
   const tc = useTranslations("common");
   const qc = useQueryClient();
   return (
-    <section className="relative rounded-[14px] border border-line bg-surface p-5">
-      <SnowCap seed="demo-reset" />
+    <section className="panel p-5">
       <h2 className="a2b-title text-[20px]">{t("demoData")}</h2>
       <p className="mt-1 mb-3 text-[13.5px] text-mute">{t("resetBody")}</p>
       <AlertDialog>
@@ -183,17 +187,15 @@ export function Settings() {
   const profile = useProfile();
   return (
     <>
-      <SkyBand seed="settings" size={40} actions={<><NotificationBell /><UserMenu /></>} />
-      <main className="mx-auto grid w-full max-w-[640px] gap-8 px-[max(5vw,16px)] pt-4 pb-16">
+      <PageHead place={PAGE.settings} title={t("title")} toys={TOYS} actions={<><NotificationBell /><UserMenu /></>} />
+      <main className="mx-auto grid w-full max-w-[640px] gap-8 px-[max(5vw,16px)] pt-6 pb-16">
         <Link
           href="/"
           className="inline-flex w-fit items-center gap-1.5 font-semibold text-action hover:underline"
         >
           <ArrowLeft className="size-4" /> {tc("back")}
         </Link>
-        <h1 className="a2b-title text-[30px]">{t("title")}</h1>
-        <section className="relative rounded-[14px] border border-line bg-surface p-5">
-          <SnowCap seed="profile" />
+        <section className="panel p-5">
           <h2 className="a2b-title mb-4 text-[20px]">{t("profile")}</h2>
           {profile.data ? (
             <ProfileForm key={profile.data.id} profile={profile.data} />
@@ -201,8 +203,7 @@ export function Settings() {
             <Skeleton className="h-72" />
           )}
         </section>
-        <section id="notifications" className="relative scroll-mt-6 rounded-[14px] border border-line bg-surface p-5" aria-labelledby="notif-h">
-          <SnowCap seed="notifications" />
+        <section id="notifications" className="panel scroll-mt-6 p-5" aria-labelledby="notif-h">
           <h2 id="notif-h" className="a2b-title mb-3 text-[20px]">{tn("title")}</h2>
           {profile.data ? <NotificationSettings profile={profile.data} /> : <Skeleton className="h-60" />}
         </section>

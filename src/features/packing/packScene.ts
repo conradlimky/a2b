@@ -1,18 +1,16 @@
 /** The open suitcase as a packing list: compartments with what's in them, and what's still to pack on the floor. */
-import { Box3, Group, Mesh, Plane, Raycaster, Vector2, Vector3, type MeshStandardMaterial, type Object3D } from "three";
+import { Group, Mesh, Plane, Raycaster, Vector2, Vector3, type MeshStandardMaterial, type Object3D } from "three";
 import { caseColour } from "@/design/places";
 import { SLOTS, type Slot } from "@/domain/packing";
 import { fontReady } from "@/features/belt/tag";
-import { cells, goodFor, tintFor } from "@/features/goods/goods";
+import { cells } from "@/features/goods/goods";
+import { looks, makeThing, type Item3D } from "@/features/goods/thing";
 import { CUBES } from "@/features/suitcase/caseScene";
 import { letterPicture } from "@/features/suitcase/pictures";
 import { drop, loadModels, make } from "@/three/models";
 import { damp, ease, spring, type Stage } from "@/three/stage";
 
-export interface Thing {
-  id: string;
-  text: string;
-  qty: number;
+export interface Thing extends Item3D {
   slot: Slot | null;
 }
 export interface PackScene {
@@ -30,7 +28,7 @@ export interface PackScene {
   label(slot: Slot): Object3D;
 }
 
-const W = 5, H = 1.3;
+const W = 5;
 /** each compartment's room (width, depth), its floor height, and how tall things may stand in it */
 const ROOM: Record<Slot, { w: number; d: number; tall: number }> = {
   A: { w: 1.95, d: 2.6, tall: 1.1 }, B: { w: 1.95, d: 2.6, tall: 1.1 }, C: { w: 1.95, d: 2.6, tall: 1.1 }, D: { w: 1.95, d: 2.6, tall: 1.1 },
@@ -39,7 +37,7 @@ const ROOM: Record<Slot, { w: number; d: number; tall: number }> = {
 /** most different things drawn in one compartment and on the floor; the lists always show all */
 const MOST = 9, FLOOR = 15;
 
-interface Placed { o: Group; inner: Group; to: Vector3; size: number; slot: Slot | null; key: string; pop: number; turn: number }
+interface Placed { o: Group; wide: number; high: number; to: Vector3; size: number; slot: Slot | null; key: string; pop: number; turn: number }
 
 export function buildPack(tripId: string) {
   return async (stage: Stage): Promise<{ scene: PackScene; dispose: () => void }> => {
@@ -88,13 +86,6 @@ export function buildPack(tripId: string) {
     root.remove(hand);
     stage.world.add(hand);
 
-    // how big each model is, so things can be fitted to their space
-    const bounds = new Map<string, Box3>();
-    const boundOf = (name: string) => {
-      let b = bounds.get(name);
-      if (!b) bounds.set(name, (b = new Box3().setFromObject(goods.get(name)!)));
-      return b;
-    };
     const placed = new Map<string, Placed>();
     let things: Thing[] = [];
     let opened: Slot | null = null;
@@ -105,26 +96,8 @@ export function buildPack(tripId: string) {
     let free = { top: 0, bottom: 0 };
     let spots: Vector3[] = [];
 
-    const makeThing = (t: Thing): Placed => {
-      const name = goodFor(t.text);
-      const b = boundOf(name);
-      const size = Math.max(b.max.x - b.min.x, b.max.z - b.min.z);
-      const o = new Group(), inner = new Group();
-      o.add(inner);
-      const many = Math.min(t.qty, 4);
-      for (let i = 0; i < many; i++) {
-        const m = make(goods, name, { tint: tintFor(t.text) });
-        m.position.set(-(b.min.x + b.max.x) / 2 + (i % 2) * 0.05, -b.min.y + i * (b.max.y - b.min.y) * 0.92, -(b.min.z + b.max.z) / 2 - (i % 2) * 0.04);
-        inner.add(m);
-      }
-      inner.traverse((x) => (x.userData.thing = t.id));
-      o.userData.high = (b.max.y - b.min.y) * (1 + 0.92 * (many - 1));
-      o.userData.wide = size;
-      return { o, inner, to: new Vector3(), size: 1, slot: null, key: `${name}|${t.text}|${many}`, pop: 0, turn: 0 };
-    };
     const seat = (p: Placed, parent: Object3D, at: Vector3, room: number, high: number) => {
-      const wide = p.o.userData.wide as number, h = p.o.userData.high as number;
-      p.size = Math.min((room * 0.94) / wide, high / h, 1.25);
+      p.size = Math.min((room * 0.94) / p.wide, high / p.high, 1.25);
       p.to.copy(at);
       if (p.o.parent !== parent) parent.attach(p.o); // keeps it where it is on screen, then it glides over
     };
@@ -139,13 +112,13 @@ export function buildPack(tripId: string) {
         drawn.forEach((t, i) => {
           seen.add(t.id);
           let p = placed.get(t.id);
-          const fresh = makeKey(t);
+          const fresh = looks(t);
           if (p && p.key !== fresh) {
             drop(p.o);
             p = undefined;
           }
           if (!p) {
-            p = makeThing(t);
+            p = { ...makeThing(goods, t), to: new Vector3(), size: 1, slot: null, key: fresh, pop: 0, turn: 0 };
             placed.set(t.id, p);
             (slot ? slots[slot].hold : stage.world).add(p.o);
             const at = slot ? new Vector3(lay[i].x, 1.2, lay[i].z) : (spots[i] ?? new Vector3()).clone().setY(1.4);
@@ -165,7 +138,6 @@ export function buildPack(tripId: string) {
         }
       stage.wake();
     };
-    const makeKey = (t: Thing) => `${goodFor(t.text)}|${t.text}|${Math.min(t.qty, 4)}`;
 
     const cam = stage.camera;
     cam.fov = 26;

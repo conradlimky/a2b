@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { useDeleteChecklist, useSaveChecklist, useSaveChecklistItem } from "@/data/checklist-hooks";
 import { headOf, stillToBuy } from "@/domain/checklist-ops";
 import type { Checklist, TripBundle } from "@/domain/types";
-import { SnowCap } from "@/design/SnowCap";
 import { Money } from "@/features/budget/MoneyText";
 import { canEdit, useRole } from "@/features/planner/role";
 import { bySortKey, keyBetween } from "@/lib/order";
@@ -95,8 +94,7 @@ function List({ bundle, list, editable }: { bundle: TripBundle; list: Checklist;
     });
   };
   return (
-    <section aria-label={list.title} data-checklist={list.id} className="relative rounded-[14px] border border-line bg-surface p-5">
-      <SnowCap seed={list.id} />
+    <section aria-label={list.title} data-checklist={list.id} className="relative panel-flat p-5">
       <Title key={list.title} bundle={bundle} list={list} editable={editable} />
       <div className="-mt-2 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-mute">
         <span data-progress>{t("progress", { done, total: items.length })}</span>
@@ -144,7 +142,7 @@ function NewList({ bundle, after }: { bundle: TripBundle; after: string | null }
     setTitle("");
   }
   return (
-    <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed border-line p-4">
+    <form onSubmit={submit} className="flex flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line p-4">
       <TextInput aria-label={t("newName")} placeholder={t("newName")} value={title} onChange={(e) => setTitle(e.target.value)} className="min-w-48 flex-1" />
       <Button type="submit" className="h-11">
         <Plus /> {t("newList")}

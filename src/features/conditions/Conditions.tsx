@@ -29,7 +29,7 @@ function Tiles({ s, forecast }: { s: ConditionsSummary; forecast: boolean }) {
   return (
     <dl className="grid grid-cols-2 gap-3 @xl:grid-cols-4">
       {tiles.map((x) => (
-        <div key={x.key} className="rounded-xl border border-line bg-surface p-3" data-tile={x.key}>
+        <div key={x.key} className="panel-flat p-3" data-tile={x.key}>
           <dt className="text-[13px] text-mute">{t(`tiles.${x.key}`)}</dt>
           <dd className="a2b-title text-[26px] tabular-nums">{x.value}</dd>
           <dd className="text-[13px] text-mute">{x.note}</dd>

@@ -99,7 +99,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
                   aria-pressed={item.visited}
                   onClick={() => update.mutate({ id: item.id, patch: { visited: !item.visited } })}
                   className={cn(
-                    "min-h-9 shrink-0 rounded-md border border-line px-2 text-[13px] font-semibold",
+                    "min-h-9 shrink-0 rounded-md border-2 border-line px-2 text-[13px] font-semibold",
                     item.visited ? "bg-[var(--action)] text-action-ink" : "text-mute hover:bg-sunk",
                   )}
                 >
@@ -113,7 +113,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
       </section>
 
       {(stay || d.stays.checkOut.length > 0) && (
-        <section aria-labelledby="today-stay" className="grid gap-1 rounded-xl border border-line p-3">
+        <section aria-labelledby="today-stay" className="grid gap-1 rounded-2xl border-2 border-line p-3">
           <h3 id="today-stay" className="inline-flex items-center gap-1.5 font-semibold">
             <BedDouble className="size-4 text-mute" aria-hidden /> {t("tonight")}
           </h3>

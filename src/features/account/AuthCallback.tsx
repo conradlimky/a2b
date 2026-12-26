@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { auth } from "@/data";
+import { PageCard } from "@/design/PageHead";
+import { PAGE } from "@/design/places";
 
 /** Landing page for magic links and email confirmations: swaps the `?code=` for a session. */
 export function AuthCallback() {
@@ -17,7 +19,7 @@ export function AuthCallback() {
       .catch((e: Error) => setError(e.message));
   }, [router]);
   return (
-    <main className="grid min-h-dvh place-items-center p-8 text-center">
+    <PageCard place={PAGE.signIn}>
       {error ? (
         <div>
           <p role="alert">{t("common.error", { message: error })}</p>
@@ -31,6 +33,6 @@ export function AuthCallback() {
       ) : (
         <p role="status">{t("auth.finishing")}</p>
       )}
-    </main>
+    </PageCard>
   );
 }

@@ -13,7 +13,7 @@ export function Sources({ view, weather, forecast }: { view: TripView; weather: 
   const dates = new Set(view.days.map((d) => d.date));
   const events = (city?.events ?? []).filter((e) => dates.has(e.date));
   return (
-    <section aria-labelledby="sources-h" className="grid gap-2 rounded-xl border border-line bg-surface p-4 text-[13.5px]" data-sources-section>
+    <section aria-labelledby="sources-h" className="grid gap-2 panel-flat p-4 text-[13.5px]" data-sources-section>
       <h2 id="sources-h" className="a2b-title text-[19px]">{t("sourcesTitle")}</h2>
       <p data-sources>
         {weather == null ? t("loading") : weather.length ? t("sources", { sources: weather.join(" · ") }) : t("noSources")}

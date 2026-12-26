@@ -15,7 +15,7 @@ export const shoppingLists = (b: TripBundle): Checklist[] => bySortKey(b.checkli
 export const qtyOf = (i: ChecklistItem) => i.qty ?? 1;
 /** where it's packed; ticked off with no compartment = loose in the case; null = not packed yet */
 export const slotOf = (i: ChecklistItem): Slot | null => (!i.done ? null : isSlot(i.slot) ? i.slot : "loose");
-export const packedInto = (i: ChecklistItem, slot: Slot | null): ChecklistItem => ({ ...i, done: slot != null, slot });
+export const packedInto = (slot: Slot | null) => ({ done: slot != null, slot });
 
 /** what's in each compartment, and under null what's still to pack */
 export function contents(items: ChecklistItem[]): Map<Slot | null, ChecklistItem[]> {

@@ -70,7 +70,7 @@ export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) 
     basis = t.rich("taxi", { band: t(`bands.${b.band}`), base: () => m(b.base), step: () => m(b.step) });
   } else basis = t.rich("bike", { fee: () => m(1000) });
   return (
-    <div id={id} data-route-panel className="mb-1 ml-6 grid gap-2 rounded-lg border border-line bg-sunk/50 p-3 text-[13px] text-mute">
+    <div id={id} data-route-panel className="mb-1 ml-6 grid gap-2 rounded-lg border-2 border-line bg-sunk/50 p-3 text-[13px] text-mute">
       {leg.depart != null && <p className="num font-semibold text-ink">{t("leaves", { time: fmtHM(leg.depart) })}</p>}
       {route.quality === "known" && route.steps.length > 0 && (
         <>

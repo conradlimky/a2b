@@ -83,7 +83,7 @@ function Body({ bundle, state, onClose }: { bundle: TripBundle; state: FormState
   const end = (k: "start" | "end") => {
     const word = t(`noun.${k === "start" ? a : b}`);
     return (
-      <fieldset className="grid grid-cols-[1fr_7rem] gap-2 rounded-lg border border-line p-3">
+      <fieldset className="grid grid-cols-[1fr_7rem] gap-2 rounded-lg border-2 border-line p-3">
         <legend className="px-1 text-[13.5px] font-semibold">{word}</legend>
         <Field label={t("form.date", { end: word })}>
           {(id) => <TextInput id={id} type="date" value={f[`${k}Date`]} onChange={(e) => set(`${k}Date`, e.target.value)} />}

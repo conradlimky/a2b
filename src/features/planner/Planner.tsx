@@ -19,6 +19,7 @@ import { Conditions } from "@/features/conditions/Conditions";
 import { TripWeather } from "@/features/conditions/trip-weather";
 import { Checklists } from "@/features/checklists/Checklists";
 import { Packing } from "@/features/packing/Packing";
+import { Shopping } from "@/features/shopping/Shopping";
 import { TripLog } from "@/features/triplog/TripLog";
 import { JournalTab } from "@/features/journal/JournalTab";
 import { Today } from "@/features/today/Today";
@@ -30,7 +31,8 @@ import { SHARED_TABS, TABS } from "./tabs";
 import { usePlannerUi } from "./ui-store";
 import { CaseMenu } from "@/features/suitcase/CaseMenu";
 import { followHistory } from "@/features/suitcase/history";
-import { groundStyle, SECTION } from "@/design/places";
+import { PageCard } from "@/design/PageHead";
+import { groundStyle, PAGE, SECTION } from "@/design/places";
 import { TripLive } from "@/features/live/TripLive";
 import { ReadOnly } from "./role";
 import type { TripView } from "./derive";
@@ -42,6 +44,8 @@ const MapPane = dynamic(
 );
 
 const PackPane = dynamic(() => import("@/features/packing/PackPane").then((m) => m.PackPane), { ssr: false, loading: () => <div className="h-full bg-field" /> });
+
+const CartPane = dynamic(() => import("@/features/shopping/CartPane").then((m) => m.CartPane), { ssr: false, loading: () => <div className="h-full bg-field" /> });
 
 export function PlannerSkeleton() {
   return (
@@ -60,14 +64,14 @@ export function Planner({ tripId }: { tripId: string }) {
   if (isPending) return <PlannerSkeleton />;
   if (!view)
     return (
-      <main className="grid min-h-dvh place-items-center p-8 text-center">
+      <PageCard place={PAGE.lost}>
         <div>
           <p className="text-[17px]">{t("notFound")}</p>
           <Link href="/" className="mt-3 inline-block font-semibold text-action hover:underline">
             {t("backHome")}
           </Link>
         </div>
-      </main>
+      </PageCard>
     );
   return (
     <>
@@ -165,7 +169,9 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                 <Budget bundle={view.bundle} />
               ) : tab === "packing" ? (
                 <Packing bundle={view.bundle} />
-              ) : tab === "checklists" || tab === "shopping" ? (
+              ) : tab === "shopping" ? (
+                <Shopping view={view} />
+              ) : tab === "checklists" ? (
                 <Checklists bundle={view.bundle} />
               ) : tab === "journal" ? (
                 <JournalTab view={view} />
@@ -175,8 +181,8 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
             </div>
           </>
         }
-        map={tab === "packing" ? <PackPane bundle={view.bundle} /> : <MapPane view={view} />}
-        labels={tab === "packing" ? { plan: t("showList"), map: t("showCase") } : undefined}
+        map={tab === "packing" ? <PackPane bundle={view.bundle} /> : tab === "shopping" ? <CartPane view={view} /> : <MapPane view={view} />}
+        labels={tab === "packing" || tab === "shopping" ? { plan: t("showList"), map: t(tab === "packing" ? "showCase" : "showCart") } : undefined}
       />
       </TripWeather>
       </MoneyRates>

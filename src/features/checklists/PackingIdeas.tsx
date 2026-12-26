@@ -57,7 +57,7 @@ export function PackingIdeas({ bundle, into }: { bundle: TripBundle; into?: Chec
   };
 
   return (
-    <section aria-labelledby="packing-ideas" className="grid gap-3 rounded-[14px] border border-dashed border-line p-4" data-packing-ideas>
+    <section aria-labelledby="packing-ideas" className="grid gap-3 rounded-2xl border-2 border-dashed border-line p-4" data-packing-ideas>
       <div>
         <h2 id="packing-ideas" className="inline-flex items-center gap-2 font-semibold">
           <Luggage className="size-4 text-mute" aria-hidden /> {t("title")}

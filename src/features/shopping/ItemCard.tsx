@@ -1,0 +1,141 @@
+"use client";
+/** Where to buy one thing, what it costs, deals, and the tax refund. */
+import { useQuery } from "@tanstack/react-query";
+import { Check, MapPin, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { TextInput } from "@/components/form";
+import { Button } from "@/components/ui/button";
+import { qtyOf } from "@/domain/packing";
+import type { ChecklistItem } from "@/domain/types";
+import { Money } from "@/features/budget/MoneyText";
+import { Stepper } from "@/features/goods/Stepper";
+import type { TripView } from "@/features/planner/derive";
+import { countryOf } from "@/lib/cities";
+import { cn } from "@/lib/utils";
+import { providers } from "@/providers/registry";
+import { shopStops } from "./stops";
+import { useCartUi, type ShoppingApi } from "./use-shopping";
+
+export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop: ShoppingApi; item: ChecklistItem; onHeight: (px: number) => void }) {
+  const t = useTranslations("cart");
+  const { trip } = view.bundle;
+  const country = countryOf(trip.timezone);
+  const { data: tip } = useQuery({ queryKey: ["shopping", country, item.text], queryFn: () => providers().shopping.tip({ text: item.text, country }), staleTime: Infinity });
+  const refund = providers().shopping.refund(country);
+  const maps = providers().directions(country === "KR" ? "kakao" : "google");
+  const stops = shopStops(view.bundle, tip?.shops ?? []);
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!el.current) return;
+    const ro = new ResizeObserver(() => onHeight(el.current?.offsetHeight ?? 0));
+    ro.observe(el.current);
+    return () => ro.disconnect();
+  }, [onHeight]);
+  const choose = (name: string) => shop.save(item, { shop: item.shop === name ? null : name });
+  const goods = tip && (tip.shops.length > 0 || tip.price);
+
+  const row = (name: string, href: string, note?: string) => (
+    <li key={name + (note ?? "")} className="flex min-h-11 items-center gap-1.5">
+      <span className="min-w-0 flex-1 font-semibold">
+        {name}
+        {note && <span className="ml-2 text-[13px] text-mute">{note}</span>}
+      </span>
+      {shop.editable && (
+        <button type="button" aria-pressed={item.shop === name} aria-label={`${item.shop === name ? t("chosen") : t("choose")}: ${name}`} onClick={() => choose(name)} className={cn("grid size-10 place-items-center rounded-full border-2 border-line hover:bg-pop hover:text-pop-ink", item.shop === name && "border-edge bg-pop text-pop-ink")}>
+          {item.shop === name && <Check aria-hidden className="size-4" />}
+        </button>
+      )}
+      <a href={href} target="_blank" rel="noreferrer" aria-label={t("mapOf", { name })} className="grid size-10 place-items-center rounded-full text-action hover:bg-pop hover:text-pop-ink">
+        <MapPin aria-hidden className="size-5" />
+      </a>
+    </li>
+  );
+
+  return (
+    <div ref={el} role="group" aria-label={item.text} data-item-card className="panel absolute inset-x-3 bottom-20 mx-auto grid max-h-[62%] max-w-[480px] grid-rows-[auto_minmax(0,1fr)_auto] gap-1 p-3 min-[900px]:bottom-4">
+      <div className="flex items-center gap-1 pl-2">
+        <h2 className="a2b-title min-w-0 flex-1 text-[20px]">{item.text}</h2>
+        {shop.editable && <Stepper name={item.text} qty={qtyOf(item)} onChange={(n) => shop.count(item, n)} />}
+        <button type="button" className="grid size-10 place-items-center rounded-full hover:bg-pop hover:text-pop-ink" aria-label={t("close")} onClick={() => useCartUi.getState().set({ open: null })}>
+          <X aria-hidden className="size-5" />
+        </button>
+      </div>
+      <div className="grid auto-rows-min gap-3 overflow-y-auto px-2 pb-1" tabIndex={0} role="region" aria-label={t("open", { name: item.text })}>
+        {tip?.price && (
+          <p data-price>
+            <span className="block text-[13px] font-bold text-mute">{t("price")}</span>
+            <span className="text-[19px] font-extrabold">
+              <Money amount={tip.price.low} currency={tip.price.currency} /> – <Money amount={tip.price.high} currency={tip.price.currency} />
+            </span>{" "}
+            {tip.price.per}
+          </p>
+        )}
+        {shop.editable && <OwnPrice key={item.id} item={item} fallback={trip.currency} onSave={(amount, currency) => shop.save(item, { amount, currency })} />}
+        {stops.length > 0 && (
+          <div>
+            <h3 className="text-[13px] font-bold text-mute">{t("onPlan")}</h3>
+            <ul data-plan-stops>{stops.map((s) => row(s.name, maps.placeUrl(s), t("onDay", { n: s.day })))}</ul>
+          </div>
+        )}
+        {goods ? (
+          <div>
+            <h3 className="text-[13px] font-bold text-mute">{t("where")}</h3>
+            <ul data-shops>{tip.shops.map((s) => row(s.name, maps.searchUrl(country === "KR" ? (s.local ?? s.name) : s.name)))}</ul>
+          </div>
+        ) : (
+          tip && (
+            <a href={maps.searchUrl(item.text)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-action hover:underline">
+              <MapPin aria-hidden className="size-5" /> {t("nearby")}
+            </a>
+          )
+        )}
+        {tip && tip.deals.length > 0 && (
+          <div data-deals>
+            <h3 className="text-[13px] font-bold text-mute">{t("deals")}</h3>
+            <ul className="grid list-disc gap-1 pl-4">{tip.deals.map((d) => <li key={d}>{d}</li>)}</ul>
+          </div>
+        )}
+        {goods && refund && (
+          <div data-refund>
+            <h3 className="text-[13px] font-bold text-mute">{t("refund")}</h3>
+            <ul className="grid list-disc gap-1 pl-4">
+              <li className="font-semibold">{t.rich("refundFrom", { amount: () => <Money amount={refund.min} currency={refund.currency} /> })}</li>
+              {refund.how.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+      {shop.editable && (
+        <Button
+          className="h-11"
+          variant={item.done ? "outline" : "default"}
+          onClick={() => {
+            shop.save(item, { done: !item.done });
+            useCartUi.getState().set({ open: null });
+          }}
+        >
+          {t(item.done ? "markNot" : "markBought")}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function OwnPrice({ item, fallback, onSave }: { item: ChecklistItem; fallback: string; onSave: (amount: number | null, currency: string | null) => void }) {
+  const t = useTranslations("cart");
+  const [text, setText] = useState(item.amount == null ? "" : String(item.amount));
+  const currency = item.currency ?? fallback;
+  const commit = () => {
+    const n = text.trim() === "" ? null : Number(text.replace(/,/g, ""));
+    if (n != null && !(n >= 0 && Number.isFinite(n))) return setText(item.amount == null ? "" : String(item.amount));
+    if (n !== item.amount) onSave(n, n == null ? null : currency);
+  };
+  return (
+    <label className="flex items-center gap-2 text-[14px] font-semibold">
+      <span className="flex-1">{t("yourPrice")}</span>
+      <TextInput inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} className="w-28 text-right" />
+      <span className="num text-mute">{currency}</span>
+    </label>
+  );
+}

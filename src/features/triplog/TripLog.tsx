@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
 import { Segmented } from "@/components/form";
 import { Button } from "@/components/ui/button";
-import { SnowCap } from "@/design/SnowCap";
 import { byStart } from "@/domain/reservations";
 import { groupLog, logEntries, type LogSort } from "@/domain/trip-log";
 import type { Reservation } from "@/domain/types";
@@ -94,7 +93,7 @@ export function TripLog({ view }: { view: TripView }) {
       onEdit={() => setForm({ reservation: r, fromItem: null, draft: toDraft(r, b.items.some((i) => i.reservationId === r.id), b.trip.timezone) })}
     />
   );
-  const empty = (text: string) => <p className="rounded-xl border border-dashed border-line p-4 text-center text-mute">{text}</p>;
+  const empty = (text: string) => <p className="rounded-2xl border-2 border-dashed border-line p-4 text-center text-mute">{text}</p>;
   const groupTitle = (key: string) =>
     key === "all" ? t("allPlaces") : key.startsWith("day:") ? t("dayGroup", { n: Number(key.slice(4)) }) : t(`groups.${key}`);
 
@@ -115,8 +114,7 @@ export function TripLog({ view }: { view: TripView }) {
         {stays.length ? <ul className="grid gap-2.5">{stays.map(card)}</ul> : empty(t("noLodging"))}
       </Section>
 
-      <section aria-labelledby="places-h" className="relative rounded-xl border border-line bg-surface p-4">
-        <SnowCap seed="places" />
+      <section aria-labelledby="places-h" className="relative panel-flat p-4">
         <div className="flex flex-wrap items-center gap-3">
           <h2 id="places-h" className="a2b-title flex-1 text-[19px]">
             {t("places")} <span className="num text-[14px] font-semibold text-mute" data-places-count>{t("placesCount", { n: places.length })}</span>
@@ -136,7 +134,7 @@ export function TripLog({ view }: { view: TripView }) {
           </div>
         ))}
         {leftOut.length > 0 && (
-          <details className="group mt-5 rounded-lg border border-line" data-left-out>
+          <details className="group mt-5 rounded-lg border-2 border-line" data-left-out>
             <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 font-semibold">
               <ChevronRight aria-hidden className="size-4 transition-transform group-open:rotate-90" />
               {t("leftOut")} <span className="num text-mute">{leftOut.length}</span>

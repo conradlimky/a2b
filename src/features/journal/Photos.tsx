@@ -37,7 +37,7 @@ function Photo({ p, canEdit, alt, stops }: { p: JournalPhoto; canEdit: boolean; 
     update.mutate({ id: p.id, patch }, { onSuccess: () => setCaption(null), onError: (e) => toast.error(e.message) });
   return (
     <li className="grid content-start gap-1.5" data-journal-photo>
-      <div className="relative overflow-hidden rounded-lg border border-line bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
+      <div className="relative overflow-hidden rounded-lg border-2 border-line bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
         {url ? (
           // eslint-disable-next-line @next/next/no-img-element -- signed or data URLs, already resized
           <img src={url} alt={p.caption || alt} width={p.width} height={p.height} className="size-full object-cover" loading="lazy" />
@@ -119,7 +119,7 @@ export function Photos({ tripId, dayId, photos, canEdit, dayName, days, stops, n
           <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" id={`photos-${dayId}`}
             onChange={(e) => pick(e.target.files)} />
           <label htmlFor={`photos-${dayId}`}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line px-3 font-semibold text-action hover:bg-sunk focus-within:ring-2 focus-within:ring-action">
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-line px-3 font-semibold text-action hover:bg-sunk focus-within:ring-2 focus-within:ring-action">
             <ImagePlus aria-hidden className="size-4" /> {add.isPending ? t("adding") : t("add")}
           </label>
           <p className="mt-1 text-[13px] text-mute">{t("hint")}</p>

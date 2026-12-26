@@ -16,7 +16,7 @@ export function RouteSketch({ planned, route, colour }: { planned: RoutePoint[];
   const label = t("label", { planned: planned.length, visited: route.length, order: route.map((p) => p.name).join(", ") || t("none") });
   return (
     <figure className="grid gap-1.5" data-route-sketch>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="w-full max-w-[420px] rounded-lg border border-line bg-sunk">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="w-full max-w-[420px] rounded-lg border-2 border-line bg-sunk">
         <polyline points={line(planned)} fill="none" stroke="var(--mute)" strokeWidth={2} strokeDasharray="5 5" strokeLinejoin="round" />
         {planned.map((p, k) => {
           const q = at(p);

@@ -94,7 +94,7 @@ export function DestinationPicker({
           <ul
             id={listId}
             role="listbox"
-            className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-lg border border-line bg-surface shadow-lg"
+            className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-lg border-2 border-line bg-surface shadow-lg"
           >
             {options.map((d, k) => (
               <li

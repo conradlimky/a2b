@@ -46,7 +46,7 @@ export function Attachments({ tripId, reservationId, title, files, editable }: {
           {files.map((a) => {
             const Icon = a.mime.startsWith("image/") ? ImageIcon : FileText;
             return (
-              <li key={a.id} className="flex items-center rounded-full border border-line bg-sunk text-[13px]">
+              <li key={a.id} className="flex items-center rounded-full border-2 border-line bg-sunk text-[13px]">
                 <button
                   type="button"
                   aria-label={t("open", { name: a.name })}

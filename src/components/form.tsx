@@ -31,7 +31,7 @@ export function Field({
 }
 
 export const inputClass =
-  "h-11 rounded-lg border border-line bg-surface px-3 text-[15px] outline-none focus-visible:border-action focus-visible:ring-3 focus-visible:ring-action/30";
+  "h-11 rounded-lg border-2 border-line bg-surface px-3 text-[15px] outline-none hover:border-edge focus-visible:border-edge focus-visible:ring-3 focus-visible:ring-action/40";
 
 export function NativeSelect({
   className,
@@ -62,7 +62,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex rounded-lg border border-line bg-sunk p-0.5"
+      className="inline-flex w-fit rounded-full border-[2.5px] border-edge bg-surface p-0.5"
     >
       {options.map((o) => (
         <button
@@ -72,8 +72,8 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "min-h-10 rounded-md px-3 text-[14px] font-semibold text-mute",
-            value === o.value && "bg-surface text-ink shadow-sm",
+            "min-h-10 rounded-full px-3.5 text-[14px] font-bold text-ink hover:bg-pop hover:text-pop-ink",
+            value === o.value && "bg-ink text-surface hover:bg-ink hover:text-surface",
           )}
         >
           {o.label}

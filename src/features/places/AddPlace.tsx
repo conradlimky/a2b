@@ -108,7 +108,7 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
         />
         {search.loading && <Loader2 aria-label={t("searching")} className="absolute top-3.5 right-3 size-4 animate-spin text-mute" />}
         {options.length > 0 && (
-          <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-auto rounded-lg border border-line bg-surface shadow-lg">
+          <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-auto rounded-lg border-2 border-line bg-surface shadow-lg">
             {options.map((o, k) => {
               const Icon = o.icon === "link" ? Link2 : o.icon === "pin" ? Crosshair : MapPin;
               return (
