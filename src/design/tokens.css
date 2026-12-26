@@ -1,13 +1,21 @@
-/* A2B design tokens, ported from the prototype (`a2b trip planner.html`).
-   VOICE  everyday travel tool, bright and wintry; the plan stays the working thing
-   IDEA   the colour of the real sky: each day is a strip of sky coloured by the sun's height
-   COLOUR sky colours carry time of day; sunset rose (--action) is the one accent for actions;
-          day colours carry routes; ice blue to coral for temperature
-   TYPE   Pretendard: heavy and tightly tracked for titles and big numbers, regular for reading
+/* Gabarito, SIL Open Font License (fonts/OFL-Gabarito.txt) */
+@font-face {
+  font-family: Gabarito;
+  src: url("./fonts/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* A2B design tokens.
+   VOICE  a suitcase you unpack: toy-like objects, flat bold colours, thick ink outlines
+   IDEA   every section is a thing in the case and has its own ground colour (src/design/places.ts);
+          each day is still a strip of real sky coloured by the sun's height
+   COLOUR rose (--action) for actions, yellow (--pop) for the thing under your finger, ink (--edge)
+          round everything you can pick up; day colours carry routes
+   TYPE   Gabarito, with Pretendard for Korean
    The sun slider in the logo (src/design/sun-theme.ts) overrides these at runtime. */
 :root {
   color-scheme: light dark;
-  --font-a2b: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-a2b: Gabarito, "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --bg: light-dark(#ffffff, #0b0e1f);
   --surface: light-dark(#ffffff, #121633);
   --sunk: light-dark(#f2f4fb, #0f1330);
@@ -39,6 +47,11 @@
   --capshade: light-dark(#b3bde8, #5f6aa6);
   --field: light-dark(#eef1fb, #10142e);
   --grid: light-dark(#a9b2dd, #343c70);
+  /* outline of cards, buttons and labels; the highlight colour; how far a ground has darkened */
+  --edge: light-dark(#14163a, #5a62a8);
+  --pop: #ffd23f;
+  --pop-ink: #14163a;
+  --dusk: 0%;
   /* hero sky, top to bottom */
   --s1: light-dark(#151a4a, #05071a);
   --s2: light-dark(#3b2f86, #0f1340);

@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
@@ -25,7 +25,11 @@ import { useOpenOnToday } from "@/features/today/open-on-today";
 import { Itinerary } from "./Itinerary";
 import { SplitLayout } from "./SplitLayout";
 import { TripHero } from "./TripHero";
-import { usePlannerUi, type PlannerTab } from "./ui-store";
+import { SHARED_TABS, TABS } from "./tabs";
+import { usePlannerUi } from "./ui-store";
+import { CaseMenu } from "@/features/suitcase/CaseMenu";
+import { followHistory } from "@/features/suitcase/history";
+import { groundStyle, SECTION } from "@/design/places";
 import { TripLive } from "@/features/live/TripLive";
 import { ReadOnly } from "./role";
 import type { TripView } from "./derive";
@@ -35,17 +39,6 @@ const TripMap = dynamic(
   () => import("@/features/map/TripMap").then((m) => m.TripMap),
   { ssr: false, loading: () => <div className="h-full bg-field" /> },
 );
-
-const TABS: { id: PlannerTab }[] = [
-  { id: "overview" },
-  { id: "itinerary" },
-  { id: "today" },
-  { id: "log" },
-  { id: "budget" },
-  { id: "checklists" },
-  { id: "journal" },
-  { id: "conditions" },
-];
 
 export function PlannerSkeleton() {
   return (
@@ -81,8 +74,6 @@ export function Planner({ tripId }: { tripId: string }) {
   );
 }
 
-const SHARED_TABS: PlannerTab[] = ["itinerary", "log"];
-
 /**
  * The planner for a loaded trip; `shared` = read-only (share link, guide page); `badge` replaces
  * the hero's "Shared view" chip (e.g. the guide's author and "Use this guide").
@@ -93,7 +84,15 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
   const setTab = usePlannerUi((s) => s.setTab);
   const tabs = shared ? TABS.filter((x) => SHARED_TABS.includes(x.id)) : TABS;
   const tab = tabs.some((x) => x.id === stored) ? stored : "itinerary";
+  const caseOpen = usePlannerUi((s) => s.caseOpen) && !shared;
   useOpenOnToday(view, shared);
+  const tripId = view.bundle.trip.id;
+  useEffect(() => (shared ? undefined : followHistory(tripId)), [tripId, shared]);
+  // coming from the case, the section's tab may be out of sight
+  useEffect(() => {
+    if (!caseOpen) document.getElementById(`tab-${tab}`)?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [caseOpen, tab]);
+  if (caseOpen) return <CaseMenu view={view} />;
   return (
     <ReadOnly.Provider value={shared}>
       <MoneyRates trip={view.bundle.trip}>
@@ -101,13 +100,13 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
       <SplitLayout
         plan={
           <>
-            <TripHero view={view} shared={shared} badge={badge} />
+            <TripHero view={view} tab={tab} shared={shared} badge={badge} />
             <div className="hidden px-1 pb-2 print:block" data-print-header>
               <h1 className="text-[22px] font-bold">{view.bundle.trip.title}</h1>
               <p className="text-mute">{[view.bundle.trip.destinationLabel, fmtDateRange(view.bundle.trip.startDate, view.bundle.trip.endDate)].filter(Boolean).join(" · ")}</p>
             </div>
-            <div className="sticky top-0 z-10 flex items-center border-b border-line bg-bg px-[max(3vw,10px)] print:hidden">
-            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto"
+            <div className="sticky top-0 z-10 flex items-center gap-1 border-y-[2.5px] border-edge bg-surface px-[max(3vw,10px)] print:hidden">
+            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]"
               onKeyDown={(e) => {
                 // tab pattern: arrows, Home and End move between tabs and open them
                 const i = tabs.findIndex((x) => x.id === tab);
@@ -120,7 +119,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                 el?.focus();
                 el?.scrollIntoView({ block: "nearest", inline: "nearest" });
               }}>
-              {tabs.map((x) => (
+              {tabs.map(({ icon: Icon, ...x }) => (
                 <button
                   key={x.id}
                   role="tab"
@@ -135,10 +134,12 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                     e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                   }}
                   className={cn(
-                    "min-h-11 shrink-0 border-b-[3px] border-transparent px-2.5 pt-3 pb-2.5 font-semibold whitespace-nowrap text-mute",
-                    tab === x.id && "border-action text-action",
+                    "grid min-h-12 min-w-[52px] shrink-0 justify-items-center gap-0.5 rounded-2xl border-[2.5px] border-transparent px-1.5 py-1 text-[11.5px] leading-tight font-bold whitespace-nowrap",
+                    tab === x.id ? "ground border-edge" : "text-ink hover:bg-pop hover:text-pop-ink",
                   )}
+                  style={tab === x.id ? groundStyle(SECTION[x.id]) : undefined}
                 >
+                  <Icon aria-hidden className="size-5" />
                   {t(`tabs.${x.id}`)}
                 </button>
               ))}
@@ -159,7 +160,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                 <TripLog view={view} />
               ) : tab === "budget" ? (
                 <Budget bundle={view.bundle} />
-              ) : tab === "checklists" ? (
+              ) : tab === "checklists" || tab === "packing" || tab === "shopping" ? (
                 <Checklists bundle={view.bundle} />
               ) : tab === "journal" ? (
                 <JournalTab view={view} />

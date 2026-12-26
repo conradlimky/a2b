@@ -39,7 +39,7 @@ export function NotificationBell() {
       <PopoverTrigger
         aria-label={unread ? t("bellUnread", { n: unread }) : t("bell")}
         data-bell={unread}
-        className="relative grid size-10 place-items-center rounded-full text-white outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-white/60"
+        className="knob relative"
       >
         <BellIcon aria-hidden className="size-5" />
         {unread > 0 && (

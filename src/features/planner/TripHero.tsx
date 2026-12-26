@@ -1,23 +1,24 @@
 "use client";
 import type { ReactNode } from "react";
 import { NotificationBell } from "@/features/notifications/Bell";
-import Link from "next/link";
+import { Luggage } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { LogoMark, LogoWord } from "@/design/Logo";
+import { GroundBar } from "@/design/GroundBar";
+import { caseColour, groundStyle, SECTION } from "@/design/places";
 import { UserMenu } from "@/features/account/UserMenu";
 import { PresenceBar } from "@/features/live/PresenceBar";
-import { SkyScene } from "@/design/SkyScene";
-import { Drift } from "@/design/SnowCap";
+import { backToCase } from "@/features/suitcase/history";
 import { fmtDateRange, fmtDeg } from "@/lib/format";
 import { daysBetween, fmtDuration } from "@/lib/time";
 import type { TripView } from "./derive";
+import type { PlannerTab } from "./ui-store";
 
 /** Today as a calendar date in the trip's zone. */
 const todayIn = (tz: string) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date());
 
 /** `shared` = the read-only page behind a share link (no account menu, no presence). */
-export function TripHero({ view, shared = false, badge }: { view: TripView; shared?: boolean; badge?: ReactNode }) {
+export function TripHero({ view, tab, shared = false, badge }: { view: TripView; tab: PlannerTab; shared?: boolean; badge?: ReactNode }) {
   const t = useTranslations("planner");
   const { trip, members } = view.bundle;
   const glance: [string, string][] = [];
@@ -39,64 +40,48 @@ export function TripHero({ view, shared = false, badge }: { view: TripView; shar
     glance.push([fmtDeg(view.coldestNight), t("glance.coldest")]);
 
   return (
-    <header className="relative isolate overflow-hidden print:hidden bg-[var(--s2)] px-[max(3vw,16px)] pt-3.5 pb-28 text-bandink">
-      <div className="absolute inset-0 -z-10">
-        {/* numbered apartment blocks are a Seoul motif; other cities get the plain ridge */}
-        <SkyScene seed={trip.id} plain={trip.cityPack !== "seoul"} />
-      </div>
-      <div className="flex items-center gap-1.5">
-        <Link
-          href="/"
-          aria-label={t("allTrips")}
-          className="grid size-10 place-items-center rounded-lg hover:bg-white/15"
-        >
-          <LogoMark size={30} />
-        </Link>
-        <LogoWord height={30} live />
-        <div className="ml-auto flex items-center gap-2">
-          {badge ? (
-            badge
-          ) : shared ? (
-            <span className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-semibold">{t("sharedView")}</span>
-          ) : (
-            <>
-              <PresenceBar className="flex items-center" />
-              <NotificationBell />
-              <UserMenu />
-            </>
-          )}
+    <header className="ground relative print:hidden px-[max(3vw,16px)] pt-3.5 pb-5 transition-colors duration-300" style={groundStyle(SECTION[tab])}>
+      <GroundBar label={t("allTrips")} size={36}>
+        {badge ? (
+          badge
+        ) : shared ? (
+          <span className="panel-flat rounded-full px-3 py-1 text-[13px] font-bold">{t("sharedView")}</span>
+        ) : (
+          <>
+            <PresenceBar className="flex items-center" />
+            <NotificationBell />
+            <UserMenu />
+          </>
+        )}
+      </GroundBar>
+      <div className="mt-3 flex items-start gap-3">
+        {!shared && (
+          <button type="button" onClick={backToCase} aria-label={t("openCase")} title={t("openCase")} className="knob mt-0.5 shrink-0 text-white" style={{ background: caseColour(trip.id) }}>
+            <Luggage aria-hidden className="size-5" />
+          </button>
+        )}
+        <div className="min-w-0">
+          <h1 className="a2b-title text-[clamp(27px,3vw,42px)] leading-[1] font-extrabold tracking-[-0.035em] text-balance">{trip.title}</h1>
+          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[14px]">
+            <b className="font-bold">{trip.destinationLabel}</b>
+            {trip.startDate && <span className="num">{fmtDateRange(trip.startDate, trip.endDate)}</span>}
+            <span>
+              {members
+                .filter((m) => m.status === "active")
+                .map((m) => m.displayName)
+                .join(", ")}
+            </span>
+          </div>
         </div>
       </div>
-      <h1 className="a2b-title mt-3 mb-1.5 text-[clamp(34px,4.4vw,58px)] leading-[1.02] text-balance [text-shadow:0_2px_18px_#0006]">
-        {trip.title}
-      </h1>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-bandmute">
-        <span>
-          <b className="font-semibold text-bandink">{trip.destinationLabel}</b>
-        </span>
-        {trip.startDate && (
-          <span className="num">
-            {fmtDateRange(trip.startDate, trip.endDate)}
-          </span>
-        )}
-        <span>
-          {members
-            .filter((m) => m.status === "active")
-            .map((m) => m.displayName)
-            .join(", ")}
-        </span>
-      </div>
-      <div className="mt-3 flex flex-wrap items-baseline gap-x-[22px] gap-y-1.5">
+      <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
         {glance.map(([b, s]) => (
-          <div key={s} className="grid leading-[1.1]">
-            <b className="num text-[clamp(22px,2.6vw,30px)] font-extrabold tracking-[-0.03em] text-white">
-              {b}
-            </b>
-            <span className="text-[12.5px] text-bandmute">{s}</span>
+          <div key={s} className="flex items-baseline gap-1.5">
+            <b className="num text-[20px] font-extrabold tracking-[-0.03em]">{b}</b>
+            <span className="text-[13px]">{s}</span>
           </div>
         ))}
       </div>
-      <Drift seed={trip.id} />
     </header>
   );
 }

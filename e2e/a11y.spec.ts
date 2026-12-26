@@ -38,7 +38,14 @@ test.describe(`accessibility (axe, ${colorScheme})`, () => {
     await scan(page, `settings ${colorScheme}`);
   });
 
-  for (const tab of ["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Checklists", "Journal", "Conditions"]) {
+  test("the open suitcase", async ({ page }) => {
+    await signIn(page, "You", "/");
+    await page.getByRole("link", { name: /Winter School/ }).click();
+    await expect(page.locator("[data-case=open]")).toBeVisible();
+    await scan(page, `case ${colorScheme}`);
+  });
+
+  for (const tab of ["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Checklists", "Packing", "Shopping", "Journal", "Conditions"]) {
     test(`planner: ${tab}`, async ({ page }) => {
       await signIn(page, "You", SEOUL);
       await page.getByRole("tab", { name: tab, exact: true }).click();

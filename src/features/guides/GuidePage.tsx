@@ -27,7 +27,7 @@ function Badge({ guide }: { guide: Guide }) {
     });
   return (
     <span className="flex flex-wrap items-center justify-end gap-2" data-guide-badge>
-      <span className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-semibold">{t("by", { name: guide.authorName || t("someone") })}</span>
+      <span className="panel-flat rounded-full px-3 py-1 text-[13px] font-bold">{t("by", { name: guide.authorName || t("someone") })}</span>
       {signedIn ? (
         <button type="button" onClick={use} disabled={copy.isPending}
           className="min-h-10 rounded-full bg-action px-4 text-[14px] font-bold text-action-ink shadow hover:opacity-90 disabled:opacity-70">

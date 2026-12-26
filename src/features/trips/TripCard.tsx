@@ -1,184 +1,63 @@
 "use client";
-import { MoreHorizontal, Pencil, Trash2, HardDriveDownload } from "lucide-react";
+/** One trip on the belt: its suitcase stands in the space above, its details hang below. */
+import { HardDriveDownload } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { toast } from "sonner";
-import { TextInput } from "@/components/form";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useDeleteTrip, useUpdateTrip } from "@/data/hooks";
-import { SnowCap } from "@/design/SnowCap";
+import { caseColour } from "@/design/places";
 import type { TripSummary } from "@/domain/types";
 import { fmtDateRange } from "@/lib/format";
+import { TripMenu } from "./TripMenu";
 
-export function TripCard({ trip, savedAt }: { trip: TripSummary; savedAt?: number }) {
+export function TripCard({ trip, savedAt, plain, onOpen, onHover }: {
+  trip: TripSummary;
+  savedAt?: number;
+  /** no 3D: show a flat case instead */
+  plain: boolean;
+  /** opens the trip with its case; false = let the link do it */
+  onOpen: () => boolean;
+  onHover: (on: boolean) => void;
+}) {
   const t = useTranslations("home");
-  const tc = useTranslations("common");
   const to = useTranslations("offline");
-  const [dialog, setDialog] = useState<"rename" | "delete" | null>(null);
-  const [title, setTitle] = useState(trip.title);
-  const rename = useUpdateTrip(trip.id);
-  const del = useDeleteTrip();
-  const onError = (e: Error) =>
-    toast.error(tc("error", { message: e.message }));
-
   return (
-    <article className="relative rounded-[14px] border border-line bg-surface transition-shadow hover:border-action hover:shadow-[0_6px_20px_#0001]">
-      <SnowCap seed={trip.id} />
-      {/* the whole card opens the trip; the menu sits above the link */}
+    <article className="relative flex h-full flex-col">
+      {/* the case and the card both open the trip; the menu sits above the link */}
       <Link
         href={`/trips/${trip.id}`}
-        className="grid gap-2.5 rounded-[14px] p-4 pr-14"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          if (onOpen()) e.preventDefault();
+        }}
+        onPointerEnter={() => onHover(true)}
+        onPointerLeave={() => onHover(false)}
+        onFocus={() => onHover(true)}
+        onBlur={() => onHover(false)}
+        className="group flex min-h-0 flex-1 flex-col outline-none"
       >
-        <h3 className="a2b-title text-[21px] leading-[1.15]">{trip.title}</h3>
-        <p className="text-[14px] text-mute">{trip.destinationLabel}</p>
-        <p className="num flex flex-wrap gap-x-3 text-[13.5px] text-mute">
-          <span className="font-semibold text-ink">
-            {trip.startDate
-              ? fmtDateRange(trip.startDate, trip.endDate)
-              : t("undated")}
+        <span aria-hidden className="grid min-h-0 flex-1 place-items-end justify-center pb-6">
+          {plain && <span className="block h-44 w-32 rounded-[22px] border-[3px] border-edge" style={{ background: caseColour(trip.id) }} />}
+        </span>
+        <span data-foot className="panel relative block p-4 pr-13 transition-colors group-hover:bg-pop group-hover:text-pop-ink group-focus-visible:bg-pop group-focus-visible:text-pop-ink group-focus-visible:ring-4 group-focus-visible:ring-action">
+          <i aria-hidden className="absolute -top-[11px] left-1/2 size-[19px] -translate-x-1/2 rotate-45 border-t-[2.5px] border-l-[2.5px] border-edge bg-inherit" />
+          <h3 className="a2b-title text-[22px] leading-[1.1] text-balance">{trip.title}</h3>
+          <span className="mt-1 block truncate text-[14px]">{trip.destinationLabel}</span>
+          <span className="num mt-1.5 flex flex-wrap gap-x-3 text-[14px]">
+            <b className="font-bold">{trip.startDate ? fmtDateRange(trip.startDate, trip.endDate) : t("undated")}</b>
+            <span>{t("days", { count: trip.numDays })}</span>
+            <span>{t("stops", { count: trip.stopCount })}</span>
+            <span>{t("people", { count: trip.memberCount })}</span>
           </span>
-          <span>{t("days", { count: trip.numDays })}</span>
-          <span>{t("stops", { count: trip.stopCount })}</span>
-          <span>{t("people", { count: trip.memberCount })}</span>
-        </p>
-        {savedAt != null && (
-          <p className="inline-flex items-center gap-1 text-[12.5px] text-mute" data-on-device>
-            <HardDriveDownload aria-hidden className="size-3.5" /> {to("savedOffline")}
-          </p>
-        )}
+          {savedAt != null && (
+            <span className="mt-1 inline-flex items-center gap-1 text-[12.5px]" data-on-device>
+              <HardDriveDownload aria-hidden className="size-3.5" /> {to("savedOffline")}
+            </span>
+          )}
+        </span>
       </Link>
-      {trip.myRole !== "viewer" && (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon-lg"
-              aria-label={t("tripActions", { title: trip.title })}
-              className="absolute top-3 right-3"
-            >
-              <MoreHorizontal />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={() => setDialog("rename")}>
-              <Pencil /> {t("rename")}
-            </DropdownMenuItem>
-            {trip.myRole === "owner" && (
-              <DropdownMenuItem
-                variant="destructive"
-                onSelect={() => setDialog("delete")}
-              >
-                <Trash2 /> {t("delete")}
-              </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
-
-      <Dialog
-        open={dialog === "rename"}
-        onOpenChange={(o) => !o && setDialog(null)}
-      >
-        <DialogContent>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              rename.mutate(
-                { title: title.trim() },
-                {
-                  onSuccess: () => (
-                    setDialog(null),
-                    toast.success(t("renamed"))
-                  ),
-                  onError,
-                },
-              );
-            }}
-            className="grid gap-4"
-          >
-            <DialogHeader>
-              <DialogTitle>{t("rename")}</DialogTitle>
-            </DialogHeader>
-            <TextInput
-              aria-label={t("rename")}
-              required
-              maxLength={200}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              autoFocus
-            />
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                className="h-11"
-                onClick={() => setDialog(null)}
-              >
-                {tc("cancel")}
-              </Button>
-              <Button
-                type="submit"
-                className="h-11"
-                disabled={rename.isPending}
-              >
-                {tc("save")}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
-
-      <AlertDialog
-        open={dialog === "delete"}
-        onOpenChange={(o) => !o && setDialog(null)}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("deleteTitle", { title: trip.title })}
-            </AlertDialogTitle>
-            <AlertDialogDescription>{t("deleteBody")}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{tc("cancel")}</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={() =>
-                del.mutate(trip.id, {
-                  onSuccess: () => toast.success(t("deleted")),
-                  onError,
-                })
-              }
-            >
-              {t("delete")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {/* as tall as the card, so its button sits in the card's corner */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 [&>*]:pointer-events-auto" data-card-corner>
+        <TripMenu trip={trip} />
+      </div>
     </article>
   );
 }

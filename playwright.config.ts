@@ -16,7 +16,7 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"] },
-      testIgnore: /phone\.spec|collab\.spec|perf\.spec/,
+      testIgnore: /phone\.spec|collab\.spec|perf\.spec|3d\.spec/,
     },
     // Two people in two tabs, timed (< 1 s): runs after the rest, alone, so CPU contention from
     // other browsers doesn't count against the realtime budget.
@@ -33,6 +33,17 @@ export default defineConfig({
       testMatch: /perf\.spec/,
       dependencies: ["collab"],
     },
+    // The 3D scenes need a graphics chip: Chromium with the Mac's own (skipped on CI, which has none).
+    ...(process.env.CI
+      ? []
+      : [
+          {
+            name: "3d",
+            use: { ...devices["Desktop Chrome"], channel: "chromium", launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])] } },
+            testMatch: /3d\.spec/,
+            dependencies: ["desktop"],
+          },
+        ]),
     { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /phone\.spec/ },
   ],
   // A production build, as in CI (next dev allows only one dev server per project folder).

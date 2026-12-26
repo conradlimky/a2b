@@ -7,10 +7,11 @@
   "home": {
     "yourTrips": "Your trips",
     "newTrip": "New trip",
+    "addCase": "Add a suitcase",
     "days": "{count, plural, one {# day} other {# days}}",
     "stops": "{count, plural, one {# stop} other {# stops}}",
     "people": "{count, plural, one {# person} other {# people}}",
-    "demoData": "Demo data: everything runs on the built-in seed, with no account or keys.",
+    "demoData": "Demo data",
     "empty": "Pick where you're going and for how long, then add places day by day. Or start from a guide someone else has published.",
     "emptyTitle": "No trips yet",
     "emptyGuides": "Browse guides",
@@ -26,6 +27,9 @@
   },
   "planner": {
     "allTrips": "A2B: all trips",
+    "sections": "In this suitcase",
+    "openCase": "Open the suitcase",
+    "daysToGo": "{count, plural, one {# day} other {# days}}",
     "loading": "Loading the trip…",
     "notFound": "This trip doesn't exist or you don't have access.",
     "backHome": "Back to all trips",
@@ -35,6 +39,8 @@
       "log": "Trip Log",
       "budget": "Budget",
       "checklists": "Checklists",
+      "packing": "Packing",
+      "shopping": "Shopping",
       "conditions": "Conditions",
       "overview": "Overview",
       "journal": "Journal"

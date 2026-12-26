@@ -17,7 +17,7 @@ mkdirSync(fontsOut, { recursive: true });
 for (const w of ["Regular", "Bold"]) copyFileSync(join(fonts, `Pretendard-${w}.otf`), join(fontsOut, `Pretendard-${w}.otf`));
 
 // three.js's Draco decoder (Apache 2.0) unpacks the 3D models in public/models.
-const draco = join(dirname(require.resolve("three/package.json")), "examples", "jsm", "libs", "draco", "gltf");
+const draco = dirname(require.resolve("three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js"));
 const dracoOut = join(import.meta.dirname, "..", "public", "draco");
 mkdirSync(dracoOut, { recursive: true });
 for (const f of ["draco_decoder.wasm", "draco_wasm_wrapper.js"]) copyFileSync(join(draco, f), join(dracoOut, f));

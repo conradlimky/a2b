@@ -105,8 +105,8 @@ export function Assistant({ view }: { view: TripView }) {
 
   return (
     <>
-      <Button variant="ghost" className="min-h-11 shrink-0 px-2.5 font-semibold text-action" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <Sparkles aria-hidden /> <span className="max-sm:sr-only">{t("open")}</span>
+      <Button variant="ghost" className="grid h-12 shrink-0 justify-items-center gap-0.5 px-1.5 text-[11.5px] leading-tight font-bold text-action" onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <Sparkles aria-hidden className="size-5" /> <span className="max-sm:sr-only">{t("open")}</span>
       </Button>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent className="flex w-full flex-col gap-0 sm:max-w-md" data-assistant>

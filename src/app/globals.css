@@ -32,6 +32,9 @@
   --color-rush: var(--rush);
   --color-event: var(--event);
   --color-field: var(--field);
+  --color-edge: var(--edge);
+  --color-pop: var(--pop);
+  --color-pop-ink: var(--pop-ink);
 
   /* shadcn/ui contract, mapped onto A2B tokens */
   --color-background: var(--bg);
@@ -94,6 +97,72 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.08;
+  }
+  /* a flat ground colour: set --ground and --ground-ink with groundStyle() */
+  .ground {
+    background: color-mix(in oklab, var(--ground), #0b0e1f var(--dusk));
+    color: var(--ground-ink);
+  }
+  [data-theme="dark"] .ground {
+    color: #fff;
+  }
+  /* something you could pick up: ink outline and a thick lower edge */
+  .panel {
+    border: 2.5px solid var(--edge);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 4px 0 var(--edge);
+  }
+  .panel-flat {
+    border: 2.5px solid var(--edge);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  /* name of a thing in the suitcase: a speech bubble hanging on the point it's pinned to */
+  .case-label {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    translate: -50% 0;
+    min-height: 34px;
+    padding: 2px 12px;
+    border: 2.5px solid var(--edge);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 var(--edge);
+    transition: background 0.12s ease, scale 0.16s ease;
+  }
+  .case-label-hot,
+  .case-label:hover {
+    background: var(--pop);
+    color: var(--pop-ink);
+    scale: 1.08;
+  }
+  /* round button that sits on a ground */
+  .knob {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2.5px solid var(--edge);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 3px 0 var(--edge);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+  .knob:hover {
+    background: var(--pop);
+    color: var(--pop-ink);
+  }
+  .knob:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--edge);
   }
   .num {
     font-variant-numeric: tabular-nums;

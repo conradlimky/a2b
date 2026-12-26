@@ -33,7 +33,7 @@ export function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("account")}
-        className="grid size-10 place-items-center rounded-full border-2 border-white/70 bg-white/15 text-[14px] font-bold text-white outline-none hover:bg-white/25 focus-visible:ring-3 focus-visible:ring-white/60"
+        className="knob text-[14px] font-extrabold"
       >
         {initials(u.name)}
       </DropdownMenuTrigger>

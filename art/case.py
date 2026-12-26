@@ -70,6 +70,9 @@ def bag():
     box((.5, .02, .5), mat('#ef2f86', .5), g, (0, -.315, .42), r=.004, corner=0)
     for x, c, h in ((-.25, '#27b38a', .32), (.2, '#ff7a3c', .22)): box((.42, .4, .3), c, g, (x, 0, 1.3 + h - .3 + .05), r=.05)
     return g
+def pad():
+    """The board in the lid that the flat things lie on."""
+    g = part('pad'); box((W - .5, D - .5, .3), 'tint', g, r=.1, corner=.5); return g
 def cube(name, w, d, h):
     """Packing cube, colour set by the app; its flap is hinged at the back."""
     g = part(name); shell(w, d, h * .9, 'tint', g, corner=.3, edge=.14, th=.05); rim(w - .04, d - .04, h * .9, .045, mat('#14163a', .5), g, .3); tube([(-.4, -d/2 + .03, h*.45), (-.36, -d/2 - .2, h*.5), (.36, -d/2 - .2, h*.5), (.4, -d/2 + .03, h*.45)], .055, mat('#14163a', .7), g)
@@ -84,4 +87,4 @@ def sticker(name):
         for k, c, z in ((1.18, w, .02), (1, mat('#ef2f86', .4), .03)): o = add(mesh([(x * k, y * k, z) for x, y in p], [tuple(range(40))[::-1]]), c, g, smooth=False)
     return g
 reset()
-ship([case(), tag(), phone(), passport(), wallet(), umbrella(), camera(), board(), bag(), cube('cube', 2.2, 2.9, 1.0), *[sticker(n) for n in ('stickSun', 'stickPeak', 'stickBar', 'stickHeart')]], sys.argv[-1] + '/case.glb')
+ship([case(), tag(), phone(), passport(), wallet(), umbrella(), camera(), board(), bag(), pad(), cube('cube', 2.2, 2.9, 1.0), *[sticker(n) for n in ('stickSun', 'stickPeak', 'stickBar', 'stickHeart')]], sys.argv[-1] + '/case.glb')

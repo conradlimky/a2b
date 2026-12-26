@@ -3,10 +3,22 @@ import { create } from "zustand";
 import type { Target } from "@/domain/item-ops";
 
 export type PlannerTab =
-  "overview" | "itinerary" | "today" | "log" | "budget" | "checklists" | "journal" | "conditions";
+  | "overview"
+  | "itinerary"
+  | "today"
+  | "log"
+  | "budget"
+  | "checklists"
+  | "packing"
+  | "shopping"
+  | "journal"
+  | "conditions";
 
 interface PlannerUi {
   tab: PlannerTab;
+  /** the trip shows as its open suitcase (from the belt, or the case button) instead of the plan */
+  caseOpen: boolean;
+  setCaseOpen(open: boolean): void;
   /** phone layout shows one pane at a time */
   mobileView: "plan" | "map";
   /** plan pane width, % of the window (desktop) */
@@ -72,6 +84,8 @@ export function takeDetailsOpener(): HTMLElement | null {
 
 export const usePlannerUi = create<PlannerUi>((set) => ({
   tab: "itinerary",
+  caseOpen: false,
+  setCaseOpen: (caseOpen) => set({ caseOpen }),
   mobileView: "plan",
   paneWidth: 45,
   hoveredId: null,

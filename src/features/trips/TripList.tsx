@@ -1,74 +1,132 @@
 "use client";
-import { NotificationBell } from "@/features/notifications/Bell";
+/**
+ * Home (D98): a baggage belt with one suitcase per trip. The cards are an ordinary row that scrolls
+ * sideways; the 3D belt behind follows it, so touch, wheel, keyboard and screen readers just work.
+ */
 import { Compass, Plus } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { auth } from "@/data";
 import { useTrips } from "@/data/hooks";
-import { SkyBand } from "@/features/account/SkyBand";
+import { GroundBar } from "@/design/GroundBar";
+import { BELT, caseGround, groundStyle } from "@/design/places";
+import type { TripSummary } from "@/domain/types";
 import { UserMenu } from "@/features/account/UserMenu";
+import { buildBelt, type BeltScene } from "@/features/belt/beltScene";
+import { tripCode } from "@/features/belt/tag";
 import { NewTripDialog } from "@/features/new-trip/NewTripDialog";
+import { NotificationBell } from "@/features/notifications/Bell";
 import { useSavedTrips } from "@/features/offline/useSavedTrips";
+import { usePlannerUi } from "@/features/planner/ui-store";
+import { fmtDateRange } from "@/lib/format";
+import { useStage } from "@/three/useStage";
 import { TripCard } from "./TripCard";
+
+const NONE: TripSummary[] = [];
 
 export function TripList() {
   const t = useTranslations("home");
-  const { data, isPending } = useTrips();
+  const router = useRouter();
+  const { data = NONE, isPending } = useTrips();
   const { data: saved } = useSavedTrips();
-  const newTrip = (
-    <NewTripDialog
-      trigger={
-        <Button className="h-11 px-4 text-[15px]">
-          <Plus /> {t("newTrip")}
-        </Button>
-      }
-    />
-  );
+  const box = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLUListElement>(null);
+  const [going, setGoing] = useState<string | null>(null);
+  const { scene, failed } = useStage<BeltScene>(box, buildBelt);
+
+  /** the case centres and the foot of the belt, read from the cards */
+  const follow = useCallback(() => {
+    const ul = row.current;
+    if (!ul || !scene) return;
+    const items = [...ul.children] as HTMLElement[];
+    const card = items[0]?.querySelector<HTMLElement>("[data-foot]");
+    const top = box.current!.getBoundingClientRect().top;
+    const foot = card ? card.getBoundingClientRect().top - top : ul.clientHeight * 0.7;
+    const wide = items[0]?.offsetWidth ?? 300;
+    scene.place(items.map((li) => li.offsetLeft + li.offsetWidth / 2 - ul.scrollLeft), Math.min(wide / 6.1, ul.clientWidth < 700 ? (foot - 168) / 8.6 : foot / 10.5), foot - 34);
+  }, [scene]);
+
+  useLayoutEffect(() => {
+    if (!scene) return;
+    scene.setTrips(data.map((x) => ({ id: x.id, code: tripCode(x), when: x.startDate ? fmtDateRange(x.startDate, x.endDate) : t("undated") })));
+    follow();
+  }, [scene, data, follow, t]);
+  useEffect(() => {
+    const ro = new ResizeObserver(follow);
+    if (row.current) ro.observe(row.current);
+    return () => ro.disconnect();
+  }, [follow]);
+
+  // a trip opens as its case only from the belt; links and new trips go straight to the plan
+  useEffect(() => usePlannerUi.setState({ caseOpen: false }), []);
+
+  const open = (trip: TripSummary) => {
+    usePlannerUi.setState({ caseOpen: true });
+    if (!scene) return false;
+    setGoing(trip.id);
+    void scene.take(trip.id).then(() => router.push(`/trips/${trip.id}`));
+    return true;
+  };
+
   return (
-    <>
-      <SkyBand
-        seed="home"
-        home
-        actions={
-          <>
-            {newTrip}
-            <NotificationBell />
-            <UserMenu />
-          </>
-        }
-      />
-      <main className="mx-auto w-full max-w-[1240px] px-[max(5vw,16px)] pt-6 pb-16">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="a2b-title text-[22px]">{t("yourTrips")}</h2>
-          <Link href="/explore" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-action hover:underline">
-            <Compass aria-hidden className="size-4" /> {t("explore")}
-          </Link>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))] gap-x-3.5 gap-y-7 pt-3">
-          {isPending &&
-            [0, 1].map((k) => (
-              <Skeleton key={k} className="h-40 rounded-[14px]" />
-            ))}
-          {data?.map((trip) => (
-            <TripCard key={trip.id} trip={trip} savedAt={saved?.get(trip.id)} />
+    <div className="ground relative isolate flex min-h-dvh flex-col overflow-hidden transition-[background-color] duration-500" style={groundStyle(going ? caseGround(going) : BELT)}>
+      <header className="relative z-20 px-[max(4vw,16px)] pt-4">
+        <GroundBar home size={48}>
+          <NewTripDialog
+            trigger={
+              <Button className="h-11 px-3 text-[15px] sm:px-4">
+                <Plus /> <span className="max-sm:sr-only">{t("newTrip")}</span>
+              </Button>
+            }
+          />
+          <NotificationBell />
+          <UserMenu />
+        </GroundBar>
+      </header>
+      <main className="relative flex min-h-[540px] flex-1 flex-col">
+        <h2 className="a2b-title pointer-events-none px-[max(4vw,16px)] pt-3 text-[clamp(58px,13.4vw,210px)] leading-[0.86] font-extrabold tracking-[-0.05em] select-none">{t("yourTrips")}</h2>
+        <div ref={box} aria-hidden className="absolute inset-x-0 -top-20 bottom-0 z-0" data-belt={scene ? "ready" : failed ? "plain" : "loading"} />
+        <ul
+          ref={row}
+          onScroll={follow}
+          className={`absolute inset-x-0 -top-20 bottom-0 z-10 flex snap-x snap-proximity items-stretch gap-4 overflow-x-auto overflow-y-hidden px-[max(4vw,16px)] pt-20 pb-20 transition-opacity [scrollbar-width:none] before:m-auto after:m-auto ${going ? "opacity-0" : ""}`}
+          data-trips
+        >
+          {data.map((trip) => (
+            <li key={trip.id} className="w-[min(74vw,320px)] shrink-0 snap-center">
+              <TripCard trip={trip} savedAt={saved?.get(trip.id)} plain={failed} onOpen={() => open(trip)} onHover={(on) => scene?.hover(on ? trip.id : null)} />
+            </li>
           ))}
+          {!isPending && (
+            <li className="flex w-[min(74vw,300px)] shrink-0 snap-center flex-col justify-end" data-empty-trips={data.length === 0 ? "" : undefined}>
+              <div className="panel grid gap-2.5 p-4 text-left" data-foot={data.length === 0 ? "" : undefined}>
+                {data.length === 0 && (
+                  <>
+                    <h3 className="a2b-title text-[22px]">{t("emptyTitle")}</h3>
+                    <p className="text-[14px]">{t("empty")}</p>
+                  </>
+                )}
+                <NewTripDialog
+                  trigger={
+                    <Button variant={data.length ? "outline" : "default"} className="h-12 w-full text-[16px]">
+                      <Plus /> {t("addCase")}
+                    </Button>
+                  }
+                />
+              </div>
+            </li>
+          )}
+        </ul>
+        <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-x-4 px-[max(4vw,16px)] pb-3">
+          <Link href="/explore" className="inline-flex min-h-11 items-center gap-1.5 text-[16px] font-bold underline-offset-4 hover:underline">
+            <Compass aria-hidden className="size-5" /> {t("explore")}
+          </Link>
+          {auth().kind === "fixture" && <p className="text-[13px]">{t("demoData")}</p>}
         </div>
-        {data?.length === 0 && (
-          <div className="relative grid max-w-lg gap-3 rounded-[14px] border border-dashed border-line p-6" data-empty-trips>
-            <h3 className="text-[18px] font-bold">{t("emptyTitle")}</h3>
-            <p className="text-mute">{t("empty")}</p>
-            <div className="flex flex-wrap items-center gap-3">
-              {newTrip}
-              <Link href="/explore" className="inline-flex min-h-11 items-center font-semibold text-action hover:underline">{t("emptyGuides")}</Link>
-            </div>
-          </div>
-        )}
-        {auth().kind === "fixture" && (
-          <p className="mt-8 text-[13px] text-mute">{t("demoData")}</p>
-        )}
       </main>
-    </>
+    </div>
   );
 }
