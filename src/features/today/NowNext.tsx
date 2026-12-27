@@ -20,7 +20,6 @@ interface Props {
   all: Item[];
   legs: Map<string, Leg> | undefined;
   dir: DirectionsLinkProvider;
-  mode: "walk" | "transit";
   /** where the day started */
   bed: NamedPoint | null;
   editable: boolean;
@@ -30,7 +29,7 @@ interface Props {
 const located = (i: Item): i is Item & { lat: number; lng: number } => i.lat != null && i.lng != null;
 const LATE = [15, 30, 60];
 
-export function NowNext({ view, stops, items, all, legs, dir, mode, bed, editable, nowMin }: Props) {
+export function NowNext({ view, stops, items, all, legs, dir, bed, editable, nowMin }: Props) {
   const t = useTranslations("today");
   const push = usePushTimes(view.bundle.trip.id);
   const [said, setSaid] = useState("");
@@ -41,12 +40,12 @@ export function NowNext({ view, stops, items, all, legs, dir, mode, bed, editabl
   // the leg into the next stop starts at the located stop before it, or at the hotel
   const to = next && located(next.item) ? next.item : null;
   const prev = to ? items.slice(0, items.indexOf(to)).reverse().find(located) : undefined;
-  const fromBed = useRoute(prev ? null : bed, to, mode);
+  const fromBed = useRoute(prev ? null : bed, to);
   const stopLeg = prev ? legs?.get(prev.id) : undefined;
   const leg = prev ? (stopLeg?.toId === to?.id ? stopLeg : null) : fromBed;
   const from = prev ?? bed;
   const leave = leg && next?.start != null ? leaveBy(next.start, leg.route.seconds) : null;
-  const link = to && (from ? dir.url(from, to, leg?.mode ?? mode) : dir.placeUrl(to));
+  const link = to && (from ? dir.url(from, to, leg?.mode ?? "transit") : dir.placeUrl(to));
 
   const late = (minutes: number) => {
     if (!anchor) return;

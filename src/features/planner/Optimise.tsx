@@ -25,7 +25,6 @@ import {
 } from "@/domain/optimise";
 import type { Item } from "@/domain/types";
 import { fmtDuration } from "@/lib/time";
-import type { RoutableMode } from "@/providers/routing/types";
 import { providers } from "@/providers/registry";
 import type { OptimiseResult } from "@/providers/optimiser/types";
 import type { DayView, PlanView } from "./derive";
@@ -43,13 +42,11 @@ export function OptimiseButton({
   tripId,
   view,
   plan,
-  mode,
   label,
 }: {
   tripId: string;
   view: DayView;
   plan: PlanView;
-  mode: RoutableMode;
   label: string;
 }) {
   const t = useTranslations("optimise");
@@ -70,7 +67,7 @@ export function OptimiseButton({
     try {
       const r = await providers().optimiser.optimise({
         stops: optimiseStops(plan.items, keep),
-        mode,
+        mode: "transit",
         start: useEnds ? lodging.start : null,
         end: useEnds ? lodging.end : null,
       });

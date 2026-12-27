@@ -434,6 +434,9 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Street routes** (D110): walking, cycling and driving legs follow real streets, worldwide, free and without an account; the street map draws them.
 - **Today counts the hotel**: "Leave by" for the day's first stop starts where you slept, and Tonight says how long the way back takes, with directions and the last trains.
 - The sun's arc in the day graph is whole in spring and summer too (it was cut flat above 36°); the section strip fades at its ends instead of chopping words.
+- **Ideas from what's really nearby**: free time now offers places within a short walk of the stops, in any city (OpenStreetMap through Photon), one of each kind first. Short hops count as walks, longer ones as public transport, also outside Seoul (they used to count as walks there, so long gaps looked too short).
+- **Free time in Today**: what's left of today's gaps, with the same ideas.
+- Free servers get one request at a time, and none for a while after they refuse (`src/providers/gentle.ts`); routes and nearby places are kept on the device.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

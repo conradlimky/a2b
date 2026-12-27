@@ -9,8 +9,9 @@ import { dayEnds } from "@/domain/optimise";
 import { dayStatus } from "@/domain/today";
 import type { Item } from "@/domain/types";
 import type { DayView, TripView } from "@/features/planner/derive";
+import { FreeTime } from "@/features/planner/FreeTime";
 import { StopBadge } from "@/features/planner/ItemRow";
-import { departOf, useLegs, useRoute, usualMode } from "@/features/planner/legs";
+import { departOf, useLegs, useRoute } from "@/features/planner/legs";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useDayWeather } from "@/features/conditions/trip-weather";
@@ -34,8 +35,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const activeId = usePlannerUi((s) => s.activePlan[d.day.id]);
   const current = d.plans.find((p) => p.plan.id === activeId) ?? d.plans[0];
   const items = current.items.filter((i) => i.type === "place");
-  const mode = usualMode(view.city);
-  const legs = useLegs(current.plan.id, current.items, mode).data;
+  const legs = useLegs(current.plan.id, current.items).data;
   const stops = dayStatus(items, nowMin);
   const placed = new Map(stops.map((s) => [s.item.id, s]));
   // notes keep their place in the day: "Buy crampons" at 12:00 is part of it too
@@ -49,7 +49,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const last = items.filter((i): i is Item & LatLng => hasLatLng(i)).at(-1);
   // no way back to show when the day already ends at the hotel
   const from = last && home && haversineKm(last, home) > 0.15 ? last : null;
-  const back = useRoute(from, home, mode, from && departOf(from));
+  const back = useRoute(from, home, from && departOf(from));
   // the map follows the day on show
   useEffect(() => usePlannerUi.getState().focusDay(d.day.id), [d.day.id]);
 
@@ -84,7 +84,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
       )}
 
       {nowMin != null && (
-        <NowNext view={view} stops={stops} items={items} all={current.items} legs={legs} dir={dir} mode={mode} bed={bed && { ...bed, name: startName! }} editable={editable} nowMin={nowMin} />
+        <NowNext view={view} stops={stops} items={items} all={current.items} legs={legs} dir={dir} bed={bed && { ...bed, name: startName! }} editable={editable} nowMin={nowMin} />
       )}
 
       <section aria-labelledby="today-stops" className="grid gap-1">
@@ -127,6 +127,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
             );
           })}
         </ol>
+        {editable && <FreeTime day={d} plan={current} trip={view} now={nowMin} />}
       </section>
 
       {(stay || d.stays.checkOut.length > 0) && (

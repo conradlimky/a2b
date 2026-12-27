@@ -1,5 +1,4 @@
 import type { LatLng } from "@/lib/geo";
-import type { TravelMode } from "@/domain/types";
 
 /** A source behind a rush-hour window, kept so the UI can show where each number came from. */
 export interface RushSource {
@@ -68,7 +67,6 @@ export interface CityPack {
   } | null;
   /** which deep-link directions provider suits the country */
   directions: "kakao" | "google";
-  defaultMode: TravelMode;
   /** minutes after midnight when the last trains start leaving (a rough city-wide hook; lines differ) */
   lastTransit: number | null;
 }

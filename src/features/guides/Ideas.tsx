@@ -15,7 +15,7 @@ import { useAddPlace } from "@/data/hooks";
 import type { GuideContent } from "@/domain/guides";
 import { guideCandidates, recommend, type Candidate, type Recommendation } from "@/domain/recommend";
 import type { ItemKind, TripBundle } from "@/domain/types";
-import { boundsOf } from "@/lib/geo";
+import { boundsOf, type Bounds, type LatLng } from "@/lib/geo";
 import { providers } from "@/providers/registry";
 import type { TripView } from "@/features/planner/derive";
 
@@ -30,14 +30,23 @@ export async function candidates(b: TripBundle): Promise<Candidate[]> {
   const guides = (await Promise.all(same.map((g) => repository().getGuide(g.slug)))).flatMap((g): GuideContent[] => (g ? [{ ...g.content, title: g.title }] : []));
   const pts = b.items.flatMap((i) => (i.lat != null && i.lng != null ? [{ lat: i.lat, lng: i.lng }] : []));
   const area = boundsOf(pts.length ? pts : b.trip.center ? [b.trip.center] : []);
-  const near = area
-    ? (await Promise.all(KINDS.map((k) => providers().places.nearby(k, { south: area.south - 0.03, west: area.west - 0.03, north: area.north + 0.03, east: area.east + 0.03 }, 8)))).flat()
-    : [];
-  return [
-    ...guideCandidates(guides),
-    ...near.map((p): Candidate => ({ name: p.name, kind: p.kind, lat: p.location.lat, lng: p.location.lng, address: p.address, source: "", hours: p.openingHours })),
-  ];
+  const near = await Promise.all([
+    area && nearby({ south: area.south - 0.03, west: area.west - 0.03, north: area.north + 0.03, east: area.east + 0.03 }),
+    b.trip.center && nearbyPoint(b.trip.center),
+  ]);
+  return [...guideCandidates(guides), ...near.flatMap((x) => x ?? [])];
 }
+
+async function nearby(area: Bounds): Promise<Candidate[]> {
+  const found = await Promise.all(KINDS.map((k) => providers().places.nearby(k, area, 8)));
+  return found.flat().map((p) => ({ name: p.name, kind: p.kind, lat: p.location.lat, lng: p.location.lng, address: p.address, source: "", hours: p.openingHours }));
+}
+
+/** within a short walk of a point */
+export const nearbyPoint = ({ lat, lng }: LatLng) => {
+  const dLng = 0.009 / Math.cos((lat * Math.PI) / 180);
+  return nearby({ south: lat - 0.009, north: lat + 0.009, west: lng - dLng, east: lng + dLng });
+};
 
 function Idea({ r, view }: { r: Recommendation; view: TripView }) {
   const t = useTranslations("guides.ideas");

@@ -1,5 +1,5 @@
 "use client";
-/** Fill the gap (M15, D89): free time under a day's stops, and ideas that fit each window. */
+/** Fill the gap (M15, D89): free time under a day's stops, in the plan and in Today, and ideas that fit each window. */
 import { useQuery } from "@tanstack/react-query";
 import { Hourglass, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -7,40 +7,47 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAddPlace } from "@/data/hooks";
-import { freeWindows, gapIdeas, type FreeWindow } from "@/domain/gaps";
+import { freeWindows, gapIdeas, MIN_GAP, type FreeWindow } from "@/domain/gaps";
 import { buildPlaceItem } from "@/domain/item-ops";
 import { recommend, type Candidate } from "@/domain/recommend";
-import { candidates } from "@/features/guides/Ideas";
+import { candidates, nearbyPoint } from "@/features/guides/Ideas";
+import { hasLatLng } from "@/lib/geo";
 import { keyBetween } from "@/lib/order";
 import { fmtDuration, fmtHM, weekday } from "@/lib/time";
 import { SPEED_KMH } from "@/providers/routing/types";
-import type { DayView, PlanView } from "./derive";
+import type { DayView, PlanView, TripView } from "./derive";
 import { usePlannerView } from "./dnd";
 
 interface Props {
   day: DayView;
   plan: PlanView;
-  mode: "walk" | "transit";
+  /** outside the planner's drag and drop, which otherwise knows it */
+  trip?: TripView;
+  /** minutes after midnight: only what's left of the day counts */
+  now?: number | null;
 }
 
-export function FreeTime({ day, plan, mode }: Props) {
+export function FreeTime({ day, plan, trip, now }: Props) {
   const t = useTranslations("gaps");
-  const windows = freeWindows(plan.items);
+  const soon = now == null ? 0 : Math.ceil(now / 5) * 5;
+  const windows = freeWindows(plan.items)
+    .map((w) => ({ ...w, from: Math.max(w.from, soon) }))
+    .filter((w) => w.to - w.from >= MIN_GAP);
   if (!windows.length) return null;
   return (
     <div className="mt-2 grid gap-1.5 print:hidden" data-free-time>
       {windows.map((w) => (
-        <Window key={w.after.id} w={w} day={day} plan={plan} mode={mode} label={t("free", { from: fmtHM(w.from), to: fmtHM(w.to), length: fmtDuration(w.to - w.from) })} />
+        <Window key={w.after.id} w={w} day={day} plan={plan} trip={trip} label={t("free", { from: fmtHM(w.from), to: fmtHM(w.to), length: fmtDuration(w.to - w.from) })} />
       ))}
     </div>
   );
 }
 
-function Window({ w, day, plan, mode, label }: { w: FreeWindow; day: DayView; plan: PlanView; mode: "walk" | "transit"; label: string }) {
+function Window({ label, trip, ...rest }: Omit<Props, "now"> & { w: FreeWindow; label: string }) {
   const t = useTranslations("gaps");
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-2xl border-2 border-dashed border-line px-3 py-1.5" data-window={fmtHM(w.from)}>
+    <div className="rounded-2xl border-2 border-dashed border-line px-3 py-1.5" data-window={fmtHM(rest.w.from)}>
       <div className="flex flex-wrap items-center gap-2">
         <Hourglass className="size-3.5 text-mute" aria-hidden />
         <span className="num text-[13.5px]">{label}</span>
@@ -49,21 +56,30 @@ function Window({ w, day, plan, mode, label }: { w: FreeWindow; day: DayView; pl
           <span className="sr-only"> ({label})</span>
         </button>
       </div>
-      {open && <WindowIdeas w={w} day={day} plan={plan} mode={mode} />}
+      {open && (trip ? <WindowIdeas {...rest} trip={trip} /> : <PlannerIdeas {...rest} />)}
     </div>
   );
 }
 
-function WindowIdeas({ w, day, plan, mode }: { w: FreeWindow; day: DayView; plan: PlanView; mode: "walk" | "transit" }) {
+type IdeasProps = Omit<Props, "now" | "trip"> & { w: FreeWindow };
+const PlannerIdeas = (props: IdeasProps) => <WindowIdeas {...props} trip={usePlannerView().view} />;
+
+function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView }) {
   const t = useTranslations("gaps");
-  const { view } = usePlannerView();
   const tripId = view.bundle.trip.id;
   const add = useAddPlace(tripId);
   // the same list (and cache) as Itinerary → Ideas
   const { data, isPending } = useQuery({ queryKey: ["trips", tripId, "ideas"], queryFn: () => candidates(view.bundle), staleTime: 5 * 60_000 });
-  if (isPending) return <Skeleton className="my-1.5 h-10" />;
-  const pool = recommend(view.bundle, data ?? [], 60).map((r): Candidate => ({ ...r, source: r.guides[0] ?? "" }));
-  const ideas = gapIdeas(w, pool, SPEED_KMH[mode], day.date ? weekday(day.date) : null);
+  const spot = [w.after, w.before].find(hasLatLng) ?? null;
+  const near = useQuery({
+    queryKey: ["nearby", spot && `${spot.lat!.toFixed(3)},${spot.lng!.toFixed(3)}`],
+    queryFn: () => nearbyPoint({ lat: spot!.lat!, lng: spot!.lng! }),
+    enabled: !!spot,
+    staleTime: Infinity,
+  });
+  if (isPending || near.isLoading) return <Skeleton className="my-1.5 h-10" />;
+  const pool = recommend(view.bundle, [...(data ?? []), ...(near.data ?? [])], Infinity).map((r): Candidate => ({ ...r, source: r.guides[0] ?? "" }));
+  const ideas = gapIdeas(w, pool, SPEED_KMH.transit, day.date ? weekday(day.date) : null);
   if (!ideas.length) return <p className="py-1.5 text-[13.5px] text-mute">{t("none")}</p>;
 
   const put = (c: Candidate, start: number, minutes: number) => {

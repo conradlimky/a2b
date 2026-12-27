@@ -8,6 +8,7 @@ import { haversineKm, type LatLng } from "@/lib/geo";
 import { parseHM } from "@/lib/time";
 import type { Candidate } from "./recommend";
 import type { Item, ItemKind } from "./types";
+import { SPEED_KMH, WALK_KM } from "@/providers/routing/types";
 import { parseHours } from "./warnings";
 
 export interface FreeWindow {
@@ -57,7 +58,10 @@ export interface Fit {
 }
 
 const located = (i: Item | null): LatLng | null => (i && i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : null);
-const travel = (a: LatLng | null, b: LatLng, kmh: number) => (a ? Math.ceil(((haversineKm(a, b) * DETOUR) / kmh) * 60) : 0);
+const travel = (a: LatLng | null, b: LatLng, kmh: number) => {
+  const km = a ? haversineKm(a, b) : 0;
+  return Math.ceil(((km * DETOUR) / (km < WALK_KM ? SPEED_KMH.walk : kmh)) * 60);
+};
 
 /** Is `c` open for [start, end) on `weekday` (0 = Sunday)? null when its hours are unknown. */
 export function openFor(c: Candidate, weekday: number | null, start: number, finish: number): boolean | null {
@@ -88,13 +92,14 @@ export interface GapIdea {
   fit: Fit;
 }
 
-/** Ideas that fit, fewest minutes on the move first, then known opening hours first. */
+/** Ideas that fit, fewest minutes on the move first, then known opening hours first; the best of each kind before a second of any. */
 export function gapIdeas(w: FreeWindow, candidates: Candidate[], kmh: number, weekday: number | null, limit = 4): GapIdea[] {
-  return candidates
+  const fits = candidates
     .flatMap((c) => {
       const fit = fitInto(w, c, kmh, weekday);
       return fit ? [{ c, fit }] : [];
     })
-    .sort((a, b) => a.fit.travelIn + a.fit.travelOut - (b.fit.travelIn + b.fit.travelOut) || Number(b.fit.hoursKnown) - Number(a.fit.hoursKnown) || a.c.name.localeCompare(b.c.name))
-    .slice(0, limit);
+    .sort((a, b) => a.fit.travelIn + a.fit.travelOut - (b.fit.travelIn + b.fit.travelOut) || Number(b.fit.hoursKnown) - Number(a.fit.hoursKnown) || a.c.name.localeCompare(b.c.name));
+  const first = fits.filter((x, k) => fits.findIndex((y) => y.c.kind === x.c.kind) === k);
+  return [...first, ...fits.filter((x) => !first.includes(x))].slice(0, limit);
 }

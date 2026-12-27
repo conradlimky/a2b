@@ -19,7 +19,7 @@ import type { DayView } from "./derive";
 import { useDropTarget } from "./dnd";
 import { ItemRow } from "./ItemRow";
 import { LegRow } from "./Leg";
-import { useLegs, usualMode } from "./legs";
+import { useLegs } from "./legs";
 import { PlanBar, PlanMenu } from "./PlanBar";
 import { DayRouteLinks } from "@/features/export/DayRouteLinks";
 import { dayTotals } from "./totals";
@@ -46,8 +46,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const current = plans.find((p) => p.plan.id === activeId) ?? plans[0];
   const { focusDay } = usePlannerUi.getState();
   const target = { dayPlanId: current.plan.id };
-  const mode = usualMode(city);
-  const legs = useLegs(current.plan.id, current.items, mode).data;
+  const legs = useLegs(current.plan.id, current.items).data;
   const stops = current.items.filter(located);
   const nextStop = new Map(stops.slice(0, -1).map((s, k) => [s.id, stops[k + 1]]));
   const warnings = useWarnings(view, current.items, legs, city);
@@ -127,12 +126,12 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           </ol>
         )}
       </SortableContext>
-      {editable && <FreeTime day={view} plan={current} mode={mode} />}
+      {editable && <FreeTime day={view} plan={current} />}
       <DayRouteLinks plan={current} kakao={city?.directions === "kakao"} />
 
       {editable && (
         <div className="mt-2 flex justify-end print:hidden">
-          <OptimiseButton tripId={tripId} view={view} plan={current} mode={mode} label={planLabel} />
+          <OptimiseButton tripId={tripId} view={view} plan={current} label={planLabel} />
         </div>
       )}
       {totals.stops > 0 && (

@@ -7,6 +7,9 @@ export type RoutableMode = Extract<TravelMode, "walk" | "drive" | "transit" | "c
 /** Average door-to-door speeds (km/h) used for estimates, as in the prototype. */
 export const SPEED_KMH: Record<RoutableMode, number> = { walk: 4.5, cycle: 14, transit: 20, drive: 35 };
 
+/** Closer than this (km), people walk even where they usually take the train. */
+export const WALK_KM = 1.2;
+
 export interface RouteResult {
   seconds: number;
   meters: number;

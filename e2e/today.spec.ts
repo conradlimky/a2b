@@ -38,6 +38,19 @@ test.describe("Today (M13)", () => {
     await expect(back.getByRole("link")).toHaveAttribute("href", /JULI302/);
   });
 
+  test("free time left today offers ideas, and adding one puts it in the day", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-28", "11:02"));
+    await signIn(page, "You", SEOUL);
+    const free = page.locator("[data-window]:visible");
+    await expect(free).toHaveCount(1);
+    await expect(free).toContainText("Free 11:05–13:00 (1 h 55 min)");
+    await free.getByRole("button", { name: /^Ideas/ }).click();
+    const idea = free.locator("[data-gap-idea]").first();
+    const name = (await idea.getAttribute("data-gap-idea"))!;
+    await idea.getByRole("button", { name: /^Add at 1[12]:/ }).click();
+    await expect(stop(page, name)).toBeVisible();
+  });
+
   test("Been here ticks the stop off in the Journal", async ({ page }) => {
     await page.clock.setFixedTime(kst("2026-12-28", "10:00"));
     await signIn(page, "You", SEOUL);

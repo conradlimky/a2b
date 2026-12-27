@@ -97,5 +97,4 @@ export const seoul: CityPack = {
     cycle: seoulBikeFare,
   },
   directions: "kakao",
-  defaultMode: "transit",
 };
