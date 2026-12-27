@@ -49,6 +49,8 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
   const set = <K extends keyof ExpenseDraft>(k: K, v: ExpenseDraft[K]) => setD((x) => ({ ...x, [k]: v }));
   const people = bundle.members.filter((m) => m.status === "active");
   const check = checkDraft(d, trip.currency);
+  // nobody to split with, unless an older expense says otherwise
+  const solo = people.length === 1 && initial.splitType === "equal" && initial.paidBy === people[0].id && initial.values[people[0].id] === "1";
   const foreign = d.currency !== trip.currency;
   const linked = d.itemId ? bundle.items.find((i) => i.id === d.itemId)?.name : d.reservationId ? bundle.reservations.find((r) => r.id === d.reservationId)?.title : null;
 
@@ -118,38 +120,42 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
           )}
         </Field>
       </div>
-      <Field label={t("form.paidBy")}>
-        {(id) => (
-          <NativeSelect id={id} value={d.paidBy} onChange={(e) => set("paidBy", e.target.value)}>
-            {people.map((m) => <option key={m.id} value={m.id}>{m.displayName}</option>)}
-          </NativeSelect>
-        )}
-      </Field>
-      <fieldset className="grid gap-2">
-        <legend className="mb-1.5 text-[13.5px] font-semibold">{t("form.split")}</legend>
-        <Segmented label={t("form.split")} value={d.splitType}
-          options={SPLITS.map((s) => ({ value: s, label: t(`split.${s}`) }))}
-          onChange={(s) => setD((x) => ({ ...x, splitType: s, values: resetValues(x, bundle, s) }))} />
-        <ul className="grid gap-1.5" aria-label={t("form.people")}>
-          {people.map((m) => {
-            const part = check.ok ? check.each.get(m.id) ?? 0 : null;
-            return (
-              <li key={m.id} className="grid min-h-11 grid-cols-[1fr_7.5rem_6.5rem] items-center gap-2">
-                <span className="truncate font-semibold">{m.displayName}</span>
-                {d.splitType === "equal" ? (
-                  <input type="checkbox" className="size-5 justify-self-start accent-[var(--action)]" aria-label={t("form.includes", { name: m.displayName })}
-                    checked={d.values[m.id] === "1"} onChange={(e) => set("values", { ...d.values, [m.id]: e.target.checked ? "1" : "0" })} />
-                ) : (
-                  <TextInput inputMode="decimal" aria-label={t(`form.valueFor.${d.splitType}`, { name: m.displayName })}
-                    value={d.values[m.id] ?? ""} onChange={(e) => set("values", { ...d.values, [m.id]: e.target.value })} />
-                )}
-                <span className="text-right text-[13.5px] text-mute tabular-nums">{part != null ? fmt(fromMinor(part, trip.currency), trip.currency) : ""}</span>
-              </li>
-            );
-          })}
-        </ul>
-        <p role="status" className={check.ok ? "text-[13.5px] text-mute" : "text-[13.5px] font-semibold text-warn"}>{status}</p>
-      </fieldset>
+      {!solo && (
+        <>
+          <Field label={t("form.paidBy")}>
+            {(id) => (
+              <NativeSelect id={id} value={d.paidBy} onChange={(e) => set("paidBy", e.target.value)}>
+                {people.map((m) => <option key={m.id} value={m.id}>{m.displayName}</option>)}
+              </NativeSelect>
+            )}
+          </Field>
+          <fieldset className="grid gap-2">
+            <legend className="mb-1.5 text-[13.5px] font-semibold">{t("form.split")}</legend>
+            <Segmented label={t("form.split")} value={d.splitType}
+              options={SPLITS.map((s) => ({ value: s, label: t(`split.${s}`) }))}
+              onChange={(s) => setD((x) => ({ ...x, splitType: s, values: resetValues(x, bundle, s) }))} />
+            <ul className="grid gap-1.5" aria-label={t("form.people")}>
+              {people.map((m) => {
+                const part = check.ok ? check.each.get(m.id) ?? 0 : null;
+                return (
+                  <li key={m.id} className="grid min-h-11 grid-cols-[1fr_7.5rem_6.5rem] items-center gap-2">
+                    <span className="truncate font-semibold">{m.displayName}</span>
+                    {d.splitType === "equal" ? (
+                      <input type="checkbox" className="size-5 justify-self-start accent-[var(--action)]" aria-label={t("form.includes", { name: m.displayName })}
+                        checked={d.values[m.id] === "1"} onChange={(e) => set("values", { ...d.values, [m.id]: e.target.checked ? "1" : "0" })} />
+                    ) : (
+                      <TextInput inputMode="decimal" aria-label={t(`form.valueFor.${d.splitType}`, { name: m.displayName })}
+                        value={d.values[m.id] ?? ""} onChange={(e) => set("values", { ...d.values, [m.id]: e.target.value })} />
+                    )}
+                    <span className="text-right text-[13.5px] text-mute tabular-nums">{part != null ? fmt(fromMinor(part, trip.currency), trip.currency) : ""}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </fieldset>
+        </>
+      )}
+      {!(solo && check.ok) && <p role="status" className={check.ok ? "text-[13.5px] text-mute" : "text-[13.5px] font-semibold text-warn"}>{status}</p>}
       {linked && (
         <p className="flex items-center justify-between gap-2 rounded-lg bg-sunk px-3 py-2 text-[13.5px]">
           <span>{t("form.for", { name: linked })}</span>

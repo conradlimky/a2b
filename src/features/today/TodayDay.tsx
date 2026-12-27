@@ -21,6 +21,7 @@ import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
 import { NowNext } from "./NowNext";
+import { Spent } from "./Spent";
 
 interface Props {
   view: TripView;
@@ -129,6 +130,8 @@ export function TodayDay({ view, d, nowMin }: Props) {
         </ol>
         {editable && <FreeTime day={d} plan={current} trip={view} now={nowMin} />}
       </section>
+
+      {d.date && <Spent bundle={view.bundle} date={d.date} live={nowMin != null} editable={editable} />}
 
       {(stay || d.stays.checkOut.length > 0) && (
         <section aria-labelledby="today-stay" className="grid gap-1 rounded-2xl border-2 border-line p-3">

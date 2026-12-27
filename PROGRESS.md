@@ -438,6 +438,9 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Free time in Today**: what's left of today's gaps, with the same ideas.
 - Free servers get one request at a time, and none for a while after they refuse (`src/providers/gentle.ts`); routes and nearby places are kept on the device.
 - **Journal photos move between days** (the stop menu has "Move to another day"), and removing one asks first: it can't be undone. Migration `20261227180000_journal_photo_day.sql`.
+- **Spent, in Today**: the day's costs with their total, and "Add cost" already set to that day. Someone travelling alone no longer sees "Paid by" and "Split".
+- Fixed: Today, Journal and Shopping could slide up as a whole and leave white below (hidden screen-reader text escaped the scrolling pane; `e2e/layout.spec.ts` checks every section).
+- The exported map file (KML) follows the streets the app has looked up.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

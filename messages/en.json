@@ -1284,6 +1284,8 @@
     }
   },
   "today": {
+    "spent": "Spent",
+    "addCost": "Add cost",
     "noDays": "This trip has no days yet.",
     "during": "Day {n} of {of} · {time} in {place}",
     "before": "Your trip starts in {count, plural, one {# day} other {# days}}. Pick a day to see how it will run.",

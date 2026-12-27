@@ -1,9 +1,10 @@
 /**
  * KML export (M10): one folder per day in the day's colour, Plan A's stops numbered 1, 2… with
- * its route as a line, other plans as subfolders (B1, B2…). Opens in Google My Maps and Earth.
+ * its route as a line (along the streets, where known), other plans as subfolders (B1, B2…). Opens in Google My Maps and Earth.
  */
 import { plainText } from "@/lib/rich";
 import type { DayView, PlanView, TripView } from "@/features/planner/derive";
+import type { StreetPaths } from "@/features/planner/legs";
 import { fmtDay } from "@/lib/format";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -28,15 +29,16 @@ function placemarks(p: PlanView, style: string): string {
     .join("");
 }
 
-function route(p: PlanView, style: string, name: string): string {
-  const pts = located(p);
-  if (pts.length < 2) return "";
-  return `<Placemark><name>${esc(name)}</name><styleUrl>#${style}</styleUrl><LineString><tessellate>1</tessellate><coordinates>${pts.map((i) => `${i.lng},${i.lat},0`).join(" ")}</coordinates></LineString></Placemark>`;
+function route(p: PlanView, style: string, name: string, streets: StreetPaths): string {
+  const stops = located(p);
+  if (stops.length < 2) return "";
+  const pts = stops.flatMap((i): [number, number][] => [[i.lat!, i.lng!], ...(streets[i.id] ?? [])]);
+  return `<Placemark><name>${esc(name)}</name><styleUrl>#${style}</styleUrl><LineString><tessellate>1</tessellate><coordinates>${pts.map(([lat, lng]) => `${lng},${lat},0`).join(" ")}</coordinates></LineString></Placemark>`;
 }
 
 const dayName = (d: DayView) => `Day ${d.n}${d.date ? ` · ${fmtDay(d.date)}` : ""}${d.day.title ? ` · ${d.day.title}` : ""}`;
 
-export function tripKml(v: TripView): string {
+export function tripKml(v: TripView, streets: StreetPaths = {}): string {
   const styles = v.days
     .map((d) => {
       const c = kmlColour(d.colour);
@@ -50,10 +52,10 @@ export function tripKml(v: TripView): string {
       const sub = others
         .map((p) => {
           const title = `Plan ${p.plan.label}${p.plan.title ? `: ${p.plan.title}` : ""}`;
-          return `<Folder><name>${esc(title)}</name>${placemarks(p, style)}${route(p, style, `${title} route`)}</Folder>`;
+          return `<Folder><name>${esc(title)}</name>${placemarks(p, style)}${route(p, style, `${title} route`, streets)}</Folder>`;
         })
         .join("");
-      return `<Folder><name>${esc(dayName(d))}</name>${a ? placemarks(a, style) + route(a, style, `Day ${d.n} route`) : ""}${sub}</Folder>`;
+      return `<Folder><name>${esc(dayName(d))}</name>${a ? placemarks(a, style) + route(a, style, `Day ${d.n} route`, streets) : ""}${sub}</Folder>`;
     })
     .join("");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${esc(v.bundle.trip.title)}</name>${styles}${folders}</Document></kml>\n`;

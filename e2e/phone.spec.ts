@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { SEOUL, signIn, test } from "./helpers";
+import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 test("phone shows one pane at a time with a Plan/Map toggle", async ({
   page,
@@ -54,10 +54,17 @@ test("phone: press and hold a stop to drag it; a quick swipe scrolls instead (M1
   expect((await names())[1]).toContain("Cafe Onion Seongsu");
 });
 
-test("phone: every way to split an expense is within reach", async ({ page }) => {
+test("phone: every way to split an expense is within reach, once there's someone to split with", async ({ page }) => {
+  const add = async () => {
+    await page.getByRole("tab", { name: "Budget", exact: true }).click();
+    await page.getByRole("button", { name: "Add expense" }).click();
+    await expect(page.getByLabel("What was it?")).toBeVisible();
+  };
   await signIn(page, "You", SEOUL);
-  await page.getByRole("tab", { name: "Budget", exact: true }).click();
-  await page.getByRole("button", { name: "Add expense" }).click();
+  await add();
+  await expect(page.getByRole("radio", { name: "Shares" })).toHaveCount(0);
+  await signIn(page, "Maya", JAPAN);
+  await add();
   const shares = page.getByRole("radio", { name: "Shares" });
   await expect(shares).toBeInViewport({ ratio: 1 });
   await shares.click();

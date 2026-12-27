@@ -24,6 +24,8 @@ test("no section scrolls sideways on a small phone, whatever things are called",
     await page.locator(`#tab-${s}:visible`).click();
     await expect(page.locator(`#tab-${s}:visible`)).toHaveAttribute("aria-selected", "true");
     await expect.poll(() => page.locator("#main:visible").evaluate((m) => m.scrollWidth - m.clientWidth), s).toBe(0);
+    // only the section scrolls, never the page around it
+    expect(await page.evaluate(() => document.scrollingElement!.scrollHeight - innerHeight), s).toBe(0);
   }
 });
 

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/data";
 import type { TripView } from "@/features/planner/derive";
+import { useStreetPaths } from "@/features/planner/legs";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { download, fileSlug } from "./download";
 import { tripIcs } from "./ics";
@@ -15,6 +16,7 @@ import { ImportDialog } from "./ImportDialog";
 
 export function ExportPanel({ view, canEdit }: { view: TripView; canEdit: boolean }) {
   const t = useTranslations("export");
+  const streets = useStreetPaths(view);
   const [busy, setBusy] = useState(false);
   const name = fileSlug(view.bundle.trip.title);
   const pdf = async () => {
@@ -52,7 +54,7 @@ export function ExportPanel({ view, canEdit }: { view: TripView; canEdit: boolea
     <div className="grid gap-3">
       <p className="text-[14px] text-mute">{t("hint")}</p>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => download(`${name}.kml`, tripKml(view), "application/vnd.google-earth.kml+xml")}>
+        <Button variant="outline" onClick={() => download(`${name}.kml`, tripKml(view, streets), "application/vnd.google-earth.kml+xml")}>
           <MapIcon aria-hidden /> {t("kml")}
         </Button>
         <Button variant="outline" onClick={() => download(`${name}.ics`, tripIcs(view), "text/calendar")}>

@@ -38,6 +38,21 @@ test.describe("Today (M13)", () => {
     await expect(back.getByRole("link")).toHaveAttribute("href", /JULI302/);
   });
 
+  test("a cost added in Today counts towards today's total", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-28", "11:02"));
+    await signIn(page, "You", SEOUL);
+    const spent = page.locator("[data-today-spent]");
+    const before = await spent.locator("[data-spent-total]").textContent();
+    await spent.getByRole("button", { name: "Add cost" }).click();
+    const form = page.getByRole("dialog");
+    await expect(form.getByLabel("Date")).toHaveValue("2026-12-28");
+    await form.getByLabel("What was it?").fill("Hotteok");
+    await form.getByLabel("Amount", { exact: true }).fill("2,500");
+    await form.getByRole("button", { name: "Save" }).click();
+    await expect(spent.getByRole("button", { name: "Hotteok" })).toBeVisible();
+    await expect(spent.locator("[data-spent-total]")).not.toHaveText(before!);
+  });
+
   test("free time left today offers ideas, and adding one puts it in the day", async ({ page }) => {
     await page.clock.setFixedTime(kst("2026-12-28", "11:02"));
     await signIn(page, "You", SEOUL);

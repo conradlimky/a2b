@@ -27,6 +27,13 @@ describe("KML", () => {
     expect(jan5.querySelector(":scope > Placemark > name")?.textContent).toMatch(/^1\. /);
     expect(jan5.querySelectorAll(":scope > Placemark LineString")).toHaveLength(1);
   });
+  it("draws a leg along its streets when they're known", () => {
+    const v = seoul();
+    const first = v.days[2].plans[0].items.find((i) => i.lat != null)!;
+    const line = (kml: string) => [...new DOMParser().parseFromString(kml, "application/xml").querySelectorAll("Document > Folder")][2].querySelector("LineString coordinates")!.textContent!.split(" ");
+    const straight = line(tripKml(v));
+    expect(line(tripKml(v, { [first.id]: [[37.5, 127.1]] }))).toEqual([straight[0], "127.1,37.5,0", ...straight.slice(1)]);
+  });
   it("turns #RRGGBB into aabbggrr", () => {
     expect(kmlColour("#E11D48")).toBe("ff481de1");
   });

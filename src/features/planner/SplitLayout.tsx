@@ -43,7 +43,8 @@ export function SplitLayout({
         id="main"
         data-pane="plan"
         className={cn(
-          "tinted h-full overflow-y-auto outline-none",
+          // relative: holds its screen-reader-only text, which otherwise makes the whole page scroll
+          "tinted relative h-full overflow-y-auto outline-none",
           mobileView === "map" && "max-[899px]:hidden",
         )}
         style={groundStyle(place)}
