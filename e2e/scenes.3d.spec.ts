@@ -118,3 +118,33 @@ test("a thing beyond what the cart draws still shows when it's opened", async ({
   await page.mouse.move(box.x + box.width / 2, box.y + (card.y - box.y) / 2);
   await expect(page.locator("[data-cart-scene] .cursor-pointer")).toBeAttached();
 });
+
+test("the street map opens on the day you're looking at, and stays where you moved it", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await signIn(page, "Maya", JAPAN);
+  await expect(page.locator("[data-city=ready]")).toBeVisible({ timeout: 15_000 });
+  const pins = page.locator("[data-rendered-pins]");
+  const drawn = async () => Number(await pins.getAttribute("data-rendered-pins"));
+  await page.locator('[data-day-chip="4"]').click();
+  await page.getByRole("button", { name: "Street map" }).click();
+  // Kyoto's day fills the map, so Tokyo's and Osaka's stops are off it
+  await expect(pins).toHaveAttribute("data-rendered-pins", /^[1-9]\d*$/, { timeout: 20_000 });
+  await page.waitForTimeout(1500);
+  const day = await drawn();
+  const all = await page.locator("[data-map-pin]").count();
+  expect(day).toBeLessThan(all);
+
+  // zoom out to see more, then edit a stop: the map stays put
+  const out = page.getByRole("button", { name: "Zoom out" });
+  for (let i = 0; i < 6; i++) {
+    await out.click();
+    await page.waitForTimeout(400);
+  }
+  await expect.poll(drawn).toBeGreaterThan(day);
+  const wide = await drawn();
+  const d4 = page.locator("section[id^=day-]").nth(3);
+  await d4.getByRole("button", { name: /^More for/ }).first().click();
+  await page.getByRole("menuitem", { name: "Move down" }).click();
+  await page.waitForTimeout(1500);
+  expect(await drawn()).toBe(wide);
+});

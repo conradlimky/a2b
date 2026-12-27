@@ -160,10 +160,8 @@ export function TripMap({ view }: { view: TripView }) {
     map.once("load", () => {
       loaded = true;
       clearTimeout(timer);
-      fit(
-        map,
-        contentRef.current.stops.map((s) => s.location),
-      );
+      const { dayPoints, stops } = contentRef.current;
+      fit(map, dayPoints[usePlannerUi.getState().focusDayId ?? ""] ?? stops.map((s) => s.location));
     });
     const ro = new ResizeObserver(() => map.resize());
     ro.observe(box.current);
@@ -247,8 +245,9 @@ export function TripMap({ view }: { view: TripView }) {
 
   useEffect(() => {
     const map = mapRef.current;
-    if (map && focusDayId) fit(map, content.dayPoints[focusDayId] ?? []);
-  }, [focusDayId, content]);
+    // only when the day changes: an edit or a route that arrives mustn't pull the map back after a pan
+    if (map && focusDayId) fit(map, contentRef.current.dayPoints[focusDayId] ?? []);
+  }, [focusDayId]);
 
   return (
     <div className="absolute inset-0">
