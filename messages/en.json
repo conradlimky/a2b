@@ -808,6 +808,7 @@
     "none": "No checklists yet. Make one for packing, shopping or anything the group needs to tick off; prices on items add up.",
     "progress": "{done} of {total} done",
     "stillToBuy": "Still to buy: <amount></amount>",
+    "cancel": "Cancel",
     "deleteList": "Delete {name}",
     "delete": "Delete",
     "save": "Save",

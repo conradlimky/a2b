@@ -430,7 +430,7 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Any city for a new trip** (D107), and on the phone the suitcase labels no longer touch.
 - **Place search worldwide** (D108), free and without an account.
 - **Backgrounds** (D109): a print and a night colour for every place, and an airport hall behind the suitcases.
-- **Playtest**: sections open at their top; bookings and very long names no longer push a phone sideways; Enter twice adds a place once; "1,234" is a valid amount and "1e9" isn't; messages sit above the phone's Map button; an empty trip shows a park instead of a bare board, and undated empty days no blank graph; a page for addresses that don't exist.
+- **Playtest**: sections open at their top; bookings and very long names no longer push a phone sideways; Enter twice adds a place once; "1,234" is a valid amount and "1e9" isn't; messages sit above the phone's Map button; an empty trip shows a park instead of a bare board, and undated empty days no blank graph; a page for addresses that don't exist. `src/i18n.test.ts` now checks that every fixed text key exists (two were missing).
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

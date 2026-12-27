@@ -24,9 +24,9 @@ export default defineConfig({
     // other browsers doesn't count against the realtime budget.
     {
       name: "collab",
-      use: { ...devices["Desktop Chrome"] },
+      use: process.env.CI ? { ...devices["Desktop Chrome"] } : GPU, // drawing the city on the processor freezes both tabs
       testMatch: /collab\.spec/,
-      dependencies: ["desktop"],
+      dependencies: process.env.CI ? ["desktop"] : ["3d"],
     },
     // Frame rate on the 300-stop trip: last of all, alone, for the same reason.
     {
