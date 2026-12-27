@@ -95,9 +95,13 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
   useOpenOnToday(view, shared);
   const tripId = view.bundle.trip.id;
   useEffect(() => (shared ? undefined : followHistory(tripId)), [tripId, shared]);
-  // coming from the case, the section's tab may be out of sight
+  // coming from the case or turning the tablet, the section's tab may be out of sight
   useEffect(() => {
-    if (!caseOpen) document.getElementById(`tab-${tab}`)?.scrollIntoView({ block: "nearest", inline: "center" });
+    const el = caseOpen ? null : document.getElementById(`tab-${tab}`);
+    if (!el) return;
+    const ro = new ResizeObserver(() => el.scrollIntoView({ block: "nearest", inline: "center" }));
+    ro.observe(el.parentElement!);
+    return () => ro.disconnect();
   }, [caseOpen, tab]);
   // each section starts at its top, with the tabs still in view
   useLayoutEffect(() => {

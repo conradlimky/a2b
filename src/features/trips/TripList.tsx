@@ -37,6 +37,7 @@ export function TripList() {
   const box = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLUListElement>(null);
   const hall = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
   const [going, setGoing] = useState<string | null>(null);
   const { scene, failed } = useStage<BeltScene>(box, buildBelt);
 
@@ -51,7 +52,9 @@ export function TripList() {
     hall.current?.style.setProperty("--foot", `${foot}px`);
     if (!scene) return;
     const wide = items[0]?.offsetWidth ?? 300;
-    scene.place(items.map((li) => li.offsetLeft + li.offsetWidth / 2 - ul.scrollLeft), Math.min(wide / 6.1, ul.clientWidth < 700 ? (foot - 168) / 8.6 : foot / 10.5), foot - 34);
+    // the cases stand below the title, however short the screen
+    const under = title.current!.getBoundingClientRect().bottom - top;
+    scene.place(items.map((li) => li.offsetLeft + li.offsetWidth / 2 - ul.scrollLeft), Math.min(wide / 6.1, (foot - under) / 8.6), foot - 34);
   }, [scene]);
 
   useLayoutEffect(() => {
@@ -95,7 +98,7 @@ export function TripList() {
       </header>
       <main className="relative flex min-h-[540px] flex-1 flex-col">
         <Hall ref={hall} gone={!!going} />
-        <h2 className="a2b-title pointer-events-none relative px-[max(4vw,16px)] pt-3 text-[clamp(58px,13.4vw,210px)] leading-[0.86] font-extrabold tracking-[-0.05em] select-none">{t("yourTrips")}</h2>
+        <h2 ref={title} className="a2b-title pointer-events-none relative w-fit px-[max(4vw,16px)] pt-3 text-[clamp(58px,min(13.4vw,17vh),210px)] leading-[0.86] font-extrabold tracking-[-0.05em] select-none">{t("yourTrips")}</h2>
         <div ref={box} aria-hidden className="absolute inset-x-0 -top-20 bottom-0 z-0" data-belt={scene ? "ready" : failed ? "plain" : "loading"} />
         <ul
           ref={row}

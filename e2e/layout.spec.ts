@@ -29,6 +29,14 @@ test("no section scrolls sideways on a small phone, whatever things are called",
   }
 });
 
+test("the open section's tab stays in sight when the tablet is turned", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await signIn(page, "You", SEOUL);
+  await page.locator("#tab-conditions:visible").click();
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(page.locator("#tab-conditions:visible")).toBeInViewport({ ratio: 0.95 });
+});
+
 test("a booking's dates fit a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 760 });
   await signIn(page, "You", SEOUL);

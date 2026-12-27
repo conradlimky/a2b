@@ -444,6 +444,7 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Tonight says when tomorrow starts** and when to leave the hotel for it.
 - **Better public transport times** where no real route is stored (D112): checked against the 64 real Kakao Map journeys, the average miss fell from 31 to 9 minutes, and from 15 to under 5 on hops up to 5 km.
 - Free time leaves out the travel to the next stop, and the evening after a flight or train out; the last day no longer reports a missing bed.
+- Tablets: the suitcase on the home page stands below the "Your trips" title on short screens, and the open section's tab stays in sight when the tablet is turned.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.
