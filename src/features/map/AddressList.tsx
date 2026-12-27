@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { Item } from "@/domain/types";
+import { StopBadge } from "@/features/planner/ItemRow";
 import type { TripView } from "@/features/planner/derive";
 import { fmtDay } from "@/lib/format";
 
@@ -58,9 +59,7 @@ export function AddressList({ view, open: startOpen = false }: { view: TripView;
               <ol className="grid gap-1">
                 {stops.map((i) => (
                   <li key={i.id} className="flex items-start gap-2 rounded-lg px-1 py-1 text-[13.5px] hover:bg-sunk" data-address={i.name}>
-                    <span className="num w-7 shrink-0 pt-0.5 text-right text-[12px] font-semibold" style={{ color: d.colour }}>
-                      {p.labels.get(i.id)}
-                    </span>
+                    <StopBadge label={p.labels.get(i.id) ?? ""} colour={d.colour} />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{i.name}</span>
                       <span className="block text-mute">{where(i) || t("noAddress")}</span>

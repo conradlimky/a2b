@@ -56,6 +56,16 @@ test.describe(`accessibility (axe, ${colorScheme})`, () => {
   }
 });
 
+test("Today and Journal on day 2 at night: the numbers are readable", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.clock.setFixedTime(new Date("2026-12-27T10:00:00+09:00"));
+  await signIn(page, "You", SEOUL);
+  for (const tab of ["Today", "Journal"]) {
+    await page.getByRole("tab", { name: tab, exact: true }).click();
+    await scan(page, `${tab} on day 2, dark`);
+  }
+});
+
 test.describe("keyboard only", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });

@@ -1,10 +1,11 @@
 "use client";
 /** Every expense, newest day first: what, who paid, how it's split, in its own currency and the trip's. */
 import { BedDouble, Bus, Pencil, ShoppingBag, Ticket, Utensils, Wallet, type LucideIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { expenseMinor } from "@/domain/budget";
 import type { ExpenseCategory, TripBundle } from "@/domain/types";
+import { fmtDay, fmtLongDate } from "@/lib/format";
 import { useExpenseSheet } from "./expense-sheet";
 import { fmt } from "./money";
 
@@ -14,7 +15,6 @@ export const CAT_ICON: Record<ExpenseCategory, LucideIcon> = {
 
 export function Expenses({ bundle, node, editable }: { bundle: TripBundle; node: (minor: number) => React.ReactNode; editable: boolean }) {
   const t = useTranslations("budget");
-  const f = useFormatter();
   const open = useExpenseSheet((s) => s.show);
   const cur = bundle.trip.currency;
   const name = (id: string) => bundle.members.find((m) => m.id === id)?.displayName ?? "?";
@@ -25,8 +25,8 @@ export function Expenses({ bundle, node, editable }: { bundle: TripBundle; node:
   return (
     <div className="grid gap-4">
       {[...byDate].map(([date, list]) => (
-        <section key={date} aria-label={f.dateTime(new Date(`${date}T00:00:00Z`), { dateStyle: "full" })}>
-          <h3 className="mb-1 text-[13px] font-semibold text-mute uppercase">{f.dateTime(new Date(`${date}T00:00:00Z`), { weekday: "short", day: "numeric", month: "short" })}</h3>
+        <section key={date} aria-label={fmtLongDate(date)}>
+          <h3 className="mb-1 text-[13px] font-semibold text-mute uppercase">{fmtDay(date)}</h3>
           <ul className="grid divide-y divide-line">
             {list.map((e) => {
               const Icon = CAT_ICON[e.category];

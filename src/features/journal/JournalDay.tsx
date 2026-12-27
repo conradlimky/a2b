@@ -8,6 +8,7 @@ import { useUpdateItem } from "@/data/hooks";
 import { useSaveEntry } from "@/data/journal-hooks";
 import { actualRoute, MAX_ENTRY_CHARS, plannedRoute, type Journal } from "@/domain/journal";
 import type { DayView, TripView } from "@/features/planner/derive";
+import { StopBadge } from "@/features/planner/ItemRow";
 import { Photos } from "./Photos";
 import { RouteSketch } from "./RouteSketch";
 
@@ -50,7 +51,7 @@ export function JournalDay({ view, d, journal, canEdit }: { view: TripView; d: D
                 <label className="flex min-h-11 items-center gap-3 rounded px-1 hover:bg-sunk">
                   <input key={String(i.visited)} type="checkbox" defaultChecked={i.visited} disabled={!canEdit} className="size-5 accent-[var(--action)]"
                     onChange={(e) => update.mutate({ id: i.id, patch: { visited: e.target.checked } })} />
-                  <span className="num w-7 shrink-0 text-center text-[13px] font-bold" style={{ color: d.colour }}>{label}</span>
+                  <span className="grid w-7 shrink-0 place-items-center">{label && <StopBadge label={label} colour={d.colour} />}</span>
                   <span className="min-w-0 flex-1 truncate">{i.name}</span>
                   {i.startTime && <span className="num text-[13px] text-mute">{i.startTime}</span>}
                 </label>

@@ -7,6 +7,7 @@ import { Segmented } from "@/components/form";
 import { useUpdateItem } from "@/data/hooks";
 import { dayStatus } from "@/domain/today";
 import type { DayView, TripView } from "@/features/planner/derive";
+import { StopBadge } from "@/features/planner/ItemRow";
 import { useLegs } from "@/features/planner/legs";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
@@ -90,8 +91,8 @@ export function TodayDay({ view, d, nowMin }: Props) {
                 <span className="num w-[92px] shrink-0 max-sm:w-[78px] max-sm:text-[12px] text-[13px] text-mute">
                   {start != null && end != null ? `${fmtHM(start)}–${fmtHM(end)}` : isNote ? item.startTime : t("noTime")}
                 </span>
-                <span className="num w-7 shrink-0 text-center text-[13px] font-bold" style={{ color: d.colour }} aria-hidden>
-                  {isNote ? <StickyNote className="mx-auto size-4 text-mute" /> : current.labels.get(item.id)}
+                <span className="grid w-7 shrink-0 place-items-center" aria-hidden>
+                  {isNote ? <StickyNote className="size-4 text-mute" /> : <StopBadge label={current.labels.get(item.id) ?? ""} colour={d.colour} />}
                 </span>
                 <button type="button" onClick={() => openDetails(item.id)} className={cn("min-w-0 flex-1 py-1 text-left hover:underline", status === "done" && "text-mute")}>
                   <span className="line-clamp-2">{item.name}</span>
