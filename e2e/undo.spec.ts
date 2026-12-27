@@ -35,7 +35,7 @@ test.describe("Undo for plans, days and bookings (M17)", () => {
     await page.getByRole("menuitem", { name: "Swap with" }).press("ArrowRight");
     await page.getByRole("menuitem", { name: /^Day 7/ }).click();
     await expect(d3.getByText("Gyeongbokgung Palace", { exact: true })).toBeVisible();
-    await expect(d3.getByText("Class, Hanyang University", { exact: true })).toBeVisible();
+    await expect(d3.getByText("Class, City University", { exact: true })).toBeVisible();
     await expect(d7.getByText("Seoul Forest", { exact: true })).toBeVisible();
     await expect(d7.getByText("Seoul Forest, class, Jamsil lights")).toBeVisible();
 
@@ -60,16 +60,16 @@ test.describe("Undo for plans, days and bookings (M17)", () => {
 
   test("delete a booking, undo brings it back, and it stays after a reload", async ({ page }) => {
     await page.getByRole("tab", { name: "Trip Log" }).click();
-    const card = page.locator("[data-booking]", { hasText: "MU-580" });
+    const card = page.locator("[data-booking]", { hasText: "ZZ-560" });
     await expect(card).toHaveCount(1);
     await card.getByRole("button", { name: /^Delete / }).click();
     await expect(page.getByRole("alertdialog")).toContainText("You can undo this.");
     await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
     await expect(card).toHaveCount(0);
-    await undoToast(page, "Deleted MU-580").click();
+    await undoToast(page, "Deleted ZZ-560").click();
     await expect(card).toHaveCount(1);
     await page.reload();
     await page.getByRole("tab", { name: "Trip Log" }).click();
-    await expect(page.locator("[data-booking]", { hasText: "MU-580" })).toHaveCount(1);
+    await expect(page.locator("[data-booking]", { hasText: "ZZ-560" })).toHaveCount(1);
   });
 });

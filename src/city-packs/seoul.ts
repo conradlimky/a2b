@@ -3,7 +3,8 @@
  * holidays, multi-source rush hours, climate normals, crowd events, and 64 door-to-door
  * transit routes read from Kakao Map on 6 Dec 2026 (the two for 9 Jan on 20 Dec).
  */
-import raw from "@/seed/data/seoul-a2b.json";
+import own from "@/seed/data/seoul-trip.json";
+import raw from "./seoul.json";
 import type { CityPack, CrowdEvent, KnownRoute, RouteStep, RushSource } from "./types";
 
 type RawStep = [string, ...(string | number)[]];
@@ -36,7 +37,7 @@ function step(s: RawStep): RouteStep {
 }
 
 const routes: Record<string, KnownRoute> = Object.fromEntries(
-  Object.entries(C.routes).map(([key, [minutes, fare, km, , steps]]) => [key, { minutes, fare, km, steps: steps.map(step) }]),
+  Object.entries({ ...C.routes, ...(own.routes as unknown as typeof C.routes) }).map(([key, [minutes, fare, km, , steps]]) => [key, { minutes, fare, km, steps: steps.map(step) }]),
 );
 
 const rush: RushSource[] = C.rush.map((r) => ({ key: r.k, short: r.short, name: r.n, url: r.u, am: r.am, pm: r.pm }));

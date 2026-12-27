@@ -43,11 +43,11 @@ describe("ICS", () => {
   it("writes Plan A stops in UTC, so 08:00 in Seoul is 23:00Z the day before", () => {
     const ics = tripIcs(seoul(), Date.UTC(2026, 11, 10));
     expect(ics.startsWith("BEGIN:VCALENDAR\r\n")).toBe(true);
-    const breakfast = ics.split("BEGIN:VEVENT").find((e) => e.includes("Breakfast near JULI302"))!;
+    const breakfast = ics.split("BEGIN:VEVENT").find((e) => e.includes("Breakfast near RIVER27"))!;
     expect(breakfast).toContain("DTSTART:20270108T230000Z");
     expect(breakfast).toContain("DTEND:20270108T233000Z");
     // bookings once, not their itinerary entries
-    expect(ics.match(/SUMMARY:MU-580/g)).toHaveLength(1);
+    expect(ics.match(/SUMMARY:ZZ-560/g)).toHaveLength(1);
     expect(ics).toContain("DTSTART:20270111T031500Z");
     for (const line of ics.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
   });

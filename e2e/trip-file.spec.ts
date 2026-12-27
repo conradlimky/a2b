@@ -21,7 +21,7 @@ test("a trip saved to a file opens on another device, and asks before replacing"
   await expect(phone.getByText("That isn't a trip file, or it's damaged.")).toBeVisible();
   // the demo trip is already here: ask first
   await phone.locator("[data-trip-file]").setInputFiles(file);
-  const dialog = phone.getByRole("alertdialog", { name: /Replace “Winter School/ });
+  const dialog = phone.getByRole("alertdialog", { name: /Replace “Winter by the Han/ });
   await expect(dialog).toContainText("The file was saved on Thu 10 Dec");
   await dialog.getByRole("button", { name: "Replace" }).click();
   await phone.waitForURL(`**${SEOUL}`);
@@ -33,12 +33,12 @@ test("a trip saved to a file opens on another device, and asks before replacing"
   await signIn(third, "Maya", "/");
   await third.evaluate(() => {
     const s = JSON.parse(localStorage.getItem("a2b.fixture.v6")!);
-    s.trips = s.trips.filter((t: { trip: { title: string } }) => !t.trip.title.startsWith("Winter School"));
+    s.trips = s.trips.filter((t: { trip: { title: string } }) => !t.trip.title.startsWith("Winter by the Han"));
     localStorage.setItem("a2b.fixture.v6", JSON.stringify(s));
   });
   await third.locator("[data-trip-file]").setInputFiles(file);
   await third.waitForURL(`**${SEOUL}`);
-  await expect(third.getByRole("heading", { level: 1 })).toContainText("Winter School");
+  await expect(third.getByRole("heading", { level: 1 })).toContainText("Winter by the Han");
   await other.close();
   await third.context().close();
 });

@@ -80,8 +80,8 @@ describe("sky", () => {
 
 describe("geo", () => {
   it("measures distance and keys routes like the prototype", () => {
-    expect(haversineKm({ lat: 37.534, lng: 127.069 }, { lat: 37.5575, lng: 127.0452 })).toBeCloseTo(3.37, 1);
-    expect(routeKey({ lat: 37.4492, lng: 126.4505 }, { lat: 37.534, lng: 127.069 })).toBe("37.449,126.451>37.534,127.069");
+    expect(haversineKm({ lat: 37.535, lng: 127.067 }, { lat: 37.5575, lng: 127.0452 })).toBeCloseTo(3.15, 1);
+    expect(routeKey({ lat: 37.4492, lng: 126.4505 }, { lat: 37.535, lng: 127.067 })).toBe("37.449,126.451>37.535,127.067");
   });
 });
 

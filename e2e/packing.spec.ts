@@ -37,7 +37,7 @@ test("packs things into compartments, names one, and it's all there after a relo
 
 test("a trip with no packing list starts one with the first thing", async ({ page }) => {
   await signIn(page, "You", "/");
-  await page.getByRole("link", { name: /Winter School/ }).click();
+  await page.getByRole("link", { name: /Winter by the Han/ }).click();
   await page.getByRole("button", { name: "Packing" }).click();
   await page.getByLabel("Add something to pack").fill("Down jacket");
   await page.keyboard.press("Enter");

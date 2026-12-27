@@ -21,6 +21,6 @@ describe("built-in shopping guide", () => {
     expect(G.refund("JP")).toMatchObject({ min: 5000, currency: "JPY" });
     expect(G.refund("FR")).toBeNull();
     expect(await G.tip({ text: "Sheet masks", country: "FR" })).toEqual({ shops: [], price: null, deals: [] });
-    expect((await G.tip({ text: "Flight ticket (MU-580)", country: "KR" })).shops).toEqual([]);
+    expect((await G.tip({ text: "Flight ticket (ZZ-560)", country: "KR" })).shops).toEqual([]);
   });
 });

@@ -23,7 +23,7 @@ test.describe("M10 export, import, notifications", () => {
   test("KML has 17 coloured day folders with Plan B inside; ICS has KST stops in UTC; PDF downloads", async ({ page }) => {
     const panel = await exportPanel(page);
     const kml = await downloadText(page, () => panel.getByRole("button", { name: "Map file (KML)" }).click());
-    expect(kml.name).toBe("winter-school-hanyang-university.kml");
+    expect(kml.name).toBe("winter-by-the-han-river.kml");
     const folders = await page.evaluate((xml) => {
       const doc = new DOMParser().parseFromString(xml, "application/xml");
       const top = [...doc.querySelectorAll("Document > Folder")];
@@ -39,10 +39,10 @@ test.describe("M10 export, import, notifications", () => {
     const ics = await downloadText(page, () => panel.getByRole("button", { name: "Calendar (ICS)" }).click());
     expect(ics.body).toContain("BEGIN:VCALENDAR");
     // 08:00 on Sat 9 Jan in Seoul is 23:00 UTC on the 8th
-    expect(ics.body).toMatch(/DTSTART:20270108T230000Z\r\nDTEND:20270108T233000Z\r\nSUMMARY:1\. Breakfast near JULI302/);
+    expect(ics.body).toMatch(/DTSTART:20270108T230000Z\r\nDTEND:20270108T233000Z\r\nSUMMARY:1\. Breakfast near RIVER27/);
 
     const [pdf] = await Promise.all([page.waitForEvent("download"), panel.getByRole("button", { name: "PDF" }).click()]);
-    expect(pdf.suggestedFilename()).toBe("winter-school-hanyang-university.pdf");
+    expect(pdf.suggestedFilename()).toBe("winter-by-the-han-river.pdf");
     expect((await readFile((await pdf.path())!)).subarray(0, 5).toString()).toBe("%PDF-");
   });
 
@@ -110,7 +110,7 @@ test.describe("M10 export, import, notifications", () => {
     await signIn(page, "You", SEOUL);
     await page.getByRole("button", { name: "Notifications, 1 unread" }).click();
     const n = page.locator("[data-notification=trip_soon]");
-    await expect(n).toContainText("Winter School @ Hanyang University starts tomorrow");
+    await expect(n).toContainText("Winter by the Han River starts tomorrow");
     await expect(n).toContainText("Sat 26 Dec · Day 1: 3 stops · first Incheon Airport Terminal 1 at 17:25");
     await page.getByRole("link", { name: "Notification settings" }).click();
     await expect(page).toHaveURL(/\/settings#notifications$/);

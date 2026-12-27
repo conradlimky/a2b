@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import raw from "@/seed/data/seoul-a2b.json";
+import raw from "@/city-packs/seoul.json";
 import { haversineKm } from "@/lib/geo";
 import { usualMinutes } from "./usual";
 

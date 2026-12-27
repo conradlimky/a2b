@@ -1,9 +1,9 @@
 import type { TripBundle } from "@/domain/types";
 import { buildJapanSeed } from "./japan";
-import { buildSeoulSeed } from "./seoul";
+import { buildSeoulSeed, HAS_SEOUL } from "./seoul";
 import { demoUserByName } from "./users";
 
-export { SEOUL_TRIP_ID } from "./seoul";
+export { SEOUL_TRIP_ID, SEOUL_VERSION } from "./seoul";
 export { JAPAN_TRIP_ID } from "./japan";
 export { DEMO_USERS, type DemoUser } from "./users";
 
@@ -16,5 +16,5 @@ function linkMembers(b: TripBundle): TripBundle {
   return b;
 }
 
-/** All seed trips, Seoul first. Fresh objects on every call so callers can mutate safely. */
-export const buildSeeds = (): TripBundle[] => [buildSeoulSeed(), buildJapanSeed()].map(linkMembers);
+/** All seed trips, Seoul first (when this build has it). Fresh objects on every call so callers can mutate safely. */
+export const buildSeeds = (): TripBundle[] => [...(HAS_SEOUL ? [buildSeoulSeed()] : []), buildJapanSeed()].map(linkMembers);

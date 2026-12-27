@@ -29,26 +29,26 @@ test.describe("M11 guides, ideas, journal", () => {
     await signIn(page, "You", SEOUL);
     await page.getByRole("tab", { name: "Overview" }).click();
     const guide = page.getByRole("region", { name: "Guide" });
-    await guide.getByLabel("Summary").fill("Seventeen winter days around Hanyang.");
+    await guide.getByLabel("Summary").fill("Seventeen winter days around the river.");
     await guide.getByRole("button", { name: "Publish guide" }).click();
-    const link = guide.getByRole("link", { name: /^Live: Winter School/ });
+    const link = guide.getByRole("link", { name: /^Live: Winter by the Han/ });
     await expect(link).toBeVisible();
     const href = (await link.getAttribute("href"))!;
-    expect(href).toMatch(/^\/guides\/winter-school-hanyang-university-[0-9a-f]{6}$/);
+    expect(href).toMatch(/^\/guides\/winter-by-the-han-river-[0-9a-f]{6}$/);
 
     await signOut(page);
     await page.goto("/explore");
     await expect(page.locator("[data-guide-card]")).toHaveCount(2);
-    await page.getByRole("searchbox", { name: "Search guides" }).fill("hanyang");
+    await page.getByRole("searchbox", { name: "Search guides" }).fill("han river");
     await expect(page.locator("[data-guide-card]")).toHaveCount(1);
-    await page.getByRole("link", { name: "Winter School @ Hanyang University" }).click();
+    await page.getByRole("link", { name: "Winter by the Han River" }).click();
     await expect(page).toHaveURL(new RegExp(`${href}$`));
     await expect(page.locator("[data-guide-badge]")).toContainText("Guide by You");
     await expect(page.getByRole("link", { name: "Sign in to use this guide" })).toBeVisible();
     await expect(day(page, 1)).toContainText("Incheon Airport Terminal 1");
     // booking entries, amounts and the add box are not in a guide
     const text = await page.locator("main, body").first().innerText();
-    expect(text).toContain("Breakfast near JULI302"); // ordinary stops stay (bookings: unit and pgTAP tests)
+    expect(text).toContain("Breakfast near RIVER27"); // ordinary stops stay (bookings: unit and pgTAP tests)
     expect(text).not.toMatch(/₩\s?54,000|54,000/);
     await expect(page.getByRole("tab", { name: "Budget" })).toHaveCount(0);
     await expect(page.getByPlaceholder(/Add a place/)).toHaveCount(0);

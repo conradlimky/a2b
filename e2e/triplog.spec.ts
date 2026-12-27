@@ -9,10 +9,10 @@ test.describe("Trip Log", () => {
     await page.setViewportSize({ width: 1400, height: 900 });
   });
 
-  test("JULI302 covers every night 26 Dec – 10 Jan; the log lists Konjiam once (days 8, 9) and Everland, not booked yet; stations and class are left out", async ({ page }) => {
+  test("RIVER27 covers every night 26 Dec – 10 Jan; the log lists Konjiam once (days 8, 9) and Everland, not booked yet; stations and class are left out", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     for (let n = 1; n <= 16; n++)
-      await expect(day(page, n).locator("[data-stays]")).toContainText(`JULI302, Jayang-dong${n === 1 ? "Check-in 21:00 · " : ""}Night ${n} of 16`);
+      await expect(day(page, n).locator("[data-stays]")).toContainText(`RIVER27, Jayang-dong${n === 1 ? "Check-in 21:00 · " : ""}Night ${n} of 16`);
     const last = day(page, 17).locator("[data-stays]");
     await expect(last).toContainText("Check-out 07:45");
     await expect(last).not.toContainText("Night");
@@ -31,14 +31,14 @@ test.describe("Trip Log", () => {
     await expect(konjiam.locator("[data-booking-state]")).toHaveText("Not booked yet");
     const everland = page.locator('[data-log-place="Everland"]');
     await expect(everland.locator("[data-booking-state]")).toHaveText("Not booked yet");
-    // grouped by category by default; JULI302, stations and class are left out (collapsed)
+    // grouped by category by default; RIVER27, stations and class are left out (collapsed)
     await expect(page.locator('[data-log-group="activity"] [data-log-place="Everland"]')).toBeVisible();
-    for (const n of ["Check in at JULI302", "Class, Hanyang University", "Bukhansan Ui station (trailhead)"])
+    for (const n of ["Check in at RIVER27", "Class, City University", "Bukhansan Ui station (trailhead)"])
       await expect(page.locator(`[data-left-out] [data-log-place="${n}"]`)).toBeHidden();
-    await expect(page.locator('[data-log-place*="JULI302"]:visible')).toHaveCount(0);
+    await expect(page.locator('[data-log-place*="RIVER27"]:visible')).toHaveCount(0);
     await page.getByText("Left out of the log").click();
-    await expect(page.locator('[data-left-out] [data-log-place="Class, Hanyang University"]')).toBeVisible();
-    const stay = page.locator("[data-booking]", { hasText: "JULI302" });
+    await expect(page.locator('[data-left-out] [data-log-place="Class, City University"]')).toBeVisible();
+    const stay = page.locator("[data-booking]", { hasText: "RIVER27" });
     await expect(stay).toContainText("Check-in Sat 26 Dec 21:00 → Check-out Mon 11 Jan 07:45");
     await expect(stay).toContainText("16 nights");
 

@@ -5,7 +5,7 @@ import { SEOUL, signIn, test } from "./helpers";
 test("a trip opened from the belt shows its case; each thing opens its section; Back returns to the case", async ({ page }) => {
   await signIn(page, "You", "/");
   await expect(page.getByRole("heading", { name: "Your trips" })).toBeVisible();
-  await page.getByRole("link", { name: /Winter School/ }).click();
+  await page.getByRole("link", { name: /Winter by the Han/ }).click();
   await expect(page).toHaveURL(new RegExp(`${SEOUL}$`));
   const things = page.getByRole("navigation", { name: "In this suitcase" }).getByRole("button");
   await expect(things).toHaveText(["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Checklists", "Packing", "Shopping", "Journal", "Conditions"]);
@@ -34,7 +34,7 @@ test("a trip opened by its address goes straight to the plan, and its case is on
 
 test("a day's chip jumps to that day, and Back stays in the plan until the case", async ({ page }) => {
   await signIn(page, "You", "/");
-  await page.getByRole("link", { name: /Winter School/ }).click();
+  await page.getByRole("link", { name: /Winter by the Han/ }).click();
   const things = page.getByRole("navigation", { name: "In this suitcase" }).getByRole("button");
   await things.filter({ hasText: "Itinerary" }).click();
   const plan = page.getByRole("tab", { name: "Itinerary", exact: true });

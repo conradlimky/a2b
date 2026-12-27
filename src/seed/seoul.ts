@@ -1,9 +1,9 @@
 /**
- * Seoul seed: "Winter School @ Hanyang University", converted from the A2B prototype's sample
- * (`data/seoul-a2b.json`, extracted from `../a2b trip planner.html`), which follows the itinerary Doc.
+ * The Seoul trip. `data/seoul-trip.json` is a made-up one for the tests; `next.config.ts` swaps in
+ * the owner's own (git-ignored) on their computer, and `data/no-trip.json` in every public build.
  */
 import { parsePriced } from "@/domain/checklist-ops";
-import raw from "./data/seoul-a2b.json";
+import raw from "@/seed/data/seoul-trip.json";
 import { initialKeys } from "@/lib/order";
 import { addDays } from "@/lib/time";
 import type {
@@ -91,9 +91,13 @@ const S = raw.sample as unknown as {
     notes: string;
   }[];
   expenses: { id: string; description: string; amount: number; category: string; date: string; paidBy: string }[];
-  checklists: { id: string; title: string; items: { id: string; text: string; done: boolean }[] }[];
+  checklists: { id: string; title: string; slotNames?: Record<string, string>; items: { id: string; text: string; done: boolean; qty?: number; slot?: string; shop?: string }[] }[];
 };
 
+/** false in public builds, which carry no Seoul trip */
+export const HAS_SEOUL = !!S;
+/** raised when the owner's lists gain things, so browsers that saved the trip earlier get them too */
+export const SEOUL_VERSION: number = raw.version;
 export const SEOUL_TRIP_ID = seedUuid("seoul:trip");
 const id = (k: string) => seedUuid(`seoul:${k}`);
 const MODES: TravelMode[] = ["walk", "drive", "transit", "cycle", "flight", "none"];
@@ -190,7 +194,7 @@ export function buildSeoulSeed(): TripBundle {
     role: k === 0 ? "owner" : "editor",
     status: "active",
   }));
-  // the prototype keeps MU-8603's landing time as its start; it is an arrival (departure unknown)
+  // the prototype keeps the first flight's landing time as its start; it is an arrival (departure unknown)
   const arrivalOnly = (r: (typeof S.reservations)[number]) => r.type === "flight" && /\blands\b/i.test(r.title);
   const reservations: Reservation[] = S.reservations.map((r) => arrivalOnly(r) ? { ...r, end: r.start, endTz: r.startTz ?? "", start: "", startTz: undefined } : r).map((r) => ({
     id: id(r.id),
@@ -238,7 +242,8 @@ export function buildSeoulSeed(): TripBundle {
       title: c.title,
       kind: /buy|pack/i.test(c.title) ? "packing" : "todo",
       sortKey: ckKeys[k],
-      items: c.items.map((x, j) => ({ id: id(x.id), ...priced(x.text), done: x.done, assigneeId: null, sortKey: keys[j] })),
+      ...(c.slotNames && { slotNames: c.slotNames }),
+      items: c.items.map(({ id: key, text, done, ...more }, j) => ({ ...more, id: id(key), ...priced(text), done, assigneeId: null, sortKey: keys[j] })),
     };
   });
   return {

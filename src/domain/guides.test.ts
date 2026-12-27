@@ -22,7 +22,7 @@ describe("guide content", () => {
     expect(c.days.every((d) => d.plans[0].isPrimary)).toBe(true);
   });
   it("slugs are lower-case words plus a suffix", () => {
-    expect(guideSlug("Winter School @ Hanyang University!", "3f9a2c")).toBe("winter-school-hanyang-university-3f9a2c");
+    expect(guideSlug("Winter by the Han River!", "3f9a2c")).toBe("winter-by-the-han-river-3f9a2c");
     expect(guideSlug("서울", "abcdef")).toBe("guide-abcdef");
   });
 });

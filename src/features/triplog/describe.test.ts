@@ -21,11 +21,11 @@ describe("describeBooking", () => {
     });
   });
   it("shows an arrival-only flight", () => {
-    const mu = seoul.reservations.find((r) => r.title.startsWith("MU-8603"))!;
+    const mu = seoul.reservations.find((r) => r.title.startsWith("ZZ-8613"))!;
     expect(describeBooking(mu, t, "Asia/Seoul")).toEqual({ main: "Arrives 17:25 ICN", detail: "Sat 26 Dec", zones: null });
   });
   it("shows a stay as check-in → check-out with its nights", () => {
-    const juli = seoul.reservations.find((r) => r.title.startsWith("JULI302"))!;
+    const juli = seoul.reservations.find((r) => r.title.startsWith("RIVER27"))!;
     expect(describeBooking(juli, t, "Asia/Seoul")).toEqual({
       main: "Check-in Sat 26 Dec 21:00 → Check-out Mon 11 Jan 07:45",
       detail: "16 nights",

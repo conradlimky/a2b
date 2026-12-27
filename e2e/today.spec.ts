@@ -12,16 +12,16 @@ test.describe("Today (M13)", () => {
     await expect(page.getByRole("tab", { name: "Today", exact: true })).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("[data-today-status]")).toHaveText("Day 3 of 17 · 10:00 in Seoul");
     await expect(page.locator("[data-now]")).toContainText("Seoul Forest");
-    await expect(page.locator("[data-next]")).toContainText("Class, Hanyang University");
+    await expect(page.locator("[data-next]")).toContainText("Class, City University");
     await expect(page.locator("[data-leave-by]")).toContainText(/^Leave by 1[12]:\d\d \(in /);
     await expect(stop(page, "Seoul Forest")).toHaveAttribute("data-today-stop", "now");
     await expect(stop(page, "Cafe Onion Seongsu")).toHaveAttribute("data-today-stop", "done");
-    await expect(page.locator("[data-today-stay]")).toContainText("JULI302, Jayang-dong, night 3 of 16");
+    await expect(page.locator("[data-today-stay]")).toContainText("RIVER27, Jayang-dong, night 3 of 16");
 
     await page.getByRole("button", { name: "+30 min" }).click();
-    await expect(page.locator("[data-pushed]")).toHaveText("Moved 1 stop by 30 min. Class, Hanyang University keeps its time.");
+    await expect(page.locator("[data-pushed]")).toHaveText("Moved 1 stop by 30 min. Class, City University keeps its time.");
     await expect(stop(page, "Seoul Forest")).toContainText("10:15–11:15");
-    await expect(stop(page, "Class, Hanyang University")).toContainText("13:00–17:30");
+    await expect(stop(page, "Class, City University")).toContainText("13:00–17:30");
 
     await page.getByRole("button", { name: "Undo", exact: true }).first().click();
     await expect(stop(page, "Seoul Forest")).toContainText("09:45–10:45");
@@ -32,10 +32,10 @@ test.describe("Today (M13)", () => {
     await signIn(page, "You", SEOUL);
     await expect(page.locator("[data-next]")).toContainText("Cafe Onion Seongsu");
     await expect(page.locator("[data-leave-by]")).toHaveText(/^Leave by 0[78]:\d\d \(in /);
-    await expect(page.locator("[data-next]").getByRole("link", { name: /^Directions/ })).toHaveAttribute("href", /JULI302.*Cafe%20Onion/);
+    await expect(page.locator("[data-next]").getByRole("link", { name: /^Directions/ })).toHaveAttribute("href", /RIVER27.*Cafe%20Onion/);
     const back = page.locator("[data-way-back]");
     await expect(back).toContainText(/\d+ min (on foot|by public transport) from /);
-    await expect(back.getByRole("link")).toHaveAttribute("href", /JULI302/);
+    await expect(back.getByRole("link")).toHaveAttribute("href", /RIVER27/);
   });
 
   test("Tonight says when tomorrow starts; a cost added in Today counts towards today's total", async ({ page }) => {
@@ -71,7 +71,7 @@ test.describe("Today (M13)", () => {
   test("the last day: no free time on the way to the airport or after the flight, and no missing bed", async ({ page }) => {
     await page.clock.setFixedTime(kst("2027-01-11", "06:00"));
     await signIn(page, "You", SEOUL);
-    await expect(page.locator("[data-next]")).toContainText("Leave JULI302 at 07:45");
+    await expect(page.locator("[data-next]")).toContainText("Leave RIVER27 at 07:45");
     await expect(page.locator("[data-leave-by]")).toHaveCount(0);
     await expect(page.locator("[data-window]:visible")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Check-out" })).toBeVisible();
@@ -103,7 +103,7 @@ test.describe("Today (M13)", () => {
     await page.getByRole("tab", { name: "Overview", exact: true }).click();
     const tickets = page.locator("[data-ready-kind=tickets]");
     await expect(tickets).toContainText("1 ticket");
-    await expect(tickets).not.toContainText("MU-8603");
+    await expect(tickets).not.toContainText("ZZ-8613");
   });
 
   test("the itinerary and the calendar open on today", async ({ page }) => {
@@ -139,6 +139,6 @@ test.describe("Today (M13)", () => {
     await page.getByRole("menuitem", { name: "15 min earlier" }).click();
     await expect(day3.locator("li[data-item]").filter({ hasText: "Cafe Onion Seongsu" })).toContainText("08:15");
     await expect(day3.locator("li[data-item]").filter({ hasText: "Seoul Forest" })).toContainText("09:30");
-    await expect(day3.locator("li[data-item]").filter({ hasText: "Hanyang University" })).toContainText("13:00");
+    await expect(day3.locator("li[data-item]").filter({ hasText: "City University" })).toContainText("13:00");
   });
 });

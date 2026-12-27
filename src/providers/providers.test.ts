@@ -10,7 +10,7 @@ import { googleDirections, kakaoDirections } from "./directions";
 import { solve } from "./optimiser/local";
 
 const P = createProviders("mock");
-const JULI302 = { lat: 37.534, lng: 127.069 };
+const RIVER27 = { lat: 37.535, lng: 127.067 };
 const INCHEON = { lat: 37.4492, lng: 126.4505 };
 
 describe("registry", () => {
@@ -22,7 +22,7 @@ describe("registry", () => {
 
 describe("places (mock)", () => {
   it("finds Cafe Onion in Seongsu and resolves details", async () => {
-    const [hit] = await P.places.autocomplete({ query: "cafe onion", sessionToken: "t", bias: JULI302 });
+    const [hit] = await P.places.autocomplete({ query: "cafe onion", sessionToken: "t", bias: RIVER27 });
     expect(hit.name).toMatch(/Cafe Onion/);
     const d = await P.places.details(hit.providerPlaceId);
     expect(d?.location.lat).toBeCloseTo(37.5447, 3);
@@ -51,16 +51,16 @@ describe("hourly weather (Open-Meteo)", () => {
 
 describe("routing (mock)", () => {
   it("uses the stored Kakao route for a known pair", async () => {
-    const r = await P.routing.route({ from: INCHEON, to: JULI302, mode: "transit" });
+    const r = await P.routing.route({ from: INCHEON, to: RIVER27, mode: "transit" });
     expect(r?.quality).toBe("known");
     expect(r?.seconds).toBe(103 * 60);
     expect(r?.steps.some((s) => s.kind === "bus" && s.line === "6013")).toBe(true);
   });
   it("estimates unknown pairs at 1.3 × straight line, with Seoul fares", async () => {
-    const r = await P.routing.route({ from: JULI302, to: { lat: 37.5575, lng: 127.0452 }, mode: "walk" });
+    const r = await P.routing.route({ from: RIVER27, to: { lat: 37.5575, lng: 127.0452 }, mode: "walk" });
     expect(r?.quality).toBe("estimate");
     expect(r!.meters / 1000).toBeCloseTo(3.37 * 1.3, 0);
-    const m = await P.routing.matrix([JULI302, INCHEON], "drive");
+    const m = await P.routing.matrix([RIVER27, INCHEON], "drive");
     expect(m[0][0]).toBe(0);
     expect(m[0][1]).toBeGreaterThan(0);
   });
@@ -101,10 +101,10 @@ describe("optimiser (local)", () => {
 });
 
 describe("directions links", () => {
-  const a = { name: "JULI302", ...JULI302 };
-  const b = { name: "Hanyang Univ", lat: 37.5575, lng: 127.0452 };
+  const a = { name: "RIVER27", ...RIVER27 };
+  const b = { name: "City Univ", lat: 37.5575, lng: 127.0452 };
   it("builds Kakao and Google URLs", () => {
-    expect(kakaoDirections.url(a, b, "transit")).toBe("https://map.kakao.com/link/by/traffic/JULI302,37.534000,127.069000/Hanyang%20Univ,37.557500,127.045200");
+    expect(kakaoDirections.url(a, b, "transit")).toBe("https://map.kakao.com/link/by/traffic/RIVER27,37.535000,127.067000/City%20Univ,37.557500,127.045200");
     const g = new URL(googleDirections.url(a, b, "walk"));
     expect(g.searchParams.get("travelmode")).toBe("walking");
   });
@@ -121,12 +121,12 @@ describe("fx, weather, flights, ai, email (mocks)", () => {
     expect(r.rate).toBeCloseTo(1.34 / 1365, 6);
   });
   it("gives Seoul January normals with a snow chance", async () => {
-    const [w] = await P.weather.daily(JULI302, ["2027-01-02"]);
+    const [w] = await P.weather.daily(RIVER27, ["2027-01-02"]);
     expect(w).toMatchObject({ hi: 2.1, lo: -5.5, basis: "normal" });
     expect(w.precipChance).toBeCloseTo(7.1 / 31, 3);
   });
   it("scripts a flight delay", async () => {
-    expect((await P.flights.status("MU8603", "2026-12-26"))?.state).toBe("delayed");
+    expect((await P.flights.status("ZZ8613", "2026-12-26"))?.state).toBe("delayed");
   });
   it("proposes tool calls instead of writing", async () => {
     const { ctx } = tripContext(buildSeeds()[0]);
@@ -137,8 +137,8 @@ describe("fx, weather, flights, ai, email (mocks)", () => {
     expect(none.toolCalls).toEqual([]);
   });
   it("parses a flight confirmation", async () => {
-    const [r] = await P.emailParser.parse("Booking reference: QX7P2L\nFlight MU 580 departs Incheon 2027-01-11 12:15");
-    expect(r).toMatchObject({ type: "flight", flightNo: "MU580", confirmationNo: "QX7P2L", startAt: "2027-01-11T12:15" });
+    const [r] = await P.emailParser.parse("Booking reference: QX7P2L\nFlight ZZ 560 departs Incheon 2027-01-11 12:15");
+    expect(r).toMatchObject({ type: "flight", flightNo: "ZZ560", confirmationNo: "QX7P2L", startAt: "2027-01-11T12:15" });
   });
 });
 
@@ -168,7 +168,7 @@ describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
       snowfall_sum: [0, 0],
     };
     vi.stubGlobal("fetch", async () => Response.json({ daily }));
-    const r = await createProviders("open").weather.daily(JULI302, ["2026-12-31", "2027-01-01", "2027-01-05"]);
+    const r = await createProviders("open").weather.daily(RIVER27, ["2026-12-31", "2027-01-01", "2027-01-05"]);
     expect(r.map((w) => [w.date, w.basis])).toEqual([["2026-12-31", "forecast"], ["2027-01-01", "normal"], ["2027-01-05", "normal"]]);
     expect(r[0]).toMatchObject({ hi: 3.2, lo: -11.7, precipChance: 0.08 });
     expect(r[1].lo).toBeLessThan(0);
@@ -220,10 +220,10 @@ describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
     expect(await P.details("N2")).toMatchObject({ provider: "osm", kind: "cafe", address: "84 Rua de Belém, Lisbon, Portugal" });
     // Seoul's Gwangjang Market is no use in Lisbon, but comes first in Seoul
     expect((await P.autocomplete({ query: "market", bias: lisbon, sessionToken: "t" })).some((s) => /Gwangjang/.test(s.name))).toBe(false);
-    expect((await P.autocomplete({ query: "Gwangjang Market", bias: JULI302, sessionToken: "t" }))[0].providerPlaceId).toBe("mock:gwangjang-market");
+    expect((await P.autocomplete({ query: "Gwangjang Market", bias: RIVER27, sessionToken: "t" }))[0].providerPlaceId).toBe("mock:gwangjang-market");
     // a name in an import is never matched to the other side of the world
-    expect(await P.resolveText("belem", JULI302)).toBeNull();
+    expect(await P.resolveText("belem", RIVER27)).toBeNull();
     vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
-    expect((await P.autocomplete({ query: "Gyeongbokgung", bias: JULI302, sessionToken: "t" }))[0].name).toMatch(/^Gyeongbokgung/);
+    expect((await P.autocomplete({ query: "Gyeongbokgung", bias: RIVER27, sessionToken: "t" }))[0].name).toMatch(/^Gyeongbokgung/);
   });
 });

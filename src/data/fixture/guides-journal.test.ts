@@ -13,7 +13,7 @@ describe("fixture guides", () => {
   it("the owner publishes, anyone reads, republishing keeps the link, unpublishing removes it", async () => {
     await as("you@a2b.test");
     const slug = await repo.publishGuide(SEOUL_TRIP_ID, "Seventeen winter days");
-    expect(slug).toMatch(/^winter-school-hanyang-university-[0-9a-f]{6}$/);
+    expect(slug).toMatch(/^winter-by-the-han-river-[0-9a-f]{6}$/);
     expect(await repo.publishGuide(SEOUL_TRIP_ID, "Updated")).toBe(slug);
     expect(await repo.guideForTrip(SEOUL_TRIP_ID)).toMatchObject({ slug, summary: "Updated", dayCount: 17 });
     await auth.signOut();

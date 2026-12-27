@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D112) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D113) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -28,6 +28,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - `src/app/` holds routes only (thin). Pure logic in `src/lib/` with unit tests next to it (`*.test.ts`).
 - **Every external service goes through `src/providers/<kind>/types.ts`** with a `mock.ts` that needs no keys. Pick implementations in `src/providers/registry.ts`. Never import a provider implementation directly from UI code. `NEXT_PUBLIC_PROVIDER_SET=open` turns on live weather and FX (the default on Vercel via `vercel.json`; `mock` elsewhere and always in e2e). Write `process.env.NEXT_PUBLIC_X` out in full: a computed name is undefined in the browser (lint rule).
 - **Data access goes through `src/data/`**: `backend()` returns `{ auth, repo, realtime }` (`src/data/types.ts`); components use the TanStack Query hooks in `src/data/hooks.ts`, never `supabase-js`. Two backends implement the same interface: `src/data/fixture/` (localStorage, demo users, emulates RLS) and `src/data/supabase/` (browser client, RPCs, `trip_summaries` view). A new repository method needs both, plus a fixture test in `src/data/fixture/fixture.test.ts`.
+- Whose Seoul trip (D113): `next.config.ts` swaps `@/seed/data/seoul-trip.json` per build: the owner's `private/seoul-trip.json` in `npm run dev` here, the made-up one in tests and e2e (`A2B_SAMPLE_TRIP=1`), none on Vercel. Never copy anything from `private/` into a tracked file. To add to the owner's lists, edit that file and raise its `version` (`seedUpdate()` in `src/data/fixture/seed-update.ts` brings saved browsers up to date). Single e2e specs that use Seoul need a dev server started with `A2B_SAMPLE_TRIP=1`.
 - Data source: `NEXT_PUBLIC_DATA_SOURCE=fixture` (default, demo backend in the browser, no keys) or `supabase` (local stack via `.env.local`). Demo users: you/maya/ken/priya `@a2b.test`; the Supabase seed password is in `scripts/gen-seed-sql.ts`.
 - Item logic (new place item, move, hours text) is pure in `src/domain/item-ops.ts`; item writes are optimistic via `useAddPlace` / `useUpdateItem` / `useMoveItem` / `useDeleteItem` (cache first, rollback on error). Places UI lives in `src/features/places/` (search hook with 250 ms debounce + session tokens, link/coords parser, Add box, details drawer).
 - Trip-shaping logic (new trip, date changes) is pure in `src/domain/trip-ops.ts` and shared by both backends; Supabase applies it through the `create_trip` / `apply_trip_changes` RPCs. After changing the schema: new migration → `npx supabase db reset` → `npm run db:types`.
@@ -95,5 +96,5 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 
 ## Key decisions (details in PLAN.md §2)
 - Name A2B. Open map stack (MapLibre + OpenFreeMap / "snowfield" fallback) by default; Google is opt-in. Directions links: Kakao in South Korea, Google elsewhere.
-- Local backend: Supabase CLI on Docker. Seeds: Seoul (from the A2B prototype and the itinerary Doc; one traveller) + Japan (3 people, 3 hotels).
+- Local backend: Supabase CLI on Docker. Seeds: Seoul (made-up, tests only; the owner's own trip is in git-ignored `private/`, D113) + Japan (3 people, 3 hotels).
 - Day plans (A/B) are first-class: items belong to a `day_plan`.

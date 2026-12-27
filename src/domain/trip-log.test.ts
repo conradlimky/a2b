@@ -6,8 +6,8 @@ const [seoul, japan] = buildSeeds();
 
 describe("trip log index (D64)", () => {
   it("guesses categories from names", () => {
-    expect(guessKind("Class, Hanyang University")).toBe("other");
-    expect(guessKind("Check in at JULI302")).toBe("lodging");
+    expect(guessKind("Class, City University")).toBe("other");
+    expect(guessKind("Check in at RIVER27")).toBe("lodging");
     expect(guessKind("Mesh Coffee, Seongsu")).toBe("cafe");
     expect(guessKind("Achasan station, exit 2 (trailhead)")).toBe("transit");
     expect(guessKind("Lunch by Achasan station")).toBe("food");
@@ -30,9 +30,9 @@ describe("trip log index (D64)", () => {
   it("leaves out lodging, stations, airports, class and generic stops", () => {
     const { places, leftOut } = logEntries(seoul);
     const out = leftOut.map((e) => e.name);
-    for (const n of ["Check in at JULI302", "Incheon Airport Terminal 1", "Class, Hanyang University", "Lunch near Konkuk Univ station", "Bukhansan Ui station (trailhead)"])
+    for (const n of ["Check in at RIVER27", "Incheon Airport Terminal 1", "Class, City University", "Lunch near Konkuk Univ station", "Bukhansan Ui station (trailhead)"])
       expect(out).toContain(n);
-    expect(places.some((e) => /JULI302|^Class|exit 2|Ui station|Airport/.test(e.name))).toBe(false);
+    expect(places.some((e) => /RIVER27|^Class|exit 2|Ui station|Airport/.test(e.name))).toBe(false);
     // the class repeats on many days but is one entry
     expect(out.filter((n) => n.startsWith("Class"))).toHaveLength(1);
   });

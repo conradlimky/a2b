@@ -5,7 +5,7 @@ describe("things on a list", () => {
   it.each([
     ["Inner thermal wear", "tshirt"], ["Down jacket", "jacket"], ["Shell pants", "trousers"], ["Neck warmer", "scarf"], ["Hiking shoes", "shoes"], ["Crampons (aijen)", "spikes"],
     ["Ski helmet + goggles", "helmet"], ["Waterproof hiking boots", "boots"], ["Thermos", "bottle"], ["Power bank", "charger"], ["Trekking poles", "brolly"], ["Headlamp", "gadget"],
-    ["Flight ticket (MU-580)", "ticket"], ["Sheet masks", "mask"], ["Hand warmers", "warmer"], ["Honey butter almonds", "snack"], ["Something else", "parcel"], ["Sunscreen", "cream"],
+    ["Flight ticket (ZZ-560)", "ticket"], ["Sheet masks", "mask"], ["Hand warmers", "warmer"], ["Honey butter almonds", "snack"], ["Something else", "parcel"], ["Sunscreen", "cream"],
   ] as const)("%s", (text, good) => expect(goodFor(text)).toBe(good));
 
   it("takes a colour from the name, else always the same one", () => {

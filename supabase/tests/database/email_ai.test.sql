@@ -13,7 +13,7 @@ $$;
 
 -- an email already received for "You" (the webhook writes with the secret key, as postgres here)
 insert into public.inbound_emails (user_id, subject, raw_text)
-  values (pg_temp.uid('you@a2b.test'), 'Your e-ticket', 'Flight MU-580');
+  values (pg_temp.uid('you@a2b.test'), 'Your e-ticket', 'Flight ZZ-560');
 select set_config('a2b.you', pg_temp.uid('you@a2b.test')::text, true);
 
 -- ── the owner gets a token and sees their own mail ──────────────────────────────────

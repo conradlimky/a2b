@@ -56,3 +56,6 @@ tmp/
 
 # screenshots and notes sent from inside the dev build
 /notes/
+
+# the owner's own trip: only this computer's dev build carries it (next.config.ts)
+/private/

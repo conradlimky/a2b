@@ -29,7 +29,7 @@ test.describe("offline app", () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Winter School @ Hanyang University" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Winter by the Han River" })).toBeVisible();
     const banner = page.locator("[data-offline]");
     await expect(banner).toContainText("You're offline.");
 
@@ -40,14 +40,14 @@ test.describe("offline app", () => {
 
     // still gone after an immediate reload without a connection (the device copy has the change)
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Winter School @ Hanyang University" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Winter by the Han River" })).toBeVisible();
     await expect(cafe).toHaveCount(visits - 1);
 
     await context.setOffline(false);
     await expect(page.getByText("Synced 1 change made offline.")).toBeVisible();
     await expect(banner).toHaveCount(0);
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Winter School @ Hanyang University" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Winter by the Han River" })).toBeVisible();
     await expect(cafe).toHaveCount(visits - 1);
   });
 
@@ -60,8 +60,8 @@ test.describe("offline app", () => {
     await context.setOffline(true);
     await page.goto("/settings");
     await expect(page.getByRole("heading", { name: "This page isn't saved on this device" })).toBeVisible();
-    await page.getByRole("link", { name: /Winter School/ }).click();
-    await expect(page.getByRole("heading", { name: "Winter School @ Hanyang University" })).toBeVisible();
+    await page.getByRole("link", { name: /Winter by the Han/ }).click();
+    await expect(page.getByRole("heading", { name: "Winter by the Han River" })).toBeVisible();
   });
 
   test("the addresses list shows each day's stops", async ({ page }) => {

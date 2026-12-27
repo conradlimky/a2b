@@ -10,7 +10,7 @@ test("signed-out visitors go to sign in, then back where they were", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Winter School @ Hanyang University",
+      name: "Winter by the Han River",
     }),
   ).toBeVisible();
 });
@@ -20,7 +20,7 @@ test("each demo user sees only their own trips (no keys or backend)", async ({
 }) => {
   await signIn(page, "You");
   await expect(
-    page.getByRole("link", { name: /Winter School @ Hanyang University/ }),
+    page.getByRole("link", { name: /Winter by the Han River/ }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: /5 days in Japan/ })).toHaveCount(
     0,
@@ -29,7 +29,7 @@ test("each demo user sees only their own trips (no keys or backend)", async ({
   await expect(
     page.getByRole("link", { name: /5 days in Japan/ }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /Winter School/ })).toHaveCount(
+  await expect(page.getByRole("link", { name: /Winter by the Han/ })).toHaveCount(
     0,
   );
   await page.goto(SEOUL);
@@ -49,7 +49,7 @@ test("Seoul trip: hero, 17 days, Plan B on 5 Jan, pins on the map", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Winter School @ Hanyang University",
+      name: "Winter by the Han River",
     }),
   ).toBeVisible();
   await expect(page.locator("section[id^=day-]")).toHaveCount(17);

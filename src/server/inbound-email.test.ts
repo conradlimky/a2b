@@ -32,13 +32,13 @@ function memoryStore() {
 const msg = (to: string, text = SAMPLE_FLIGHT.text, subject = SAMPLE_FLIGHT.subject) => ({ to, from: SAMPLE_FLIGHT.from, subject, text });
 
 describe("inbound email pipeline", () => {
-  it("files the MU-580 confirmation on the Seoul trip as needs review on 11 Jan", async () => {
+  it("files the ZZ-560 confirmation on the Seoul trip as needs review on 11 Jan", async () => {
     const { store, saved, finished, seoul } = memoryStore();
     const res = await receiveEmail(store, mockEmailParser, msg(inboundAddress("abc123def456")), () => "new-id");
     expect(res.status).toBe("parsed");
     expect(res.tripId).toBe(seoul.trip.id);
     expect(saved).toHaveLength(1);
-    expect(saved[0].r).toMatchObject({ tripId: seoul.trip.id, status: "needs_review", startAt: "2027-01-11T12:15", flightNo: "MU580" });
+    expect(saved[0].r).toMatchObject({ tripId: seoul.trip.id, status: "needs_review", startAt: "2027-01-11T12:15", flightNo: "ZZ560" });
     expect(saved[0].emailId).toBe("email-1");
     expect(res.bookings[0].duplicateOf).toBeTruthy();
     expect(finished).toEqual([{ status: "parsed", tripId: seoul.trip.id }]);

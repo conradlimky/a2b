@@ -8,7 +8,7 @@ test("belt to case to section, clicking the things themselves", async ({ page })
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await signIn(page, "You", "/");
   await expect(page.locator("[data-belt=ready]")).toBeAttached();
-  await page.getByRole("link", { name: /Winter School/ }).click();
+  await page.getByRole("link", { name: /Winter by the Han/ }).click();
   await expect(page.locator("[data-case=open]")).toBeVisible();
   // the wallet lies just above its label
   const label = (await page.getByRole("button", { name: "Budget" }).boundingBox())!;
@@ -82,7 +82,7 @@ test("things drop into the 3D cart and open when tapped", async ({ page }) => {
 test("the belt still has its cases after coming back from a trip", async ({ page }) => {
   await signIn(page, "You", "/");
   await expect(page.locator("[data-belt=ready]:visible")).toBeVisible();
-  await page.getByRole("link", { name: /Winter School/ }).click();
+  await page.getByRole("link", { name: /Winter by the Han/ }).click();
   await expect(page.locator("[data-case=open]")).toBeVisible();
   await page.goBack();
   await expect(page.locator("[data-belt=ready]:visible")).toBeVisible();

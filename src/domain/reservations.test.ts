@@ -78,8 +78,8 @@ describe("time zones", () => {
 });
 
 describe("lodging", () => {
-  const juli = seoul.reservations.find((r) => r.title.startsWith("JULI302"))!;
-  it("JULI302 covers every night 26 Dec – 10 Jan and checks out on 11 Jan", () => {
+  const juli = seoul.reservations.find((r) => r.title.startsWith("RIVER27"))!;
+  it("RIVER27 covers every night 26 Dec – 10 Jan and checks out on 11 Jan", () => {
     const ns = nights(juli);
     expect(ns[0]).toBe("2026-12-26");
     expect(ns.at(-1)).toBe("2027-01-10");

@@ -10,13 +10,13 @@ export interface SampleEmail {
 
 export const SAMPLE_FLIGHT: SampleEmail = {
   from: "bookings@example-air.test",
-  subject: "Your e-ticket: MU-580 Seoul Incheon to Kunming",
+  subject: "Your e-ticket: ZZ-560 Seoul Incheon to Kunming",
   text: `Thank you for booking with us.
 
 Booking reference: K7Q2PX
-Passenger: Conrad Lim
+Passenger: Sam Tan
 
-Flight MU-580
+Flight ZZ-560
 From: Seoul Incheon (ICN)
 To: Kunming Changshui (KMG), via Nanjing (NKG)
 Departs: 11 Jan 2027, 12:15

@@ -10,7 +10,7 @@ test.describe("M9 email import and assistant", () => {
     await page.setViewportSize({ width: 1400, height: 900 });
   });
 
-  test("pasting the MU-580 confirmation adds a needs-review flight on 11 Jan; confirming clears the flag", async ({ page }) => {
+  test("pasting the ZZ-560 confirmation adds a needs-review flight on 11 Jan; confirming clears the flag", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     await page.getByRole("tab", { name: "Trip Log" }).click();
     await page.getByRole("button", { name: "Import from email" }).click();
@@ -19,18 +19,18 @@ test.describe("M9 email import and assistant", () => {
     await dialog.getByLabel("Email text").fill(SAMPLE_FLIGHT.text);
     await dialog.getByRole("button", { name: "Read email" }).click();
     const found = dialog.locator("[data-found=flight]");
-    await expect(found).toContainText("MU-580 Seoul to Kunming");
+    await expect(found).toContainText("ZZ-560 Seoul to Kunming");
     await expect(found).toContainText("Dates fit this trip.");
     await expect(found).toContainText("already in the Trip Log");
     await found.getByRole("button", { name: "Add for review" }).click();
     await expect(found.getByRole("button", { name: "Added for review" })).toBeDisabled();
     await page.keyboard.press("Escape");
 
-    const card = page.locator("[data-booking]", { hasText: "MU-580 Seoul to Kunming" });
+    const card = page.locator("[data-booking]", { hasText: "ZZ-560 Seoul to Kunming" });
     await expect(card).toContainText("Needs review");
     await expect(card).toContainText("11 Jan");
     await expect(card).toContainText("Ref. K7Q2PX");
-    await card.getByRole("button", { name: "Confirm MU-580 Seoul to Kunming" }).click();
+    await card.getByRole("button", { name: "Confirm ZZ-560 Seoul to Kunming" }).click();
     await expect(card).not.toContainText("Needs review");
   });
 

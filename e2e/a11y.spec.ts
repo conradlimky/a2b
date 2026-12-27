@@ -42,7 +42,7 @@ test.describe(`accessibility (axe, ${colorScheme})`, () => {
 
   test("the open suitcase", async ({ page }) => {
     await signIn(page, "You", "/");
-    await page.getByRole("link", { name: /Winter School/ }).click();
+    await page.getByRole("link", { name: /Winter by the Han/ }).click();
     await expect(page.locator("[data-case=open]")).toBeVisible();
     await scan(page, `case ${colorScheme}`);
   });

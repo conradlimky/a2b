@@ -16,7 +16,7 @@ describe("mini city", () => {
   it("gives every stop a plot, and one building to a place visited on several days", () => {
     expect(plan.plotOf.size).toBe(stops.length);
     expect(plan.plots.length).toBeLessThan(stops.length);
-    expect(plan.plots.filter((p) => /JULI302/.test(p.name))).toHaveLength(1);
+    expect(plan.plots.filter((p) => /RIVER27/.test(p.name))).toHaveLength(1);
   });
 
   it("keeps plots apart and on the board", () => {
@@ -53,7 +53,7 @@ describe("which toy building", () => {
     ["N Seoul Tower", "sight", "tower"],
     ["Lotte World Mall", "shop", "shop"],
     ["Lotte Town Christmas Market, Lotte World Tower", "event", "market"],
-    ["Class, Hanyang University", "other", "campus"],
+    ["Class, City University", "other", "campus"],
     ["Lunch near Konkuk Univ station", "other", "spot"],
     ["Gwangjang Market", "food", "market"],
     ["Gyetan-jip, Jayang station", "food", "eatery"],

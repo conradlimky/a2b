@@ -24,7 +24,7 @@ update public.items set urls = array['https://booking.example/private-link'], bo
 -- ── publishing: owner only; the content is allow-listed ─────────────────────────────
 select set_config('request.jwt.claims', pg_temp.claims('you@a2b.test'), true);
 set local role authenticated;
-select matches(public.publish_guide(current_setting('a2b.seoul')::uuid, 'Seventeen winter days'), '^winter-school-hanyang-university-[0-9a-f]{6}$',
+select matches(public.publish_guide(current_setting('a2b.seoul')::uuid, 'Seventeen winter days'), '^winter-by-the-han-river-[0-9a-f]{6}$',
   'the owner publishes; the slug comes from the title');
 select is((select day_count from public.guides where trip_id = current_setting('a2b.seoul')::uuid), 17, 'all 17 days');
 select is((select stop_count from public.guides where trip_id = current_setting('a2b.seoul')::uuid),

@@ -35,7 +35,7 @@ npm install
 npm run dev    # http://localhost:3000
 ```
 
-The app runs on the built-in seed trips (Seoul winter school; 5 days in Japan; a demo guide) and
+The app runs on the built-in seed trips (5 days in Japan; a demo guide; the tests add a made-up Seoul trip) and
 mock providers, with demo accounts on the sign-in page. Nothing needs a `.env.local`; see
 `.env.example` for what can be switched on.
 

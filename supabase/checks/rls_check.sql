@@ -7,7 +7,7 @@ set local role authenticated;
 select set_config('request.jwt.claims', json_build_object('sub', :'ken', 'role', 'authenticated')::text, true);
 do $$ begin
   if (select count(*) from public.trips) <> 1 then raise exception 'Ken should see exactly 1 trip'; end if;
-  if exists (select 1 from public.trips where title like 'Winter School%') then raise exception 'Ken can see the Seoul trip'; end if;
+  if exists (select 1 from public.trips where title like 'Winter by the Han%') then raise exception 'Ken can see the Seoul trip'; end if;
 end $$;
 select set_config('request.jwt.claims', json_build_object('sub', :'you', 'role', 'authenticated')::text, true);
 do $$ begin

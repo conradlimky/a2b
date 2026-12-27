@@ -112,7 +112,7 @@ export function buildGuideContent(b: TripBundle): GuideContent {
 export const guideStopCount = (c: GuideContent) =>
   c.days.reduce((n, d) => n + d.plans.filter((p) => p.isPrimary).reduce((m, p) => m + p.stops.filter((s) => s.type === "place").length, 0), 0);
 
-/** "Winter School @ Hanyang" + "3f9a2c" → "winter-school-hanyang-3f9a2c" */
+/** "Winter by the Han" + "3f9a2c" → "winter-by-the-han-rng-3f9a2c" */
 export function guideSlug(title: string, suffix: string): string {
   const base = title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "");
   return `${base || "guide"}-${suffix}`;

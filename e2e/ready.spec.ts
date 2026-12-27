@@ -12,7 +12,7 @@ test.describe("Ready check and packing ideas (M14)", () => {
     const ready = page.locator("[data-ready]");
     await expect(ready.locator("[data-ready-summary]")).toHaveText("3 things to sort before you go.");
     await expect(ready.locator('[data-ready-kind="toBook"]')).toContainText("Everland");
-    await expect(ready.locator('[data-ready-kind="tickets"]')).toContainText("MU-580");
+    await expect(ready.locator('[data-ready-kind="tickets"]')).toContainText("ZZ-560");
     await ready.getByRole("button", { name: /^Open Trip Log\W+3 places still to book$/ }).click();
     await expect(page.getByRole("tab", { name: "Trip Log", exact: true })).toHaveAttribute("aria-selected", "true");
   });

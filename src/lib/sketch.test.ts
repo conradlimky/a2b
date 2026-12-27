@@ -3,7 +3,7 @@ import { haversineKm } from "./geo";
 import { fitPoints, fmtKm, pinGroups, scaleBar } from "./sketch";
 
 const box = { w: 500, h: 160, pad: 16 };
-// Day 3 in Seoul: Cafe Onion Seongsu → Seoul Forest → Hanyang University → Lotte World Mall
+// Day 3 in Seoul: Cafe Onion Seongsu → Seoul Forest → City University → Lotte World Mall
 const day3 = [
   { lat: 37.5447, lng: 127.0583 },
   { lat: 37.5443, lng: 127.0374 },
@@ -20,9 +20,9 @@ describe("day sketch geometry", () => {
       expect(q.y).toBeGreaterThanOrEqual(box.pad - 1e-9);
       expect(q.y).toBeLessThanOrEqual(box.h - box.pad + 1e-9);
     }
-    const [cafe, forest, hanyang, mall] = day3.map(at);
+    const [cafe, forest, campus, mall] = day3.map(at);
     expect(forest.x).toBeLessThan(cafe.x); // west
-    expect(hanyang.y).toBeLessThan(cafe.y); // north is up
+    expect(campus.y).toBeLessThan(cafe.y); // north is up
     expect(mall.x).toBeGreaterThan(cafe.x);
   });
 

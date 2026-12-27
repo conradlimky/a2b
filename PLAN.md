@@ -31,26 +31,9 @@ Sources this plan is built on:
 
 What A2B lacks (the bulk of the new work): accounts, a database, collaboration/realtime, RLS, fractional ordering, real places data and photos, time-zone-aware reservations, attachments, offline sync, AI, email import, PDF, journal, guides, i18n, tests.
 
-### 1.2 The itinerary (Claude Doc, current version)
+### 1.2 The Seoul trip *(D113)*
 
-"Winter School @ Hanyang University": 26 Dec 2026 – 11 Jan 2027, 17 days, one traveller, base JULI302 (Jayang-dong), class Mon–Fri 13:00–17:30 at Hanyang Seoul campus (28 Dec – 8 Jan). Changes from the earlier `.docx`, all reflected in the seed:
-
-| Day | Now |
-|---|---|
-| Thu 31 Dec | Named Kondae dinners: Jeongmyeon (closes 20:30), Songrim Sikdang or TenTen Yangkkochi; then Bosingak or local NYE. |
-| Fri 1 Jan | Dinner near base: Gyetan-jip or Jayang Gamjatang (24 h). |
-| Sat 2 Jan | Konjiam ski 6 h by **train + village bus Gwangju 9** (no shuttle): leave 07:30, ski ~09:15–15:15, home ~17:00; Jumeok Gugu or Mokhwadon. |
-| Sun 3 Jan | Konjiam **6 h snowboard** (was 4 h), same train route, home ~17:00; Jinjja Tong Deunggalbi or Songrim Sikdang. |
-| Tue 5 Jan | Plan A: class + Seongsu night (Kkubdang, ULUULU or Geumgeum Seongsu). **Plan B: skip class for Seoraksan** (Ulsanbawi, winter entry closes 12:00; then Towangseong Falls; Sokcho market; home ~21:00). |
-| Thu 7 Jan | Itaewon/Hannam: Miraehall, Crispy Pork Town or Natural High. |
-| Fri 8 Jan | Farewell: Jugyeong Yadon or 111 Sikdang, then noraebang. |
-| Fri 1 Jan *(D97)* | Achasan sunrise festival (at the plaza by 06:30, sunrise about 07:47), the ridge to Yongmasan at 08:15, home by 11:15, lunch, Gyeongbokgung 14:00 (last entry 16:00), Bukchon 15:45 (main lanes close to visitors at 17:00), Insadong/Ikseon-dong, Tosokchon. |
-| Sat 9 Jan *(D97)* | Breakfast 08:00, **Baegundae** from Bukhansan Ui station by 10:00, down by about 15:00, home, dinner at Gyetan-jip, start packing. |
-| Ski costs | Day 1 ₩71,950 + Day 2 ₩71,950 + visor helmet ₩30,000 (Cest Si Bon, ₩15,000 × 2) + train/bus ₩16,000 ≈ **₩190,000**. No clothing rental or shuttle. |
-| To buy / book | MU-580 ticket $495, Konjiam ₩143,900, crampons ₩20,000, helmet + goggles ₩30,000, plus clothing and gear items. |
-| Removed | Ski-resort comparison (no longer seeded: D60), Konjiam route alternatives, Hallasan / Taebaeksan / Deogyusan hikes, general tips. |
-
-Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are gone. One remains: the Christmas-markets section still says "Ttukseom market on 26 Dec" while the day plan has it on 27 Dec. The seed follows the day plan.
+The owner's own itinerary is not in this repository. The tests use a made-up trip, "Winter by the Han River" (17 days, one traveller, base RIVER27), in `src/seed/data/seoul-trip.json`; public builds carry no Seoul trip at all.
 
 ---
 
@@ -61,7 +44,7 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D1 | **Name "A2B"**, project folder `projects/a2b/`. One constant + i18n key if it changes again. | Matches the current prototype and its logo. |
 | D2 | **Map/places/routing default to the open provider set (MapLibre GL); Google is an opt-in set.** Mock mode uses MapLibre with keyless OpenFreeMap tiles when online, else the "snowfield" style. **Directions links are regional**: Kakao Map in South Korea (as A2B does), Google Maps elsewhere. | Google's Routes API doesn't return driving, walking or cycling routes in South Korea, and the trip is in Seoul. Places + map stay on one provider (Google ToS), so providers are chosen as a *set*: `google` or `open` (MapLibre + MapTiler/OpenFreeMap + Photon/Geoapify + OpenRouteService). A Korea router (Kakao Mobility driving, ODsay transit) can slot into `RoutingProvider` later; both need accounts, so I'll ask first. |
 | D3 | **Local backend = Supabase CLI on Docker** (`npx supabase`). The local stack generates its own keys. Data access goes through typed repositories, never `supabase-js` in components. | "Runs with zero keys" while exercising real RLS and Realtime. |
-| D4 | *(Side lists "Maybe" / "Other ski resorts" superseded by D60: the seed has no side lists.)* **Seed = the current itinerary Doc**, mirroring A2B's sample (`sampleVer 5`): 17 days, Plan B on 5 Jan, lists "Maybe" and "Other ski resorts", flights MU-8603 / MU-580, JULI302, To buy/book + To-dos checklists, budget ₩1,500,000, home currency SGD at the stored rate. **The Doc has one traveller**, so a second seed (**"Japan: Tokyo → Kyoto → Osaka"**, 3 people, 3 hotels, a cross-time-zone flight) covers group splitting, collaboration tests and the brief's 3-hotel case. | The real trip is the best demo; the Japan seed covers what a solo trip can't. |
+| D4 | *(Side lists "Maybe" / "Other ski resorts" superseded by D60: the seed has no side lists.)* **Seed = the current itinerary Doc**, mirroring A2B's sample (`sampleVer 5`): 17 days, Plan B on 5 Jan, lists "Maybe" and "Other ski resorts", flights ZZ-8613 / ZZ-560, RIVER27, To buy/book + To-dos checklists, budget ₩1,500,000, home currency SGD at the stored rate. **The Doc has one traveller**, so a second seed (**"Japan: Tokyo → Kyoto → Osaka"**, 3 people, 3 hotels, a cross-time-zone flight) covers group splitting, collaboration tests and the brief's 3-hotel case. | The real trip is the best demo; the Japan seed covers what a solo trip can't. |
 | D5 | pnpm via `corepack enable` (npm if you prefer); Node 22 LTS pinned (moved to 26 on 17 Dec 2026; `engines` still allows 22+). | Speed; Vercel/Supabase target LTS. |
 | D6 | **Day plans (A/B) are in scope from M3.** Items belong to a day *plan*; every day has an implicit Plan A. Route optimisation, warnings, totals and pins work per plan. | Carries over A2B's feature; retrofitting it later would touch every query. |
 | D7 | No class recurrence model; the weekday class is a `locked` item per day, plus "Duplicate to days…". | Keeps the item model simple. |
@@ -116,7 +99,7 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D57 | *(M7)* Optimise per plan: stops with a pin are reordered (nearest-neighbour + 2-opt); locked stops (the class), booking entries and lodging stay put, and by default so do stops with a set time (untick to include them). Start and end default to the lodging you wake up in and sleep in. Preview shows the new order and the time saved; applying is one undoable step. Set times don't move with the stops, so warnings may follow. |
 | D58 | *(M7)* The calendar is a List / Calendar switch inside the Itinerary tab (no new tab): one column per day showing its current plan, 06:00–24:00 (widened as needed), 15-min snap. Drag to move (across days too), drag the bottom edge to resize, or ↑/↓ (Shift: length) and ←/→ on a focused block. A moved stop gets a set time and takes its place in the list by time. |
 | D59 | *(Fixed packing/to-do kinds superseded by D65: any number of named lists.)* *(M7)* Checklists: packing/to-buy and to-do lists with assignees and optional prices ("Crampons, ₩20,000" in the add box keeps the price). Unticked priced items show as "still to buy" per list; they don't count in the budget, because they often repeat a stop's cost or an expense (Konjiam, the ski helmet). Seed: the Seoul lists' prices were split out of their text; Ulsanbawi's hours are "Entry until 12:00 (winter)". |
-| D43 | *(M4)* Bookings placed or found from an address use the places provider's `resolveText` (mock in demo). The prototype's MU-8603 time is a landing time, so the seed stores it as an arrival-only flight. | Stays and tables get map pins without a separate geocoder; no invented departure time. |
+| D43 | *(M4)* Bookings placed or found from an address use the places provider's `resolveText` (mock in demo). The prototype's ZZ-8613 time is a landing time, so the seed stores it as an arrival-only flight. | Stays and tables get map pins without a separate geocoder; no invented departure time. |
 | D60 | **The itinerary is the only list.** No lists ("Maybe", "Other ski resorts", "Places to visit"), no New list, no list places on the map, no drag from a list, no unscheduled clustering or list↔map linking. Every item belongs to a day plan. Migration `20261217000000_one_list.sql` moves any list items to the trip's last day (Plan A, after its stops), then drops `lists`, `items.list_id` and the XOR check. Shortening a trip offers "Delete the extra days" or "Move their stops to the new last day". | Owner's decision (prototype 7 Dec): one place to plan, nothing parked off to the side. |
 | D61 | **No day notes and no trip notes.** The day-notes UI and Edit trip's notes field are gone; stop notes stay and use D47's plain-text Yjs model (`items.notes_ydoc`, text in `items.notes`). The migration exports non-empty day/trip notes to `tmp/notes-export-<date>.json`, then drops `days.notes_html`, `days.notes_ydoc` (and `days.notes`) and `trips.notes_html`. | Notes live with the stop they're about. |
 | D62 | **No "≈" or "approx" in the UI.** Legs show time, distance and a cost for the chosen mode as plain figures: transit = stored route fare, else the Seoul subway table; taxi = meter fare with day / night / late-night bands; bike = Ttareungyi ₩1,000 per hour started; walk = free. Changing the mode changes the cost. Clicking a leg anywhere except its mode control expands the route panel (Enter/Space too). | The owner reads figures as plans, not promises; the route panel says where each figure comes from. |
@@ -170,6 +153,7 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D110 | **Street routes** in the open set: walking, cycling and driving legs come from OpenStreetMap's public OSRM server (FOSSGIS: free, keyless, worldwide), one request at a time with a second between, and each answer is kept on the device (Cache storage `a2b-routes`) so a leg is asked for once. The street map draws those legs along the streets. Estimates show until an answer arrives and whenever there is none. It credits OpenStreetMap in the route panel, as its rules ask. | Straight line × 1.3 was up to a third out on short walks. Public transport isn't covered, and driving has no traffic: those would need an account (Kakao, ODsay, Google). Supersedes D24 for these modes |
 | D111 | **Ideas from what is nearby**: for each free window the open set asks Photon what lies within a short walk of the stop before it (museums, sights, parks; restaurants, cafés, bakeries), and shows the best of each kind first. Without a mode of its own, a hop under 1.2 km is a walk and anything longer is public transport, in every city. Free servers are asked one thing at a time through `gentleSource`. | The built-in places cover Seoul and little else, so gaps elsewhere stayed empty. Photon blocks bursts of requests (seen in testing) |
 | D112 | **Public transport without a stored route** takes 15 minutes plus 3.5 a km (straight line) up to 14 km and 0.9 a km beyond, and never longer than walking. | A flat 20 km/h was 15 minutes short on hops of 1 to 5 km, so "Leave by" came too late, and hours too long between cities. Fitted to the 64 real journeys in the Seoul pack; other cities are assumed to be alike |
+| D113 | **The owner's trip stays on their computer.** `next.config.ts` picks the Seoul trip per build: `private/seoul-trip.json` (git-ignored) when it exists and the build isn't on Vercel, the made-up test trip with `A2B_SAMPLE_TRIP=1` (e2e), otherwise none. `version` in the file goes up when its lists gain things, and `seedUpdate()` adds them to browsers that saved the trip earlier. |
 
 ---
 
@@ -303,8 +287,8 @@ Every milestone ends with: lint, typecheck, Vitest, the relevant Playwright spec
 - A Seoul leg shows a Kakao Map link; a subway fare for 12 km is ₩1,650 (unit test of the fare table).
 
 **M4 Trip Log, reservations, attachments.** Forms per type with per-endpoint time zones, auto-inserted items, lodging across nights with Check-in/Check-out, cross-zone display ("Departs 23:40 SIN → arrives 07:15 NRT +1"), booking status on items (Trip Log lists every `todo`), attachments with signed URLs.
-- JULI302 shows on every night 26 Dec – 10 Jan, check-out on 11 Jan.
-- Trip Log lists Konjiam once (Day 8 and Day 9) and Everland, each "Not booked yet"; JULI302, stations and class are under "Left out of the log" (D64).
+- RIVER27 shows on every night 26 Dec – 10 Jan, check-out on 11 Jan.
+- Trip Log lists Konjiam once (Day 8 and Day 9) and Everland, each "Not booked yet"; RIVER27, stations and class are under "Left out of the log" (D64).
 - tz unit tests across DST and the date line (Japan seed flight).
 
 **M5 Collaboration.** Invites, roles, ownership transfer, pgTAP RLS suite, Realtime, presence + editing ring, activity feed, comments with @mentions, Yjs notes, public share link.
@@ -324,7 +308,7 @@ Every milestone ends with: lint, typecheck, Vitest, the relevant Playwright spec
 - Hovering 13:00 in Temperature mode reads a temperature; with reduced motion the graph canvas doesn't change between frames.
 
 **M9 Email import + AI.** Inbound address, webhook → parser → "Needs review" reservation matched by dates/destination; paste-email mock path; Gmail behind a flag. AI panel with tool use, diff-and-approve, places resolved via `PlacesProvider`, dev token meter, rate limit.
-- Pasting a sample MU-580 confirmation creates a needs-review flight on 11 Jan.
+- Pasting a sample ZZ-560 confirmation creates a needs-review flight on 11 Jan.
 - "Fill Sat 9 Jan around existing stops" (mock AI) produces a diff; rejecting leaves the trip unchanged; AI can propose a Plan B for a day.
 
 **M10 Export/import/notifications.** KML (folder per day, plan B as subfolder), per-day Google/Kakao route links (Google split at 9 waypoints), PDF, ICS, print stylesheet; import from names, CSV, KML; notifications with per-type prefs and a "Trip starts tomorrow" digest.

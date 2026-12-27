@@ -40,11 +40,11 @@ describe("swapping two days", () => {
     const b = apply(seoul);
     const after = bySortKey(b.items.filter((i) => i.dayPlanId === mon.id));
     expect(after.map((i) => i.name)).toContain("Achasan ridge to Yongmasan");
-    expect(after.map((i) => i.name)).toContain("Class, Hanyang University");
+    expect(after.map((i) => i.name)).toContain("Class, City University");
     const times = after.map((i) => i.startTime);
     expect(times).toEqual([...times].sort());
     expect(on(b, thu.id)).toContain("Seoul Forest");
-    expect(on(b, thu.id)).not.toContain("Class, Hanyang University");
+    expect(on(b, thu.id)).not.toContain("Class, City University");
     expect(b.days.find((d) => d.id === thu.dayId)!.title).toBe(seoul.days.find((d) => d.id === mon.dayId)!.title);
     const back = apply(b);
     expect([on(back, mon.id), on(back, thu.id)]).toEqual([on(seoul, mon.id), on(seoul, thu.id)]);

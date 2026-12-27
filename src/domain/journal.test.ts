@@ -37,6 +37,6 @@ describe("journal", () => {
     const pj = publicJournal(b, j, (p) => `blob:${p.id}`);
     expect(pj.days).toHaveLength(1);
     expect(pj.days[0]).toMatchObject({ n: 1, date: "2026-12-26", body: "Landed in the snow.", photos: [{ id: "p", url: "blob:p" }] });
-    expect(JSON.stringify(pj)).not.toMatch(/cost|confirmation|email|JULI302 booking/);
+    expect(JSON.stringify(pj)).not.toMatch(/cost|confirmation|email|RIVER27 booking/);
   });
 });

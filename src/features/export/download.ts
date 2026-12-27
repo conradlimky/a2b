@@ -10,6 +10,6 @@ export function download(name: string, data: Blob | string, type = "application/
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-/** "Winter School @ Hanyang" → "winter-school-hanyang" */
+/** "Winter by the Han" → "winter-by-the-han-rng" */
 export const fileSlug = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60) || "trip";

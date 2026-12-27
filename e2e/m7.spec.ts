@@ -28,18 +28,18 @@ test.describe("M7: warnings, optimise, undo, checklists, calendar", () => {
   test("optimise a day: preview the time saved, apply, then undo from the toast", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     const thu = day(page, 6);
-    await expect(thu.locator("li[data-item]", { hasText: "Class, Hanyang University" })).toBeVisible();
+    await expect(thu.locator("li[data-item]", { hasText: "Class, City University" })).toBeVisible();
     const before = await stopNames(page, 6);
     await thu.getByRole("button", { name: "Optimise route" }).click();
     const dialog = page.getByRole("dialog", { name: "Optimise Day 6" });
     await expect(dialog.getByRole("status")).toHaveText("This is already the quickest order we found.");
     await dialog.getByLabel("Keep stops with a set time where they are").uncheck();
     await expect(dialog.getByRole("status")).toHaveText(/^Saves \d+ min of travel/);
-    await expect(dialog.getByRole("list", { name: "New order" }).getByText("Class, Hanyang University")).toBeVisible();
+    await expect(dialog.getByRole("list", { name: "New order" }).getByText("Class, City University")).toBeVisible();
     await dialog.getByRole("button", { name: "Use this order" }).click();
     await expect.poll(() => stopNames(page, 6)).not.toEqual(before);
     // the class is locked: same position
-    const cls = await thu.locator("li[data-item]", { hasText: "Class, Hanyang University" }).getAttribute("data-item");
+    const cls = await thu.locator("li[data-item]", { hasText: "Class, City University" }).getAttribute("data-item");
     expect((await stopNames(page, 6)).indexOf(cls!)).toBe(before.indexOf(cls!));
     await page.locator("[data-sonner-toast]", { hasText: "Optimised the route" }).getByRole("button", { name: "Undo" }).click();
     await expect.poll(() => stopNames(page, 6)).toEqual(before);

@@ -25,8 +25,8 @@ describe("Trip starts tomorrow", () => {
     const p = tripSoonPayload(seoul);
     // same as public.trip_soon_payload() on the seeded database
     expect(p).toEqual({
-      trip: "Winter School @ Hanyang University", date: "2026-12-26", stops: 3,
-      first: "Incheon Airport Terminal 1", firstAt: "17:25", bookings: 1, booking: "JULI302, Jayang-dong",
+      trip: "Winter by the Han River", date: "2026-12-26", stops: 3,
+      first: "Incheon Airport Terminal 1", firstAt: "17:25", bookings: 1, booking: "RIVER27, Jayang-dong",
     });
   });
 });

@@ -22,7 +22,7 @@ test.describe("Fill the gap (M15)", () => {
     const names = await rows.allTextContents();
     const at = names.findIndex((x) => x.includes(name));
     expect(names[at - 1]).toContain("Seoul Forest");
-    expect(names[at + 1]).toContain("Class, Hanyang University");
+    expect(names[at + 1]).toContain("Class, City University");
     await expect(rows.nth(at)).toContainText(time);
   });
 

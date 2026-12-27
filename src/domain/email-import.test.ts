@@ -8,12 +8,12 @@ const [seoul, japan] = buildSeeds();
 const cands: TripCandidate[] = [seoul, japan].map((b) => ({ ...b.trip }));
 
 describe("mock email parser", () => {
-  it("reads the MU-580 sample: flight, codes, zones, times, reference", async () => {
+  it("reads the ZZ-560 sample: flight, codes, zones, times, reference", async () => {
     const [p] = await mockEmailParser.parse(SAMPLE_FLIGHT.text, SAMPLE_FLIGHT.subject);
     expect(p).toMatchObject({
       type: "flight",
-      flightNo: "MU580",
-      title: "MU-580 Seoul to Kunming",
+      flightNo: "ZZ560",
+      title: "ZZ-560 Seoul to Kunming",
       fromCode: "ICN",
       toCode: "KMG",
       startAt: "2027-01-11T12:15",
@@ -35,7 +35,7 @@ describe("mock email parser", () => {
 });
 
 describe("matching a booking to a trip", () => {
-  it("puts the MU-580 sample on the Seoul trip by its dates and destination", async () => {
+  it("puts the ZZ-560 sample on the Seoul trip by its dates and destination", async () => {
     const [p] = await mockEmailParser.parse(SAMPLE_FLIGHT.text);
     expect(matchTrip(p, cands, SAMPLE_FLIGHT.text)).toEqual({ tripId: seoul.trip.id, dates: true, destination: true });
   });
@@ -61,11 +61,11 @@ describe("the needs-review booking", () => {
     const [p] = await mockEmailParser.parse(SAMPLE_FLIGHT.text);
     const r = toReservation(p, seoul.trip, "r1", SAMPLE_FLIGHT.subject);
     expect(r).toMatchObject({ status: "needs_review", startTz: "Asia/Seoul", endTz: "Asia/Shanghai", details: { fromCode: "ICN", toCode: "KMG" } });
-    expect(r.notes).toContain("MU-580");
+    expect(r.notes).toContain("ZZ-560");
   });
-  it("spots the seed's MU-580 as possibly the same booking", async () => {
+  it("spots the seed's ZZ-560 as possibly the same booking", async () => {
     const [p] = await mockEmailParser.parse(SAMPLE_FLIGHT.text);
-    expect(sameBooking(p, seoul.reservations)?.flightNo).toBe("MU580");
+    expect(sameBooking(p, seoul.reservations)?.flightNo).toBe("ZZ560");
   });
 });
 

@@ -15,7 +15,7 @@ describe("free windows", () => {
   it("Day 3: only Seoul Forest → class is long enough (the mall runs to 21:00)", () => {
     const w = freeWindows(day3);
     expect(w.map((x) => [x.after.name, x.before?.name ?? null, x.from, x.to])).toEqual([
-      ["Seoul Forest", "Class, Hanyang University", 645, 780],
+      ["Seoul Forest", "Class, City University", 645, 780],
     ]);
   });
   it("an early finish leaves the evening; short gaps are skipped; untimed stops are ignored", () => {

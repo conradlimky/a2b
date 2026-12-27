@@ -11,6 +11,7 @@ import { DEFAULT_PREFS, type AppNotification } from "@/domain/notifications";
 import type { Guide } from "@/domain/guides";
 import type { Journal } from "@/domain/journal";
 import { DEMO_GUIDES } from "@/seed/guides";
+import { seedUpdate, SEOUL_VERSION } from "./seed-update";
 
 /** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
 export const STORE_KEY = "a2b.fixture.v6";
@@ -35,6 +36,8 @@ export interface FixtureState {
   guides?: StoredGuide[];
   /** journal per trip (M11) */
   journals?: Record<string, Journal>;
+  /** which version of the built-in Seoul lists this state has */
+  seoulVersion?: number;
 }
 
 export type StoredGuide = Guide & { authorId: string };
@@ -69,6 +72,7 @@ export function freshState(): FixtureState {
     activity: {},
     guides: DEMO_GUIDES,
     journals: {},
+    seoulVersion: SEOUL_VERSION,
   };
 }
 
@@ -99,7 +103,7 @@ export function load(): FixtureState {
   let s: FixtureState | null = null;
   try {
     const parsed = raw ? (JSON.parse(raw) as FixtureState) : null;
-    if (parsed?.version === 5) s = parsed;
+    if (parsed?.version === 5) s = seedUpdate(parsed);
   } catch {
     /* corrupt: start again */
   }
