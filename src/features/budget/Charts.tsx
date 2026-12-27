@@ -126,12 +126,14 @@ export function DayBars({ s, days, show }: { s: BudgetSummary; days: Day[]; show
   };
   return (
     <div className="grid gap-2">
-      <div className="flex h-40 items-end gap-[2px] overflow-x-auto border-b border-line" aria-hidden>
+      {/* bars and their labels scroll together */}
+      <div className="overflow-x-auto" aria-hidden>
+      <div className="flex h-40 w-full min-w-fit items-end gap-[2px] border-b border-line">
         {cols.map((c) => {
           const total = c.spent + c.planned;
           return (
             <Tip key={c.dayId ?? "other"} content={<>{long(c.dayId)}<br />{t("spent")}: {show(c.spent)} · {t("planned")}: {show(c.planned)}</>}>
-              <div tabIndex={-1} className="flex h-full min-w-7 flex-1 flex-col justify-end" data-day-bar={c.dayId ?? "other"}>
+              <div tabIndex={-1} className="flex h-full w-0 min-w-9 flex-1 flex-col justify-end" data-day-bar={c.dayId ?? "other"}>
                 <div className="flex flex-col-reverse gap-[2px]" style={{ height: `${(total / max) * 100}%` }}>
                   {c.spent > 0 && <i className="block rounded-b-none rounded-t-[4px]" style={{ height: `${(c.spent / total) * 100}%`, background: SPENT, minHeight: 2 }} />}
                   {c.planned > 0 && <i className="block rounded-t-[4px]" style={{ height: `${(c.planned / total) * 100}%`, background: PLANNED, minHeight: 2 }} />}
@@ -141,8 +143,9 @@ export function DayBars({ s, days, show }: { s: BudgetSummary; days: Day[]; show
           );
         })}
       </div>
-      <div className="flex gap-[2px] overflow-hidden text-center text-[11.5px] text-mute" aria-hidden>
-        {cols.map((c) => <span key={c.dayId ?? "o"} className="min-w-7 flex-1 truncate">{label(c.dayId)}</span>)}
+      <div className="flex w-full min-w-fit gap-[2px] pt-2 text-center text-[11.5px] text-mute">
+        {cols.map((c) => <span key={c.dayId ?? "o"} className="w-0 min-w-9 flex-1 truncate">{label(c.dayId)}</span>)}
+      </div>
       </div>
       <details className="text-[13.5px]">
         <summary className="min-h-9 cursor-pointer font-semibold text-mute">{t("asTable")}</summary>

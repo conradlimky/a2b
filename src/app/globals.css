@@ -133,7 +133,7 @@
   }
   /* the window in the baggage hall (src/features/belt/Hall.tsx) */
   .hall {
-    top: clamp(64px, 12.6vw, 196px);
+    top: clamp(80px, 12.6vw, 196px);
     bottom: calc(100% - var(--foot, 62%) + 80px);
   }
   .hall-bars {

@@ -32,9 +32,16 @@ test("a thing in Seoul's cart says where to buy it, for how much, and the tax re
   await page.locator('[data-cart-item="Sheet masks"]').click();
   await card.getByRole("button", { name: "Remove Sheet masks" }).click();
   await expect(card).toHaveCount(0);
-  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: "Remove Shell pants" }).click();
+  const pants = page.locator('[data-buy="Shell pants"]');
+  await pants.getByRole("button", { name: "Remove Shell pants" }).click();
+  await expect(pants).toHaveCount(0);
+  await page.locator("[data-sonner-toast]").filter({ hasText: "Deleted Shell pants" }).getByRole("button", { name: "Undo" }).click();
+  await expect(pants).toHaveCount(1);
+  await pants.getByRole("button", { name: "Remove Shell pants" }).click();
+  await expect(pants).toHaveCount(0);
+  // a reload stays on the section
   await page.reload();
-  await page.getByRole("tab", { name: "Shopping" }).click();
+  await expect(page.getByRole("tab", { name: "Shopping" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-bought]")).toHaveText("0 of 16 bought");
   await expect(row).toHaveCount(0);
 });

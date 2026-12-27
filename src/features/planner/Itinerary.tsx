@@ -23,6 +23,7 @@ function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
     <a
       ref={dropRef}
       href={`#day-${d.day.id}`}
+      onClick={() => usePlannerUi.getState().focusDay(d.day.id)}
       data-day-chip={d.n}
       className={cn(
         "grid min-w-[62px] shrink-0 rounded-lg border-2 border-line bg-surface px-2 py-1 text-[12px] hover:border-action",

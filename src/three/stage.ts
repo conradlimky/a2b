@@ -206,7 +206,11 @@ export class Stage {
       at.updateWorldMatrix(true, false);
       v.copy(offset).applyMatrix4(at.matrixWorld).project(this.camera);
       const behind = v.z > 1;
-      el.style.translate = `${((v.x + 1) / 2) * this.width}px ${((1 - v.y) / 2) * this.height}px`;
+      let x = ((v.x + 1) / 2) * this.width;
+      // a label near the edge stays whole; one whose thing is out of sight goes with it
+      const half = ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) / 2 + 6;
+      if (x > 0 && x < this.width && half * 2 < this.width) x = Math.min(this.width - half, Math.max(half, x));
+      el.style.translate = `${x}px ${((1 - v.y) / 2) * this.height}px`;
       el.style.visibility = behind ? "hidden" : "";
     }
   }

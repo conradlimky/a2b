@@ -33,6 +33,7 @@
 - **Review of M22–M27**: done 27 Dec 2026.
 - **The owner's trip stays on their computer (D113)**: done 27 Dec 2026. Public builds carry no Seoul trip and drop an unedited saved copy; tests use a made-up one; the owner's dev build reads `private/seoul-trip.json`, and saved browsers get its newer plan or list items.
 - **Checklists section removed (D114)**: done 28 Dec 2026. Packing and Shopping keep their lists; the 3D cart's card has a bin; deleted things no longer come back when the owner's file gains something.
+- **Playtest, 28 Dec 2026**: the map follows the stop or day you open; a reload stays on your section; Undo for things deleted from Packing and Shopping; the address list covers the whole map; suitcase labels stay on screen; Budget's day names scroll with their bars.
 
 ## Review of M22–M27: what changed
 - Going Back to Home shows the cases again; a day chip jumps to its day instead of opening the suitcase; the open thing in the cart is always drawn, however long the list.

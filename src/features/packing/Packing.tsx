@@ -80,7 +80,7 @@ function Rows({ pack, items }: { pack: PackingApi; items: ChecklistItem[] }) {
           {pack.editable ? (
             <>
               <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => pack.count(i, n)} />
-              <NativeSelect aria-label={t("where", { name: i.text })} value={slotOf(i) ?? ""} onChange={(e) => pack.put(i, (e.target.value || null) as Slot | null)} className="w-36">
+              <NativeSelect aria-label={t("where", { name: i.text })} value={slotOf(i) ?? ""} onChange={(e) => pack.put(i, (e.target.value || null) as Slot | null)} className="w-44">
                 <option value="">{t("notPacked")}</option>
                 {SLOTS.map((s) => (
                   <option key={s} value={s}>

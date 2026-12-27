@@ -27,6 +27,15 @@ test("the mini city shares hover, days and the street map with the plan", async 
   // pointing at a row names its building
   await page.locator("li[data-item]", { hasText: "Lamb Skewer Street" }).first().hover();
   await expect(page.locator("[data-city-tip]")).toContainText("Lamb Skewer Street");
+  // opening a stop takes the map to its day; the address list covers the whole map
+  await expect(page.locator("[data-city]")).toHaveAttribute("data-day", "");
+  const stop = page.locator("li[data-item]", { hasText: "Lamb Skewer Street" }).first();
+  await stop.getByRole("button", { name: /^Lamb Skewer Street/ }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-city]")).toHaveAttribute("data-day", "1");
+  await page.getByRole("button", { name: "Addresses" }).click();
+  await expect(page.getByRole("button", { name: "Street map" })).toBeHidden();
+  await page.locator("[data-addresses]").getByRole("button", { name: "Close" }).click();
   // hiding a day takes its pins away
   const day1 = page.locator("[data-map-pin]").filter({ hasText: "Lamb Skewer Street" });
   await expect(day1).toHaveCount(1);

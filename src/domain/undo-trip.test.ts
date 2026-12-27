@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
+import { withoutChecklistItem } from "./checklist-ops";
 import { buildPlan, promotePlan, withoutPlan } from "./plan-ops";
 import { applyBooking, syncBookingItems, withoutBooking } from "./reservations";
 import type { TripBundle } from "./types";
@@ -9,6 +10,7 @@ const [seoul] = buildSeeds();
 const byId = <T extends { id: string }>(xs: T[]) => [...xs].sort((a, b) => a.id.localeCompare(b.id));
 const norm = (b: TripBundle) => ({
   plans: byId(b.plans), days: byId(b.days), items: byId(b.items), reservations: byId(b.reservations), attachments: byId(b.attachments),
+  checklists: byId(b.checklists),
 });
 /** undo then redo, in the optimistic cache: both sides come back exactly */
 function roundTrip(before: TripBundle, after: TripBundle) {
@@ -22,6 +24,14 @@ function roundTrip(before: TripBundle, after: TripBundle) {
 const withPlanB = seoul.plans.find((p) => !p.isPrimary)!;
 
 describe("undo beyond items (D92)", () => {
+  it("a thing deleted from Packing or Shopping comes back where it was", () => {
+    const list = seoul.checklists.find((c) => c.items.length > 2)!;
+    const gone = withoutChecklistItem(seoul, list.items[1].id);
+    roundTrip(seoul, gone);
+    // nothing to put it back on if the list itself has gone since
+    expect(restoreTrip({ ...gone, checklists: [] }, diffTrip(seoul, gone), "before").thingsSave).toEqual([]);
+  });
+
   it("adding a plan, then deleting a plan with its stops", () => {
     const d1 = seoul.days[0];
     const added = { ...seoul, plans: [...seoul.plans, buildPlan(seoul, d1.id, "plan-new")] };

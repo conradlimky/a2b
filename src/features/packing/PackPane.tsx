@@ -66,7 +66,7 @@ export function PackPane({ bundle }: { bundle: TripBundle }) {
         onBlur={() => setHot(null)}
         className={cn(flat ? "panel grid min-h-24 content-start gap-1 p-3 text-left hover:bg-pop hover:text-pop-ink" : "case-label pointer-events-auto inline-flex min-h-9 items-center gap-1.5 !px-2.5 text-[13.5px]", (heldItem || slot === s || hot === s) && (flat ? "bg-pop text-pop-ink" : "case-label-hot"))}
       >
-        <span className="font-extrabold">
+        <span className={cn("font-extrabold", !flat && "@min-[420px]:@max-[700px]:max-w-[76px] truncate")}>
           {heldItem && <span className="sr-only">{t("putHere", { name: heldItem.text })}: </span>}
           {name}
         </span>
@@ -77,7 +77,7 @@ export function PackPane({ bundle }: { bundle: TripBundle }) {
   };
 
   return (
-    <section aria-label={t("label")} className="ground printed absolute inset-0 overflow-hidden" style={groundStyle(SECTION.packing)} data-pack-scene={scene ? "ready" : failed ? "flat" : "loading"}>
+    <section aria-label={t("label")} className="ground printed @container absolute inset-0 overflow-hidden" style={groundStyle(SECTION.packing)} data-pack-scene={scene ? "ready" : failed ? "flat" : "loading"}>
       {!failed && (
         <div
           ref={box}

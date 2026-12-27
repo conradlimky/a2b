@@ -24,7 +24,7 @@ export function MapPane({ view }: { view: TripView }) {
   return (
     <>
       {shown === "city" ? <CityMap view={view} onFail={() => setFlat(true)} /> : <TripMap view={view} />}
-      <div role="group" aria-label={t("viewAs")} className="panel-flat absolute bottom-20 left-3 z-10 flex gap-0.5 rounded-full p-0.5 min-[900px]:bottom-4">
+      <div role="group" aria-label={t("viewAs")} className="panel-flat absolute bottom-20 [:has([data-addresses])+&]:hidden left-3 z-10 flex gap-0.5 rounded-full p-0.5 min-[900px]:bottom-4">
         {(["city", "streets"] as const).map((v) => {
           const Icon = v === "city" ? Building2 : MapIcon;
           return (

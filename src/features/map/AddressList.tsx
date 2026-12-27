@@ -34,7 +34,7 @@ export function AddressList({ view, open: startOpen = false }: { view: TripView;
       </button>
     );
   return (
-    <section aria-label={t("addressesTitle")} className="absolute inset-3 z-10 flex flex-col overflow-hidden rounded-2xl border-[2.5px] border-edge bg-surface text-ink">
+    <section aria-label={t("addressesTitle")} data-addresses className="absolute inset-3 z-10 flex flex-col overflow-hidden rounded-2xl border-[2.5px] border-edge bg-surface text-ink">
       <header className="flex items-start gap-2 border-b border-line p-3">
         <div className="flex-1">
           <h2 className="font-semibold">{t("addressesTitle")}</h2>
@@ -44,7 +44,7 @@ export function AddressList({ view, open: startOpen = false }: { view: TripView;
           <X aria-hidden className="size-4" />
         </button>
       </header>
-      <div className="flex-1 overflow-y-auto p-3">
+      <div className="flex-1 overflow-y-auto p-3 max-[899px]:pb-20">
         {view.days.map((d) => {
           const p = d.plans[0];
           const stops = (p?.items ?? []).filter((i) => i.type === "place");

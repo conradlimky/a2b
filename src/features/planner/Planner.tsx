@@ -94,6 +94,12 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
   useOpenOnToday(view, shared);
   const tripId = view.bundle.trip.id;
   useEffect(() => (shared ? undefined : followHistory(tripId)), [tripId, shared]);
+  // the map goes to the day of the stop being looked at
+  const detailsId = usePlannerUi((s) => s.detailsId);
+  useEffect(() => {
+    const day = detailsId && view.days.find((d) => d.plans.some((p) => p.items.some((i) => i.id === detailsId)));
+    if (day) usePlannerUi.getState().focusDay(day.day.id);
+  }, [detailsId, view]);
   // coming from the case or turning the tablet, the section's tab may be out of sight
   useEffect(() => {
     const el = caseOpen ? null : document.getElementById(`tab-${tab}`);

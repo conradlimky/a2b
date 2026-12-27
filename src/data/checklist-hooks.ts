@@ -16,4 +16,8 @@ export const useSaveChecklistItem = (tripId: string) =>
   );
 
 export const useDeleteChecklistItem = (tripId: string) =>
-  useTripMutation<string>(tripId, (id) => repository().deleteChecklistItem(tripId, id), withoutChecklistItem);
+  useTripMutation<string>(tripId, (id) => repository().deleteChecklistItem(tripId, id), withoutChecklistItem, (id, b) => ({
+    key: "delete",
+    values: { name: b.checklists.flatMap((c) => c.items).find((i) => i.id === id)?.text ?? "" },
+    toast: true,
+  }));

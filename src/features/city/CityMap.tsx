@@ -78,6 +78,7 @@ export function CityMap({ view, onFail }: { view: TripView; onFail: () => void }
         role="region"
         aria-label={t("cityLabel")}
         data-city={scene ? "ready" : "loading"}
+        data-day={view.days.find((d) => d.day.id === focusDayId)?.n ?? ""}
         className={`absolute inset-0 touch-none ${hoveredId ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}`}
         onPointerDown={(e) => (down.current = { x: e.clientX, y: e.clientY })}
         onPointerMove={(e) => {
