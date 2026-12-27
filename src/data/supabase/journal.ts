@@ -62,9 +62,10 @@ export const journalMethods: Methods = {
     if (done[0]) await c.storage.from(BUCKET).remove([done[0].storage_path]);
   },
   async updateJournalPhoto(tripId, id, patch) {
-    const row: { caption?: string; item_id?: string | null } = {};
+    const row: { caption?: string; item_id?: string | null; day_id?: string } = {};
     if (patch.caption != null) row.caption = patch.caption;
     if (patch.itemId !== undefined) row.item_id = patch.itemId;
+    if (patch.dayId) row.day_id = patch.dayId;
     const done = rows(await db().from("journal_photos").update(row).eq("trip_id", tripId).eq("id", id).select("id"));
     if (!done.length) throw new RepoError("not_found", "That photo is gone, or you can't change it.");
   },

@@ -72,6 +72,7 @@ describe("fixture journal", () => {
     await repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { caption: "First ramen" });
     await expect(repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { caption: "x".repeat(501) })).rejects.toMatchObject({ code: "invalid" });
     await expect(repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { itemId: other?.id ?? "nope" })).rejects.toMatchObject({ code: "not_found" });
+    await expect(repo.updateJournalPhoto(JAPAN_TRIP_ID, photo.id, { dayId: "nope" })).rejects.toMatchObject({ code: "not_found" });
     const token = (await repo.setJournalSharing(JAPAN_TRIP_ID, true))!;
     expect((await repo.getPublicJournal(token))!.days[0].photos[0]).toMatchObject({ caption: "First ramen", stop: stop.name });
 

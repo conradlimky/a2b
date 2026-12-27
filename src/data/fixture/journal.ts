@@ -71,6 +71,7 @@ export const journalMethods: Methods = {
     if (!j.photos.some((x) => x.id === id)) throw new RepoError("not_found", "That photo is gone.");
     if (patch.caption != null && patch.caption.length > MAX_CAPTION_CHARS) throw new RepoError("invalid", "That caption is too long.");
     if (patch.itemId && !b.items.some((i) => i.id === patch.itemId)) throw new RepoError("not_found", "That stop is gone.");
+    if (patch.dayId && !b.days.some((d) => d.id === patch.dayId)) throw new RepoError("not_found", "That day is gone.");
     put(s, tripId, { ...j, photos: j.photos.map((x) => (x.id === id ? { ...x, ...patch } : x)) });
   },
   async setJournalSharing(tripId, on) {

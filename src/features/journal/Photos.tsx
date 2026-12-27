@@ -2,13 +2,17 @@
 /**
  * A day's journal photos (M11, M16): the original's EXIF time and place pick the day and stop
  * (read here, never uploaded: the resized copy has no EXIF), then it's resized and uploaded.
- * Editors set a caption and the stop; everyone sees them.
+ * Editors set a caption, the stop and the day; everyone sees them.
  */
 import { ImagePlus, MapPin, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { NativeSelect, TextInput } from "@/components/form";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAddPhoto, useDeletePhoto, usePhotoUrl, useUpdatePhoto } from "@/data/journal-hooks";
 import { MAX_CAPTION_CHARS, type JournalPhoto } from "@/domain/journal";
@@ -26,7 +30,7 @@ async function metaOf(f: File): Promise<PhotoMeta | null> {
   }
 }
 
-function Photo({ p, canEdit, alt, stops }: { p: JournalPhoto; canEdit: boolean; alt: string; stops: Item[] }) {
+function Photo({ p, canEdit, alt, stops, days, nameOf }: { p: JournalPhoto; canEdit: boolean; alt: string } & Pick<Props, "stops" | "days" | "nameOf">) {
   const t = useTranslations("journal.photos");
   const { data: url } = usePhotoUrl(p);
   const del = useDeletePhoto(p.tripId);
@@ -35,6 +39,12 @@ function Photo({ p, canEdit, alt, stops }: { p: JournalPhoto; canEdit: boolean; 
   const stop = stops.find((i) => i.id === p.itemId);
   const save = (patch: Parameters<typeof update.mutate>[0]["patch"]) =>
     update.mutate({ id: p.id, patch }, { onSuccess: () => setCaption(null), onError: (e) => toast.error(e.message) });
+  // the photo leaves this list at once, and mutate()'s callbacks go with it: a promise doesn't
+  const move = (dayId: string) =>
+    update.mutateAsync({ id: p.id, patch: { dayId, itemId: null } }).then(
+      () => toast(t("moved", { day: nameOf(dayId) })),
+      (e: Error) => toast.error(e.message),
+    );
   return (
     <li className="grid content-start gap-1.5" data-journal-photo>
       <div className="relative overflow-hidden rounded-lg border-2 border-line bg-sunk" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
@@ -45,18 +55,37 @@ function Photo({ p, canEdit, alt, stops }: { p: JournalPhoto; canEdit: boolean; 
           <Skeleton className="size-full" />
         )}
         {canEdit && (
-          <button type="button" aria-label={t("removeOne", { photo: alt })} onClick={() => del.mutate(p.id)}
-            className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75">
-            <Trash2 aria-hidden className="size-4" />
-          </button>
+          <AlertDialog>
+            <AlertDialogTrigger aria-label={t("removeOne", { photo: alt })}
+              className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75">
+              <Trash2 aria-hidden className="size-4" />
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{t("removeTitle")}</AlertDialogTitle>
+                <AlertDialogDescription>{t("removeBody")}</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                <AlertDialogAction onClick={() => del.mutate(p.id, { onError: (e) => toast.error(e.message) })}>{t("removeYes")}</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         )}
       </div>
       {canEdit ? (
         <>
           <NativeSelect aria-label={t("stopFor", { photo: alt })} value={p.itemId ?? ""} className="h-10 text-[13.5px]" data-photo-stop
-            onChange={(e) => save({ itemId: e.target.value || null })}>
+            onChange={(e) => {
+              const v = e.target.value;
+              if (days.some((d) => d.id === v)) move(v);
+              else save({ itemId: v || null });
+            }}>
             <option value="">{t("noStop")}</option>
             {stops.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
+            <optgroup label={t("moveTo")}>
+              {days.filter((d) => d.id !== p.dayId).map((d) => <option key={d.id} value={d.id}>{nameOf(d.id)}</option>)}
+            </optgroup>
           </NativeSelect>
           <TextInput aria-label={t("captionFor", { photo: alt })} placeholder={t("caption")} maxLength={MAX_CAPTION_CHARS}
             value={caption ?? p.caption} className="h-10 text-[13.5px]"
@@ -111,7 +140,7 @@ export function Photos({ tripId, dayId, photos, canEdit, dayName, days, stops, n
     <div className="grid gap-2">
       {photos.length > 0 && (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {photos.map((p, k) => <Photo key={p.id} p={p} canEdit={canEdit} alt={t("alt", { day: dayName, n: k + 1 })} stops={stops} />)}
+          {photos.map((p, k) => <Photo key={p.id} p={p} canEdit={canEdit} alt={t("alt", { day: dayName, n: k + 1 })} stops={stops} days={days} nameOf={nameOf} />)}
         </ul>
       )}
       {canEdit && (

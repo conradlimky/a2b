@@ -34,6 +34,22 @@ test.describe("Photos on stops (M16)", () => {
     await caption.fill("Frozen pond, nobody else around");
     await caption.blur();
 
+    // on the wrong day: move it away, follow it, and bring it back
+    await stop.selectOption({ label: "Day 5" });
+    await expect(page.getByText("Moved to Day 5.")).toBeVisible();
+    await expect(photo).toHaveCount(0);
+    await page.getByLabel("Day", { exact: true }).selectOption({ index: 4 });
+    await expect(photo.getByRole("textbox", { name: /^Caption for/ })).toHaveValue("Frozen pond, nobody else around");
+    await expect(stop.locator("option:checked")).toHaveText("Not at a stop");
+    await stop.selectOption({ label: "Day 3" });
+    await page.getByLabel("Day", { exact: true }).selectOption({ index: 2 });
+    await stop.selectOption({ label: "Seoul Forest" });
+
+    // removing asks first
+    await photo.getByRole("button", { name: /^Remove/ }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
+    await expect(photo).toHaveCount(1);
+
     // the uploaded copy has no EXIF (fixture keeps it as a data URL)
     const src = await photo.locator("img").getAttribute("src");
     expect(src).toMatch(/^data:image\/jpeg;base64,/);

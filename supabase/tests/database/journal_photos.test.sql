@@ -1,14 +1,16 @@
--- M16 (D91): journal photo edits. Editors change a photo's caption and stop, nothing else; the
--- stop must be on the trip; the public journal names it; not callable by signed-in users either.
+-- M16 (D91): journal photo edits. Editors change a photo's caption, stop and day, nothing else;
+-- both must be on the trip; the public journal names it; not callable by signed-in users either.
 begin;
 set local search_path = public, extensions;
-select plan(9);
+select plan(10);
 
 create function pg_temp.claims(p_email text) returns text language sql as $$
   select json_build_object('sub', id::text, 'role', 'authenticated')::text from auth.users where email = p_email
 $$;
 select set_config('a2b.japan', (select id::text from public.trips where timezone = 'Asia/Tokyo' limit 1), true);
 select set_config('a2b.jday', (select id::text from public.days where trip_id = current_setting('a2b.japan')::uuid order by sort_key limit 1), true);
+select set_config('a2b.jday2', (select id::text from public.days where trip_id = current_setting('a2b.japan')::uuid order by sort_key offset 1 limit 1), true);
+select set_config('a2b.seoul_day', (select id::text from public.days where trip_id = '5b38e009-0b96-47a3-98b2-7a05a96006e7' limit 1), true);
 select set_config('a2b.jstop', (select i.id::text from public.items i join public.day_plans p on p.id = i.day_plan_id
   where p.day_id = current_setting('a2b.jday')::uuid and i.type = 'place' order by i.sort_key limit 1), true);
 select set_config('a2b.seoul_stop', (select id::text from public.items where trip_id = '5b38e009-0b96-47a3-98b2-7a05a96006e7' limit 1), true);
@@ -25,8 +27,11 @@ select throws_ok(format($$update public.journal_photos set item_id = %L where id
   '42501', null, 'a stop from another trip is refused');
 select throws_ok($$update public.journal_photos set storage_path = 'elsewhere.jpg' where id = '00000000-0000-4000-8000-0000000f0001'$$,
   '42501', null, 'the file path cannot change');
-select throws_ok(format($$update public.journal_photos set day_id = %L where id = '00000000-0000-4000-8000-0000000f0001'$$, current_setting('a2b.jday')),
-  '42501', null, 'nor the day');
+select throws_ok(format($$update public.journal_photos set day_id = %L where id = '00000000-0000-4000-8000-0000000f0001'$$, current_setting('a2b.seoul_day')),
+  '42501', null, 'a day from another trip is refused');
+select lives_ok(format($$update public.journal_photos set day_id = %L where id = '00000000-0000-4000-8000-0000000f0001'$$, current_setting('a2b.jday2')),
+  'an editor moves it to another day');
+update public.journal_photos set day_id = current_setting('a2b.jday')::uuid where id = '00000000-0000-4000-8000-0000000f0001';
 select throws_ok($$update public.journal_photos set caption = repeat('x', 501) where id = '00000000-0000-4000-8000-0000000f0001'$$,
   '23514', null, 'captions stop at 500 characters');
 

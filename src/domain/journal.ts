@@ -39,10 +39,11 @@ export interface Journal {
 export const MAX_ENTRY_CHARS = 20_000;
 export const MAX_CAPTION_CHARS = 500;
 
-/** What can change on a photo after it's added (M16): its caption and the stop it's from. */
+/** What can change on a photo after it's added (M16): its caption, its day and the stop it's from. */
 export interface PhotoPatch {
   caption?: string;
   itemId?: string | null;
+  dayId?: string;
 }
 export const PHOTO_MAX_EDGE = 1600;
 export const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
