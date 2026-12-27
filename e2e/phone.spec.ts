@@ -85,3 +85,16 @@ test("phone: a menu's second menu stays on the screen, and messages can be read 
   await expect(toast).toBeVisible();
   expect(await toast.evaluate((e) => getComputedStyle(e).backgroundColor)).toMatch(/^rgb\(/);
 });
+
+test("phone: a new expense opens without an error, and asks for an amount once one is typed", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.locator("#tab-budget").tap();
+  await page.getByRole("button", { name: "Add expense" }).first().tap();
+  const form = page.getByRole("dialog");
+  await form.getByLabel("What was it?").fill("Socks");
+  await expect(form.getByRole("status")).toHaveCount(0);
+  await form.getByLabel("Amount").fill("0");
+  await expect(form.getByRole("status")).toHaveText("Enter an amount above zero.");
+  await form.getByLabel("Amount").fill("5000");
+  await expect(form.getByRole("button", { name: "Save" })).toBeEnabled();
+});

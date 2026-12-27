@@ -449,7 +449,7 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - The last lines of Today, Journal and Conditions scroll clear of the phone's Map button.
 - Offline changes are saved on the device at once, so closing the app straight after a change no longer makes it look undone on reopening.
 - **Two days can swap plans** (day menu → Swap with): stops, times and the day's name trade places; bookings, locked and visited stops stay; one undo.
-- **Fixed**: second menus (Move to day, Shift times) ran off the left of a phone; messages had a see-through background.
+- **Fixed**: second menus (Move to day, Shift times) ran off the left of a phone; messages had a see-through background. A new expense no longer opens with an error; booking times aren't clipped on a phone.
 - **Ready check lists outdoor stops with rain or snow forecast**, with their days, until they're over.
 - **Tonight also says what weather to dress for tomorrow**: the range, how cold it feels when you set off, and the first rain or snow.
 - **Review of everything since the last push**, seven fixes: rain and snow are counted in the hour they fall (day graph and warnings were an hour late); streets and nearby places that couldn't be fetched are asked for again after a minute; two stops at one address no longer switch street routes off for a minute; an arrival day keeps its free evening; Today takes the travel out of what's left of a gap; one lost request no longer blanks place search; a photo that can't be removed says so.

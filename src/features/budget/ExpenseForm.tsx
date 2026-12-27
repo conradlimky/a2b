@@ -155,7 +155,7 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
           </fieldset>
         </>
       )}
-      {!(solo && check.ok) && <p role="status" className={check.ok ? "text-[13.5px] text-mute" : "text-[13.5px] font-semibold text-warn"}>{status}</p>}
+      {!(solo && check.ok) && d.amount.trim() && <p role="status" className={check.ok ? "text-[13.5px] text-mute" : "text-[13.5px] font-semibold text-warn"}>{status}</p>}
       {linked && (
         <p className="flex items-center justify-between gap-2 rounded-lg bg-sunk px-3 py-2 text-[13.5px]">
           <span>{t("form.for", { name: linked })}</span>
