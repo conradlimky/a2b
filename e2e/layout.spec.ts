@@ -95,3 +95,14 @@ test("an address that doesn't exist leads back to the trips", async ({ page }) =
   await page.getByRole("link", { name: "Back to all trips" }).click();
   await expect(page).not.toHaveURL(/no-such-page/);
 });
+
+test("a narrow phone: the Trip Log's headings aren't covered by their buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Trip Log" }).click();
+  const title = page.locator("#flights-h");
+  await title.scrollIntoViewIfNeeded();
+  const a = (await title.boundingBox())!;
+  const b = (await page.getByRole("button", { name: "Import from email" }).boundingBox())!;
+  expect(b.y >= a.y + a.height || b.x >= a.x + 80).toBe(true);
+});

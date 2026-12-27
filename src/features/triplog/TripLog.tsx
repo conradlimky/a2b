@@ -25,8 +25,8 @@ import { PlaceRow } from "./PlaceRow";
 function Section({ id, title, icon, action, children }: { id: string; title: string; icon: ReactNode; action?: ReactNode; children: ReactNode }) {
   return (
     <section aria-labelledby={id}>
-      <div className="mb-2 flex items-center gap-3">
-        <h2 id={id} className="a2b-title flex flex-1 items-center gap-2 text-[19px]">
+      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h2 id={id} className="a2b-title flex flex-auto items-center gap-2 text-[19px]">
           {icon}
           {title}
         </h2>

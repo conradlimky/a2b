@@ -47,6 +47,11 @@ test("shortening a trip asks what to do with stops on the removed days", async (
   await signIn(page, "Maya", JAPAN);
   await page.getByRole("tab", { name: "Overview" }).click();
   await page.getByRole("button", { name: "Change dates" }).click();
+  // a cancelled change leaves nothing behind
+  await page.getByLabel("Start", { exact: true }).fill("2027-04-20");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: "Change dates" }).click();
+  await expect(page.getByLabel("Start", { exact: true })).toHaveValue("2027-04-03");
   await page.getByLabel("End", { exact: true }).fill("2027-04-05");
   await page.getByRole("button", { name: "Apply" }).click();
   const dialog = page.getByRole("alertdialog");

@@ -105,6 +105,16 @@ test.describe("M10 export, import, notifications", () => {
     await expect(dialog.locator("[data-change=add]")).toHaveCount(2);
   });
 
+  test("an import that finds nothing has nothing to accept", async ({ page }) => {
+    const panel = await exportPanel(page);
+    await panel.getByRole("button", { name: "Import places" }).click();
+    const dialog = page.locator("[data-import]");
+    await dialog.getByRole("textbox").fill("zzqx nowhere");
+    await dialog.getByRole("button", { name: "Preview" }).click();
+    await expect(dialog.getByText("Couldn't find “zzqx nowhere” on the map.")).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Accept" })).toHaveCount(0);
+  });
+
   test("the day before, the bell says the trip starts tomorrow; settings keep per-kind choices", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-12-25T10:00:00+09:00"));
     await signIn(page, "You", SEOUL);

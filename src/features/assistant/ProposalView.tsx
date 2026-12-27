@@ -65,7 +65,7 @@ export function ProposalView({ diff, skipped, status, busy, onAccept, onReject }
           {skipped.map((s, k) => <li key={k}>{t(`skip.${s.key}`, s.values ?? {})}</li>)}
         </ul>
       )}
-      {status === "open" ? (
+      {status === "open" ? diff.length > 0 && (
         <div className="mt-3 flex gap-2">
           <Button onClick={onAccept} disabled={busy}><Check aria-hidden /> {t("accept")}</Button>
           <Button variant="outline" onClick={onReject} disabled={busy}><X aria-hidden /> {t("reject")}</Button>

@@ -53,6 +53,7 @@ export function Shopping({ view }: { view: TripView }) {
         )}
       </div>
       {editable && <AddBox label={t("add")} hint={t("addHint")} button={t("addButton")} onAdd={(x) => void shop.add(x)} />}
+      {!editable && items.length === 0 && <p className="text-mute">{t("nothing")}</p>}
       {items.length > 0 && <Rows title={left.length ? t("toBuy") : t("allBought")} items={left} shop={shop} />}
       {bought.length > 0 && <Rows title={t("inBag")} items={bought} shop={shop} />}
     </div>

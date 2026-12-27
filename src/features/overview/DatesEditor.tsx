@@ -94,7 +94,14 @@ export function DatesEditor({
         <Button
           variant="outline"
           className="h-11 w-fit"
-          onClick={() => setEditing(true)}
+          onClick={() => {
+            // from the trip as it is now, not from an edit that was cancelled
+            setMode(trip.startDate ? "dates" : "days");
+            setStart(trip.startDate ?? "");
+            setEnd(trip.endDate ?? "");
+            setDays(trip.numDays);
+            setEditing(true);
+          }}
         >
           {trip.startDate ? t("changeDates") : t("setDates")}
         </Button>

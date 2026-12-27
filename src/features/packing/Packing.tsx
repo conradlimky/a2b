@@ -40,6 +40,7 @@ export function Packing({ bundle }: { bundle: TripBundle }) {
       </div>
       {editable && <AddBox label={t("add")} hint={t("addHint")} button={t("addButton")} onAdd={(x) => void pack.add(x, null)} />}
       {editable && <PackingIdeas bundle={bundle} into={list} />}
+      {!editable && items.length === 0 && <p className="text-mute">{t("nothing")}</p>}
       {items.length > 0 && (
         <section aria-labelledby="to-pack" className="panel-flat p-4">
           <h2 id="to-pack" className="a2b-title text-[20px]">

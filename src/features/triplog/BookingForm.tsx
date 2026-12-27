@@ -172,7 +172,7 @@ function Body({ bundle, state, onClose }: { bundle: TripBundle; state: FormState
             )
           }
         </Field>
-        <div className="grid content-start gap-1.5">
+        <div className="grid content-start gap-1.5 sm:col-span-2">
           <span aria-hidden className="text-[13.5px] font-semibold">{t("form.status")}</span>
           <Segmented label={t("form.status")} value={f.status} onChange={(v) => set("status", v)}
             options={[{ value: "confirmed", label: t("form.confirmed") }, { value: "needs_review", label: t("form.needsReview") }]} />
