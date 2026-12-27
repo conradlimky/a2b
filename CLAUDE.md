@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D107) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D108) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -62,6 +62,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Money on screen is `<Money>` from `src/features/budget/MoneyText.tsx` (inside `<MoneyRates>`): hover/focus swaps its own text to the other currency, `aria-label` holds both. Never write "≈" or "approx" in the UI (`e2e/align.spec.ts` checks every tab).
 - Legs (D62): `Leg.tsx` shows time, distance and the mode's cost as plain figures (fares in `src/city-packs/seoul.ts`: transit table, taxi bands, Ttareungyi bike; walking is free); clicking the row (not the mode control) or Enter/Space opens `RoutePanel.tsx`.
 - New trip cities (D107): `providers().cities` (`src/providers/cities/`; mock = the list in `src/lib/cities.ts`, open = that plus Open-Meteo's geocoder), used by `DestinationPicker`.
+- Place search (D108): `src/providers/places/photon.ts` in the open set (`placeRef` "osm:N123"; details are only known for places found since the page loaded), `mock.ts` otherwise.
 - There are no lists (D60): every item has a `day_plan_id`. Shortening a trip deletes the extra days or moves their stops to the new last day.
 - Email import (D69–D71): parser in `src/providers/email/parser.ts` (mock heuristics; samples in `samples.ts`), matching and the needs-review booking in `src/domain/email-import.ts`, airports in `src/lib/airports.ts`, addresses in `src/lib/inbound.ts`. UI: `EmailImport.tsx` (Trip Log → "Import from email"); "Looks right" on a needs-review `BookingCard` confirms it and adds its itinerary entries. Webhook: `src/app/api/inbound-email/route.ts` → `src/server/inbound-email.ts` (`receiveEmail`, storage injected) → `inbound-supabase.ts` (secret key, server only). `Profile.inboundToken` comes from the `my_inbound_token()` RPC.
 - Assistant (D72, D73): domain in `src/domain/ai/` (`context.ts` trip JSON with stop refs and the system prompt, `tools.ts` schemas + strict `checkCall`, `proposal.ts` calls → changes → `ProposalOps` → `applyOps`, `diff.ts` per-plan rows). Route `src/app/api/ai/route.ts` + `src/server/ai.ts` (request checks, limiter). UI `src/features/assistant/` (`Assistant.tsx` panel, `ProposalView.tsx`, `api.ts` with the dev meter). Accepting goes through `useApplyProposal` (`src/data/ai-hooks.ts`, undo label "ai"). The mock AI (`src/providers/ai/mock.ts`) reads the trip JSON back out of the system prompt and suggests places from `SUGGESTIONS` in the places mock. Model output is untrusted: never write without a person accepting.

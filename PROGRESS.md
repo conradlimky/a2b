@@ -428,6 +428,7 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **CI**: the database job uses the project's own Supabase CLI (looking up the latest one hit GitHub's rate limit); the frame rate is judged only where there's a graphics chip.
 - **Calendar** (D106): choose each day's plan in its header, zoom, timed notes, overlapping stops side by side. Running late moves timed notes too.
 - **Any city for a new trip** (D107), and on the phone the suitcase labels no longer touch.
+- **Place search worldwide** (D108), free and without an account.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

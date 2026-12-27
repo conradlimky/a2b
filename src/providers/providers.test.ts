@@ -186,4 +186,27 @@ describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
     vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
     expect((await createProviders("open").cities.search("Tok")).map((c) => c.id)).toEqual(["tokyo"]);
   });
+
+  it("finds places worldwide: built-in ones near the trip first, streets last, no repeats", async () => {
+    const at = (name: string, lat: number, lng: number, osm_key: string, osm_value: string, osm_id: number, more = {}) =>
+      ({ geometry: { coordinates: [lng, lat] }, properties: { name, osm_type: "N", osm_id, osm_key, osm_value, city: "Lisbon", country: "Portugal", ...more } });
+    const features = [
+      at("Rua de Belém", 38.697, -9.201, "highway", "residential", 1),
+      at("Pastéis de Belém", 38.6975, -9.2033, "shop", "pastry", 2, { housenumber: "84", street: "Rua de Belém" }),
+      at("Pastéis de Belém", 38.6975, -9.2033, "amenity", "cafe", 2),
+    ];
+    vi.stubGlobal("fetch", async () => Response.json({ features }));
+    const P = createProviders("open").places;
+    const lisbon = { lat: 38.72, lng: -9.14 };
+    const r = await P.autocomplete({ query: "belem", bias: lisbon, sessionToken: "t" });
+    expect(r.map((s) => s.name)).toEqual(["Pastéis de Belém", "Rua de Belém"]);
+    expect(await P.details("N2")).toMatchObject({ provider: "osm", kind: "cafe", address: "84 Rua de Belém, Lisbon, Portugal" });
+    // Seoul's Gwangjang Market is no use in Lisbon, but comes first in Seoul
+    expect((await P.autocomplete({ query: "market", bias: lisbon, sessionToken: "t" })).some((s) => /Gwangjang/.test(s.name))).toBe(false);
+    expect((await P.autocomplete({ query: "Gwangjang Market", bias: JULI302, sessionToken: "t" }))[0].providerPlaceId).toBe("mock:gwangjang-market");
+    // a name in an import is never matched to the other side of the world
+    expect(await P.resolveText("belem", JULI302)).toBeNull();
+    vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
+    expect((await P.autocomplete({ query: "Gyeongbokgung", bias: JULI302, sessionToken: "t" }))[0].name).toMatch(/^Gyeongbokgung/);
+  });
 });

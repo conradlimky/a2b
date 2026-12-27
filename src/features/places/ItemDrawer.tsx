@@ -35,8 +35,8 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
   const save = (patch: Parameters<typeof update.mutate>[0]["patch"]) => update.mutate({ id: item.id, patch }, { onError: (e) => toast.error(e.message) });
   const details = useQuery({
     queryKey: ["places", "details", item.placeRef],
-    queryFn: () => providers().places.details(item.placeRef!.slice(item.placeRef!.indexOf(":") + 1)),
-    enabled: !!item.placeRef && item.placeRef.startsWith(`${providers().places.id}:`),
+    queryFn: () => providers().places.details(item.placeRef!),
+    enabled: !!item.placeRef,
     staleTime: Infinity,
   }).data;
   const opts = moveTargets(view, (n, plan) => (plan ? t("dayPlanTarget", { n, label: plan }) : t("dayTarget", { n })));

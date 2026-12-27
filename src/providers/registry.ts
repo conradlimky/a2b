@@ -16,6 +16,7 @@ import type { MapStyleProvider } from "./map/types";
 import { localOptimiser } from "./optimiser/local";
 import type { RouteOptimiser } from "./optimiser/types";
 import { mockPlaces } from "./places/mock";
+import { photonPlaces } from "./places/photon";
 import type { PlacesProvider } from "./places/types";
 import { mockRouting } from "./routing/mock";
 import type { RoutingProvider } from "./routing/types";
@@ -58,7 +59,7 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
   return {
     set,
     mapStyle: openFreeMap,
-    places: mockPlaces,
+    places: live && process.env.NEXT_PUBLIC_PLACES_PROVIDER !== "mock" ? photonPlaces : mockPlaces,
     cities: live ? openMeteoCities : builtInCities,
     routing,
     optimiser: localOptimiser(routing),
