@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { keys, useTripMutation } from "@/data/hooks";
 import { repository } from "@/data/index";
-import { useUndoStore, type UndoEntry } from "@/data/undo-store";
+import { UNDO_MS, useUndoStore, type UndoEntry } from "@/data/undo-store";
 import { applyTripRestore, restoreTrip, type TripRestore } from "@/domain/undo-trip";
 import type { TripBundle } from "@/domain/types";
 
@@ -82,7 +82,7 @@ export function UndoBar({ tripId }: { tripId: string }) {
       useUndoStore.subscribe((s, prev) => {
         const e = s.last;
         if (!e || e === prev.last || e.tripId !== tripId || !e.label.toast) return;
-        toast(label(e), { id: "a2b-undo", action: { label: t("undo"), onClick: () => undo() } });
+        toast(label(e), { id: "a2b-undo", duration: UNDO_MS, action: { label: t("undo"), onClick: () => undo() } });
       }),
     [tripId, undo, label, t],
   );

@@ -108,8 +108,9 @@ export function buildGuideContent(b: TripBundle): GuideContent {
   };
 }
 
+/** Counted as a trip counts its own: places on each day's main plan. */
 export const guideStopCount = (c: GuideContent) =>
-  c.days.reduce((n, d) => n + d.plans.reduce((m, p) => m + p.stops.length, 0), 0);
+  c.days.reduce((n, d) => n + d.plans.filter((p) => p.isPrimary).reduce((m, p) => m + p.stops.filter((s) => s.type === "place").length, 0), 0);
 
 /** "Winter School @ Hanyang" + "3f9a2c" → "winter-school-hanyang-3f9a2c" */
 export function guideSlug(title: string, suffix: string): string {

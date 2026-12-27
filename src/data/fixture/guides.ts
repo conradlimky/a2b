@@ -20,7 +20,7 @@ export const guideMethods: Methods = {
     if (text.length > 500) throw new RepoError("invalid", "Keep the summary under 500 characters.");
     const u = me(s);
     const content = buildGuideContent(b);
-    if (!guideStopCount(content)) throw new RepoError("invalid", "Add some stops before publishing a guide.");
+    if (!content.days.some((d) => d.plans.some((p) => p.stops.length))) throw new RepoError("invalid", "Add some stops before publishing a guide.");
     const old = all().find((g) => g.tripId === tripId);
     const g: StoredGuide = {
       id: old?.id ?? crypto.randomUUID(),

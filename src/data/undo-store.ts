@@ -3,6 +3,9 @@ import { create } from "zustand";
 import { UNDO_LIMIT } from "@/domain/undo";
 import type { TripChanges } from "@/domain/undo-trip";
 
+/** How long a message with an Undo button stays: long enough to notice and reach it. */
+export const UNDO_MS = 10_000;
+
 export interface UndoLabel {
   /** message key under "undo.labels" */
   key:

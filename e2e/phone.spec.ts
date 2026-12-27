@@ -53,3 +53,13 @@ test("phone: press and hold a stop to drag it; a quick swipe scrolls instead (M1
   await expect.poll(async () => (await names())[0]).toContain("Seoul Forest");
   expect((await names())[1]).toContain("Cafe Onion Seongsu");
 });
+
+test("phone: every way to split an expense is within reach", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Budget", exact: true }).click();
+  await page.getByRole("button", { name: "Add expense" }).click();
+  const shares = page.getByRole("radio", { name: "Shares" });
+  await expect(shares).toBeInViewport({ ratio: 1 });
+  await shares.click();
+  await expect(shares).toBeChecked();
+});

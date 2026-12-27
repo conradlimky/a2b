@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useUpdateTrip } from "@/data/hooks";
 import type { Trip } from "@/domain/types";
+import { fmtShortDate } from "@/lib/format";
 import { providers } from "@/providers/registry";
 
 export function HomeRate({ trip, editable }: { trip: Trip; editable: boolean }) {
@@ -33,7 +34,7 @@ export function HomeRate({ trip, editable }: { trip: Trip; editable: boolean }) 
   return (
     <p className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-mute">
       {trip.homeRate
-        ? t("homeRate", { from: trip.currency, to: home, rate: Number(trip.homeRate.toPrecision(4)), date: trip.homeRateDate ?? "" })
+        ? t("homeRate", { from: trip.currency, to: home, rate: Number(trip.homeRate.toPrecision(4)), date: trip.homeRateDate ? fmtShortDate(trip.homeRateDate) : "" })
         : t("noHomeRate", { to: home })}
       {editable && (
         <Button variant="ghost" size="sm" className="min-h-9" onClick={refresh} disabled={busy}>

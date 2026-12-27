@@ -3,6 +3,7 @@
  * different things per split type: equal (included or not), exact (amount), percent, shares.
  */
 import { owed, splitProblem, toMinor } from "@/domain/budget";
+import { localDate } from "@/domain/today";
 import type { Expense, ExpenseCategory, Member, SplitType, TripBundle } from "@/domain/types";
 
 export interface ExpenseDraft {
@@ -23,14 +24,13 @@ export interface ExpenseDraft {
 }
 
 const people = (b: TripBundle): Member[] => b.members.filter((m) => m.status === "active");
-const today = () => new Date().toISOString().slice(0, 10);
 
 export function newExpenseDraft(b: TripBundle, me: string | null, over: Partial<ExpenseDraft> = {}): ExpenseDraft {
   const ps = people(b);
   const payer = ps.find((m) => m.userId === me)?.id ?? ps[0]?.id ?? "";
   return {
     id: null, description: "", amount: "", currency: b.trip.currency, rate: "1", rateNote: "", category: "other",
-    date: b.trip.startDate && today() < b.trip.startDate ? b.trip.startDate : today(), paidBy: payer, splitType: "equal",
+    date: b.trip.startDate && localDate() < b.trip.startDate ? b.trip.startDate : localDate(), paidBy: payer, splitType: "equal",
     values: Object.fromEntries(ps.map((m) => [m.id, "1"])), itemId: null, reservationId: null, ...over,
   };
 }

@@ -415,6 +415,15 @@
 - Google provider set, real flight status, Claude AI, email parsing via AI: interfaces only.
 - CI workflow written but not yet run on GitHub (no remote configured).
 
+## During the trip (27 Dec 2026)
+Every screen walked at the trip's real date, phone and desktop, on the graphics chip. Fixed:
+- **The right day**: Journal, Conditions and new expenses used UTC, so they were a day behind until 09:00 in Korea. `liveIndex()` / `localDate()` in `src/domain/today.ts`. The itinerary list and calendar open on today; Conditions too.
+- **Ready check** drops what only concerned days that are over (yesterday's flight ticket).
+- **Today** shows the day's notes ("Buy crampons", 12:00) with a Done button; names wrap instead of being cut.
+- **Phone**: shopping names have room, side panels are wider so all four ways to split an expense fit, the checklist's bin sits by its title.
+- **Undo** messages stay 10 s (`UNDO_MS`). The budget's rate date reads "4 Dec".
+- **Guides** count stops as trips do (places on the main plans): Explore said 11, the guide 9. Migration `20261227120000_guide_stop_count.sql`.
+
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.
 - The Supabase CLI suggests opting into an experimental stack; `supabase/config.jsonc` is left as generated.

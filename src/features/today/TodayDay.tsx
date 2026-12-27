@@ -1,6 +1,6 @@
 "use client";
 /** One day in the Today tab: conditions, tonight's stay, now and next, running late, the stops. */
-import { BedDouble, CloudSnow, Sun } from "lucide-react";
+import { BedDouble, Check, CloudSnow, StickyNote, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Segmented } from "@/components/form";
@@ -33,6 +33,9 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const mode = view.city?.defaultMode === "transit" ? "transit" : "walk";
   const legs = useLegs(current.plan.id, current.items, mode).data;
   const stops = dayStatus(items, nowMin);
+  const placed = new Map(stops.map((s) => [s.item.id, s]));
+  // notes keep their place in the day: "Buy crampons" at 12:00 is part of it too
+  const rows = current.items.filter((i) => i.type === "note" || placed.has(i.id));
   const w = useDayWeather(d.day.id);
   const update = useUpdateItem(view.bundle.trip.id);
   const { openDetails, showPlan } = usePlannerUi.getState();
@@ -77,38 +80,43 @@ export function TodayDay({ view, d, nowMin }: Props) {
 
       <section aria-labelledby="today-stops" className="grid gap-1">
         <h3 id="today-stops" className="font-semibold">{t("stops")}</h3>
-        {!stops.length && <p className="text-mute">{t("noStops")}</p>}
+        {!rows.length && <p className="text-mute">{t("noStops")}</p>}
         <ol className="grid gap-0.5">
-          {stops.map(({ item, start, end, status }) => (
-            <li key={item.id} data-today-stop={status} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-2", status === "now" && "bg-sunk")}>
-              <span className="num w-[92px] shrink-0 text-[13px] text-mute">
-                {start != null && end != null ? `${fmtHM(start)}–${fmtHM(end)}` : t("noTime")}
-              </span>
-              <span className="num w-7 shrink-0 text-center text-[13px] font-bold" style={{ color: d.colour }} aria-hidden>
-                {current.labels.get(item.id)}
-              </span>
-              <button type="button" onClick={() => openDetails(item.id)} className={cn("min-w-0 flex-1 truncate text-left hover:underline", status === "done" && "text-mute")}>
-                {item.name}
-              </button>
-              {(status === "now" || status === "next") && (
-                <span className="rounded bg-action px-1.5 text-[12px] font-semibold text-action-ink">{t(`status.${status}`)}</span>
-              )}
-              {editable && (
-                <button
-                  type="button"
-                  aria-pressed={item.visited}
-                  onClick={() => update.mutate({ id: item.id, patch: { visited: !item.visited } })}
-                  className={cn(
-                    "min-h-9 shrink-0 rounded-md border-2 border-line px-2 text-[13px] font-semibold",
-                    item.visited ? "bg-[var(--action)] text-action-ink" : "text-mute hover:bg-sunk",
-                  )}
-                >
-                  {t("beenHere")}
-                  <span className="sr-only"> ({item.name})</span>
+          {rows.map((item) => {
+            const { start, end, status } = placed.get(item.id) ?? { start: null, end: null, status: item.visited ? "done" : "note" };
+            const isNote = !placed.has(item.id);
+            return (
+              <li key={item.id} data-today-stop={status} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-2 max-sm:gap-2 max-sm:px-1", status === "now" && "bg-sunk")}>
+                <span className="num w-[92px] shrink-0 max-sm:w-[78px] max-sm:text-[12px] text-[13px] text-mute">
+                  {start != null && end != null ? `${fmtHM(start)}–${fmtHM(end)}` : isNote ? item.startTime : t("noTime")}
+                </span>
+                <span className="num w-7 shrink-0 text-center text-[13px] font-bold" style={{ color: d.colour }} aria-hidden>
+                  {isNote ? <StickyNote className="mx-auto size-4 text-mute" /> : current.labels.get(item.id)}
+                </span>
+                <button type="button" onClick={() => openDetails(item.id)} className={cn("min-w-0 flex-1 py-1 text-left hover:underline", status === "done" && "text-mute")}>
+                  <span className="line-clamp-2">{item.name}</span>
                 </button>
-              )}
-            </li>
-          ))}
+                {(status === "now" || status === "next") && (
+                  <span className="rounded bg-action px-1.5 text-[12px] font-semibold text-action-ink">{t(`status.${status}`)}</span>
+                )}
+                {editable && (
+                  <button
+                    type="button"
+                    aria-pressed={item.visited}
+                    onClick={() => update.mutate({ id: item.id, patch: { visited: !item.visited } })}
+                    className={cn(
+                      "min-h-9 shrink-0 rounded-md border-2 border-line px-2 text-[13px] font-semibold max-sm:size-11",
+                      item.visited ? "bg-[var(--action)] text-action-ink" : "text-mute hover:bg-sunk",
+                    )}
+                  >
+                    <Check aria-hidden className="mx-auto size-5 sm:hidden" />
+                    <span className="max-sm:sr-only">{t(isNote ? "noteDone" : "beenHere")}</span>
+                    <span className="sr-only"> ({item.name})</span>
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </section>
 

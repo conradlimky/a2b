@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(20);
+select plan(21);
 
 create function pg_temp.claims(p_email text) returns text language sql as $$
   select json_build_object('sub', id::text, 'role', 'authenticated')::text from auth.users where email = p_email
@@ -27,6 +27,10 @@ set local role authenticated;
 select matches(public.publish_guide(current_setting('a2b.seoul')::uuid, 'Seventeen winter days'), '^winter-school-hanyang-university-[0-9a-f]{6}$',
   'the owner publishes; the slug comes from the title');
 select is((select day_count from public.guides where trip_id = current_setting('a2b.seoul')::uuid), 17, 'all 17 days');
+select is((select stop_count from public.guides where trip_id = current_setting('a2b.seoul')::uuid),
+  (select count(*)::int from public.items i join public.day_plans p on p.id = i.day_plan_id
+    where i.trip_id = current_setting('a2b.seoul')::uuid and p.is_primary and i.type = 'place' and i.reservation_id is null),
+  'the stop count is places on the main plans, as on the trip itself');
 select ok((select content::text from public.guides where trip_id = current_setting('a2b.seoul')::uuid)
   !~ '"(cost|costCurrency|urls|bookingStatus|confirmationNo|reservationId|email|members|expenses|attachments|comments|startDate|date)"',
   'no cost, link, booking, people, file, comment or date fields');

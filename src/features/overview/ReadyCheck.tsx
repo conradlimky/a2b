@@ -3,7 +3,7 @@
 import { CircleCheck, CircleDot } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
-import { tripPhase } from "@/domain/today";
+import { liveIndex, tripPhase } from "@/domain/today";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useNow } from "@/features/today/use-now";
@@ -24,7 +24,8 @@ function open(f: ReadyFinding) {
 export function ReadyCheck({ view }: { view: TripView }) {
   const t = useTranslations("ready");
   const now = useNow();
-  const findings = useMemo(() => readiness(view), [view]);
+  const from = liveIndex(view.days, now) ?? 0;
+  const findings = useMemo(() => readiness(view, from), [view, from]);
   const phase = tripPhase(view.days.map((d) => ({ date: d.date, tz: d.tz })), now).phase;
   if (phase === "after") return null;
   const concern = (c: Concern) =>

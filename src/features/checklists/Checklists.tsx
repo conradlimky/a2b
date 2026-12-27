@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { useDeleteChecklist, useSaveChecklist, useSaveChecklistItem } from "@/data/checklist-hooks";
+import { UNDO_MS } from "@/data/undo-store";
 import { headOf, stillToBuy } from "@/domain/checklist-ops";
 import type { Checklist, TripBundle } from "@/domain/types";
 import { Money } from "@/features/budget/MoneyText";
@@ -79,6 +80,7 @@ function List({ bundle, list, editable }: { bundle: TripBundle; list: Checklist;
       onError: (e) => toast.error(e.message),
       onSuccess: () =>
         toast(t("deleted", { name: copy.title }), {
+          duration: UNDO_MS,
           action: {
             label: t("undo"),
             onClick: async () => {
@@ -95,7 +97,9 @@ function List({ bundle, list, editable }: { bundle: TripBundle; list: Checklist;
   };
   return (
     <section aria-label={list.title} data-checklist={list.id} className="relative panel-flat p-5">
-      <Title key={list.title} bundle={bundle} list={list} editable={editable} />
+      <div className="pr-10">
+        <Title key={list.title} bundle={bundle} list={list} editable={editable} />
+      </div>
       <div className="-mt-2 mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-mute">
         <span data-progress>{t("progress", { done, total: items.length })}</span>
         {left.length > 0 && (
@@ -106,7 +110,7 @@ function List({ bundle, list, editable }: { bundle: TripBundle; list: Checklist;
           </span>
         )}
         {editable && (
-          <Button variant="ghost" size="sm" className="ml-auto min-h-9" aria-label={t("deleteList", { name: list.title })} onClick={remove}>
+          <Button variant="ghost" size="sm" className="absolute top-4 right-3 min-h-11 min-w-11" aria-label={t("deleteList", { name: list.title })} onClick={remove}>
             <Trash2 />
           </Button>
         )}

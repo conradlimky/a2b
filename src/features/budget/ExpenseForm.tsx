@@ -10,6 +10,7 @@ import { useDeleteExpense, useSaveExpense } from "@/data/budget-hooks";
 import { useSession } from "@/data/hooks";
 import { CATEGORIES, fromMinor } from "@/domain/budget";
 import type { SplitType, TripBundle } from "@/domain/types";
+import { fmtShortDate } from "@/lib/format";
 import { providers } from "@/providers/registry";
 import { checkDraft, draftToExpense, expenseToDraft, newExpenseDraft, resetValues, type ExpenseDraft } from "./expense-draft";
 import { useExpenseSheet } from "./expense-sheet";
@@ -57,7 +58,7 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
     if (!needRate) return;
     let live = true;
     providers().fx.rate(d.currency, trip.currency, d.date).then(
-      (r) => live && setD((x) => ({ ...x, rate: String(Number(r.rate.toPrecision(6))), rateNote: t("form.rateFrom", { source: r.source, date: r.date }) })),
+      (r) => live && setD((x) => ({ ...x, rate: String(Number(r.rate.toPrecision(6))), rateNote: t("form.rateFrom", { source: r.source, date: fmtShortDate(r.date) }) })),
       () => live && setD((x) => ({ ...x, rateNote: t("form.rateUnknown") })),
     );
     return () => {

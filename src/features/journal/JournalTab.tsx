@@ -8,6 +8,8 @@ import { NativeSelect } from "@/components/form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useJournal, useJournalSharing } from "@/data/journal-hooks";
 import type { Journal } from "@/domain/journal";
+import { liveIndex } from "@/domain/today";
+import { useNow } from "@/features/today/use-now";
 import { fmtDay } from "@/lib/format";
 import type { TripView } from "@/features/planner/derive";
 import { canEdit as canEditRole, useRole } from "@/features/planner/role";
@@ -38,15 +40,13 @@ function ShareJournal({ tripId, token }: { tripId: string; token: string | null 
   );
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
-
 export function JournalTab({ view }: { view: TripView }) {
   const t = useTranslations("journal");
   const role = useRole(view.bundle);
   const editable = canEditRole(role);
   const { data, isPending } = useJournal(view.bundle.trip.id);
   const [picked, setPicked] = useState<string | null>(null);
-  const start = view.days.find((d) => d.date === today()) ?? view.days[0];
+  const start = view.days[liveIndex(view.days, useNow()) ?? 0];
   const d = view.days.find((x) => x.day.id === picked) ?? start;
   if (isPending || !d) return <Skeleton className="m-4 h-60" />;
   const j: Journal = data ?? { entries: [], photos: [], shareToken: null };

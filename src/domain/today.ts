@@ -36,6 +36,15 @@ export function tripPhase(days: { date: string | null; tz: string }[], nowMs: nu
   return { phase: "after", daysSince: daysBetween(last.date, dateInTz(nowMs, last.tz)) };
 }
 
+/** The index of the trip day that is today, or null outside the trip. */
+export function liveIndex(days: { date: string | null; tz: string }[], nowMs: number): number | null {
+  const p = tripPhase(days.map((d) => ({ date: d.date, tz: d.tz })), nowMs);
+  return p.phase === "during" ? p.index : null;
+}
+
+/** Today's date where this device is ("YYYY-MM-DD"), not in UTC. */
+export const localDate = (nowMs = Date.now()) => dateInTz(nowMs, Intl.DateTimeFormat().resolvedOptions().timeZone);
+
 export type StopStatus = "done" | "now" | "next" | "later" | "untimed";
 
 export interface ScheduledStop {

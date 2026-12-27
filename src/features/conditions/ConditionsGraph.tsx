@@ -11,6 +11,8 @@ import { rushCount, rushQuorum } from "@/domain/traffic";
 import { DayGraph, ModeSwitch } from "@/features/graph/DayGraph";
 import { useGraphStore } from "@/features/graph/graph-store";
 import { useGraphText } from "@/features/graph/text";
+import { liveIndex } from "@/domain/today";
+import { useNow } from "@/features/today/use-now";
 import type { DayView, TripView } from "@/features/planner/derive";
 import { fmtDay } from "@/lib/format";
 import { skyColour, tempColour } from "@/lib/sky";
@@ -46,8 +48,9 @@ export function ConditionsGraph({ view }: { view: TripView }) {
   const mode = useGraphStore((s) => s.conditions);
   const { byDay } = useTripWeather();
   const dated = view.days.filter((d) => d.date);
+  const live = liveIndex(dated, useNow());
   const [picked, setPicked] = useState<string | null>(null);
-  const day: DayView | undefined = dated.find((d) => d.day.id === picked) ?? dated[0];
+  const day: DayView | undefined = dated.find((d) => d.day.id === picked) ?? dated[live ?? 0];
   const models = useMemo(
     () =>
       dated.map((d) => {

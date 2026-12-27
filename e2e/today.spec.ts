@@ -37,6 +37,36 @@ test.describe("Today (M13)", () => {
     await expect(page.getByRole("checkbox", { name: /Cafe Onion Seongsu/ })).toBeChecked();
   });
 
+  test("just after midnight in Seoul every tab is already on the new day, notes included", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-27", "00:30"));
+    await signIn(page, "You", SEOUL);
+    await expect(page.locator("[data-today-status]")).toContainText("Day 2 of 17");
+    const note = page.locator("[data-today-stop=note]").filter({ hasText: "Buy crampons" });
+    await expect(note).toContainText("12:00");
+    await note.getByRole("button", { name: /^Done/ }).click();
+    await expect(page.locator("[data-today-stop=done]").filter({ hasText: "Buy crampons" })).toBeVisible();
+    await page.getByRole("tab", { name: "Journal", exact: true }).click();
+    await expect(page.locator("[data-journal-day]")).toHaveAttribute("data-journal-day", "2");
+    await page.getByRole("tab", { name: "Conditions", exact: true }).click();
+    await expect(page.locator("[data-finding]")).toContainText("Sun 27 Dec");
+    await page.getByRole("tab", { name: "Overview", exact: true }).click();
+    const tickets = page.locator("[data-ready-kind=tickets]");
+    await expect(tickets).toContainText("1 ticket");
+    await expect(tickets).not.toContainText("MU-8603");
+  });
+
+  test("the itinerary and the calendar open on today", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-31", "10:00"));
+    await signIn(page, "You", SEOUL);
+    await page.getByRole("tab", { name: "Itinerary", exact: true }).click();
+    await expect(page.locator("section[id^=day-]:visible").nth(5)).toBeInViewport();
+    await expect(page.locator("section[id^=day-]:visible").first()).not.toBeInViewport();
+    await expect(page.locator('[data-day-chip="6"]:visible')).toBeInViewport();
+    await page.getByRole("radio", { name: "Calendar" }).click();
+    await expect(page.locator("[data-calendar]").getByText("Day 6", { exact: true })).toBeInViewport();
+    await expect(page.locator("[data-calendar]").getByText("Day 1", { exact: true })).not.toBeInViewport();
+  });
+
   test("before the trip: a countdown and a preview of any day, no running late", async ({ page }) => {
     await page.clock.setFixedTime(kst("2026-12-10", "12:00"));
     await signIn(page, "You", SEOUL);

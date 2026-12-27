@@ -1282,6 +1282,7 @@
       "next": "Next"
     },
     "beenHere": "Been here",
+    "noteDone": "Done",
     "tonight": "Tonight",
     "checkOut": "Check out of {name} today.",
     "stay": "{name}, night {night} of {of}.",

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import { deriveTrip } from "@/features/planner/derive";
 import type { Item } from "./types";
-import { dateInTz, dayStatus, lateAnchor, leaveBy, pushLater, tripPhase } from "./today";
+import { dateInTz, dayStatus, lateAnchor, leaveBy, liveIndex, pushLater, tripPhase } from "./today";
 
 const view = deriveTrip(buildSeeds()[0]);
 const days = view.days.map((d) => ({ date: d.date, tz: d.tz }));
@@ -21,6 +21,13 @@ describe("where the trip is", () => {
     expect(tripPhase(days, kst("2026-12-28", "10:00"))).toEqual({ phase: "during", index: 2 });
     expect(tripPhase(days, kst("2027-01-13", "09:00"))).toEqual({ phase: "after", daysSince: 2 });
     expect(tripPhase([{ date: null, tz: "Asia/Seoul" }], 0)).toEqual({ phase: "undated" });
+  });
+});
+
+describe("the day that is today", () => {
+  it("just after midnight in Seoul it is already the new day, whatever UTC says", () => {
+    expect(liveIndex(days, kst("2026-12-28", "00:30"))).toBe(2);
+    expect(liveIndex(days, kst("2026-12-10", "12:00"))).toBeNull();
   });
 });
 

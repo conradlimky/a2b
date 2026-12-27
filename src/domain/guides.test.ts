@@ -49,7 +49,9 @@ describe("guide as a trip", () => {
     const ops = copyGuideInto(b, g, () => `new-${++n}`);
     expect(ops.plans).toHaveLength(1);
     expect(ops.plans[0]).toMatchObject({ label: "B", title: "Too cold outside", dayId: b.days[1].id });
-    expect(ops.items).toHaveLength(g.stopCount);
+    expect(ops.items).toHaveLength(g.content.days.flatMap((d) => d.plans.flatMap((p) => p.stops)).length);
+    // shown count = the guide's own page: places on the main plans
+    expect(g.stopCount).toBe(deriveTrip(guideBundle(g)).stopCount);
     expect(ops.items.filter((i) => i.dayPlanId === b.plans.find((p) => p.dayId === b.days[0].id)!.id).map((i) => i.name)[0]).toBe("Gyeongbokgung Palace");
   });
 });

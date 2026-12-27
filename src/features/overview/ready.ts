@@ -38,8 +38,10 @@ export interface ReadyFinding {
 /** Ticketed bookings that should have their ticket or confirmation attached. */
 const TICKETED = new Set(["flight", "train", "bus", "ferry"]);
 
-export function readiness(view: TripView): ReadyFinding[] {
-  const { bundle, days } = view;
+/** `from` = the index of the day that is today: what only concerned the days before it is over. */
+export function readiness(view: TripView, from = 0): ReadyFinding[] {
+  const { bundle } = view;
+  const days = view.days.slice(from);
   const out: ReadyFinding[] = [];
   const add = (kind: ReadyKind, what: Concern[], tab: PlannerTab, dayId: string | null = null, count = what.length) => {
     if (count > 0) out.push({ kind, count, what, tab, dayId });
@@ -55,7 +57,8 @@ export function readiness(view: TripView): ReadyFinding[] {
   if (nights.length && !bundle.reservations.some((r) => r.type === "lodging")) add("noStays", [], "log", null, nights.length);
   else add("noStay", unslept.map((d) => day(d.n)), "log", unslept[0]?.day.id ?? null);
 
-  add("toBook", [...new Set(toBook(bundle).map((i) => i.name))].map(named), "log");
+  const ahead = new Set(days.flatMap((d) => d.plans.map((p) => p.plan.id)));
+  add("toBook", [...new Set(toBook(bundle).filter((i) => ahead.has(i.dayPlanId)).map((i) => i.name))].map(named), "log");
   add("review", bundle.reservations.filter((r) => r.status === "needs_review").map((r) => named(r.title)), "log");
 
   const empty = days.filter((d) => !d.plans[0]?.items.some((i) => i.type === "place"));
@@ -77,7 +80,8 @@ export function readiness(view: TripView): ReadyFinding[] {
   add("hours", hours.map(({ name, n }) => ({ name, n })), "itinerary", hours[0]?.dayId ?? null);
 
   const attached = new Set(bundle.attachments.map((a) => a.reservationId));
-  add("tickets", bundle.reservations.filter((r) => TICKETED.has(r.type) && !attached.has(r.id)).map((r) => named(r.title)), "log");
+  const over = (at: string | null) => from > 0 && at != null && at.slice(0, 10) < (days[0].date ?? "");
+  add("tickets", bundle.reservations.filter((r) => TICKETED.has(r.type) && !attached.has(r.id) && !over(r.endAt ?? r.startAt)).map((r) => named(r.title)), "log");
 
   add("invites", bundle.members.filter((m) => m.status === "pending").map((m) => named(m.displayName || m.inviteEmail || "")), "overview");
 

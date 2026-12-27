@@ -52,4 +52,13 @@ describe("ready check", () => {
     const open = japan.checklists.flatMap((c) => c.items.filter((i) => !i.done)).length;
     expect(r.checklist?.count ?? 0).toBe(open);
   });
+
+  it("during the trip, what only concerned days that are over is gone", () => {
+    const view = deriveTrip(seoul);
+    const names = (from: number, kind: string) => readiness(view, from).find((f) => f.kind === kind)?.what.map((c) => c.name) ?? [];
+    expect(names(0, "tickets")).toHaveLength(2); // in and out
+    expect(names(1, "tickets")).toEqual([names(0, "tickets")[1]]); // landed yesterday
+    expect(names(0, "toBook")).toContain("Everland");
+    expect(names(view.days.length - 1, "toBook")).toEqual([]);
+  });
 });

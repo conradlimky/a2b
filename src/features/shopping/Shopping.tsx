@@ -70,27 +70,29 @@ function Rows({ title, items, shop }: { title: string; items: ChecklistItem[]; s
         {items.map((i) => (
           <li key={i.id} className="flex min-h-12 items-center gap-2 py-1" data-buy={i.text}>
             <input key={String(i.done)} type="checkbox" className="size-5 shrink-0 accent-[var(--action)]" defaultChecked={i.done} disabled={!shop.editable} aria-label={t("tick", { name: i.text })} onChange={(e) => shop.save(i, { done: e.target.checked })} />
-            <button
-              type="button"
-              aria-pressed={open === i.id}
-              className={cn("min-h-11 min-w-0 flex-1 rounded-lg px-1.5 text-left font-semibold hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
-              onClick={() => {
-                useCartUi.getState().set({ open: i.id });
-                usePlannerUi.getState().setMobileView("map");
-              }}
-            >
-              <span className="sr-only">{t("open", { name: "" })}</span>
-              {i.text}
-              {i.shop && <span className="block text-[13px] font-medium opacity-80">{t("at", { shop: i.shop })}</span>}
-            </button>
-            {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="text-[14px]" />}
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
+              <button
+                type="button"
+                aria-pressed={open === i.id}
+                className={cn("min-h-11 min-w-32 flex-1 rounded-lg px-1.5 text-left font-semibold hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
+                onClick={() => {
+                  useCartUi.getState().set({ open: i.id });
+                  usePlannerUi.getState().setMobileView("map");
+                }}
+              >
+                <span className="sr-only">{t("open", { name: "" })}</span>
+                {i.text}
+                {i.shop && <span className="block text-[13px] font-medium opacity-80">{t("at", { shop: i.shop })}</span>}
+              </button>
+              {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="px-1.5 text-[14px]" />}
+            </div>
             {shop.editable ? (
-              <>
+              <span className="flex shrink-0 items-center gap-1 sm:gap-2">
                 <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => shop.count(i, n)} />
                 <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => shop.remove(i)}>
                   <Trash2 />
                 </Button>
-              </>
+              </span>
             ) : (
               <span className="num font-extrabold">{qtyOf(i)}</span>
             )}

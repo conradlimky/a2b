@@ -1,5 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { liveIndex } from "@/domain/today";
 import { fmtDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DayCard } from "./DayCard";
@@ -10,6 +12,7 @@ import { SelectionBar } from "./SelectionBar";
 import { Calendar } from "./Calendar";
 import { usePlannerUi } from "./ui-store";
 import { Segmented } from "@/components/form";
+import { useNow } from "@/features/today/use-now";
 import { Ideas } from "@/features/guides/Ideas";
 
 /** A day chip: jump to the day; while dragging, drop here to add to the end of its Plan A. */
@@ -35,11 +38,31 @@ function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
   );
 }
 
+const opened = new Set<string>();
+
+/** During the trip the list opens on today, the first time it's shown in this tab. */
+function useStartOnToday(view: TripView) {
+  const id = view.bundle.trip.id;
+  const today = view.days[liveIndex(view.days, useNow()) ?? 0]?.day.id;
+  useEffect(() => {
+    if (!today || opened.has(id)) return;
+    if (today !== view.days[0].day.id) {
+      document.getElementById(`day-${today}`)?.scrollIntoView({ block: "start" });
+      const chip = document.querySelector<HTMLElement>(`a[href="#day-${today}"]`);
+      if (chip?.parentElement) chip.parentElement.scrollLeft = chip.offsetLeft - 16;
+    }
+    // a trip that opens on Today draws the itinerary for an instant first: only count it once seen
+    const seen = requestAnimationFrame(() => opened.add(id));
+    return () => cancelAnimationFrame(seen);
+  }, [id, today, view.days]);
+}
+
 export function Itinerary({ view }: { view: TripView }) {
   const t = useTranslations("planner");
   const editable = canEdit(useRole(view.bundle));
   const bias = view.city?.center ?? view.bundle.trip.center;
   const mode = usePlannerUi((s) => s.itineraryView);
+  useStartOnToday(view);
   const setMode = usePlannerUi((s) => s.setItineraryView);
   const toggle = (
     <div className="flex justify-end pt-3 print:hidden">

@@ -1,10 +1,11 @@
 "use client";
 /** Calendar view of the itinerary: a column per day (its shown plan), stops as time blocks. */
 import { useTranslations } from "next-intl";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { toast } from "sonner";
 import { useUpdateItem } from "@/data/hooks";
 import { calendarPatch, hourRange } from "@/domain/calendar";
+import { liveIndex } from "@/domain/today";
 import { schedule } from "@/domain/warnings";
 import { fmtDay } from "@/lib/format";
 import { fmtHM } from "@/lib/time";
@@ -29,6 +30,12 @@ export function Calendar({ view, editable }: { view: TripView; editable: boolean
       }),
     [view.days, active],
   );
+  // during the trip, today's column comes first
+  const box = useRef<HTMLDivElement>(null);
+  const days = useRef(view.days);
+  useEffect(() => {
+    if (box.current) box.current.scrollLeft = (liveIndex(days.current, Date.now()) ?? 0) * COL;
+  }, []);
   const [lo, hi] = hourRange(cols.flatMap((c) => [...c.slots.values()]));
   const plans = useMemo(() => new Map(view.bundle.plans.map((p) => [p.id, view.bundle.items.filter((i) => i.dayPlanId === p.id)])), [view.bundle]);
   const hours = Array.from({ length: (hi - lo) / 60 + 1 }, (_, k) => lo + k * 60);
@@ -43,7 +50,7 @@ export function Calendar({ view, editable }: { view: TripView; editable: boolean
   }
 
   return (
-    <div className="mt-3 overflow-auto panel-flat" style={{ maxHeight: "75vh" }} data-calendar>
+    <div ref={box} className="mt-3 overflow-auto panel-flat" style={{ maxHeight: "75vh" }} data-calendar>
       <div className="relative flex" style={{ width: 56 + cols.length * COL }}>
         <div className="sticky left-0 z-[3] w-14 shrink-0 border-r border-line bg-surface">
           <div className="sticky top-0 h-14 border-b border-line bg-surface" />
