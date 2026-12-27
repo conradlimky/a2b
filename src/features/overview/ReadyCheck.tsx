@@ -4,9 +4,11 @@ import { CircleCheck, CircleDot } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { liveIndex, tripPhase } from "@/domain/today";
+import { useTripWeather } from "@/features/conditions/trip-weather";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useNow } from "@/features/today/use-now";
+import { minutesInTz } from "@/lib/time";
 import { readiness, type Concern, type ReadyFinding } from "./ready";
 
 const SHOWN = 3;
@@ -24,8 +26,11 @@ function open(f: ReadyFinding) {
 export function ReadyCheck({ view }: { view: TripView }) {
   const t = useTranslations("ready");
   const now = useNow();
-  const from = liveIndex(view.days, now) ?? 0;
-  const findings = useMemo(() => readiness(view, from), [view, from]);
+  const live = liveIndex(view.days, now);
+  const from = live ?? 0;
+  const nowMin = live == null ? null : Math.floor(minutesInTz(now, view.days[live].tz));
+  const { byDay } = useTripWeather();
+  const findings = useMemo(() => readiness(view, from, { hours: (id) => byDay.get(id)?.hours ?? null, nowMin }), [view, from, byDay, nowMin]);
   const phase = tripPhase(view.days.map((d) => ({ date: d.date, tz: d.tz })), now).phase;
   if (phase === "after") return null;
   const concern = (c: Concern) =>

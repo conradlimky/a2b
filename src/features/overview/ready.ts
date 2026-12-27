@@ -2,10 +2,12 @@
  * Ready check (M14, D87): what is still open before you leave, worked out from the trip alone.
  * Pure; each finding says where to fix it (a planner tab, and a day to focus when it's about one).
  */
+import type { HourWeather } from "@/domain/day-graph";
 import { warningsFor } from "@/domain/warnings";
 import { toBook } from "@/domain/reservations";
 import type { PlannerTab } from "@/features/planner/ui-store";
 import type { TripView } from "@/features/planner/derive";
+import { parseHM } from "@/lib/time";
 
 export type ReadyKind =
   | "noDates"
@@ -16,6 +18,7 @@ export type ReadyKind =
   | "emptyDay"
   | "closed"
   | "hours"
+  | "wet"
   | "tickets"
   | "invites"
   | "checklist";
@@ -38,8 +41,14 @@ export interface ReadyFinding {
 /** Ticketed bookings that should have their ticket or confirmation attached. */
 const TICKETED = new Set(["flight", "train", "bus", "ferry"]);
 
+/** The live hourly forecast by day id, and the time now on the first day looked at (null = not today). */
+export interface Outlook {
+  hours: (dayId: string) => HourWeather[] | null;
+  nowMin: number | null;
+}
+
 /** `from` = the index of the day that is today: what only concerned the days before it is over. */
-export function readiness(view: TripView, from = 0): ReadyFinding[] {
+export function readiness(view: TripView, from = 0, outlook?: Outlook): ReadyFinding[] {
   const { bundle } = view;
   const days = view.days.slice(from);
   const out: ReadyFinding[] = [];
@@ -67,17 +76,21 @@ export function readiness(view: TripView, from = 0): ReadyFinding[] {
   // opening days and hours, on each day's main plan (travel times don't matter for these two)
   const closed: (Concern & { dayId: string })[] = [];
   const hours: (Concern & { dayId: string })[] = [];
+  const wet: (Concern & { dayId: string })[] = [];
   for (const d of days) {
     const items = d.plans[0]?.items ?? [];
-    const w = warningsFor({ items, date: d.date, travel: new Map(), sunset: null, rush: [], lastTransit: null });
+    const w = warningsFor({ items, date: d.date, travel: new Map(), sunset: null, rush: [], lastTransit: null, hours: outlook?.hours(d.day.id) });
     for (const i of items)
       for (const x of w.byItem.get(i.id) ?? []) {
         if (x.kind === "closed") closed.push({ name: i.name, n: d.n, dayId: d.day.id });
         if (x.kind === "hours") hours.push({ name: i.name, n: d.n, dayId: d.day.id });
+        const over = i.visited || (d === days[0] && outlook?.nowMin != null && (parseHM(i.startTime) ?? 0) + (i.durationMinutes ?? 30) <= outlook.nowMin);
+        if (x.kind === "wet" && !over) wet.push({ name: i.name, n: d.n, dayId: d.day.id });
       }
   }
   add("closed", closed.map(({ name, n }) => ({ name, n })), "itinerary", closed[0]?.dayId ?? null);
   add("hours", hours.map(({ name, n }) => ({ name, n })), "itinerary", hours[0]?.dayId ?? null);
+  add("wet", wet.map(({ name, n }) => ({ name, n })), "itinerary", wet[0]?.dayId ?? null);
 
   const attached = new Set(bundle.attachments.map((a) => a.reservationId));
   const over = (at: string | null) => from > 0 && at != null && at.slice(0, 10) < (days[0].date ?? "");

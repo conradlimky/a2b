@@ -1358,6 +1358,7 @@
       "emptyDay": "{count, plural, one {# day} other {# days}} with no stops",
       "closed": "{count, plural, one {# stop is} other {# stops are}} on a day it's closed",
       "hours": "{count, plural, one {# stop is} other {# stops are}} outside opening hours",
+      "wet": "{count, plural, one {# outdoor stop} other {# outdoor stops}} with rain or snow forecast",
       "tickets": "{count, plural, one {# ticket} other {# tickets}} not attached",
       "invites": "{count, plural, one {# invite} other {# invites}} not accepted yet",
       "checklist": "{count, plural, one {# checklist item} other {# checklist items}} not ticked"

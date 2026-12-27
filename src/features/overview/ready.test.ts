@@ -53,6 +53,20 @@ describe("ready check", () => {
     expect(r.checklist?.count ?? 0).toBe(open);
   });
 
+  it("outdoor stops with rain or snow forecast, until they're over or ticked off", () => {
+    const view = deriveTrip(seoul);
+    const from = view.days.findIndex((d) => d.plans[0].items.some((i) => i.kind === "outdoor" && i.startTime));
+    const stop = view.days[from].plans[0].items.find((i) => i.kind === "outdoor" && i.startTime)!;
+    const wetDay = Array.from({ length: 24 }, () => ({ t: 1, feels: null, p: 1, snow: 0, cloud: 90 }));
+    const wet = (v: typeof view, nowMin: number | null) =>
+      readiness(v, from, { hours: (id) => (id === view.days[from].day.id ? wetDay : null), nowMin }).find((f) => f.kind === "wet")?.what.map((c) => c.name) ?? [];
+    expect(wet(view, null)).toContain(stop.name);
+    expect(wet(view, 0)).toContain(stop.name);
+    expect(wet(view, 24 * 60 - 1)).not.toContain(stop.name);
+    expect(wet(deriveTrip({ ...seoul, items: seoul.items.map((i) => (i.id === stop.id ? { ...i, visited: true } : i)) }), null)).not.toContain(stop.name);
+    expect(readiness(view, from).some((f) => f.kind === "wet")).toBe(false);
+  });
+
   it("during the trip, what only concerned days that are over is gone", () => {
     const view = deriveTrip(seoul);
     const names = (from: number, kind: string) => readiness(view, from).find((f) => f.kind === kind)?.what.map((c) => c.name) ?? [];
