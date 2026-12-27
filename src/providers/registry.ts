@@ -19,6 +19,7 @@ import { mockPlaces } from "./places/mock";
 import { photonPlaces } from "./places/photon";
 import type { PlacesProvider } from "./places/types";
 import { mockRouting } from "./routing/mock";
+import { osrmRouting } from "./routing/osrm";
 import type { RoutingProvider } from "./routing/types";
 import { guideShopping, type ShoppingProvider } from "./shopping";
 import { mockWeather, openMeteoWeather, type WeatherProvider } from "./weather";
@@ -53,9 +54,9 @@ export function providerSet(): ProviderSet {
 }
 
 export function createProviders(set: ProviderSet = providerSet()): Providers {
-  const routing = mockRouting;
   // Keyless real services are used from the "open" set upward; keyed ones arrive in later milestones.
   const live = set !== "mock";
+  const routing = live && process.env.NEXT_PUBLIC_ROUTING_PROVIDER !== "mock" ? osrmRouting : mockRouting;
   return {
     set,
     mapStyle: openFreeMap,

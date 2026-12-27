@@ -19,7 +19,7 @@ import type { DayView } from "./derive";
 import { useDropTarget } from "./dnd";
 import { ItemRow } from "./ItemRow";
 import { LegRow } from "./Leg";
-import { useLegs } from "./legs";
+import { useLegs, usualMode } from "./legs";
 import { PlanBar, PlanMenu } from "./PlanBar";
 import { DayRouteLinks } from "@/features/export/DayRouteLinks";
 import { dayTotals } from "./totals";
@@ -46,7 +46,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const current = plans.find((p) => p.plan.id === activeId) ?? plans[0];
   const { focusDay } = usePlannerUi.getState();
   const target = { dayPlanId: current.plan.id };
-  const mode = city?.defaultMode === "transit" ? "transit" : "walk";
+  const mode = usualMode(city);
   const legs = useLegs(current.plan.id, current.items, mode).data;
   const stops = current.items.filter(located);
   const nextStop = new Map(stops.slice(0, -1).map((s, k) => [s.id, stops[k + 1]]));

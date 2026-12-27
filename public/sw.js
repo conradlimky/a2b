@@ -10,7 +10,9 @@
 const STATIC = "a2b-static-v1";
 const PAGES = "a2b-pages-v1";
 const TILES = "a2b-tiles-v1";
-const KEEP = [STATIC, PAGES, TILES];
+// street routes, saved by src/providers/routing/osrm.ts
+const ROUTES = "a2b-routes";
+const KEEP = [STATIC, PAGES, TILES, ROUTES];
 const TILE_HOSTS = ["tiles.openfreemap.org"];
 const MAX_TILES = 3000;
 

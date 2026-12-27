@@ -5,15 +5,18 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Segmented } from "@/components/form";
 import { useUpdateItem } from "@/data/hooks";
+import { dayEnds } from "@/domain/optimise";
 import { dayStatus } from "@/domain/today";
+import type { Item } from "@/domain/types";
 import type { DayView, TripView } from "@/features/planner/derive";
 import { StopBadge } from "@/features/planner/ItemRow";
-import { useLegs } from "@/features/planner/legs";
+import { departOf, useLegs, useRoute, usualMode } from "@/features/planner/legs";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useDayWeather } from "@/features/conditions/trip-weather";
 import { fmtDeg } from "@/lib/format";
-import { fmtHM } from "@/lib/time";
+import { hasLatLng, haversineKm, type LatLng } from "@/lib/geo";
+import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
 import { NowNext } from "./NowNext";
@@ -31,7 +34,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const activeId = usePlannerUi((s) => s.activePlan[d.day.id]);
   const current = d.plans.find((p) => p.plan.id === activeId) ?? d.plans[0];
   const items = current.items.filter((i) => i.type === "place");
-  const mode = view.city?.defaultMode === "transit" ? "transit" : "walk";
+  const mode = usualMode(view.city);
   const legs = useLegs(current.plan.id, current.items, mode).data;
   const stops = dayStatus(items, nowMin);
   const placed = new Map(stops.map((s) => [s.item.id, s]));
@@ -42,6 +45,11 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const { openDetails, showPlan } = usePlannerUi.getState();
   const dir = providers().directions(view.city?.directions ?? "google");
   const stay = d.stays.sleeping[0];
+  const { start: bed, end: home, startName, endName } = dayEnds(d.stays);
+  const last = items.filter((i): i is Item & LatLng => hasLatLng(i)).at(-1);
+  // no way back to show when the day already ends at the hotel
+  const from = last && home && haversineKm(last, home) > 0.15 ? last : null;
+  const back = useRoute(from, home, mode, from && departOf(from));
   // the map follows the day on show
   useEffect(() => usePlannerUi.getState().focusDay(d.day.id), [d.day.id]);
 
@@ -76,7 +84,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
       )}
 
       {nowMin != null && (
-        <NowNext view={view} stops={stops} items={items} all={current.items} legs={legs} dir={dir} mode={mode} editable={editable} nowMin={nowMin} />
+        <NowNext view={view} stops={stops} items={items} all={current.items} legs={legs} dir={dir} mode={mode} bed={bed && { ...bed, name: startName! }} editable={editable} nowMin={nowMin} />
       )}
 
       <section aria-labelledby="today-stops" className="grid gap-1">
@@ -145,6 +153,16 @@ export function TodayDay({ view, d, nowMin }: Props) {
             </p>
           ) : (
             <p className="text-[14px] text-mute">{t("noStay")}</p>
+          )}
+          {back && from && (
+            <p className="text-[14px]" data-way-back>
+              {t("wayBack", { name: from.name, time: fmtDuration(Math.max(1, Math.round(back.route.seconds / 60))), mode: back.mode })}{" "}
+              {back.mode === "transit" && view.city?.lastTransit != null && <>{t("lastTrains", { time: fmtHM(view.city.lastTransit) })} </>}
+              <a className="font-semibold text-action hover:underline" href={dir.url(from, { ...home!, name: endName! }, back.mode)} target="_blank" rel="noreferrer">
+                {t("directions")}
+                <span className="sr-only"> ({endName})</span>
+              </a>
+            </p>
           )}
         </section>
       )}

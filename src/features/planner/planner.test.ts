@@ -60,6 +60,13 @@ describe("map content", () => {
     expect(lat).toBeGreaterThan(30); // [lng, lat] order for GeoJSON
     expect(lng).toBeGreaterThan(100);
   });
+  it("follows the streets between two stops where they are known", () => {
+    const { plan, items } = seoul.days[1].plans[0];
+    const [a, b] = items.filter((i) => i.type === "place" && i.lat != null);
+    const corner: [number, number] = [37.55, 127.01];
+    const path = mapContent(seoul, { streets: { [a.id]: [corner] } }).routes.find((r) => r.id === plan.id)!.path;
+    expect(path.slice(0, 3)).toEqual([[a.lat, a.lng], corner, [b.lat, b.lng]]);
+  });
   it("hides a plan's pins and route when it is hidden", () => {
     const planB = seoul.days.find((d) => d.date === "2027-01-05")!.plans[1]
       .plan;

@@ -324,3 +324,28 @@
     transform: translate(calc(100vw + 60px), -150px) rotate(-7deg);
   }
 }
+
+/* a sideways strip fades where there is more to scroll to, instead of chopping a word */
+@property --more-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --more-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes fade-ends {
+  0% { --more-left: 0px; --more-right: 28px; }
+  10% { --more-left: 28px; }
+  90% { --more-right: 28px; }
+  100% { --more-left: 28px; --more-right: 0px; }
+}
+@supports (animation-timeline: scroll()) {
+  .fade-ends {
+    mask: linear-gradient(to right, transparent, #000 var(--more-left) calc(100% - var(--more-right)), transparent);
+    animation: fade-ends linear both;
+    animation-timeline: scroll(self inline);
+  }
+}

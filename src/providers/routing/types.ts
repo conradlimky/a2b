@@ -15,7 +15,7 @@ export interface RouteResult {
   /** estimated fare in local currency, when known */
   fare: number | null;
   steps: RouteStep[];
-  /** "estimate" = straight line × 1.3 at an average speed; "known" = a stored real route */
+  /** "estimate" = straight line × 1.3 at an average speed; "known" = a stored real route, "routed" = along real streets */
   quality: "estimate" | "known" | "routed";
   provider: string;
 }
@@ -30,6 +30,8 @@ export interface RouteRequest {
 
 export interface RoutingProvider {
   readonly id: string;
+  /** the best answer without waiting: what `route` already found, else an estimate */
+  now(req: RouteRequest): RouteResult;
   route(req: RouteRequest): Promise<RouteResult | null>;
   /** seconds[i][j] from points[i] to points[j] */
   matrix(points: LatLng[], mode: RoutableMode): Promise<number[][]>;

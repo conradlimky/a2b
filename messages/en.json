@@ -925,6 +925,8 @@
       "late": "late-night (23:00–02:00)"
     },
     "bike": "Ttareungyi, Seoul’s public bike: <fee></fee> for each hour started (Seoul TOPIS).",
+    "streets": "Street by street, © <osm>OpenStreetMap contributors</osm> (<fix>fix the map</fix>).",
+    "streetsDrive": "Street by street without traffic, © <osm>OpenStreetMap contributors</osm> (<fix>fix the map</fix>).",
     "walk": "Walking is free.",
     "generic": "Time from the distance at an average {speed} km/h; no fare table for this city.",
     "event": "{title}: {detail}",
@@ -1304,6 +1306,8 @@
     "checkOut": "Check out of {name} today.",
     "stay": "{name}, night {night} of {of}.",
     "noStay": "No stay booked for tonight.",
+    "wayBack": "{time} {mode, select, walk {on foot} other {by public transport}} from {name}.",
+    "lastTrains": "Last trains from about {time}.",
     "onMap": "Open in maps",
     "nowNext": "Now and next",
     "nowLabel": "Now:",

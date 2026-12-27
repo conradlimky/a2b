@@ -167,6 +167,7 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D107 | **Any city for a new trip**: the 39 built-in cities show at once, then Open-Meteo's geocoder (free, no key) adds towns, cities and islands worldwide with their centre and time zone; the currency comes from the country (`src/lib/currency-of.ts`). Without a connection only the built-in ones are offered, and any text can still be added. | "Lisbon" was just a word: no map centre, weather, time zone or currency. |
 | D108 | **Place search worldwide** in the open set: Photon (komoot's free, keyless search over OpenStreetMap), with built-in places within 100 km of the trip first and streets last. Names looked up by an import or the assistant go one at a time and must be within 500 km of the trip. It has no opening hours, ratings or photos. Without a connection the built-in places remain. | The live site only knew about 250 places, nearly all in Seoul and Japan. |
 | D109 | **Backgrounds**: every place has its own print over its ground colour (15 tiles drawn by `scripts/gen-patterns.mjs`, used as CSS masks), its own night colour, and a faint tint on its pages; the home page's suitcases stand in an airport hall whose window follows the sun slider. | Flat colour behind every screen looked unfinished. By day a print only ever moves away from the text colour, so it can't cost legibility; `--action` by day is a shade darker (#c62a60) to stay readable on the tints |
+| D110 | **Street routes** in the open set: walking, cycling and driving legs come from OpenStreetMap's public OSRM server (FOSSGIS: free, keyless, worldwide), one request at a time with a second between, and each answer is kept on the device (Cache storage `a2b-routes`) so a leg is asked for once. The street map draws those legs along the streets and "Optimise" uses its time table. Estimates show until an answer arrives and whenever there is none. It credits OpenStreetMap in the route panel, as its rules ask. | Straight line × 1.3 was up to a third out on short walks. Public transport isn't covered, and driving has no traffic: those would need an account (Kakao, ODsay, Google). Supersedes D24 for these modes |
 
 ---
 
@@ -391,7 +392,7 @@ The owner chose, from three clickable mockups: the suitcase for the whole app, w
 
 ## 7. Risks and open questions
 
-1. **Korea routing** (D2): until a Korea router is added, Seoul connectors use OpenRouteService (walk/drive/cycle via OSM; no transit) or the seeded routes; transit times are estimates. Kakao/ODsay need accounts.
+1. **Korea routing** (D2, D110): walking, cycling and driving follow OpenStreetMap; transit uses the seeded routes, else estimates. Kakao/ODsay need accounts.
 2. **Google ToS caching**: with the Google set, only `place_id` is stored permanently; other fields refresh after 30 days; Google tiles are never cached offline.
 3. **Paid/account services** I won't add without asking: Google Maps Platform, MapTiler, Geoapify, OpenRouteService key, Kakao, ODsay, Anthropic API, Postmark/Resend, AeroDataBox/FlightAware, Vercel/Supabase cloud.
 4. **Scope**: 13 milestones; I'll stop after each for your review.

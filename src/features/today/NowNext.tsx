@@ -6,10 +6,10 @@ import { useState } from "react";
 import { isFixed, lateAnchor, leaveBy, type ScheduledStop } from "@/domain/today";
 import type { Item } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
-import type { Leg } from "@/features/planner/legs";
+import { useRoute, type Leg } from "@/features/planner/legs";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { fmtDuration, fmtHM } from "@/lib/time";
-import type { DirectionsLinkProvider } from "@/providers/directions";
+import type { DirectionsLinkProvider, NamedPoint } from "@/providers/directions";
 import { usePushTimes } from "./push";
 
 interface Props {
@@ -21,6 +21,8 @@ interface Props {
   legs: Map<string, Leg> | undefined;
   dir: DirectionsLinkProvider;
   mode: "walk" | "transit";
+  /** where the day started */
+  bed: NamedPoint | null;
   editable: boolean;
   nowMin: number;
 }
@@ -28,7 +30,7 @@ interface Props {
 const located = (i: Item): i is Item & { lat: number; lng: number } => i.lat != null && i.lng != null;
 const LATE = [15, 30, 60];
 
-export function NowNext({ view, stops, items, all, legs, dir, mode, editable, nowMin }: Props) {
+export function NowNext({ view, stops, items, all, legs, dir, mode, bed, editable, nowMin }: Props) {
   const t = useTranslations("today");
   const push = usePushTimes(view.bundle.trip.id);
   const [said, setSaid] = useState("");
@@ -36,16 +38,15 @@ export function NowNext({ view, stops, items, all, legs, dir, mode, editable, no
   const next = stops.find((s) => s.status === "next");
   const anchor = lateAnchor(items, nowMin);
 
-  // the leg into the next stop starts at the located stop before it
-  let leave: number | null = null;
-  let link: string | null = null;
-  if (next && located(next.item)) {
-    const k = items.indexOf(next.item);
-    const prev = items.slice(0, k).reverse().find(located);
-    const leg = prev ? legs?.get(prev.id) : undefined;
-    if (leg && leg.toId === next.item.id && next.start != null) leave = leaveBy(next.start, leg.route.seconds);
-    link = prev ? dir.url(prev, next.item, leg?.mode ?? mode) : dir.placeUrl(next.item);
-  }
+  // the leg into the next stop starts at the located stop before it, or at the hotel
+  const to = next && located(next.item) ? next.item : null;
+  const prev = to ? items.slice(0, items.indexOf(to)).reverse().find(located) : undefined;
+  const fromBed = useRoute(prev ? null : bed, to, mode);
+  const stopLeg = prev ? legs?.get(prev.id) : undefined;
+  const leg = prev ? (stopLeg?.toId === to?.id ? stopLeg : null) : fromBed;
+  const from = prev ?? bed;
+  const leave = leg && next?.start != null ? leaveBy(next.start, leg.route.seconds) : null;
+  const link = to && (from ? dir.url(from, to, leg?.mode ?? mode) : dir.placeUrl(to));
 
   const late = (minutes: number) => {
     if (!anchor) return;

@@ -56,13 +56,14 @@ export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) 
   const t = useTranslations("route");
   const { route, mode } = leg;
   const seoul = city?.id === "seoul";
+  const routed = route.quality === "routed";
   const m = (n: number) => <Money amount={n} currency={currency} />;
   const directions = city?.directions ?? "google";
   const url = providers().directions(directions).url(from, to, mode);
   const changes = route.steps.filter((s) => s.kind === "subway" || s.kind === "bus").length - 1;
   let basis: React.ReactNode;
   if (mode === "walk") basis = t("walk");
-  else if (!seoul) basis = t("generic", { speed: SPEED_KMH[mode] });
+  else if (!seoul) basis = routed ? null : t("generic", { speed: SPEED_KMH[mode] });
   else if (mode === "transit")
     basis = route.quality === "known" ? null : t.rich("transitTable", { fare: () => m(route.fare ?? 0), distance: fmtKm(route.meters) });
   else if (mode === "drive") {
@@ -79,6 +80,14 @@ export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) 
           </p>
           <ol className="grid">{route.steps.map((s, k) => <Step key={k} s={s} />)}</ol>
         </>
+      )}
+      {routed && (
+        <p>
+          {t.rich(mode === "drive" ? "streetsDrive" : "streets", {
+            osm: (c) => <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">{c}</a>,
+            fix: (c) => <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer" className="underline">{c}</a>,
+          })}
+        </p>
       )}
       {basis && <p>{basis}</p>}
       {event && <p className="text-ink">{t("event", { title: event.title, detail: event.detail })}</p>}

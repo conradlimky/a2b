@@ -24,10 +24,12 @@ export interface MapFilters {
   hiddenPlans: Record<string, boolean>;
   hiddenDays: Record<string, boolean>;
   hideBookings: boolean;
+  /** the way along streets from a stop to the next, where known; a straight line otherwise */
+  streets: Record<string, [number, number][]>;
 }
 
 export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): MapContent {
-  const { hiddenPlans = {}, hiddenDays = {}, hideBookings = false } = filters;
+  const { hiddenPlans = {}, hiddenDays = {}, hideBookings = false, streets = {} } = filters;
   const stops: MapPin[] = [];
   const routes: MapRoute[] = [];
   const dayPoints: Record<string, LatLng[]> = {};
@@ -49,7 +51,7 @@ export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): M
           dayId: d.day.id,
           planId: p.plan.id,
         });
-        path.push([it.lat, it.lng]);
+        path.push([it.lat, it.lng], ...(streets[it.id] ?? []));
         (dayPoints[d.day.id] ??= []).push(location);
       }
       if (path.length > 1)

@@ -28,6 +28,7 @@ import { snowfield } from "@/providers/map/styles";
 import type { MapTheme } from "@/providers/map/types";
 import { redraws } from "@/dev/redraws";
 import { providers } from "@/providers/registry";
+import { useStreetPaths } from "@/features/planner/legs";
 import { mapContent } from "./features";
 import { Legend } from "./Legend";
 import { addOverlay } from "./overlay";
@@ -70,9 +71,10 @@ export function TripMap({ view }: { view: TripView }) {
   const hiddenDays = usePlannerUi((s) => s.hiddenDays);
   const hideBookings = usePlannerUi((s) => s.hideBookings);
   const focusDayId = usePlannerUi((s) => s.focusDayId);
+  const streets = useStreetPaths(view);
   const content = useMemo(
-    () => mapContent(view, { hiddenPlans, hiddenDays, hideBookings }),
-    [view, hiddenPlans, hiddenDays, hideBookings],
+    () => mapContent(view, { hiddenPlans, hiddenDays, hideBookings, streets }),
+    [view, hiddenPlans, hiddenDays, hideBookings, streets],
   );
   const pinDrop = usePlannerUi((s) => s.pinDrop);
   const addPlace = useAddPlace(view.bundle.trip.id);

@@ -47,11 +47,12 @@ function Weather({ M, g, gid, seed }: { M: DayModel; g: Geo; gid: string; seed: 
   const { W, ph, X, big } = g;
   if (!M.sun) return <rect width={W} height={ph} fill="var(--sunk)" />;
   const sun = M.sun;
-  const Y = (a: number) => clamp(ph - ((a + 24) / 60) * ph, 2, ph - 2);
+  const top = altitudeAt(sun, sun.noon);
+  // a winter sun fits the fixed scale (up to 36°); a higher one squeezes the part above the horizon
+  const Y = (a: number) => clamp(ph - ((24 + (a > 0 ? (a * 36) / Math.max(36, top * 1.2) : a)) / 60) * ph, 2, ph - 2);
   const pts = [];
   for (let m = GRAPH_FROM; m <= GRAPH_TO; m += 5) pts.push(`${X(m).toFixed(1)},${Y(altitudeAt(sun, m)).toFixed(1)}`);
   const hy = Y(0);
-  const top = altitudeAt(sun, sun.noon);
   const [gold, glowEnd] = goldenEvening(sun);
   const half = (m: number, up: boolean) => {
     const x = X(m);

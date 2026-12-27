@@ -27,6 +27,17 @@ test.describe("Today (M13)", () => {
     await expect(stop(page, "Seoul Forest")).toContainText("09:45–10:45");
   });
 
+  test("the first stop's Leave by counts from the hotel, and Tonight says how to get back", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2026-12-28", "07:00"));
+    await signIn(page, "You", SEOUL);
+    await expect(page.locator("[data-next]")).toContainText("Cafe Onion Seongsu");
+    await expect(page.locator("[data-leave-by]")).toHaveText(/^Leave by 0[78]:\d\d \(in /);
+    await expect(page.locator("[data-next]").getByRole("link", { name: /^Directions/ })).toHaveAttribute("href", /JULI302.*Cafe%20Onion/);
+    const back = page.locator("[data-way-back]");
+    await expect(back).toContainText(/\d+ min (on foot|by public transport) from /);
+    await expect(back.getByRole("link")).toHaveAttribute("href", /JULI302/);
+  });
+
   test("Been here ticks the stop off in the Journal", async ({ page }) => {
     await page.clock.setFixedTime(kst("2026-12-28", "10:00"));
     await signIn(page, "You", SEOUL);

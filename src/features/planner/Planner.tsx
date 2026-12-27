@@ -120,7 +120,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
               <p className="text-mute">{[view.bundle.trip.destinationLabel, fmtDateRange(view.bundle.trip.startDate, view.bundle.trip.endDate)].filter(Boolean).join(" · ")}</p>
             </div>
             <div className="sticky top-0 z-10 flex items-center gap-1 border-y-[2.5px] border-edge bg-surface px-[max(3vw,10px)] print:hidden">
-            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]"
+            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-1 fade-ends overflow-x-auto py-1.5 [scrollbar-width:none]"
               onKeyDown={(e) => {
                 // tab pattern: arrows, Home and End move between tabs and open them
                 const i = tabs.findIndex((x) => x.id === tab);
