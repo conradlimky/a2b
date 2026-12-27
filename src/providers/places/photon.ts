@@ -47,8 +47,8 @@ function toDetails(f: Feature): PlaceDetails | null {
   };
 }
 
-/** typing asks again and again, so it waits less between requests than lookups nobody is watching */
-const typed = gentleSource({ gapMs: 400, restMs: 10_000 });
+/** typing asks again and again, so it waits less than lookups nobody is watching, and a lost request doesn't hold up the next */
+const typed = gentleSource({ gapMs: 400, restMs: 10_000, lostMs: 0 });
 const quiet = gentleSource({ keep: "a2b-places" });
 
 async function ask(source: GentleSource, path: "api" | "reverse", query: string[][]): Promise<Feature[]> {

@@ -4,6 +4,7 @@ import { AI_TOOLS } from "@/domain/ai/tools";
 /** Contract tests: every mock provider honours its interface with no network and no keys. */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { seoulTaxiFare, seoulTransitFare } from "@/city-packs/seoul";
+import { hourlyFrom } from "./weather";
 import { createProviders } from "./registry";
 import { googleDirections, kakaoDirections } from "./directions";
 import { solve } from "./optimiser/local";
@@ -29,6 +30,22 @@ describe("places (mock)", () => {
   it("returns nothing for nonsense and resolves free text", async () => {
     expect(await P.places.autocomplete({ query: "zzqx", sessionToken: "t" })).toEqual([]);
     expect((await P.places.resolveText("Gyeongbokgung"))?.kind).toBe("sight");
+  });
+});
+
+describe("hourly weather (Open-Meteo)", () => {
+  it("counts rain in the hour it falls: the forecast stamps it with the hour's end", () => {
+    const n = 48;
+    const flat = {
+      time: Array.from({ length: n }, (_, k) => `2026-12-${27 + Math.floor(k / 24)}T${String(k % 24).padStart(2, "0")}:00`),
+      temperature_2m: Array(n).fill(1),
+      precipitation: Array.from({ length: n }, (_, k) => (k === 15 ? 1.2 : k === 24 ? 0.6 : 0)),
+      snowfall: Array.from({ length: n }, (_, k) => (k === 24 ? 0.4 : 0)),
+    };
+    const [a, b] = hourlyFrom(flat);
+    expect(a.hours.flatMap((h, k) => (h.p ? [[k, h.p, h.snow]] : []))).toEqual([[14, 1.2, 0], [23, 0.6, 0.4]]);
+    expect(b.hours).toHaveLength(24);
+    expect(b.hours.every((h) => h.p === 0)).toBe(true);
   });
 });
 

@@ -36,10 +36,11 @@ const travel = (a: LatLng | null, b: LatLng) => (a ? Math.ceil(usualMinutes("tra
 const end = (i: Item, start: number) => start + (i.durationMinutes ?? 30);
 
 /**
- * The gaps worth filling. Getting to the next stop isn't free time, so the ride to the airport is
- * no gap; and a day that ends at an airport or station has no evening after it.
+ * The gaps worth filling, of what's left of the day at `now`. Getting to the next stop isn't free
+ * time, so the ride to the airport is no gap; and there is no evening after an airport or station
+ * for whoever doesn't sleep here that night (`staying`).
  */
-export function freeWindows(items: Item[], minMinutes = MIN_GAP): FreeWindow[] {
+export function freeWindows(items: Item[], { now = 0, staying = true }: { now?: number; staying?: boolean } = {}): FreeWindow[] {
   const timed = items.flatMap((i) => {
     const s = parseHM(i.startTime);
     return s == null ? [] : [{ i, s, e: end(i, s) }];
@@ -48,10 +49,11 @@ export function freeWindows(items: Item[], minMinutes = MIN_GAP): FreeWindow[] {
   timed.forEach((x, k) => {
     const next = timed[k + 1];
     const to = next ? next.s : EVENING_END;
-    if (!next && x.i.kind === "transit") return;
+    const from = Math.max(x.e, now);
+    if (!next && x.i.kind === "transit" && !staying) return;
     const there = located(next?.i ?? null);
     const onTheWay = there ? travel(located(x.i), there) : 0;
-    if (to - x.e - onTheWay >= minMinutes) out.push({ after: x.i, before: next?.i ?? null, from: x.e, to });
+    if (to - from - onTheWay >= MIN_GAP) out.push({ after: x.i, before: next?.i ?? null, from, to });
   });
   return out;
 }

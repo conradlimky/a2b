@@ -63,15 +63,20 @@ describe("street routes (OSRM)", () => {
     const r = await load();
     expect((await r.route({ from: A, to: B, mode: "transit" }))?.quality).toBe("estimate");
     expect((await r.route({ from: A, to: { lat: 35.68, lng: 139.76 }, mode: "walk" }))?.quality).toBe("estimate");
+    // two stops at one address
+    expect((await r.route({ from: A, to: A, mode: "transit" }))?.quality).toBe("estimate");
+    await r.matrix([A, A, A], "transit");
     expect(fetch).not.toHaveBeenCalled();
-    expect((await r.route({ from: A, to: B, mode: "walk" }))?.quality).toBe("estimate");
+    const far = await r.route({ from: A, to: B, mode: "walk" });
+    expect(far?.quality).toBe("estimate");
+    expect(far?.retry).toBeUndefined();
   });
 
   it("falls back at once when the server can't be reached, and tries again after a minute", async () => {
     const down = vi.fn(async () => Promise.reject(new TypeError("offline")));
     vi.stubGlobal("fetch", down);
     const r = await load();
-    for (const to of [B, { lat: 37.56, lng: 126.99 }]) expect((await r.route({ from: A, to, mode: "walk" }))?.quality).toBe("estimate");
+    for (const to of [B, { lat: 37.56, lng: 126.99 }]) expect(await r.route({ from: A, to, mode: "walk" })).toMatchObject({ quality: "estimate", retry: true });
     expect(down).toHaveBeenCalledTimes(1);
     vi.stubGlobal("fetch", reply(found()));
     await vi.advanceTimersByTimeAsync(61_000);

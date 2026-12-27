@@ -33,8 +33,17 @@ describe("travel is not free time", () => {
       stop("hotel", { startTime: "07:45", durationMinutes: 10, lat: 37.5403, lng: 127.0702 }),
       stop("airport", { kind: "transit", startTime: "09:45", durationMinutes: 150, lat: 37.4602, lng: 126.4407 }),
     ];
-    expect(freeWindows(items)).toEqual([]);
-    expect(freeWindows([items[0], { ...items[1], startTime: "11:45" }])).toHaveLength(1);
+    expect(freeWindows(items, { staying: false })).toEqual([]);
+    const later = [items[0], { ...items[1], startTime: "11:45" }];
+    expect(freeWindows(later, { staying: false })).toHaveLength(1);
+    // at 10:00 there is only time left to get there
+    expect(freeWindows(later, { staying: false, now: 600 })).toEqual([]);
+  });
+  it("landing in the afternoon leaves the evening when you sleep here", () => {
+    const landed = [stop("airport", { kind: "transit", startTime: "14:00" })];
+    expect(freeWindows(landed).map((x) => [x.from, x.to])).toEqual([[900, EVENING_END]]);
+    expect(freeWindows(landed, { now: 1000 }).map((x) => x.from)).toEqual([1000]);
+    expect(freeWindows(landed, { staying: false })).toEqual([]);
   });
 });
 

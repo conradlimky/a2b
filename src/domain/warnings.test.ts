@@ -24,7 +24,9 @@ describe("rain and snow on outdoor stops", () => {
   it("names the first wet hour of the visit, and leaves drizzle, dry visits and indoor stops alone", () => {
     expect(kinds({ startTime: "14:00", durationMinutes: 120 })).toEqual([{ kind: "wet", from: 900, fall: "snow" }]);
     expect(kinds({ startTime: "15:20", durationMinutes: 60, kind: "event" })).toEqual([{ kind: "wet", from: 920, fall: "snow" }]);
+    expect(kinds({ startTime: "15:00", durationMinutes: 60 })).toEqual([{ kind: "wet", from: 900, fall: "snow" }]);
     expect(kinds({ startTime: "14:00", durationMinutes: 60 })).toEqual([]);
+    expect(kinds({ startTime: "16:00", durationMinutes: 60 })).toEqual([]);
     expect(kinds({ startTime: "09:00", durationMinutes: 60 })).toEqual([]);
     expect(kinds({ startTime: "14:00", durationMinutes: 120, kind: "cafe" })).toEqual([]);
     expect(kinds({ startTime: "14:00", durationMinutes: 120 }, null)).toEqual([]);

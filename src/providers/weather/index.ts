@@ -180,15 +180,18 @@ export const openMeteoWeather: WeatherProvider = {
   },
 };
 
-/** Groups Open-Meteo's flat hourly arrays into days of 24 hours. */
+/**
+ * Groups Open-Meteo's flat hourly arrays into days of 24 hours. Its rain and snow at 15:00 are what
+ * fell from 14:00 to 15:00, so each hour takes the next one's: ours is what falls from then on.
+ */
 export function hourlyFrom(h: Record<string, (number | string | null)[]>): HourlyWeather[] {
   const byDate = new Map<string, HourWeather[]>();
   (h.time as string[]).forEach((iso, k) => {
-    const num = (key: string) => (h[key]?.[k] == null ? null : Number(h[key][k]));
+    const num = (key: string, at = k) => (h[key]?.[at] == null ? null : Number(h[key][at]));
     const t = num("temperature_2m");
     if (t == null) return;
     const date = iso.slice(0, 10);
-    byDate.set(date, [...(byDate.get(date) ?? []), { t, feels: num("apparent_temperature"), p: num("precipitation") ?? 0, snow: num("snowfall"), cloud: num("cloud_cover") }]);
+    byDate.set(date, [...(byDate.get(date) ?? []), { t, feels: num("apparent_temperature"), p: num("precipitation", k + 1) ?? 0, snow: num("snowfall", k + 1), cloud: num("cloud_cover") }]);
   });
   return [...byDate].filter(([, hs]) => hs.length === 24).map(([date, hours]) => ({ date, hours }));
 }

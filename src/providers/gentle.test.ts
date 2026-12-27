@@ -30,4 +30,17 @@ describe("a gentle source", () => {
     await s.ask("a");
     expect(fetch).toHaveBeenCalledTimes(2);
   });
+
+  it("can ask on after a dropped connection, but not after a refusal", async () => {
+    const fetch = vi.fn(async () => Promise.reject(new TypeError("no signal")));
+    vi.stubGlobal("fetch", fetch);
+    const s = gentleSource({ restMs: 5000, lostMs: 0 });
+    expect([await s.ask("a"), await s.ask("b")]).toEqual([null, null]);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    const refuse = vi.fn(async () => new Response("no", { status: 403 }));
+    vi.stubGlobal("fetch", refuse);
+    await s.ask("a");
+    await s.ask("b");
+    expect(refuse).toHaveBeenCalledTimes(1);
+  });
 });

@@ -29,7 +29,7 @@ const url = (kind: "route" | "table", mode: RoutableMode, points: LatLng[], quer
   `https://routing.openstreetmap.de/routed-${PROFILE[mode]}/${kind}/v1/driving/${points.map(at).join(";")}?${query}`;
 /** every bend, except on long drives, where nobody could see them */
 const routeUrl = (r: RouteRequest) => url("route", r.mode, [r.from, r.to], `overview=${haversineKm(r.from, r.to) < 100 ? "full" : "simplified"}&geometries=polyline`);
-const reachable = (a: LatLng, b: LatLng, mode: RoutableMode) => haversineKm(a, b) <= (REACH[mode] ?? 0);
+const reachable = (a: LatLng, b: LatLng, mode: RoutableMode) => haversineKm(a, b) <= (REACH[mode] ?? -1);
 
 function toResult(r: RouteRequest, a: Answer | null | undefined): RouteResult | null {
   const found = a?.routes?.[0];
@@ -45,8 +45,9 @@ export const osrmRouting: RoutingProvider = {
   id: "osrm",
   now: (r) => toResult(r, source.peek<Answer>(routeUrl(r))) ?? mockRouting.now(r),
   async route(r) {
-    const a = reachable(r.from, r.to, r.mode) ? await source.ask<Answer>(routeUrl(r)) : null;
-    return toResult(r, a) ?? mockRouting.route(r);
+    if (!reachable(r.from, r.to, r.mode)) return mockRouting.route(r);
+    const a = await source.ask<Answer>(routeUrl(r));
+    return toResult(r, a) ?? { ...mockRouting.now(r), ...(!a && { retry: true as const }) };
   },
   async matrix(points, mode) {
     const near = points.length <= 40 && points.every((a) => points.every((b) => reachable(a, b, mode)));

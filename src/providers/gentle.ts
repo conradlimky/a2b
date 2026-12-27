@@ -14,14 +14,17 @@ export interface GentleSource {
 interface Options {
   /** pause between requests */
   gapMs?: number;
+  /** how long to leave the server alone after it refuses */
   restMs?: number;
+  /** the same after no answer at all (no signal, too slow); `restMs` unless given */
+  lostMs?: number;
   /** Cache storage name; also list it in `KEEP` in public/sw.js */
   keep?: string;
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function gentleSource({ gapMs = 1100, restMs = 60_000, keep }: Options = {}): GentleSource {
+export function gentleSource({ gapMs = 1100, restMs = 60_000, lostMs = restMs, keep }: Options = {}): GentleSource {
   const ready = new Map<string, unknown>();
   const asking = new Map<string, Promise<unknown>>();
   let turn: Promise<unknown> = Promise.resolve();
@@ -30,8 +33,10 @@ export function gentleSource({ gapMs = 1100, restMs = 60_000, keep }: Options = 
 
   async function fetchNow(url: string): Promise<unknown> {
     if (Date.now() < restUntil) return null;
+    let rest = lostMs;
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!r.ok) rest = restMs;
       // 400 is an answer too ("no such route"), just not one to keep
       if (!r.ok && r.status !== 400) throw new Error(String(r.status));
       const copy = r.ok ? r.clone() : null;
@@ -39,7 +44,7 @@ export function gentleSource({ gapMs = 1100, restMs = 60_000, keep }: Options = 
       if (copy) await (await store())?.put(url, copy).catch(() => {});
       return body;
     } catch {
-      restUntil = Date.now() + restMs;
+      restUntil = Date.now() + rest;
       return null;
     }
   }

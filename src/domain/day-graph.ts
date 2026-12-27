@@ -20,9 +20,9 @@ export interface HourWeather {
   t: number;
   /** apparent temperature °C */
   feels: number | null;
-  /** precipitation mm/h */
+  /** precipitation in the hour from here, mm */
   p: number;
-  /** snowfall cm/h */
+  /** snowfall in the hour from here, cm */
   snow: number | null;
   /** cloud cover 0–100 */
   cloud: number | null;

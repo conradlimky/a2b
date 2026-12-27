@@ -7,7 +7,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAddPlace } from "@/data/hooks";
-import { freeWindows, gapIdeas, MIN_GAP, type FreeWindow } from "@/domain/gaps";
+import { freeWindows, gapIdeas, type FreeWindow } from "@/domain/gaps";
 import { buildPlaceItem } from "@/domain/item-ops";
 import { recommend, type Candidate } from "@/domain/recommend";
 import { candidates, nearbyPoint } from "@/features/guides/Ideas";
@@ -29,9 +29,7 @@ interface Props {
 export function FreeTime({ day, plan, trip, now }: Props) {
   const t = useTranslations("gaps");
   const soon = now == null ? 0 : Math.ceil(now / 5) * 5;
-  const windows = freeWindows(plan.items)
-    .map((w) => ({ ...w, from: Math.max(w.from, soon) }))
-    .filter((w) => w.to - w.from >= MIN_GAP);
+  const windows = freeWindows(plan.items, { now: soon, staying: day.stays.sleeping.length > 0 });
   if (!windows.length) return null;
   return (
     <div className="mt-2 grid gap-1.5 print:hidden" data-free-time>
@@ -74,7 +72,8 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
     queryKey: ["nearby", spot && `${spot.lat!.toFixed(3)},${spot.lng!.toFixed(3)}`],
     queryFn: () => nearbyPoint({ lat: spot!.lat!, lng: spot!.lng! }),
     enabled: !!spot,
-    staleTime: Infinity,
+    // found places are kept on the device; this asks again for those that couldn't be reached
+    staleTime: 60_000,
   });
   if (isPending || near.isLoading) return <Skeleton className="my-1.5 h-10" />;
   const pool = recommend(view.bundle, [...(data ?? []), ...(near.data ?? [])], Infinity).map((r): Candidate => ({ ...r, source: r.guides[0] ?? "" }));

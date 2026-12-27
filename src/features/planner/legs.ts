@@ -23,6 +23,9 @@ export function departOf(i: Pick<Item, "startTime" | "durationMinutes">): number
 }
 
 const ROUTABLE: RoutableMode[] = ["walk", "drive", "transit", "cycle"];
+/** The street server rests a minute after a failure: ask again after that for what it still owes. */
+const again = (routes: (RouteResult | null | undefined)[]) => (routes.some((r) => r?.retry) ? 65_000 : false);
+
 const located = (i: Item): i is Item & { lat: number; lng: number } =>
   i.type === "place" && i.lat != null && i.lng != null;
 
@@ -47,6 +50,7 @@ function legsQuery(planId: string, items: Item[]) {
     // street routes take a moment to arrive: show the best figures so far meanwhile
     placeholderData: () => legs(requests.map((r) => providers().routing.now(r))),
     staleTime: Infinity,
+    refetchInterval: (q: { state: { data?: Map<string, Leg> } }) => again([...(q.state.data?.values() ?? [])].map((l) => l.route)),
   };
 }
 
@@ -67,6 +71,7 @@ export function useRoute(from: LatLng | null, to: LatLng | null, depart: number 
     placeholderData: () => (request ? providers().routing.now(request) : undefined),
     enabled: !!request,
     staleTime: Infinity,
+    refetchInterval: (q) => again([q.state.data]),
   });
   return request && data ? { mode: request.mode, route: data } : null;
 }

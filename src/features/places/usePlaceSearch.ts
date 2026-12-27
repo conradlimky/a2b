@@ -26,7 +26,8 @@ export function usePlaceSearch(text: string, bias: LatLng | null) {
     queryKey: ["places", "autocomplete", query, bias?.lat.toFixed(2), bias?.lng.toFixed(2)],
     queryFn: () => providers().places.autocomplete({ query, bias, sessionToken: (token.current ??= newSessionToken()) }),
     enabled: query.length >= 2,
-    staleTime: 5 * 60_000,
+    // what was found is remembered by the provider; an empty answer may only have been a bad connection
+    staleTime: 0,
   });
   return {
     parsed,

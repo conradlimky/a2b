@@ -18,6 +18,8 @@ export interface RouteResult {
   /** "estimate" = from the straight-line distance (usual.ts); "known" = a stored real route, "routed" = along real streets */
   quality: "estimate" | "known" | "routed";
   provider: string;
+  /** a stand-in: the server couldn't be asked just now, so it's worth asking again later */
+  retry?: true;
 }
 
 export interface RouteRequest {

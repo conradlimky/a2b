@@ -40,6 +40,7 @@ function Photo({ p, canEdit, alt, stops, days, nameOf }: { p: JournalPhoto; canE
   const save = (patch: Parameters<typeof update.mutate>[0]["patch"]) =>
     update.mutate({ id: p.id, patch }, { onSuccess: () => setCaption(null), onError: (e) => toast.error(e.message) });
   // the photo leaves this list at once, and mutate()'s callbacks go with it: a promise doesn't
+  const remove = () => del.mutateAsync(p.id).catch((e: Error) => toast.error(e.message));
   const move = (dayId: string) =>
     update.mutateAsync({ id: p.id, patch: { dayId, itemId: null } }).then(
       () => toast(t("moved", { day: nameOf(dayId) })),
@@ -67,7 +68,7 @@ function Photo({ p, canEdit, alt, stops, days, nameOf }: { p: JournalPhoto; canE
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                <AlertDialogAction onClick={() => del.mutate(p.id, { onError: (e) => toast.error(e.message) })}>{t("removeYes")}</AlertDialogAction>
+                <AlertDialogAction onClick={remove}>{t("removeYes")}</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
