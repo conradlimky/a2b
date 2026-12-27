@@ -67,6 +67,10 @@ describe("running late", () => {
   });
   it("refuses to run past midnight or move nothing", () => {
     expect(pushLater([stop("a", { startTime: "23:00" })], "a", 30)).toEqual({ ok: false, reason: "pastMidnight" });
+    // a reminder moves along, but one that would leave the day stays instead of blocking the rest
+    const notes = [stop("a", { startTime: "18:00" }), stop("n", { type: "note", startTime: "20:30", durationMinutes: 0 }), stop("m", { type: "note", startTime: "23:45", durationMinutes: 0 })];
+    const n = pushLater(notes, "a", 30);
+    expect(n.ok && n.updates.map((u) => [u.id, u.patch.startTime])).toEqual([["a", "18:30"], ["n", "21:00"]]);
     expect(pushLater([stop("a", { startTime: "10:00", locked: true })], "a", 30)).toEqual({ ok: false, reason: "nothing" });
     expect(lateAnchor([stop("a", { startTime: "08:00" })], 600)).toBeNull();
   });

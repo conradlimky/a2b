@@ -16,6 +16,8 @@ interface Props {
   view: TripView;
   stops: ScheduledStop[];
   items: Item[];
+  /** the plan with its notes, which move along when the day runs late */
+  all: Item[];
   legs: Map<string, Leg> | undefined;
   dir: DirectionsLinkProvider;
   mode: "walk" | "transit";
@@ -26,7 +28,7 @@ interface Props {
 const located = (i: Item): i is Item & { lat: number; lng: number } => i.lat != null && i.lng != null;
 const LATE = [15, 30, 60];
 
-export function NowNext({ view, stops, items, legs, dir, mode, editable, nowMin }: Props) {
+export function NowNext({ view, stops, items, all, legs, dir, mode, editable, nowMin }: Props) {
   const t = useTranslations("today");
   const push = usePushTimes(view.bundle.trip.id);
   const [said, setSaid] = useState("");
@@ -47,7 +49,7 @@ export function NowNext({ view, stops, items, legs, dir, mode, editable, nowMin 
 
   const late = (minutes: number) => {
     if (!anchor) return;
-    const r = push(items, anchor.id, minutes);
+    const r = push(all, anchor.id, minutes);
     if (r.ok)
       setSaid(
         [t("pushed", { count: r.updates.length, minutes }), r.stoppedAt && t("keeps", { name: r.stoppedAt.name })].filter(Boolean).join(" "),

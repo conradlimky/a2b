@@ -28,6 +28,7 @@ test.describe("M7: warnings, optimise, undo, checklists, calendar", () => {
   test("optimise a day: preview the time saved, apply, then undo from the toast", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     const thu = day(page, 6);
+    await expect(thu.locator("li[data-item]", { hasText: "Class, Hanyang University" })).toBeVisible();
     const before = await stopNames(page, 6);
     await thu.getByRole("button", { name: "Optimise route" }).click();
     const dialog = page.getByRole("dialog", { name: "Optimise Day 6" });
@@ -96,5 +97,29 @@ test.describe("M7: warnings, optimise, undo, checklists, calendar", () => {
     await expect(block).toHaveAttribute("aria-label", "Cafe Onion Seongsu, 08:45 to 10:00");
     await page.getByRole("radio", { name: "List" }).click();
     await expect(day(page, 3).locator("li", { hasText: "Cafe Onion Seongsu" }).first()).toContainText("08:45");
+  });
+
+  test("calendar: switch a day's plan and zoom, keeping the time in view", async ({ page }) => {
+    await signIn(page, "You", SEOUL);
+    await page.getByRole("radio", { name: "Calendar" }).click();
+    const tue = page.locator('section[aria-label^="Day 11,"]');
+    await expect(tue.locator('[data-cal-item="Ulsanbawi"]')).toHaveCount(0);
+    await tue.getByLabel("Plan shown on Day 11").selectOption({ index: 1 });
+    await expect(tue.locator('[data-cal-item="Ulsanbawi"]')).toBeVisible();
+
+    const block = page.locator('section[aria-label^="Day 3,"] [data-cal-item="Cafe Onion Seongsu"]');
+    const before = (await block.boundingBox())!.height;
+    await page.getByRole("button", { name: "Zoom calendar in" }).click();
+    expect((await block.boundingBox())!.height).toBeGreaterThan(before * 1.5);
+    await page.getByRole("button", { name: "Zoom calendar in" }).click();
+    await expect(page.getByRole("button", { name: "Zoom calendar in" })).toBeDisabled();
+    // a drag still lands where it is dropped: 15 min is 33 px at this zoom
+    await block.scrollIntoViewIfNeeded();
+    const b = (await block.boundingBox())!;
+    await page.mouse.move(b.x + 20, b.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 20, b.y + 53, { steps: 4 });
+    await page.mouse.up();
+    await expect(block).toHaveAttribute("aria-label", "Cafe Onion Seongsu, 08:45 to 09:45");
   });
 });

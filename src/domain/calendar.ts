@@ -45,3 +45,25 @@ export function calendarPatch(plans: Map<string, Item[]>, item: Item, m: Calenda
   }
   return patch;
 }
+
+/** Side-by-side places for blocks whose times overlap: which lane each takes, and how many share the width. */
+export function lanes(blocks: { id: string; start: number; end: number }[]): Map<string, { lane: number; of: number }> {
+  const out = new Map<string, { lane: number; of: number }>();
+  let group: string[] = [];
+  let ends: number[] = [];
+  const close = () => {
+    for (const id of group) out.get(id)!.of = ends.length;
+    group = [];
+    ends = [];
+  };
+  for (const b of [...blocks].sort((x, y) => x.start - y.start || y.end - x.end)) {
+    if (ends.every((e) => e <= b.start)) close();
+    const free = ends.findIndex((e) => e <= b.start);
+    const lane = free < 0 ? ends.length : free;
+    ends[lane] = b.end;
+    group.push(b.id);
+    out.set(b.id, { lane, of: 1 });
+  }
+  close();
+  return out;
+}

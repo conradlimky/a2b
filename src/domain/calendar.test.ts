@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import { bySortKey } from "@/lib/order";
 import type { Item } from "./types";
-import { calendarPatch, hourRange, snap } from "./calendar";
+import { calendarPatch, hourRange, lanes, snap } from "./calendar";
 
 const [seoul] = buildSeeds();
 const base = seoul.items[0];
@@ -31,6 +31,16 @@ describe("calendar", () => {
     const p = calendarPatch(plans, c, { itemId: "c", planId: "p2", start: 8 * 60, duration: 45 });
     expect(p.dayPlanId).toBe("p2");
     expect(p.sortKey! < "a0").toBe(true);
+  });
+
+  it("overlapping blocks sit side by side; the rest keep the full width", () => {
+    const r = lanes([
+      { id: "a", start: 540, end: 660 },
+      { id: "b", start: 600, end: 620 },
+      { id: "c", start: 620, end: 700 }, // b's place is free again
+      { id: "d", start: 700, end: 760 },
+    ]);
+    expect(Object.fromEntries(r)).toEqual({ a: { lane: 0, of: 2 }, b: { lane: 1, of: 2 }, c: { lane: 1, of: 2 }, d: { lane: 0, of: 1 } });
   });
 
   it("snaps to 15 minutes; the hour range widens for early and late stops", () => {

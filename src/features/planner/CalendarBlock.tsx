@@ -1,6 +1,6 @@
 "use client";
 /**
- * One stop on the calendar: drag to move (snaps to 15 min, across days), drag the bottom edge to
+ * One stop (or timed note) on the calendar: drag to move (snaps to 15 min, across days), drag the bottom edge to
  * change how long, or use the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ a day.
  */
 import { useTranslations } from "next-intl";
@@ -29,6 +29,9 @@ interface Props {
   ppm: number;
   colWidth: number;
   top: number;
+  /** which of `of` side-by-side places it takes when times overlap */
+  lane: number;
+  of: number;
   editable: boolean;
   onMove: (m: BlockMove) => void;
   onOpen: () => void;
@@ -36,12 +39,12 @@ interface Props {
 
 type Drag = { mode: "move" | "resize"; x: number; y: number; moved: boolean };
 
-export function CalendarBlock({ item, label, start, duration, estimated, colour, ppm, colWidth, top, editable, onMove, onOpen }: Props) {
+export function CalendarBlock({ item, label, start, duration, estimated, colour, ppm, colWidth, top, lane, of, editable, onMove, onOpen }: Props) {
   const t = useTranslations("calendar");
   const drag = useRef<Drag | null>(null);
   const [ghost, setGhost] = useState<BlockMove | null>(null);
   const shown = ghost ?? { start, duration, days: 0 };
-  const ink = textOn(colour);
+  const note = item.type === "note";
 
   const delta = (e: PointerEvent, d: Drag): BlockMove => {
     const dm = snap((e.clientY - d.y) / ppm);
@@ -99,8 +102,9 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
         setGhost(null);
       }}
       className={cn(
-        "absolute inset-x-1 touch-none overflow-hidden rounded-md px-1.5 py-0.5 text-[12px] leading-tight shadow-sm outline-offset-2 select-none",
+        "absolute touch-none overflow-hidden rounded-md px-1.5 py-0.5 text-[12px] leading-tight shadow-sm outline-offset-2 select-none",
         editable && "cursor-grab active:cursor-grabbing",
+        note && "border-[1.5px] border-edge bg-surface text-ink",
         estimated && "border-2 border-dashed border-white/70",
         ghost && "z-10 opacity-90 ring-2 ring-action",
       )}
@@ -108,8 +112,9 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
         top: top + (shown.start - start) * ppm,
         height: Math.max(18, shown.duration * ppm),
         transform: shown.days ? `translateX(${shown.days * colWidth}px)` : undefined,
-        background: colour,
-        color: ink,
+        left: `calc(4px + ${lane} * (100% - 6px) / ${of})`,
+        width: `calc((100% - 6px) / ${of} - 2px)`,
+        ...(note ? {} : { background: colour, color: textOn(colour) }),
       }}
     >
       <span className="font-bold">{label ? `${label} · ` : ""}</span>

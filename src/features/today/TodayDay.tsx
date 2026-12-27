@@ -76,7 +76,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
       )}
 
       {nowMin != null && (
-        <NowNext view={view} stops={stops} items={items} legs={legs} dir={dir} mode={mode} editable={editable} nowMin={nowMin} />
+        <NowNext view={view} stops={stops} items={items} all={current.items} legs={legs} dir={dir} mode={mode} editable={editable} nowMin={nowMin} />
       )}
 
       <section aria-labelledby="today-stops" className="grid gap-1">

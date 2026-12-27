@@ -125,8 +125,8 @@
     "viewAs": "Show the places as",
     "city": "City",
     "streets": "Street map",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom calendar in",
+    "zoomOut": "Zoom calendar out",
     "whole": "Whole trip"
   },
   "kinds": {
@@ -828,6 +828,9 @@
   "calendar": {
     "day": "Day {n}",
     "plan": "Plan {label}",
+    "planOf": "Plan shown on Day {n}",
+    "zoomIn": "Zoom calendar in",
+    "zoomOut": "Zoom calendar out",
     "unscheduled": "{count, plural, one {# stop} other {# stops}} without a time",
     "block": "{name}, {from} to {to}"
   },

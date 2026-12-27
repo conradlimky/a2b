@@ -36,6 +36,9 @@ interface PlannerUi {
   /** the Itinerary tab as day cards or as a calendar */
   itineraryView: "list" | "calendar";
   setItineraryView(v: "list" | "calendar"): void;
+  /** calendar zoom, px per minute */
+  calendarScale: number;
+  setCalendarScale(v: number): void;
   setMobileView(v: "plan" | "map"): void;
   setPaneWidth(w: number): void;
   hover(id: string | null): void;
@@ -100,6 +103,8 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   setTab: (tab) => set({ tab }),
   itineraryView: "list",
   setItineraryView: (itineraryView) => set({ itineraryView }),
+  calendarScale: 0.8,
+  setCalendarScale: (calendarScale) => set({ calendarScale }),
   setMobileView: (mobileView) => set({ mobileView }),
   setPaneWidth: (w) => {
     const paneWidth = Math.min(PANE_MAX, Math.max(PANE_MIN, w));

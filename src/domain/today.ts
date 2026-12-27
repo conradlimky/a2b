@@ -107,7 +107,8 @@ export type PushResult =
 /**
  * Move the anchor stop and every later timed stop by `minutes` (negative = earlier), up to the
  * first fixed stop: that one and the stops after it keep their times (D86). Visited and untimed
- * stops are left alone. Refuses a push that would take a stop past midnight or before 00:00.
+ * stops are left alone. Refuses a push that would take a stop past midnight or before 00:00; a
+ * note that would leave the day keeps its time instead.
  */
 export function pushLater(items: Item[], anchorId: string, minutes: number): PushResult {
   const from = items.findIndex((i) => i.id === anchorId);
@@ -121,7 +122,8 @@ export function pushLater(items: Item[], anchorId: string, minutes: number): Pus
     }
     const { start, end } = span(i);
     if (i.visited || start == null || end == null) continue;
-    if (start + minutes < 0 || end + minutes > 24 * 60) return { ok: false, reason: "pastMidnight" };
+    if (i.type === "note" && (start + minutes < 0 || start + minutes >= 24 * 60)) continue;
+    if (start + minutes < 0 || (i.type !== "note" && end + minutes > 24 * 60)) return { ok: false, reason: "pastMidnight" };
     updates.push({ id: i.id, patch: { startTime: fmtHM(start + minutes) } });
   }
   return updates.length ? { ok: true, updates, stoppedAt } : { ok: false, reason: "nothing" };
