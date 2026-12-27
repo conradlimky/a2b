@@ -1,7 +1,7 @@
 "use client";
 /** Plan A/B for one day: tabs, map visibility, and (editors) add, rename, make main, delete. */
 import { textOn } from "@/lib/colour";
-import { Eye, EyeOff, MoreHorizontal, Pencil, Plus, Star, Trash2 } from "lucide-react";
+import { ArrowLeftRight, Eye, EyeOff, MoreHorizontal, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -10,12 +10,17 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAddPlan, useDeletePlan, usePromotePlan, useUpdatePlan } from "@/data/planner-hooks";
-import { nextPlanLabel } from "@/domain/plan-ops";
+import { useAddPlan, useDeletePlan, usePromotePlan, useSwapDays, useUpdatePlan } from "@/data/planner-hooks";
+import { nextPlanLabel, swapPlans } from "@/domain/plan-ops";
+import { fmtDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { DayView, PlanView } from "./derive";
+import { usePlannerView } from "./dnd";
 import { usePlannerUi } from "./ui-store";
 
 interface Props {
@@ -50,6 +55,14 @@ export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "edita
             <Plus /> {t("add", { label: next })}
           </DropdownMenuItem>
         )}
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <ArrowLeftRight /> {t("swap")}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className="max-h-[min(70vh,480px)] w-64 overflow-y-auto">
+            <SwapDays tripId={tripId} view={view} current={current} />
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
         {plans.length > 1 && (
           <>
             <DropdownMenuItem onSelect={onRename}>
@@ -81,6 +94,24 @@ promote.mutate(plan.id, { onError })
       </DropdownMenuContent>
     </DropdownMenu>
   );
+}
+
+/** The other days whose main plan can trade stops with this one. */
+function SwapDays({ tripId, view, current }: Omit<Props, "editable">) {
+  const t = useTranslations("planner");
+  const trip = usePlannerView().view;
+  const { swap } = useSwapDays(tripId);
+  return trip.days
+    .filter((d) => d.day.id !== view.day.id && swapPlans(trip.bundle, current.plan.id, d.plans[0].plan.id).items.length > 0)
+    .map((d) => (
+      <DropdownMenuItem key={d.day.id} onSelect={() => swap(current.plan.id, d.plans[0].plan.id, { onError: (e) => toast.error(e.message) })}>
+        <i aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: d.colour }} />
+        <span className="min-w-0">
+          {[t("day", { n: d.n }), d.date && fmtDay(d.date)].filter(Boolean).join(" · ")}
+          {d.day.title && <span className="block truncate text-[12.5px] opacity-75">{d.day.title}</span>}
+        </span>
+      </DropdownMenuItem>
+    ));
 }
 
 /** Tabs for a day with more than one plan, the map eye toggle and the plan menu. */

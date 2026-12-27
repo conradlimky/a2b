@@ -12,6 +12,7 @@ import {
   nextPlanLabel,
   placeItems,
   promotePlan,
+  swapPlans,
   visitSpan,
   withoutPlan,
 } from "./plan-ops";
@@ -26,6 +27,34 @@ const dayOn = (b: TripBundle, date: string) => {
 const planA = (b: TripBundle, dayId: string) => b.plans.find((p) => p.dayId === dayId && p.isPrimary)!;
 const names = (b: TripBundle, pred: (i: TripBundle["items"][number]) => boolean) =>
   bySortKey(b.items.filter(pred)).map((i) => i.name);
+
+describe("swapping two days", () => {
+  const [mon, thu] = [planA(seoul, dayOn(seoul, "2026-12-28").id), planA(seoul, dayOn(seoul, "2027-01-01").id)];
+  const on = (b: TripBundle, planId: string) => names(b, (i) => i.dayPlanId === planId);
+  const apply = (b: TripBundle) => {
+    const s = swapPlans(b, mon.id, thu.id);
+    const titles = new Map(s.days.map((d) => [d.id, d.patch]));
+    return { ...applyItemUpdates(b, s.items), days: b.days.map((d) => ({ ...d, ...titles.get(d.id) })) };
+  };
+  it("the class stays on its day and the hike's day slots in around it by time; twice is back to the start", () => {
+    const b = apply(seoul);
+    const after = bySortKey(b.items.filter((i) => i.dayPlanId === mon.id));
+    expect(after.map((i) => i.name)).toContain("Achasan ridge to Yongmasan");
+    expect(after.map((i) => i.name)).toContain("Class, Hanyang University");
+    const times = after.map((i) => i.startTime);
+    expect(times).toEqual([...times].sort());
+    expect(on(b, thu.id)).toContain("Seoul Forest");
+    expect(on(b, thu.id)).not.toContain("Class, Hanyang University");
+    expect(b.days.find((d) => d.id === thu.dayId)!.title).toBe(seoul.days.find((d) => d.id === mon.dayId)!.title);
+    const back = apply(b);
+    expect([on(back, mon.id), on(back, thu.id)]).toEqual([on(seoul, mon.id), on(seoul, thu.id)]);
+  });
+  it("leaves visited stops where they were, and two empty plans alone", () => {
+    const seen = { ...seoul, items: seoul.items.map((i) => (i.name === "Seoul Forest" ? { ...i, visited: true } : i)) };
+    expect(on(apply(seen), mon.id)).toContain("Seoul Forest");
+    expect(swapPlans({ ...seoul, items: [] }, mon.id, thu.id)).toEqual({ items: [], days: [] });
+  });
+});
 
 describe("placing items", () => {
   const fri = planA(seoul, dayOn(seoul, "2027-01-01").id);

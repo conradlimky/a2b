@@ -10,7 +10,7 @@ export interface UndoLabel {
   /** message key under "undo.labels" */
   key:
     | "add" | "edit" | "move" | "delete" | "optimise" | "ai" | "import" | "shift"
-    | "planAdd" | "planDelete" | "planPromote" | "planRename" | "dayEdit" | "bookingAdd" | "bookingEdit" | "bookingDelete";
+    | "planAdd" | "planDelete" | "planPromote" | "planRename" | "dayEdit" | "daySwap" | "bookingAdd" | "bookingEdit" | "bookingDelete";
   values?: Record<string, string | number>;
   /** offer "Undo" in a toast right away (moves, deletes, optimise) */
   toast?: boolean;

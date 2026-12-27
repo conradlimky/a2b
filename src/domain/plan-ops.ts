@@ -6,6 +6,7 @@ import { DEFAULT_MINUTES } from "@/lib/kinds";
 import { bySortKey, keyBetween, keysBetween } from "@/lib/order";
 import { parseHM } from "@/lib/time";
 import type { ItemPatch, Target } from "./item-ops";
+import { isFixed } from "./today";
 import type { Day, DayPlan, Item, TripBundle } from "./types";
 
 export type DayPatch = Partial<Pick<Day, "colour" | "title" | "collapsed" | "hiddenOnMap">>;
@@ -114,6 +115,45 @@ export function withoutPlan(b: TripBundle, planId: string): TripBundle {
     plans: b.plans.filter((x) => x.id !== planId),
     items: b.items.filter((i) => i.dayPlanId !== planId),
   };
+}
+
+// ---------- swapping two days ----------
+
+export interface DaySwap {
+  items: ItemUpdate[];
+  days: { id: string; patch: DayPatch }[];
+}
+
+/** Each stop with the time it sorts by: its own, or the one before it when it has none. */
+const timeline = (items: Item[]) => {
+  let at = -1;
+  return items.map((i) => ({ i, at: (at = parseHM(i.startTime) ?? at) }));
+};
+
+/**
+ * Two plans trade their stops, times and all (rain on the hike's day). Bookings, locked stops and
+ * ones already visited keep their day; the others slot in between them by time. The days' titles go along.
+ */
+export function swapPlans(b: TripBundle, planA: string, planB: string): DaySwap {
+  const stays = (i: Item) => isFixed(i) || i.visited;
+  const of = (planId: string) => bySortKey(b.items.filter((i) => i.dayPlanId === planId));
+  const into = (planId: string, from: string): ItemUpdate[] => {
+    const fixed = timeline(of(planId)).filter((x) => stays(x.i));
+    const coming = timeline(of(from)).filter((x) => !stays(x.i));
+    const slot = (at: number) => {
+      const k = fixed.findIndex((f) => f.at > at);
+      return k < 0 ? fixed.length : k;
+    };
+    return [...fixed.keys(), fixed.length].flatMap((k) => {
+      const here = coming.filter((x) => slot(x.at) === k);
+      const sortKeys = keysBetween(fixed[k - 1]?.i.sortKey ?? null, fixed[k]?.i.sortKey ?? null, here.length);
+      return here.map((x, n) => ({ id: x.i.id, patch: { dayPlanId: planId, sortKey: sortKeys[n] } }));
+    });
+  };
+  const items = [...into(planA, planB), ...into(planB, planA)];
+  const day = (planId: string) => b.days.find((d) => d.id === b.plans.find((p) => p.id === planId)?.dayId)!;
+  const [x, y] = [day(planA), day(planB)];
+  return { items, days: items.length && x.title !== y.title ? [{ id: x.id, patch: { title: y.title } }, { id: y.id, patch: { title: x.title } }] : [] };
 }
 
 // ---------- times ----------

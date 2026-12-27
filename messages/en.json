@@ -386,6 +386,7 @@
   "plans": {
     "menu": "Plans for day {n}",
     "add": "Add Plan {label}",
+    "swap": "Swap with",
     "rename": "Rename Plan {label}",
     "titleHint": "Plan name",
     "promote": "Make Plan {label} the main plan",
@@ -785,6 +786,7 @@
       "planPromote": "Made Plan {label} the main plan for Day {n}",
       "planRename": "Renamed Plan {label} on Day {n}",
       "dayEdit": "Changed Day {n}",
+      "daySwap": "Swapped Day {a} and Day {b}",
       "bookingAdd": "Added {title}",
       "bookingEdit": "Edited {title}",
       "bookingDelete": "Deleted {title}"

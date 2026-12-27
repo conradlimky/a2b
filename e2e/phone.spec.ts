@@ -70,3 +70,18 @@ test("phone: every way to split an expense is within reach, once there's someone
   await shares.click();
   await expect(shares).toBeChecked();
 });
+
+test("phone: a menu's second menu stays on the screen, and messages can be read over the page", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  const d3 = page.locator("section[id^=day-]").nth(2);
+  const sub = page.locator("[data-slot=dropdown-menu-sub-content]");
+  await d3.getByRole("button", { name: "Plans for day 3" }).tap();
+  await page.getByRole("menuitem", { name: "Swap with" }).tap();
+  await expect.poll(async () => (await sub.boundingBox())?.x ?? -1).toBeGreaterThanOrEqual(0);
+  const box = (await sub.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.getByRole("menuitem", { name: /^Day 7/ }).tap();
+  const toast = page.locator("[data-sonner-toast]", { hasText: "Swapped Day 3 and Day 7" });
+  await expect(toast).toBeVisible();
+  expect(await toast.evaluate((e) => getComputedStyle(e).backgroundColor)).toMatch(/^rgb\(/);
+});

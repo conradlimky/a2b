@@ -29,6 +29,24 @@ test.describe("Undo for plans, days and bookings (M17)", () => {
     await expect(day(page, 11).getByRole("tab", { name: /Plan B/ })).toBeVisible();
   });
 
+  test("two days trade stops and names, the class stays, one undo puts it all back", async ({ page }) => {
+    const [d3, d7] = [day(page, 3), day(page, 7)];
+    await d3.getByRole("button", { name: "Plans for day 3" }).click();
+    await page.getByRole("menuitem", { name: "Swap with" }).press("ArrowRight");
+    await page.getByRole("menuitem", { name: /^Day 7/ }).click();
+    await expect(d3.getByText("Gyeongbokgung Palace", { exact: true })).toBeVisible();
+    await expect(d3.getByText("Class, Hanyang University", { exact: true })).toBeVisible();
+    await expect(d7.getByText("Seoul Forest", { exact: true })).toBeVisible();
+    await expect(d7.getByText("Seoul Forest, class, Jamsil lights")).toBeVisible();
+
+    await undoToast(page, "Swapped Day 3 and Day 7").click();
+    await expect(d3.getByText("Seoul Forest", { exact: true })).toBeVisible();
+    await expect(d3.getByText("Seoul Forest, class, Jamsil lights")).toBeVisible();
+    await expect(d7.getByText("Gyeongbokgung Palace", { exact: true })).toBeVisible();
+    await page.reload();
+    await expect(day(page, 3).getByText("Seoul Forest", { exact: true })).toBeVisible();
+  });
+
   test("make Plan B the main plan, then undo it", async ({ page }) => {
     const d11 = day(page, 11);
     await d11.getByRole("tab", { name: /Plan B/ }).click();
