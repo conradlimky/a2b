@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
 import { NowNext } from "./NowNext";
 import { Spent } from "./Spent";
+import { Tomorrow } from "./Tomorrow";
 
 interface Props {
   view: TripView;
@@ -43,6 +44,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const rows = current.items.filter((i) => i.type === "note" || placed.has(i.id));
   const w = useDayWeather(d.day.id);
   const update = useUpdateItem(view.bundle.trip.id);
+  const next = view.days[view.days.indexOf(d) + 1];
   const { openDetails, showPlan } = usePlannerUi.getState();
   const dir = providers().directions(view.city?.directions ?? "google");
   const stay = d.stays.sleeping[0];
@@ -168,6 +170,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
               </a>
             </p>
           )}
+          {next && <Tomorrow d={next} />}
         </section>
       )}
     </div>

@@ -916,7 +916,7 @@
     "stops": "{count, plural, one {# stop} other {# stops}}",
     "bus": "Bus {line}",
     "line": "Line {line}",
-    "transitTable": "Not looked up on Kakao Map yet: time from the distance at an average 20 km/h; fare from the Seoul Metro distance table: <fare></fare> for {distance}.",
+    "transitTable": "Not looked up on Kakao Map yet: time from the distance, as on the routes that are; fare from the Seoul Metro distance table: <fare></fare> for {distance}.",
     "transitGeneric": "Time from the distance at an average 20 km/h.",
     "taxi": "Seoul taxi meter, {band} rate: <base></base> for the first 1.6 km, then <step></step> every 131 m (Seoul City). Kakao T shows the live fare.",
     "bands": {
@@ -928,6 +928,7 @@
     "streets": "Street by street, © <osm>OpenStreetMap contributors</osm> (<fix>fix the map</fix>).",
     "streetsDrive": "Street by street without traffic, © <osm>OpenStreetMap contributors</osm> (<fix>fix the map</fix>).",
     "walk": "Walking is free.",
+    "genericTransit": "Time from the distance, with a quarter of an hour for walking and waiting; no fare table for this city.",
     "generic": "Time from the distance at an average {speed} km/h; no fare table for this city.",
     "event": "{title}: {detail}",
     "open": "Open in {app}"
@@ -1316,6 +1317,8 @@
     "noStay": "No stay booked for tonight.",
     "wayBack": "{time} {mode, select, walk {on foot} other {by public transport}} from {name}.",
     "lastTrains": "Last trains from about {time}.",
+    "tomorrow": "Tomorrow starts at {time}: {name}.",
+    "tomorrowLeave": "Leave by {time}.",
     "onMap": "Open in maps",
     "nowNext": "Now and next",
     "nowLabel": "Now:",

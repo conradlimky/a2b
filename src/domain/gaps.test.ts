@@ -31,29 +31,25 @@ describe("what fits", () => {
   const forest = day3.find((i) => i.name === "Seoul Forest")!;
   const w = freeWindows(day3)[0];
   it("a café next to Seoul Forest fits right after it; one across town doesn't", () => {
-    const near = fitInto(w, at(forest.lat! + 0.002, forest.lng!), 4.5, 1)!;
+    const near = fitInto(w, at(forest.lat! + 0.002, forest.lng!), 1)!;
     expect(near.start).toBe(650);
     expect(near.minutes).toBe(45);
-    expect(fitInto(w, at(37.2, 127.6), 4.5, 1)).toBeNull();
+    expect(fitInto(w, at(37.2, 127.6), 1)).toBeNull();
   });
   it("opening hours count: closed that weekday, or not open yet", () => {
     const c = at(forest.lat! + 0.002, forest.lng!);
-    expect(fitInto(w, { ...c, closedWeekdays: [1] }, 4.5, 1)).toBeNull();
-    expect(fitInto(w, { ...c, hoursText: "12:00–22:00" }, 4.5, 1)).toBeNull();
-    expect(fitInto(w, { ...c, hours: { timezone: "Asia/Seoul", periods: [{ day: 1, open: 600, close: 1200 }] } }, 4.5, 1)?.hoursKnown).toBe(true);
+    expect(fitInto(w, { ...c, closedWeekdays: [1] }, 1)).toBeNull();
+    expect(fitInto(w, { ...c, hoursText: "12:00–22:00" }, 1)).toBeNull();
+    expect(fitInto(w, { ...c, hours: { timezone: "Asia/Seoul", periods: [{ day: 1, open: 600, close: 1200 }] } }, 1)?.hoursKnown).toBe(true);
     expect(openFor(c, 1, 600, 660)).toBeNull();
   });
   it("ranks by time on the move and keeps the best few", () => {
     const cs = [at(forest.lat! + 0.01, forest.lng!, { name: "far" }), at(forest.lat! + 0.001, forest.lng!, { name: "near" }), at(37.2, 127.6, { name: "too far" })];
-    expect(gapIdeas(w, cs, 4.5, 1).map((x) => x.c.name)).toEqual(["near", "far"]);
+    expect(gapIdeas(w, cs, 1).map((x) => x.c.name)).toEqual(["near", "far"]);
   });
   it("mixes the kinds instead of offering the four nearest cafés", () => {
     const cs = [1, 2, 3, 4].map((k) => at(forest.lat! + k / 1e4, forest.lng!, { name: `café ${k}` }));
     cs.push(at(forest.lat! + 0.004, forest.lng!, { name: "museum", kind: "sight" }));
-    expect(gapIdeas(w, cs, 4.5, 1).map((x) => x.c.name)).toEqual(["café 1", "museum", "café 2", "café 3"]);
-  });
-  it("walks to what's round the corner, even where people take the train", () => {
-    const c = at(forest.lat! + 0.005, forest.lng!);
-    expect(fitInto(w, c, 20, 1)!.travelIn).toBe(fitInto(w, c, 4.5, 1)!.travelIn);
+    expect(gapIdeas(w, cs, 1).map((x) => x.c.name)).toEqual(["café 1", "museum", "café 2", "café 3"]);
   });
 });

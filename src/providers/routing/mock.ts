@@ -1,10 +1,7 @@
 import { cityPackAt } from "@/city-packs";
 import { haversineKm, routeKey, type LatLng } from "@/lib/geo";
-import { SPEED_KMH, type RoutableMode, type RouteRequest, type RouteResult, type RoutingProvider } from "./types";
-
-export { SPEED_KMH };
-/** Streets are longer than straight lines. */
-export const DETOUR = 1.3;
+import type { RoutableMode, RouteRequest, RouteResult, RoutingProvider } from "./types";
+import { DETOUR, usualMinutes } from "./usual";
 
 export function fareFor(from: LatLng, mode: RoutableMode, km: number, minutes: number, departMinutes: number | null): number | null {
   if (mode === "walk") return 0;
@@ -14,8 +11,9 @@ export function fareFor(from: LatLng, mode: RoutableMode, km: number, minutes: n
 }
 
 export function estimate(from: LatLng, to: LatLng, mode: RoutableMode, departMinutes: number | null = null): RouteResult {
-  const km = haversineKm(from, to) * DETOUR;
-  const minutes = (km / SPEED_KMH[mode]) * 60;
+  const straight = haversineKm(from, to);
+  const km = straight * DETOUR;
+  const minutes = usualMinutes(mode, straight);
   return {
     seconds: Math.round(minutes * 60),
     meters: Math.round(km * 1000),
@@ -49,7 +47,7 @@ function known({ from, to, mode }: RouteRequest): RouteResult | null {
 
 /**
  * Zero-key routing: stored real transit routes from the city pack when the pair is known
- * (Seoul: 64 routes read from Kakao Map), otherwise straight line × 1.3 at average speed.
+ * (Seoul: 64 routes read from Kakao Map), otherwise the usual time for the distance.
  */
 export const mockRouting: RoutingProvider = {
   id: "mock",

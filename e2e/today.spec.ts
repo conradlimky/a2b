@@ -38,9 +38,10 @@ test.describe("Today (M13)", () => {
     await expect(back.getByRole("link")).toHaveAttribute("href", /JULI302/);
   });
 
-  test("a cost added in Today counts towards today's total", async ({ page }) => {
+  test("Tonight says when tomorrow starts; a cost added in Today counts towards today's total", async ({ page }) => {
     await page.clock.setFixedTime(kst("2026-12-28", "11:02"));
     await signIn(page, "You", SEOUL);
+    await expect(page.locator("[data-tomorrow]")).toHaveText(/^Tomorrow starts at 09:30: Mesh Coffee, Seongsu\. Leave by 09:\d\d\.$/);
     const spent = page.locator("[data-today-spent]");
     const before = await spent.locator("[data-spent-total]").textContent();
     await spent.getByRole("button", { name: "Add cost" }).click();
@@ -54,11 +55,11 @@ test.describe("Today (M13)", () => {
   });
 
   test("free time left today offers ideas, and adding one puts it in the day", async ({ page }) => {
-    await page.clock.setFixedTime(kst("2026-12-28", "11:02"));
+    await page.clock.setFixedTime(kst("2026-12-28", "10:47"));
     await signIn(page, "You", SEOUL);
     const free = page.locator("[data-window]:visible");
     await expect(free).toHaveCount(1);
-    await expect(free).toContainText("Free 11:05–13:00 (1 h 55 min)");
+    await expect(free).toContainText("Free 10:50–13:00 (2 h 10 min)");
     await free.getByRole("button", { name: /^Ideas/ }).click();
     const idea = free.locator("[data-gap-idea]").first();
     const name = (await idea.getAttribute("data-gap-idea"))!;

@@ -1,14 +1,14 @@
 /**
  * Fill the gap (M15, D89): free time between a day's timed stops (and after the last one, until
  * the evening), and which ideas fit in it: the stop's usual length by kind, travel there and on
- * to the next stop (straight line × 1.3 at the mode's speed), and its opening hours that weekday.
+ * to the next stop (on foot when near, else by public transport), and its opening hours that weekday.
  * Pure. Times are minutes after local midnight.
  */
 import { haversineKm, type LatLng } from "@/lib/geo";
 import { parseHM } from "@/lib/time";
 import type { Candidate } from "./recommend";
 import type { Item, ItemKind } from "./types";
-import { SPEED_KMH, WALK_KM } from "@/providers/routing/types";
+import { usualMinutes } from "@/providers/routing/usual";
 import { parseHours } from "./warnings";
 
 export interface FreeWindow {
@@ -29,7 +29,6 @@ export const USUAL_MINUTES: Record<ItemKind, number> = {
 export const EVENING_END = 21 * 60;
 /** Shorter gaps aren't worth filling. */
 export const MIN_GAP = 60;
-const DETOUR = 1.3;
 const STEP = 5;
 
 const end = (i: Item, start: number) => start + (i.durationMinutes ?? 30);
@@ -58,10 +57,7 @@ export interface Fit {
 }
 
 const located = (i: Item | null): LatLng | null => (i && i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : null);
-const travel = (a: LatLng | null, b: LatLng, kmh: number) => {
-  const km = a ? haversineKm(a, b) : 0;
-  return Math.ceil(((km * DETOUR) / (km < WALK_KM ? SPEED_KMH.walk : kmh)) * 60);
-};
+const travel = (a: LatLng | null, b: LatLng) => (a ? Math.ceil(usualMinutes("transit", haversineKm(a, b))) : 0);
 
 /** Is `c` open for [start, end) on `weekday` (0 = Sunday)? null when its hours are unknown. */
 export function openFor(c: Candidate, weekday: number | null, start: number, finish: number): boolean | null {
@@ -75,11 +71,11 @@ export function openFor(c: Candidate, weekday: number | null, start: number, fin
 }
 
 /** Where `c` would go in the window, or null when it doesn't fit (time or opening hours). */
-export function fitInto(w: FreeWindow, c: Candidate, kmh: number, weekday: number | null): Fit | null {
+export function fitInto(w: FreeWindow, c: Candidate, weekday: number | null): Fit | null {
   const minutes = USUAL_MINUTES[c.kind] ?? 45;
-  const travelIn = travel(located(w.after), c, kmh);
+  const travelIn = travel(located(w.after), c);
   const out = located(w.before);
-  const travelOut = out ? travel(c, out, kmh) : 0;
+  const travelOut = out ? travel(c, out) : 0;
   const start = Math.ceil((w.from + travelIn) / STEP) * STEP;
   if (start + minutes + travelOut > w.to) return null;
   const open = openFor(c, weekday, start, start + minutes);
@@ -93,10 +89,10 @@ export interface GapIdea {
 }
 
 /** Ideas that fit, fewest minutes on the move first, then known opening hours first; the best of each kind before a second of any. */
-export function gapIdeas(w: FreeWindow, candidates: Candidate[], kmh: number, weekday: number | null, limit = 4): GapIdea[] {
+export function gapIdeas(w: FreeWindow, candidates: Candidate[], weekday: number | null, limit = 4): GapIdea[] {
   const fits = candidates
     .flatMap((c) => {
-      const fit = fitInto(w, c, kmh, weekday);
+      const fit = fitInto(w, c, weekday);
       return fit ? [{ c, fit }] : [];
     })
     .sort((a, b) => a.fit.travelIn + a.fit.travelOut - (b.fit.travelIn + b.fit.travelOut) || Number(b.fit.hoursKnown) - Number(a.fit.hoursKnown) || a.c.name.localeCompare(b.c.name));

@@ -4,9 +4,6 @@ import type { RouteStep } from "@/city-packs/types";
 
 export type RoutableMode = Extract<TravelMode, "walk" | "drive" | "transit" | "cycle">;
 
-/** Average door-to-door speeds (km/h) used for estimates, as in the prototype. */
-export const SPEED_KMH: Record<RoutableMode, number> = { walk: 4.5, cycle: 14, transit: 20, drive: 35 };
-
 /** Closer than this (km), people walk even where they usually take the train. */
 export const WALK_KM = 1.2;
 
@@ -18,7 +15,7 @@ export interface RouteResult {
   /** estimated fare in local currency, when known */
   fare: number | null;
   steps: RouteStep[];
-  /** "estimate" = straight line × 1.3 at an average speed; "known" = a stored real route, "routed" = along real streets */
+  /** "estimate" = from the straight-line distance (usual.ts); "known" = a stored real route, "routed" = along real streets */
   quality: "estimate" | "known" | "routed";
   provider: string;
 }

@@ -14,7 +14,6 @@ import { candidates, nearbyPoint } from "@/features/guides/Ideas";
 import { hasLatLng } from "@/lib/geo";
 import { keyBetween } from "@/lib/order";
 import { fmtDuration, fmtHM, weekday } from "@/lib/time";
-import { SPEED_KMH } from "@/providers/routing/types";
 import type { DayView, PlanView, TripView } from "./derive";
 import { usePlannerView } from "./dnd";
 
@@ -79,7 +78,7 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
   });
   if (isPending || near.isLoading) return <Skeleton className="my-1.5 h-10" />;
   const pool = recommend(view.bundle, [...(data ?? []), ...(near.data ?? [])], Infinity).map((r): Candidate => ({ ...r, source: r.guides[0] ?? "" }));
-  const ideas = gapIdeas(w, pool, SPEED_KMH.transit, day.date ? weekday(day.date) : null);
+  const ideas = gapIdeas(w, pool, day.date ? weekday(day.date) : null);
   if (!ideas.length) return <p className="py-1.5 text-[13.5px] text-mute">{t("none")}</p>;
 
   const put = (c: Candidate, start: number, minutes: number) => {

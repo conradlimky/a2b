@@ -441,6 +441,8 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Spent, in Today**: the day's costs with their total, and "Add cost" already set to that day. Someone travelling alone no longer sees "Paid by" and "Split".
 - Fixed: Today, Journal and Shopping could slide up as a whole and leave white below (hidden screen-reader text escaped the scrolling pane; `e2e/layout.spec.ts` checks every section).
 - The exported map file (KML) follows the streets the app has looked up.
+- **Tonight says when tomorrow starts** and when to leave the hotel for it.
+- **Better public transport times** where no real route is stored (D112): checked against the 64 real Kakao Map journeys, the average miss fell from 31 to 9 minutes, and from 15 to under 5 on hops up to 5 km.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

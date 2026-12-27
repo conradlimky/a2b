@@ -10,7 +10,7 @@ import { fmtKm } from "@/lib/format";
 import { fmtDuration, fmtHM } from "@/lib/time";
 import type { NamedPoint } from "@/providers/directions";
 import { providers } from "@/providers/registry";
-import { SPEED_KMH } from "@/providers/routing/types";
+import { SPEED_KMH } from "@/providers/routing/usual";
 import type { Leg } from "./legs";
 
 /** Seoul subway line colours (official), for the step chips. */
@@ -63,7 +63,7 @@ export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) 
   const changes = route.steps.filter((s) => s.kind === "subway" || s.kind === "bus").length - 1;
   let basis: React.ReactNode;
   if (mode === "walk") basis = t("walk");
-  else if (!seoul) basis = routed ? null : t("generic", { speed: SPEED_KMH[mode] });
+  else if (!seoul) basis = routed ? null : mode === "transit" ? t("genericTransit") : t("generic", { speed: SPEED_KMH[mode] });
   else if (mode === "transit")
     basis = route.quality === "known" ? null : t.rich("transitTable", { fare: () => m(route.fare ?? 0), distance: fmtKm(route.meters) });
   else if (mode === "drive") {
