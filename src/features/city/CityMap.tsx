@@ -72,7 +72,7 @@ export function CityMap({ view, onFail }: { view: TripView; onFail: () => void }
   const down = useRef<{ x: number; y: number } | null>(null);
 
   return (
-    <div className="ground absolute inset-0 overflow-hidden" style={groundStyle(SECTION[tab])}>
+    <div className="ground printed absolute inset-0 overflow-hidden" style={groundStyle(SECTION[tab])}>
       <div
         ref={box}
         role="region"

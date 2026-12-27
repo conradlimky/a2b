@@ -199,7 +199,7 @@ export function SignIn() {
   const next = safeNext(useSearchParams().get("next"));
   const done = () => router.replace(next);
   return (
-    <div className="ground flex min-h-dvh flex-col overflow-hidden px-[max(5vw,16px)] pt-5 pb-10" style={groundStyle(PAGE.signIn)}>
+    <div className="ground printed relative flex min-h-dvh flex-col overflow-hidden px-[max(5vw,16px)] pt-5 pb-10" style={groundStyle(PAGE.signIn)}>
       <GroundBar home size={56} />
       <div className="mx-auto grid w-full max-w-[1180px] flex-1 items-center gap-x-12 gap-y-6 pt-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="grid lg:gap-4">

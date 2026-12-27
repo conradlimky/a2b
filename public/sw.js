@@ -1,7 +1,7 @@
 /*
  * A2B service worker (hand-written, D14). Keeps the app shell and the pages a person opened so
  * A2B starts without a connection; trip data itself lives in IndexedDB (src/data/offline).
- *  - /_next/static, /icons, /maplibre, /models, /draco, fonts: cache first (file names change with
+ *  - /_next/static, /icons, /maplibre, /models, /draco, /patterns, fonts: cache first (file names change with
  *    each build; models carry ?v= from src/three/models.ts)
  *  - page loads: network first, then the saved copy of that page, then /offline
  *  - OpenFreeMap tiles and styles: saved as they're viewed (its terms allow it), newest 3000
@@ -44,6 +44,7 @@ const isStatic = (url) =>
   url.pathname.startsWith("/icons/") ||
   url.pathname.startsWith("/maplibre/") ||
   url.pathname.startsWith("/models/") ||
+  url.pathname.startsWith("/patterns/") ||
   url.pathname.startsWith("/draco/") ||
   /\.(woff2?|ttf)$/.test(url.pathname);
 

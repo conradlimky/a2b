@@ -40,7 +40,7 @@ export function TripHero({ view, tab, shared = false, badge }: { view: TripView;
     glance.push([fmtDeg(view.coldestNight), t("glance.coldest")]);
 
   return (
-    <header className="ground relative print:hidden px-[max(3vw,16px)] pt-3.5 pb-5 transition-colors duration-300" style={groundStyle(SECTION[tab])}>
+    <header className="ground printed relative print:hidden px-[max(3vw,16px)] pt-3.5 pb-5 transition-colors duration-300" style={groundStyle(SECTION[tab])}>
       <GroundBar label={t("allTrips")} size={36}>
         {badge ? (
           badge

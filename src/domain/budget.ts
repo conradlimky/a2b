@@ -16,6 +16,11 @@ export function decimals(currency: string): number {
     return 2;
   }
 }
+/** An amount as people type it ("1,234.50", "1 234"), or NaN. */
+export function parseAmount(typed: string): number {
+  const s = typed.trim();
+  return /^(\d+|\d{1,3}([, ]\d{3})+)?(\.\d*)?$/.test(s) && /\d/.test(s) ? Number(s.replace(/[, ]/g, "")) : NaN;
+}
 export const toMinor = (amount: number, currency: string) => Math.round(amount * 10 ** decimals(currency));
 export const fromMinor = (minor: number, currency: string) => minor / 10 ** decimals(currency);
 

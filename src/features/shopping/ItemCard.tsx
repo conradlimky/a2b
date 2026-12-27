@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
+import { parseAmount } from "@/domain/budget";
 import { qtyOf } from "@/domain/packing";
 import type { ChecklistItem } from "@/domain/types";
 import { Money } from "@/features/budget/MoneyText";
@@ -130,7 +131,7 @@ function OwnPrice({ item, fallback, onSave }: { item: ChecklistItem; fallback: s
   const commit = () => {
     if (typed == null) return;
     setTyped(null);
-    const n = typed.trim() === "" ? null : Number(typed.replace(/,/g, ""));
+    const n = typed.trim() === "" ? null : parseAmount(typed);
     if (n != null && !(n >= 0 && Number.isFinite(n))) return;
     if (n !== item.amount) onSave(n, n == null ? null : currency);
   };

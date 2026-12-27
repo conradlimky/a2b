@@ -83,8 +83,8 @@ export function PackingIdeas({ bundle, into }: { bundle: TripBundle; into?: Chec
           </li>
         ))}
       </ul>
-      <Button type="button" className="h-11 w-fit px-4" disabled={!chosen.length || saveList.isPending} onClick={add}>
-        {t("add", { count: chosen.length, list: listName })}
+      <Button type="button" className="h-11 w-fit max-w-full px-4" disabled={!chosen.length || saveList.isPending} onClick={add}>
+        <span className="truncate">{t("add", { count: chosen.length, list: listName })}</span>
       </Button>
     </section>
   );

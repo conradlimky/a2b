@@ -41,7 +41,9 @@ describe("mini city", () => {
     const big = cityPlan(stopsOf(largeTrip()), "large");
     expect(performance.now() - t0).toBeLessThan(1500);
     expect(big.plots.length).toBeGreaterThan(0);
-    expect(cityPlan([], "none").plots).toEqual([]);
+    const empty = cityPlan([], "none");
+    expect(empty.plots).toEqual([]);
+    expect(new Set(empty.fillers.map((f) => f.model))).toEqual(new Set(["tree"]));
   });
 });
 

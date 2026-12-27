@@ -77,6 +77,8 @@
     background: var(--bg);
     color: var(--ink);
     font: 15px/1.5 var(--font-a2b);
+    /* a long name or link wraps instead of pushing the page sideways */
+    overflow-wrap: break-word;
     letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
   }
@@ -104,7 +106,53 @@
     color: var(--ground-ink);
   }
   [data-theme="dark"] .ground {
+    /* --dusk runs from 60% to 76% through the night */
+    background: color-mix(in oklab, var(--ground-night), #05071a calc((var(--dusk) - 60%) * 1.6));
     color: #fff;
+  }
+  /* a page or pane beside a ground: a breath of the same colour */
+  .tinted {
+    --print-day: color-mix(in oklab, var(--ground) 13%, transparent);
+    background: color-mix(in oklab, var(--bg), var(--ground) 8%);
+  }
+  /* the place's print over its ground; the element must be positioned */
+  .printed {
+    isolation: isolate;
+  }
+  .printed::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -20;
+    background: var(--print-day);
+    mask: var(--print) 50% 0 / var(--print-size);
+    pointer-events: none;
+  }
+  [data-theme="dark"] .printed::before {
+    background: rgb(255 255 255 / 0.055);
+  }
+  /* the window in the baggage hall (src/features/belt/Hall.tsx) */
+  .hall {
+    top: clamp(64px, 12.6vw, 196px);
+    bottom: calc(100% - var(--foot, 62%) + 80px);
+  }
+  .hall-bars {
+    --bar: color-mix(in oklab, #fff, #0b0e1f var(--dusk));
+    background:
+      linear-gradient(var(--bar) 0 9px, var(--edge) 0 11.5px, transparent 0),
+      repeating-linear-gradient(90deg, transparent 0 calc(var(--pane) - 14px), var(--edge) 0 calc(var(--pane) - 11.5px), var(--bar) 0 calc(var(--pane) - 2.5px), var(--edge) 0 var(--pane)) 50% 0;
+    --pane: clamp(190px, 25vw, 400px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hall-drift {
+      animation: hall-drift 150s linear infinite;
+    }
+    .hall-flight {
+      animation: hall-flight 34s linear infinite;
+    }
+  }
+  .hall-flight {
+    transform: translate(72vw, -40px) rotate(-7deg);
   }
   /* something you could pick up: ink outline and a thick lower edge */
   .panel {
@@ -134,6 +182,9 @@
     color: var(--ink);
     font-weight: 800;
     white-space: nowrap;
+    max-width: min(320px, 80vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
     box-shadow: 0 3px 0 var(--edge);
     transition: background 0.12s ease, scale 0.16s ease;
   }
@@ -255,5 +306,21 @@
   section[id^="day-"] [data-slot="dropdown-menu-trigger"],
   [data-print="hide"] {
     display: none !important;
+  }
+}
+
+@keyframes hall-drift {
+  to {
+    transform: translateX(-1600px);
+  }
+}
+/* across the window once, then out of sight for a while */
+@keyframes hall-flight {
+  from {
+    transform: translate(-160px, 70px) rotate(-7deg);
+  }
+  55%,
+  to {
+    transform: translate(calc(100vw + 60px), -150px) rotate(-7deg);
   }
 }

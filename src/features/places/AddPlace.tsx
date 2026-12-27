@@ -61,11 +61,12 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
     });
 
   async function choose(o: Option) {
+    // empty the box first, so a second Enter can't add it again
+    setText("");
+    setActive(0);
     const place = await o.run();
     if (!place) return;
     const id = add.add(target, place, { onError: (e) => toast.error(e.message) });
-    setText("");
-    setActive(0);
     const name = place.name || t("pinAt", { lat: round(place.lat ?? 0), lng: round(place.lng ?? 0) });
     toast.success(t("added", { name, target: targetLabel }), { id: "a2b-undo", action: { label: t("undo"), onClick: () => del.mutate(id) } });
   }

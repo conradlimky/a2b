@@ -83,7 +83,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
 
       <PlanBar tripId={tripId} view={view} current={current} editable={editable} />
 
-      <DayGraph day={view} plan={current} legs={legs} city={city} place="card" />
+      {(view.date || current.items.length > 0) && <DayGraph day={view} plan={current} legs={legs} city={city} place="card" />}
 
       <SortableContext items={current.items.map((i) => i.id)} strategy={verticalListSortingStrategy}>
         {current.items.length === 0 ? (
@@ -200,14 +200,14 @@ function Stays({ view }: { view: DayView }) {
         <li key={`out-${r.id}`} className="flex items-center gap-1.5 text-mute">
           <BedDouble aria-hidden className="size-3.5 text-violet" />
           <span className="font-semibold text-ink">{r.title}</span>
-          <span className="num">{hm(r.endAt) ? t("checkOutAt", { time: hm(r.endAt) }) : t("checkOutAt", { time: "" }).trim()}</span>
+          <span className="num shrink-0">{hm(r.endAt) ? t("checkOutAt", { time: hm(r.endAt) }) : t("checkOutAt", { time: "" }).trim()}</span>
         </li>
       ))}
       {sleeping.map((s) => (
         <li key={s.reservation.id} className="flex items-center gap-1.5 text-mute">
           <BedDouble aria-hidden className="size-3.5 text-violet" />
           <span className="font-semibold text-ink">{s.reservation.title}</span>
-          <span className="num">
+          <span className="num shrink-0">
             {s.checkIn && hm(s.reservation.startAt) ? `${t("checkInAt", { time: hm(s.reservation.startAt) })} · ` : ""}
             {t("night", { night: s.night, of: s.of })}
           </span>

@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
@@ -99,12 +99,19 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
   useEffect(() => {
     if (!caseOpen) document.getElementById(`tab-${tab}`)?.scrollIntoView({ block: "nearest", inline: "center" });
   }, [caseOpen, tab]);
+  // each section starts at its top, with the tabs still in view
+  useLayoutEffect(() => {
+    const pane = document.getElementById("main");
+    const hero = pane?.querySelector("header");
+    if (pane && hero) pane.scrollTop = Math.min(pane.scrollTop, hero.offsetHeight);
+  }, [tab]);
   if (caseOpen) return <CaseMenu view={view} />;
   return (
     <ReadOnly.Provider value={shared}>
       <MoneyRates trip={view.bundle.trip}>
       <TripWeather view={view}>
       <SplitLayout
+        place={SECTION[tab]}
         plan={
           <>
             <TripHero view={view} tab={tab} shared={shared} badge={badge} />

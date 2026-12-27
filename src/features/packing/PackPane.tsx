@@ -77,7 +77,7 @@ export function PackPane({ bundle }: { bundle: TripBundle }) {
   };
 
   return (
-    <section aria-label={t("label")} className="ground absolute inset-0 overflow-hidden" style={groundStyle(SECTION.packing)} data-pack-scene={scene ? "ready" : failed ? "flat" : "loading"}>
+    <section aria-label={t("label")} className="ground printed absolute inset-0 overflow-hidden" style={groundStyle(SECTION.packing)} data-pack-scene={scene ? "ready" : failed ? "flat" : "loading"}>
       {!failed && (
         <div
           ref={box}

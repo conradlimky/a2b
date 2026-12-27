@@ -21,7 +21,7 @@ export function usePlaceSearch(text: string, bias: LatLng | null) {
 
   const parsed = useMemo(() => parsePlaceInput(text), [text]);
   // a link with a name but no coordinates is looked up by name
-  const query = parsed?.kind === "link" && !parsed.location && parsed.name ? parsed.name : parsed ? "" : q;
+  const query = !text.trim() ? "" : parsed?.kind === "link" && !parsed.location && parsed.name ? parsed.name : parsed ? "" : q;
   const results = useQuery({
     queryKey: ["places", "autocomplete", query, bias?.lat.toFixed(2), bias?.lng.toFixed(2)],
     queryFn: () => providers().places.autocomplete({ query, bias, sessionToken: (token.current ??= newSessionToken()) }),

@@ -487,7 +487,7 @@
       "save": "Save booking",
       "errTitle": "Give the booking a name.",
       "errTz": "“{tz}” isn't a time zone. Try one like Asia/Tokyo.",
-      "errOrder": "It ends before it starts (compared in real time across the two zones).",
+      "errOrder": "It ends before it starts.",
       "errCost": "Enter a cost of 0 or more."
     },
     "files": {
@@ -650,6 +650,9 @@
     "wrongUser": "You're signed in as {email}. Sign in with {invited} to accept.",
     "signInFirst": "Sign in to accept",
     "back": "Back to all trips"
+  },
+  "lost": {
+    "missing": "This page doesn't exist."
   },
   "shared": {
     "missing": "This link is off or doesn't exist.",

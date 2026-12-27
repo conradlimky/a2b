@@ -97,7 +97,7 @@ export function sunTheme(a: number): SunTheme {
   }
   v["--band"] = v["--s2"];
   v["--night"] = Z;
-  v["--action"] = side === "light" ? "#d6336c" : "#ff7aa2";
+  v["--action"] = side === "light" ? "#c62a60" : "#ff7aa2";
   v["--action-ink"] = side === "light" ? "#ffffff" : "#1a0b16";
   // grounds (src/design/places.ts) deepen as the sun goes down
   v["--dusk"] = `${Math.round(side === "light" ? 18 * (1 - clamp((a + 1) / 9, 0, 1)) : 60 + 16 * clamp((-a - 1) / 17, 0, 1))}%`;

@@ -34,7 +34,7 @@ export function CartPane({ view }: { view: TripView }) {
   useEffect(() => (scene && stage && tip.current ? stage.pin(tip.current, scene.tip) : undefined), [scene, stage]);
 
   return (
-    <section aria-label={t("label")} className="ground absolute inset-0 overflow-hidden" style={groundStyle(SECTION.shopping)} data-cart-scene={scene ? "ready" : failed ? "flat" : "loading"}>
+    <section aria-label={t("label")} className="ground printed absolute inset-0 overflow-hidden" style={groundStyle(SECTION.shopping)} data-cart-scene={scene ? "ready" : failed ? "flat" : "loading"}>
       {failed ? (
         <ul className="absolute inset-0 grid auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 pb-40 min-[1200px]:grid-cols-3">
           {shop.items.map((i) => (

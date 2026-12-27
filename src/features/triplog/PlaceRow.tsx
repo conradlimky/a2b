@@ -37,7 +37,7 @@ export function PlaceRow({ e, view, editable, onJump, onAddDetails }: Props) {
     <li data-log-place={e.name} className="flex flex-wrap items-start gap-x-3 gap-y-1.5 py-2.5">
       <div className="min-w-[14rem] flex-1">
         <button type="button" onClick={() => onJump(e.itemIds[0])} aria-label={t("jumpTo", { name: e.name })}
-          className="text-left text-[15px] font-semibold hover:underline focus-visible:underline">
+          className="max-w-full text-left text-[15px] font-semibold hover:underline focus-visible:underline">
           {e.name}
         </button>
         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12.5px] text-mute">

@@ -146,7 +146,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
           }}
           aria-haspopup="dialog"
           className={cn(
-            "text-left leading-snug font-semibold outline-none hover:underline focus-visible:underline",
+            "max-w-full text-left leading-snug font-semibold outline-none hover:underline focus-visible:underline",
             isNote && "font-normal text-mute",
           )}
         >

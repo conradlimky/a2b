@@ -85,7 +85,7 @@ export function Itinerary({ view }: { view: TripView }) {
         {editable && <Ideas view={view} />}
         <nav
           aria-label={t("dayChips")}
-          className="sticky top-[45px] z-[5] -mx-[max(3vw,14px)] flex gap-1.5 print:hidden overflow-x-auto bg-bg/95 px-[max(3vw,14px)] pt-3 pb-2 backdrop-blur"
+          className="sticky top-[45px] z-[5] -mx-[max(3vw,14px)] flex gap-1.5 print:hidden overflow-x-auto tinted/95 px-[max(3vw,14px)] pt-3 pb-2 backdrop-blur"
         >
           {view.days.map((d) => (
             <DayChip key={d.day.id} d={d} editable={editable} />

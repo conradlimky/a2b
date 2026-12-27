@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildJapanSeed } from "@/seed/japan";
 import { buildSeoulSeed } from "@/seed/seoul";
-import { balances, decimals, expenseMinor, owed, plannedCosts, settleUp, splitMinor, splitProblem, summarise } from "./budget";
+import { balances, decimals, expenseMinor, owed, parseAmount, plannedCosts, settleUp, splitMinor, splitProblem, summarise } from "./budget";
 import type { Expense } from "./types";
 
 const ex = (over: Partial<Expense>): Expense => ({
@@ -99,5 +99,12 @@ describe("CSV", () => {
     expect(lines).toHaveLength(10);
     expect(lines[1]).toBe("2027-01-15,\"Flights, 3 people\",transport,3720.00,SGD,112.4,418128,Maya,equal,139376,139376,139376");
     expect(lines.at(-1)).toBe(`2027-04-08,"'=HYPERLINK(""x""), ""quoted""",food,3,JPY,1,3,Maya,equal,1,1,1`);
+  });
+});
+
+describe("typed amounts", () => {
+  it("reads thousands separators and refuses anything that isn't a plain number", () => {
+    expect(["1,234", "1 234.50", "12.5", ".5", "1000000", " 7 "].map(parseAmount)).toEqual([1234, 1234.5, 12.5, 0.5, 1000000, 7]);
+    for (const bad of ["", " ", ".", "1e9", "-50", "12,5", "1,23,456", "abc", "Infinity", "0x10"]) expect(parseAmount(bad), bad).toBeNaN();
   });
 });

@@ -90,7 +90,7 @@ export function CaseMenu({ view }: { view: TripView }) {
   const flat = failed;
 
   return (
-    <main id="main" className="ground relative isolate min-h-dvh overflow-hidden outline-none" style={groundStyle(caseGround(trip.id))} data-case={ready || flat ? "open" : "opening"}>
+    <main id="main" className="ground printed relative min-h-dvh overflow-hidden outline-none" style={groundStyle(caseGround(trip.id))} data-case={ready || flat ? "open" : "opening"}>
       {!flat && (
         <div
           ref={box}

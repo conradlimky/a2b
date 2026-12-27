@@ -67,7 +67,11 @@ export function cityPlan(stops: CityStop[], seed: string): CityPlan {
     plots[i].stops.push(s.id);
     plotOf.set(s.id, i);
   }
-  if (!plots.length) return { plots: [], plotOf, streets: [], fillers: [], half: { x: 8, z: 6 } };
+  if (!plots.length) {
+    // nothing planned yet: a park
+    const half = { x: 8, z: 6 };
+    return { plots: [], plotOf, streets: [], fillers: fill([], [], half, rnd).filter((f) => f.model === "tree"), half };
+  }
 
   // metres to city units: the inner city keeps its proportions, day trips come in on a log scale
   const reach = Math.max(300, mid(plots.map((p) => Math.hypot(p.mx, p.mz)), 0.72));

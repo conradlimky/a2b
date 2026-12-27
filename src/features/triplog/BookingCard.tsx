@@ -73,7 +73,7 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
           )}
         </div>
         {lines && (
-          <p className="num mt-0.5 text-[14.5px]" data-span>
+          <p className="num mt-0.5 text-[14.5px] !whitespace-normal" data-span>
             {lines.main}
           </p>
         )}

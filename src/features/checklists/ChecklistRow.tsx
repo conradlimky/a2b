@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { NativeSelect, TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { useDeleteChecklistItem, useSaveChecklistItem } from "@/data/checklist-hooks";
+import { parseAmount } from "@/domain/budget";
 import { parsePriced } from "@/domain/checklist-ops";
 import type { Checklist, ChecklistItem, TripBundle } from "@/domain/types";
 import { keyBetween } from "@/lib/order";
@@ -59,7 +60,7 @@ function EditRow({ bundle, item, onDone }: { bundle: TripBundle; item: Checklist
   const people = bundle.members.filter((m) => m.status === "active");
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const n = amount.trim() ? Number(amount) : null;
+    const n = amount.trim() ? parseAmount(amount) : null;
     if (!text.trim() || (n != null && !(n >= 0))) return;
     onDone({ ...item, text: text.trim(), amount: n, currency: n != null ? currency : null, assigneeId: assignee || null });
   }
@@ -67,7 +68,7 @@ function EditRow({ bundle, item, onDone }: { bundle: TripBundle; item: Checklist
     <li className="py-2">
       <form onSubmit={submit} className="grid gap-2 sm:grid-cols-[1fr_6rem_5rem_9rem]">
         <TextInput aria-label={t("text")} value={text} onChange={(e) => setText(e.target.value)} autoFocus />
-        <TextInput aria-label={t("price")} placeholder={t("price")} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <TextInput aria-label={t("price")} placeholder={t("price")} inputMode="decimal" pattern="[\d, ]*\.?\d*" value={amount} onChange={(e) => setAmount(e.target.value)} />
         <TextInput aria-label={t("currency")} value={currency} maxLength={3} onChange={(e) => setCurrency(e.target.value.toUpperCase())} />
         <NativeSelect aria-label={t("who")} value={assignee} onChange={(e) => setAssignee(e.target.value)}>
           <option value="">{t("nobody")}</option>

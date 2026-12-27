@@ -16,6 +16,7 @@ import { BELT, caseGround, groundStyle } from "@/design/places";
 import type { TripSummary } from "@/domain/types";
 import { UserMenu } from "@/features/account/UserMenu";
 import { buildBelt, type BeltScene } from "@/features/belt/beltScene";
+import { Hall } from "@/features/belt/Hall";
 import { tripCode } from "@/features/belt/tag";
 import { NewTripDialog } from "@/features/new-trip/NewTripDialog";
 import { NotificationBell } from "@/features/notifications/Bell";
@@ -35,17 +36,20 @@ export function TripList() {
   const { data: saved } = useSavedTrips();
   const box = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLUListElement>(null);
+  const hall = useRef<HTMLDivElement>(null);
   const [going, setGoing] = useState<string | null>(null);
   const { scene, failed } = useStage<BeltScene>(box, buildBelt);
 
   /** the case centres and the foot of the belt, read from the cards */
   const follow = useCallback(() => {
     const ul = row.current;
-    if (!ul || !scene) return;
+    if (!ul) return;
     const items = [...ul.children] as HTMLElement[];
     const card = items[0]?.querySelector<HTMLElement>("[data-foot]");
     const top = box.current!.getBoundingClientRect().top;
     const foot = card ? card.getBoundingClientRect().top - top : ul.clientHeight * 0.7;
+    hall.current?.style.setProperty("--foot", `${foot}px`);
+    if (!scene) return;
     const wide = items[0]?.offsetWidth ?? 300;
     scene.place(items.map((li) => li.offsetLeft + li.offsetWidth / 2 - ul.scrollLeft), Math.min(wide / 6.1, ul.clientWidth < 700 ? (foot - 168) / 8.6 : foot / 10.5), foot - 34);
   }, [scene]);
@@ -90,7 +94,8 @@ export function TripList() {
         </GroundBar>
       </header>
       <main className="relative flex min-h-[540px] flex-1 flex-col">
-        <h2 className="a2b-title pointer-events-none px-[max(4vw,16px)] pt-3 text-[clamp(58px,13.4vw,210px)] leading-[0.86] font-extrabold tracking-[-0.05em] select-none">{t("yourTrips")}</h2>
+        <Hall ref={hall} gone={!!going} />
+        <h2 className="a2b-title pointer-events-none relative px-[max(4vw,16px)] pt-3 text-[clamp(58px,13.4vw,210px)] leading-[0.86] font-extrabold tracking-[-0.05em] select-none">{t("yourTrips")}</h2>
         <div ref={box} aria-hidden className="absolute inset-x-0 -top-20 bottom-0 z-0" data-belt={scene ? "ready" : failed ? "plain" : "loading"} />
         <ul
           ref={row}

@@ -37,7 +37,8 @@ export function Providers({ children }: { children: ReactNode }) {
           <SkipLink />
           <OfflineBanner />
           {children}
-          <Toaster position="bottom-center" />
+          {/* on a phone, above the Plan/Map button */}
+          <Toaster position="bottom-center" mobileOffset={{ bottom: 84 }} />
         </TooltipProvider>
       </QueryClientProvider>
     </NextIntlClientProvider>

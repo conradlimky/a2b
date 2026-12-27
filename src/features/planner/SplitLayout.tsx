@@ -6,6 +6,7 @@
 import { List, Map as MapIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, type ReactNode } from "react";
+import { groundStyle, type Place } from "@/design/places";
 import { cn } from "@/lib/utils";
 import { PANE_MAX, PANE_MIN, storedPaneWidth, usePlannerUi } from "./ui-store";
 
@@ -13,11 +14,14 @@ export function SplitLayout({
   plan,
   map,
   labels,
+  place,
 }: {
   plan: ReactNode;
   map: ReactNode;
   /** what the phone's toggle calls the two panes (default Plan / Map) */
   labels?: { plan: string; map: string };
+  /** the open section, whose colour tints the plan */
+  place: Place;
 }) {
   const t = useTranslations("planner");
   const width = usePlannerUi((s) => s.paneWidth);
@@ -39,9 +43,10 @@ export function SplitLayout({
         id="main"
         data-pane="plan"
         className={cn(
-          "h-full overflow-y-auto bg-bg outline-none",
+          "tinted h-full overflow-y-auto outline-none",
           mobileView === "map" && "max-[899px]:hidden",
         )}
+        style={groundStyle(place)}
       >
         {plan}
       </main>
