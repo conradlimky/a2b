@@ -9,7 +9,11 @@ export const useSaveExpense = (tripId: string) =>
   useTripMutation<Expense>(tripId, (e) => repository().saveExpense(e), (b, e) => withExpense(b, cleanShares(e)));
 
 export const useDeleteExpense = (tripId: string) =>
-  useTripMutation<string>(tripId, (id) => repository().deleteExpense(tripId, id), withoutExpense);
+  useTripMutation<string>(tripId, (id) => repository().deleteExpense(tripId, id), withoutExpense, (id, b) => ({
+    key: "delete",
+    values: { name: b.expenses.find((e) => e.id === id)?.description ?? "" },
+    toast: true,
+  }));
 
 export const useAddSettlement = (tripId: string) =>
   useTripMutation<Settlement>(tripId, (s) => repository().addSettlement(s), withSettlement);

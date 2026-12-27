@@ -189,7 +189,12 @@ export function ItemDrawer({ view }: { view: TripView }) {
   return (
     <Sheet open={!!item} onOpenChange={(o) => !o && usePlannerUi.getState().openDetails(null)}>
       <SheetContent
-        className="w-full overflow-y-auto sm:max-w-md"
+        className="w-full overflow-y-auto outline-none sm:max-w-md"
+        // not the name field: a phone would raise its keyboard, and a stray key would replace the name
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).focus();
+        }}
         onCloseAutoFocus={(e) => {
           const back = takeDetailsOpener();
           if (back) {

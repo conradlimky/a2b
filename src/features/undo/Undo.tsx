@@ -28,6 +28,8 @@ async function write(tripId: string, r: TripRestore) {
   for (const id of r.bookingsRemove) await repo.deleteReservation(tripId, id);
   for (const x of r.thingsSave) await repo.saveChecklistItem(tripId, x.checklistId, x.item);
   for (const id of r.thingsRemove) await repo.deleteChecklistItem(tripId, id);
+  for (const e of r.expensesSave) await repo.saveExpense(e);
+  for (const id of r.expensesRemove) await repo.deleteExpense(tripId, id);
 }
 
 export function useUndo(tripId: string) {

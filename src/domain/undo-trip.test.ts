@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
+import { withoutExpense } from "./budget-ops";
 import { withoutChecklistItem } from "./checklist-ops";
 import { buildPlan, promotePlan, withoutPlan } from "./plan-ops";
 import { applyBooking, syncBookingItems, withoutBooking } from "./reservations";
@@ -10,7 +11,7 @@ const [seoul] = buildSeeds();
 const byId = <T extends { id: string }>(xs: T[]) => [...xs].sort((a, b) => a.id.localeCompare(b.id));
 const norm = (b: TripBundle) => ({
   plans: byId(b.plans), days: byId(b.days), items: byId(b.items), reservations: byId(b.reservations), attachments: byId(b.attachments),
-  checklists: byId(b.checklists),
+  checklists: byId(b.checklists), expenses: byId(b.expenses),
 });
 /** undo then redo, in the optimistic cache: both sides come back exactly */
 function roundTrip(before: TripBundle, after: TripBundle) {
@@ -24,6 +25,11 @@ function roundTrip(before: TripBundle, after: TripBundle) {
 const withPlanB = seoul.plans.find((p) => !p.isPrimary)!;
 
 describe("undo beyond items (D92)", () => {
+  it("a deleted expense comes back with its shares", () => {
+    expect(seoul.expenses.length).toBeGreaterThan(0);
+    roundTrip(seoul, withoutExpense(seoul, seoul.expenses[0].id));
+  });
+
   it("a thing deleted from Packing or Shopping comes back where it was", () => {
     const list = seoul.checklists.find((c) => c.items.length > 2)!;
     const gone = withoutChecklistItem(seoul, list.items[1].id);

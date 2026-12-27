@@ -98,3 +98,30 @@ test("phone: a new expense opens without an error, and asks for an amount once o
   await form.getByLabel("Amount").fill("5000");
   await expect(form.getByRole("button", { name: "Save" })).toBeEnabled();
 });
+
+test("phone: a swipe over the calendar scrolls it, press and hold moves a stop, a tap opens it without the keyboard", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("radio", { name: "Calendar" }).tap();
+  const block = page.locator('section[aria-label^="Day 3,"] [data-cal-item="Seoul Forest"]');
+  await block.scrollIntoViewIfNeeded();
+  const label = () => block.getAttribute("aria-label");
+  const before = await label();
+  const at = async () => {
+    const b = (await block.boundingBox())!;
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  };
+  const a = await at();
+  await touchDrag(page, a, { x: a.x, y: a.y - 96 }, 0);
+  await page.waitForTimeout(300);
+  expect(await label()).toBe(before);
+
+  await block.scrollIntoViewIfNeeded();
+  const b = await at();
+  await touchDrag(page, b, { x: b.x, y: b.y - 48 }, 500);
+  await expect.poll(label).not.toBe(before);
+
+  await block.tap();
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByLabel("Name", { exact: true })).not.toBeFocused();
+});

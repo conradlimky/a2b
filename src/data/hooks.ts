@@ -192,7 +192,7 @@ export function useTripMutation<V>(
   tripId: string,
   write: (v: V, b: TripBundle) => Promise<void>,
   apply: (b: TripBundle, v: V) => TripBundle,
-  /** record the changes (items, plans, day colour/title, bookings, things on lists) for undo, with this label */
+  /** record the changes (items, plans, day colour/title, bookings, things on lists, expenses) for undo, with this label */
   undo?: (v: V, b: TripBundle) => UndoLabel,
 ) {
   const qc = useQueryClient();

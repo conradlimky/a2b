@@ -1,10 +1,10 @@
 "use client";
 /**
  * One stop (or timed note) on the calendar: drag to move (snaps to 15 min, across days), drag the bottom edge to
- * change how long, or use the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ a day.
+ * change how long (on a touch screen press for a moment first, so a swipe scrolls), or use the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ a day.
  */
 import { useTranslations } from "next-intl";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { MIN_DURATION, SNAP, snap } from "@/domain/calendar";
 import type { Item } from "@/domain/types";
 import { textOn } from "@/lib/colour";
@@ -37,14 +37,39 @@ interface Props {
   onOpen: () => void;
 }
 
-type Drag = { mode: "move" | "resize"; x: number; y: number; moved: boolean };
+/** `held`: it follows the pointer; a finger gets there by staying put for HOLD_MS */
+type Drag = { mode: "move" | "resize"; x: number; y: number; moved: boolean; held: boolean };
+const HOLD_MS = 350;
+/** px a line of the block's text takes */
+const LINE = 15;
 
 export function CalendarBlock({ item, label, start, duration, estimated, colour, ppm, colWidth, top, lane, of, editable, onMove, onOpen }: Props) {
   const t = useTranslations("calendar");
+  const box = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
+  const hold = useRef(0);
   const [ghost, setGhost] = useState<BlockMove | null>(null);
   const shown = ghost ?? { start, duration, days: 0 };
   const note = item.type === "note";
+  const height = Math.max(18, shown.duration * ppm);
+  // the name gets the lines the time leaves; a short block has only the name
+  const lines = Math.floor((height - 4) / LINE);
+
+  useEffect(() => {
+    const el = box.current!;
+    // once held, the finger moves the block and not the page (React's own touch listeners can't stop a scroll)
+    const still = (e: TouchEvent) => drag.current?.held && e.preventDefault();
+    el.addEventListener("touchmove", still, { passive: false });
+    return () => {
+      el.removeEventListener("touchmove", still);
+      clearTimeout(hold.current);
+    };
+  }, []);
+  const letGo = () => {
+    clearTimeout(hold.current);
+    drag.current = null;
+    setGhost(null);
+  };
 
   const delta = (e: PointerEvent, d: Drag): BlockMove => {
     const dm = snap((e.clientY - d.y) / ppm);
@@ -56,20 +81,27 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
     if (!editable || e.button !== 0) return;
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    drag.current = { mode, x: e.clientX, y: e.clientY, moved: false };
+    const d = { mode, x: e.clientX, y: e.clientY, moved: false, held: e.pointerType !== "touch" };
+    drag.current = d;
+    if (d.held) return;
+    hold.current = window.setTimeout(() => {
+      d.held = true;
+      setGhost({ start, duration, days: 0 });
+    }, HOLD_MS);
   };
   const move = (e: PointerEvent) => {
     const d = drag.current;
     if (!d) return;
-    if (Math.abs(e.clientY - d.y) + Math.abs(e.clientX - d.x) > 4) d.moved = true;
+    const far = Math.abs(e.clientY - d.y) + Math.abs(e.clientX - d.x);
+    if (!d.held) return far > 8 ? letGo() : undefined;
+    if (far > 4) d.moved = true;
     if (d.moved) setGhost(delta(e, d));
   };
   const up = (e: PointerEvent) => {
     const d = drag.current;
-    drag.current = null;
-    setGhost(null);
+    letGo();
     if (!d) return;
-    if (!d.moved) return d.mode === "move" ? onOpen() : undefined;
+    if (!d.moved) return d.mode === "move" && !(d.held && e.pointerType === "touch") ? onOpen() : undefined;
     const m = delta(e, d);
     if (m.start !== start || m.duration !== duration || m.days !== 0) onMove(m);
   };
@@ -88,6 +120,7 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
 
   return (
     <div
+      ref={box}
       role="button"
       tabIndex={0}
       data-cal-item={item.name}
@@ -97,12 +130,10 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
       onPointerDown={(e) => down(e, "move")}
       onPointerMove={move}
       onPointerUp={up}
-      onPointerCancel={() => {
-        drag.current = null;
-        setGhost(null);
-      }}
+      onPointerCancel={letGo}
+      onContextMenu={(e) => drag.current && e.preventDefault()}
       className={cn(
-        "absolute touch-none overflow-hidden rounded-md px-1.5 py-0.5 text-[12px] leading-tight shadow-sm outline-offset-2 select-none",
+        "absolute overflow-hidden rounded-md px-1.5 py-0.5 text-[12px] leading-tight shadow-sm outline-offset-2 select-none",
         editable && "cursor-grab active:cursor-grabbing",
         note && "border-[1.5px] border-edge bg-surface text-ink",
         estimated && "border-2 border-dashed border-white/70",
@@ -110,18 +141,22 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
       )}
       style={{
         top: top + (shown.start - start) * ppm,
-        height: Math.max(18, shown.duration * ppm),
+        height,
         transform: shown.days ? `translateX(${shown.days * colWidth}px)` : undefined,
         left: `calc(4px + ${lane} * (100% - 6px) / ${of})`,
         width: `calc((100% - 6px) / ${of} - 2px)`,
         ...(note ? {} : { background: colour, color: textOn(colour) }),
       }}
     >
-      <span className="font-bold">{label ? `${label} · ` : ""}</span>
-      <span className="font-semibold">{item.name}</span>
-      <span className="block opacity-85">
-        {fmtHM(shown.start)}–{fmtHM(shown.start + shown.duration)}
+      <span className="line-clamp-1 break-words" style={{ WebkitLineClamp: Math.max(1, lines - 1) }}>
+        <span className="font-bold">{label ? `${label} · ` : ""}</span>
+        <span className="font-semibold">{item.name}</span>
       </span>
+      {lines > 1 && (
+        <span className="block opacity-85">
+          {fmtHM(shown.start)}–{fmtHM(shown.start + shown.duration)}
+        </span>
+      )}
       {editable && (
         <span
           aria-hidden

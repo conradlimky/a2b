@@ -55,6 +55,23 @@ test.describe("Budget", () => {
     await expect(balance(page, "Maya")).toContainText("gets back ¥240,204");
   });
 
+  test("a deleted expense can be brought back, split and all", async ({ page }) => {
+    await signIn(page, "Maya", JAPAN);
+    await budget(page);
+    const row = page.locator("[data-expense]").first();
+    const name = (await row.getAttribute("data-expense"))!;
+    const same = page.locator(`[data-expense="${name}"]`);
+    const before = await row.innerText();
+    const owed = await balance(page, "Maya").innerText();
+    await row.getByRole("button", { name: /^Edit/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Delete expense" }).click();
+    await expect(same).toHaveCount(0);
+    await page.locator("[data-sonner-toast]").getByRole("button", { name: "Undo" }).click();
+    await expect(same).toHaveCount(1);
+    expect(await same.innerText()).toBe(before);
+    expect(await balance(page, "Maya").innerText()).toBe(owed);
+  });
+
   test("bookings open their expense, or start one prefilled from the booking", async ({ page }) => {
     await signIn(page, "Maya", JAPAN);
     await page.getByRole("tab", { name: "Trip Log" }).click();
