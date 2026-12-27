@@ -6,6 +6,7 @@
  * Real implementations that need keys are added behind these switches in later milestones.
  */
 import { mockAi, type AiProvider } from "./ai";
+import { builtInCities, openMeteoCities, type CitySearch } from "./cities";
 import { directionsFor, type DirectionsLinkProvider } from "./directions";
 import { mockEmailParser, mockEmailSender, mockMailbox, type EmailParser, type EmailSender, type MailboxSource } from "./email";
 import { frankfurterFx, mockFx, type FxProvider } from "./fx";
@@ -27,6 +28,8 @@ export interface Providers {
   set: ProviderSet;
   mapStyle: MapStyleProvider;
   places: PlacesProvider;
+  /** where a new trip goes */
+  cities: CitySearch;
   routing: RoutingProvider;
   optimiser: RouteOptimiser;
   fx: FxProvider;
@@ -56,6 +59,7 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
     set,
     mapStyle: openFreeMap,
     places: mockPlaces,
+    cities: live ? openMeteoCities : builtInCities,
     routing,
     optimiser: localOptimiser(routing),
     fx: live && process.env.NEXT_PUBLIC_FX_PROVIDER !== "mock" ? frankfurterFx : mockFx,

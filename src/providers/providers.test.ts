@@ -173,4 +173,17 @@ describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
     vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
     expect(await createProviders("open").weather.daily({ lat: 35.6948, lng: 139.7016 }, ["2027-04-04"])).toEqual([]);
   });
+
+  it("finds cities worldwide, with their time zone and currency, after the ones built in", async () => {
+    const hit = { name: "Lisbon", country: "Portugal", country_code: "PT", latitude: 38.72509, longitude: -9.1498, timezone: "Europe/Lisbon", feature_code: "PPLC" };
+    const us = { ...hit, country: "United States", country_code: "US", timezone: "America/New_York", feature_code: "PPL" };
+    vi.stubGlobal("fetch", async () => Response.json({ results: [{ ...hit, id: 1 }, { ...us, id: 2 }, { ...us, id: 3 }, { ...hit, id: 4, feature_code: "AIRP" }] }));
+    const r = await createProviders("open").cities.search("Lisbon");
+    expect(r.map((c) => [c.name, c.country, c.timezone, c.currency])).toEqual([
+      ["Lisbon", "Portugal", "Europe/Lisbon", "EUR"],
+      ["Lisbon", "United States", "America/New_York", "USD"],
+    ]);
+    vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
+    expect((await createProviders("open").cities.search("Tok")).map((c) => c.id)).toEqual(["tokyo"]);
+  });
 });

@@ -208,7 +208,7 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
             <div className="grid gap-1.5">
               <span className="text-[13.5px] font-semibold">{t("who")}</span>
               <form
-                className="flex gap-2"
+                className="flex flex-wrap gap-2"
                 onSubmit={(e) => {
                   e.preventDefault();
                   addInvite();
@@ -216,12 +216,14 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
               >
                 <TextInput
                   type="email"
+                  className="basis-full"
                   aria-label={t("inviteEmail")}
                   placeholder={t("inviteEmail")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <NativeSelect
+                  className="flex-1"
                   aria-label={t("role")}
                   value={role}
                   onChange={(e) => setRole(e.target.value as Invite["role"])}
@@ -233,7 +235,6 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
                   {t("add")}
                 </Button>
               </form>
-              <p className="text-[12.5px] text-mute">{t("whoHint")}</p>
               <ul className="grid gap-1">
                 {invites.map((i) => (
                   <li

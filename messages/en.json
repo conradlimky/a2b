@@ -219,7 +219,6 @@
     "howMany": "How many days?",
     "days": "{count, plural, one {# day} other {# days}}",
     "who": "Who's coming?",
-    "whoHint": "They show as invited for now. Invite emails and links come with sharing.",
     "inviteEmail": "friend@example.com",
     "inviteEmailLabel": "Email to invite",
     "role": "Role",
