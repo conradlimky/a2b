@@ -6,7 +6,7 @@ import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "A2B trip planner", template: "%s · A2B" },
+  title: { default: "A2B", template: "%s · A2B" },
   description: serverT("app.description"),
   applicationName: "A2B",
   appleWebApp: { capable: true, title: "A2B", statusBarStyle: "black-translucent" },
