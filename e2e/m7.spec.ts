@@ -6,7 +6,7 @@ const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n -
 const stopNames = (page: Page, n: number) =>
   day(page, n).locator("li[data-item]").evaluateAll((lis) => lis.map((l) => (l as HTMLElement).dataset.item!));
 
-test.describe("M7: warnings, optimise, undo, checklists, calendar", () => {
+test.describe("M7: warnings, optimise, undo, calendar", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });
   });
@@ -56,32 +56,6 @@ test.describe("M7: warnings, optimise, undo, checklists, calendar", () => {
     await expect(page.locator("[data-sonner-toast]", { hasText: "Deleted Narita Airport Terminal 1" })).toBeVisible();
     await page.locator("body").press("Control+z");
     await expect(d1.getByRole("button", { name: "Narita Airport Terminal 1", exact: true })).toBeVisible();
-  });
-
-  test("checklists: add with a price, tick, assign; the viewer can only read", async ({ page }) => {
-    await signIn(page, "Maya", JAPAN);
-    await page.getByRole("tab", { name: "Checklists" }).click();
-    const list = page.getByRole("region", { name: "Packing" });
-    await expect(list.locator("[data-progress]")).toHaveText("1 of 5 done");
-    await list.getByLabel("Add to Packing").fill("Pocket wifi, 4200 JPY");
-    await list.getByLabel("Add to Packing").press("Enter");
-    const row = list.locator('[data-check="Pocket wifi"]');
-    await expect(row).toContainText("¥4,200");
-    await expect(list.locator("[data-left]")).toHaveText("Still to buy: ¥4,200");
-    await row.getByRole("button", { name: "Edit Pocket wifi" }).click();
-    await list.getByLabel("Who's on it").selectOption({ label: "Priya" });
-    await list.getByRole("button", { name: "Save" }).click();
-    await expect(row.locator("[data-assignee]")).toHaveText("Priya");
-    await row.getByRole("checkbox", { name: "Pocket wifi" }).check();
-    await expect(list.locator("[data-progress]")).toHaveText("2 of 6 done");
-    await expect(list.locator("[data-left]")).toHaveCount(0);
-
-    await page.getByRole("button", { name: "Account menu" }).first().click();
-    await page.getByRole("menuitem", { name: "Sign out" }).click();
-    await signIn(page, "Priya", JAPAN);
-    await page.getByRole("tab", { name: "Checklists" }).click();
-    await expect(page.getByRole("checkbox", { name: "Passports" })).toBeDisabled();
-    await expect(page.getByLabel("Add to Packing")).toHaveCount(0);
   });
 
   test("calendar: the keyboard moves a stop 15 min and lengthens it; the list follows", async ({ page }) => {

@@ -17,7 +17,6 @@ import { UndoBar } from "@/features/undo/Undo";
 import { Assistant } from "@/features/assistant/Assistant";
 import { Conditions } from "@/features/conditions/Conditions";
 import { TripWeather } from "@/features/conditions/trip-weather";
-import { Checklists } from "@/features/checklists/Checklists";
 import { Packing } from "@/features/packing/Packing";
 import { Shopping } from "@/features/shopping/Shopping";
 import { TripLog } from "@/features/triplog/TripLog";
@@ -182,8 +181,6 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                 <Packing bundle={view.bundle} />
               ) : tab === "shopping" ? (
                 <Shopping view={view} />
-              ) : tab === "checklists" ? (
-                <Checklists bundle={view.bundle} />
               ) : tab === "journal" ? (
                 <JournalTab view={view} />
               ) : (

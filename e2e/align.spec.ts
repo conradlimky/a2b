@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 const day = (page: Page, n: number) => page.locator("section[id^=day-]").nth(n - 1);
-const TABS = ["Overview", "Itinerary", "Trip Log", "Budget", "Checklists", "Conditions"];
+const TABS = ["Overview", "Itinerary", "Trip Log", "Budget", "Packing", "Shopping", "Conditions"];
 
 /** All visible text plus the text people hear (aria-label, title, placeholder, alt). */
 const rendered = (page: Page) =>
@@ -77,31 +77,6 @@ test.describe("7 Dec alignment", () => {
     await page.mouse.move(0, 0);
     await expect(money).toHaveText(main);
     await expect(page.getByRole("tooltip")).toHaveCount(0);
-  });
-
-  test("checklists: new list, rename by editing the title, delete with undo", async ({ page }) => {
-    await signIn(page, "You", SEOUL);
-    await page.getByRole("tab", { name: "Checklists" }).click();
-    expect(await page.locator("[data-list-title]").evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value))).toEqual(["To buy/book", "To-dos"]);
-    await page.getByLabel("New list", { exact: true }).fill("Gifts");
-    await page.getByRole("button", { name: "New list", exact: true }).click();
-    const gifts = page.getByRole("region", { name: "Gifts" });
-    await gifts.getByLabel("Add to Gifts").fill("Honey butter chips, ₩3,000");
-    await gifts.getByLabel("Add to Gifts").press("Enter");
-    await expect(gifts.locator("[data-progress]")).toHaveText("0 of 1 done");
-    const title = gifts.locator("[data-list-title]");
-    await title.fill("Gifts for home");
-    await title.press("Enter");
-    const renamed = page.getByRole("region", { name: "Gifts for home" });
-    await expect(renamed).toBeVisible();
-    await renamed.getByRole("button", { name: "Delete Gifts for home" }).click();
-    await expect(page.getByRole("region", { name: "Gifts for home" })).toHaveCount(0);
-    await page.locator("[data-sonner-toast]").getByRole("button", { name: "Undo" }).click();
-    await expect(page.getByRole("region", { name: "Gifts for home" }).locator("[data-check]")).toHaveCount(1);
-    // survives a reload
-    await page.reload();
-    await page.getByRole("tab", { name: "Checklists" }).click();
-    await expect(page.getByRole("region", { name: "Gifts for home" })).toBeVisible();
   });
 
   test("Trip Log: a place's category menu sets every instance; the name jumps to the stop", async ({ page }) => {

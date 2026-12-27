@@ -47,7 +47,7 @@ test.describe(`accessibility (axe, ${colorScheme})`, () => {
     await scan(page, `case ${colorScheme}`);
   });
 
-  for (const tab of ["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Checklists", "Packing", "Shopping", "Journal", "Conditions"]) {
+  for (const tab of ["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Packing", "Shopping", "Journal", "Conditions"]) {
     test(`planner: ${tab}`, async ({ page }) => {
       await signIn(page, "You", SEOUL);
       await page.getByRole("tab", { name: tab, exact: true }).click();

@@ -94,20 +94,6 @@ const P = {
     }
     return [W, H, wrap(W, H, out)];
   },
-  /** a handwritten list, some of it done */
-  ticks() {
-    const W = 760, H = 560;
-    let out = "";
-    for (let j = 0; j < 7; j++) for (let i = 0; i < 2; i++) {
-      const x = i * 380 + (j % 2 ? 130 : 20), y = j * 80 + 14, long = r(130, 235), done = rnd() < 0.55;
-      const [a, b] = [r(-3, 3), r(-3, 3)];
-      let s = `<path d="M${x} ${f(y + a)}L${f(x + 42 + b)} ${y}L${x + 43} ${f(y + 42 + a)}L${f(x + b)} ${y + 43}Z" stroke-width="5"/>`;
-      if (done) s += `<path d="M${x + 9} ${y + 20}Q${x + 17} ${y + 25} ${x + 20} ${y + 34}Q${x + 34} ${y + 2} ${f(x + 56 + a)} ${y - 13}" stroke-width="10"/>`;
-      s += line(Array.from({ length: Math.round(long / 9) }, (_, k) => [x + 72 + k * 9, y + 23 + (k % 2 ? r(3, 10) : -r(3, 10))]), 5);
-      out += wrap(W, H, s);
-    }
-    return [W, H, out];
-  },
   /** the stitches of a jumper, with a winter band */
   knit() {
     const c = 30, h = 26, cols = 24, rows = 22;

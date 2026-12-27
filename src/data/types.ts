@@ -148,7 +148,6 @@ export interface TripRepository {
   deleteSettlement(tripId: string, id: string): Promise<void>;
   // checklists (M7)
   saveChecklist(c: ChecklistHead): Promise<void>;
-  deleteChecklist(tripId: string, id: string): Promise<void>;
   saveChecklistItem(tripId: string, checklistId: string, item: ChecklistItem): Promise<void>;
   deleteChecklistItem(tripId: string, id: string): Promise<void>;
   // guides (M11): public copies of a trip's plan, built by the backend from an allow-list

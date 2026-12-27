@@ -1,7 +1,7 @@
 "use client";
 /** Where to buy one thing, what it costs, deals, and the tax refund. */
 import { useQuery } from "@tanstack/react-query";
-import { Check, MapPin, X } from "lucide-react";
+import { Check, MapPin, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { TextInput } from "@/components/form";
@@ -20,6 +20,7 @@ import { useCartUi, type ShoppingApi } from "./use-shopping";
 
 export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop: ShoppingApi; item: ChecklistItem; onHeight: (px: number) => void }) {
   const t = useTranslations("cart");
+  const tg = useTranslations("goods");
   const { trip } = view.bundle;
   const country = countryOf(trip.timezone);
   const { data: tip } = useQuery({ queryKey: ["shopping", country, item.text], queryFn: () => providers().shopping.tip({ text: item.text, country }), staleTime: Infinity });
@@ -58,6 +59,20 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
       <div className="flex items-center gap-1 pl-2">
         <h2 className="a2b-title min-w-0 flex-1 text-[20px]">{item.text}</h2>
         {shop.editable && <Stepper name={item.text} qty={qtyOf(item)} onChange={(n) => shop.count(item, n)} />}
+        {shop.editable && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-10"
+            aria-label={tg("remove", { name: item.text })}
+            onClick={() => {
+              shop.remove(item);
+              useCartUi.getState().set({ open: null });
+            }}
+          >
+            <Trash2 />
+          </Button>
+        )}
         <button type="button" className="grid size-10 place-items-center rounded-full hover:bg-pop hover:text-pop-ink" aria-label={t("close")} onClick={() => useCartUi.getState().set({ open: null })}>
           <X aria-hidden className="size-5" />
         </button>

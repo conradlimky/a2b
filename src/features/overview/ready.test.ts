@@ -39,7 +39,7 @@ describe("ready check", () => {
     expect(r.emptyDay.dayId).toBe(view.days[1].day.id);
   });
 
-  it("tickets without an attachment, pending invites and open checklist items", () => {
+  it("tickets without an attachment, pending invites and things still to pack", () => {
     const flight = japan.reservations.find((r) => r.type === "flight")!;
     const b: TripBundle = {
       ...japan,
@@ -50,7 +50,7 @@ describe("ready check", () => {
     expect(r.tickets.what.map((c) => c.name)).toContain(flight.title);
     expect(r.invites.what).toEqual([{ name: "Sam", n: null }]);
     const open = japan.checklists.flatMap((c) => c.items.filter((i) => !i.done)).length;
-    expect(r.checklist?.count ?? 0).toBe(open);
+    expect(r.toPack?.count ?? 0).toBe(open);
   });
 
   it("outdoor stops with rain or snow forecast, until they're over or ticked off", () => {

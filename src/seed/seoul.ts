@@ -91,7 +91,8 @@ const S = raw.sample as unknown as {
     notes: string;
   }[];
   expenses: { id: string; description: string; amount: number; category: string; date: string; paidBy: string }[];
-  checklists: { id: string; title: string; slotNames?: Record<string, string>; items: { id: string; text: string; done: boolean; qty?: number; slot?: string; shop?: string }[] }[];
+  /** `since` = the version that added it (1 when left out) */
+  checklists: { id: string; title: string; since?: number; slotNames?: Record<string, string>; items: { id: string; text: string; done: boolean; since?: number; qty?: number; slot?: string; shop?: string }[] }[];
 };
 
 /** false in public builds, which carry no Seoul trip */
@@ -100,6 +101,9 @@ export const HAS_SEOUL = !!S;
 export const SEOUL_VERSION: number = raw.version;
 export const SEOUL_TRIP_ID = seedUuid("seoul:trip");
 const id = (k: string) => seedUuid(`seoul:${k}`);
+const SINCE = new Map((S?.checklists ?? []).flatMap((c) => [c, ...c.items]).map((x) => [id(x.id), x.since ?? 1]));
+/** the version that added a list or a thing on one */
+export const seoulSince = (key: string): number => SINCE.get(key) ?? 1;
 const MODES: TravelMode[] = ["walk", "drive", "transit", "cycle", "flight", "none"];
 const KINDS: ItemKind[] = ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"];
 
@@ -243,7 +247,7 @@ export function buildSeoulSeed(): TripBundle {
       kind: /buy|pack/i.test(c.title) ? "packing" : "todo",
       sortKey: ckKeys[k],
       ...(c.slotNames && { slotNames: c.slotNames }),
-      items: c.items.map(({ id: key, text, done, ...more }, j) => ({ ...more, id: id(key), ...priced(text), done, assigneeId: null, sortKey: keys[j] })),
+      items: c.items.map(({ id: key, text, done, qty, slot, shop }, j) => ({ ...(qty && { qty }), ...(slot && { slot }), ...(shop && { shop }), id: id(key), ...priced(text), done, assigneeId: null, sortKey: keys[j] })),
     };
   });
   return {

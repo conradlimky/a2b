@@ -8,7 +8,7 @@ test("a trip opened from the belt shows its case; each thing opens its section; 
   await page.getByRole("link", { name: /Winter by the Han/ }).click();
   await expect(page).toHaveURL(new RegExp(`${SEOUL}$`));
   const things = page.getByRole("navigation", { name: "In this suitcase" }).getByRole("button");
-  await expect(things).toHaveText(["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Checklists", "Packing", "Shopping", "Journal", "Conditions"]);
+  await expect(things).toHaveText(["Overview", "Itinerary", "Today", "Trip Log", "Budget", "Packing", "Shopping", "Journal", "Conditions"]);
 
   for (const name of ["Budget", "Conditions"]) {
     await things.filter({ hasText: name }).click();

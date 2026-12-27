@@ -36,7 +36,6 @@ describe("fixture checklists", () => {
 
     await as("priya@a2b.test");
     expect(await code(repo.saveChecklistItem(JAPAN_TRIP_ID, list.id, { ...item, id: crypto.randomUUID() }))).toBe("forbidden");
-    expect(await code(repo.deleteChecklist(JAPAN_TRIP_ID, list.id))).toBe("forbidden");
   });
 
   it("Seoul's to-buy list prices what's left to buy", async () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import type { TripBundle } from "@/domain/types";
-import { covers, packingIdeas, type WeatherDay } from "./packing";
+import { covers, packingIdeas, type WeatherDay } from "./ideas";
 
 const [seoul, japan] = buildSeeds();
 const day = (lo: number, hi: number, precipChance = 0, snowCm = 0): WeatherDay => ({ lo, hi, precipChance, snowCm });

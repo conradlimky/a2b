@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
-const SECTIONS = ["overview", "itinerary", "today", "log", "budget", "checklists", "packing", "shopping", "journal", "conditions"];
+const SECTIONS = ["overview", "itinerary", "today", "log", "budget", "packing", "shopping", "journal", "conditions"];
 
 test("no section scrolls sideways on a small phone, whatever things are called", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 760 });

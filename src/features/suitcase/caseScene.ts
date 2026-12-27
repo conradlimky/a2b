@@ -48,11 +48,10 @@ interface Spec {
 }
 const SPEC: Record<PlannerTab, Spec> = {
   itinerary: { on: "lid", wide: [-0.05, -1.72, -4, 1], tall: [-1.2, -0.98, -3, 0.9], label: [0, 0.3, 0.2] },
-  today: { on: "lid", wide: [-1.7, 0.72, -8, 1.15], tall: [1.25, -1.0, -5, 1.1], label: [0, 0.2, 0.2], tallLabel: [0, 0.2, -1.5] },
-  log: { on: "lid", wide: [-0.35, 0.72, 8, 1], tall: [2.45, -1.0, 7, 0.95], label: [0, 0.3, 0.3] },
-  checklists: { on: "lid", wide: [1.32, 0.66, -5, 0.88], tall: [-0.25, 1.25, 4, 0.9], label: [0, 0.2, 0.3] },
-  budget: { on: "lid", wide: [-1.15, 2.42, -7, 1], tall: [-2.2, 1.3, -8, 0.95], label: [0, 0.4, 0.2], tallLabel: [-0.55, 0.4, 0.2] },
-  journal: { on: "lid", wide: [1.3, 2.5, 16, 0.86], tall: [1.95, 1.4, 14, 1], label: [0, 0.6, 0.5], tallLabel: [0.25, 0.6, 0.5] },
+  today: { on: "lid", wide: [-1.25, 0.72, -8, 1.15], tall: [1.25, -1.0, -5, 1.1], label: [0, 0.2, 0.2], tallLabel: [0, 0.2, -1.5] },
+  log: { on: "lid", wide: [0.95, 0.72, 8, 1], tall: [2.45, -1.0, 7, 0.95], label: [0, 0.3, 0.3] },
+  budget: { on: "lid", wide: [-1.15, 2.42, -7, 1], tall: [-1.4, 1.3, -8, 0.95], label: [0, 0.4, 0.2], tallLabel: [-0.55, 0.4, 0.2] },
+  journal: { on: "lid", wide: [1.3, 2.5, 16, 0.86], tall: [1.5, 1.4, 14, 1], label: [0, 0.6, 0.5], tallLabel: [0.25, 0.6, 0.5] },
   packing: { on: "base", wide: [0, 0, 0, 1], tall: [0, 0, 0, 1], label: [0, 1.1, 0] },
   overview: { on: "floor", wide: [-6.7, -1.2, 14, 1.7], tall: [-2.7, 6.7, 10, 1.5], label: [0, 0.2, 0.5] },
   shopping: { on: "floor", wide: [6.5, -1.7, -14, 1.5], tall: [0.1, 6.9, -10, 1.35], label: [0, 0.6, 0.45] },
@@ -116,7 +115,6 @@ export function buildCase(data: CaseData) {
     put("today", make(parts, "phone", { screen: phonePicture(data.phone) }));
     put("log", make(parts, "passport"));
     put("budget", make(parts, "wallet"));
-    put("checklists", make(parts, "board"));
     put("journal", make(parts, "camera"));
     put("overview", make(parts, "tag", { tint: INK, label: tagPicture(data.code, data.when, colour) }), 0.05);
     put("shopping", make(parts, "bag"));

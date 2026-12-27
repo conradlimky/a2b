@@ -1,6 +1,6 @@
 # A2B trip planner
 
-Plan trips together: days in colour on a map, alternative plans per day, bookings, costs, checklists,
+Plan trips together: days in colour on a map, alternative plans per day, bookings, costs, packing and shopping lists,
 the conditions on the ground, and a journal of how it went. Grown from the single-file prototype
 `../a2b trip planner.html`.
 

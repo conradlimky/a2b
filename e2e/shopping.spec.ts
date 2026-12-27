@@ -24,12 +24,19 @@ test("a thing in Seoul's cart says where to buy it, for how much, and the tax re
   await page.getByRole("tab", { name: "Shopping" }).click();
   await expect(row).toContainText("at Olive Young");
 
-  // bought: ticked here and on the Checklists tab
   await page.locator('[data-cart-item="Sheet masks"]').click();
   await card.getByRole("button", { name: "Bought it" }).click();
   await expect(row.getByRole("checkbox")).toBeChecked();
-  await page.getByRole("tab", { name: "Checklists" }).click();
-  await expect(page.getByRole("checkbox", { name: "Sheet masks" })).toBeChecked();
+
+  // the bin on the card or on the list deletes it for good
+  await page.locator('[data-cart-item="Sheet masks"]').click();
+  await card.getByRole("button", { name: "Remove Sheet masks" }).click();
+  await expect(card).toHaveCount(0);
+  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: "Remove Shell pants" }).click();
+  await page.reload();
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  await expect(page.locator("[data-bought]")).toHaveText("0 of 16 bought");
+  await expect(row).toHaveCount(0);
 });
 
 test("a trip with no shopping list starts one, with that country's shops", async ({ page }) => {

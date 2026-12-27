@@ -8,7 +8,6 @@ export type PlannerTab =
   | "today"
   | "log"
   | "budget"
-  | "checklists"
   | "packing"
   | "shopping"
   | "journal"

@@ -26,6 +26,19 @@ describe("the built-in Seoul trip in a saved state (D113)", () => {
     expect(seedUpdate(next, seeds, 1)).toBe(next);
   });
 
+  it("doesn't bring back what was deleted when the lists gain something later", () => {
+    const saved = { ...freshState(), seoulVersion: 1 };
+    const seoul = seoulOf(saved)!;
+    const gone = seoul.checklists[0].items.shift()!;
+    const dropped = seoul.checklists.pop()!;
+    const seeds = buildSeeds();
+    seeds[0].checklists[0].items.push({ ...gone, id: "new", text: "Cleansing foam" });
+
+    const lists = seoulOf(seedUpdate(saved, seeds, 2, (id) => (id === "new" ? 2 : 1)))!.checklists;
+    expect(lists[0].items.map((i) => i.id)).toEqual([...seoul.checklists[0].items.map((i) => i.id), "new"]);
+    expect(lists.some((c) => c.id === dropped.id)).toBe(false);
+  });
+
   it("is replaced whole when nobody has changed it", () => {
     const seeds = buildSeeds();
     seeds[0].items[0].name = "New plan";

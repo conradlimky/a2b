@@ -1,10 +1,10 @@
 /** Fixture checklist writes, with the database's same-trip checks. */
-import { withChecklist, withChecklistItem, withoutChecklist, withoutChecklistItem } from "@/domain/checklist-ops";
+import { withChecklist, withChecklistItem, withoutChecklistItem } from "@/domain/checklist-ops";
 import { RepoError, type TripRepository } from "../types";
 import { tripFor, write } from "./access";
 import { load } from "./store";
 
-type Methods = Pick<TripRepository, "saveChecklist" | "deleteChecklist" | "saveChecklistItem" | "deleteChecklistItem">;
+type Methods = Pick<TripRepository, "saveChecklist" | "saveChecklistItem" | "deleteChecklistItem">;
 const CODE = /^[A-Z]{3}$/;
 
 export const checklistMethods: Methods = {
@@ -15,11 +15,6 @@ export const checklistMethods: Methods = {
     if (c.dayId && !b.days.some((d) => d.id === c.dayId)) throw new RepoError("invalid", "That day is on another trip.");
     if (!c.title.trim()) throw new RepoError("invalid", "A checklist needs a name.");
     write(s, i, withChecklist(b, c));
-  },
-  async deleteChecklist(tripId, id) {
-    const s = load();
-    const { b, i } = tripFor(s, tripId, "editor");
-    write(s, i, withoutChecklist(b, id));
   },
   async saveChecklistItem(tripId, checklistId, item) {
     const s = load();

@@ -4,7 +4,9 @@
  */
 import type { HourWeather } from "@/domain/day-graph";
 import { warningsFor } from "@/domain/warnings";
+import { packingLists, shoppingLists } from "@/domain/packing";
 import { toBook } from "@/domain/reservations";
+import type { Checklist } from "@/domain/types";
 import type { PlannerTab } from "@/features/planner/ui-store";
 import type { TripView } from "@/features/planner/derive";
 import { parseHM } from "@/lib/time";
@@ -21,7 +23,8 @@ export type ReadyKind =
   | "wet"
   | "tickets"
   | "invites"
-  | "checklist";
+  | "toPack"
+  | "toBuy";
 
 export interface Concern {
   name: string | null;
@@ -98,7 +101,8 @@ export function readiness(view: TripView, from = 0, outlook?: Outlook): ReadyFin
 
   add("invites", bundle.members.filter((m) => m.status === "pending").map((m) => named(m.displayName || m.inviteEmail || "")), "overview");
 
-  const open = bundle.checklists.flatMap((c) => c.items.filter((i) => !i.done).map((i) => named(i.text)));
-  add("checklist", open, "checklists", null);
+  const open = (lists: Checklist[]) => lists.flatMap((c) => c.items.filter((i) => !i.done).map((i) => named(i.text)));
+  add("toPack", open(packingLists(bundle)), "packing");
+  add("toBuy", open(shoppingLists(bundle)), "shopping");
   return out;
 }

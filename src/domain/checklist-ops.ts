@@ -13,8 +13,6 @@ export const withChecklist = (b: TripBundle, c: ChecklistHead): TripBundle => {
   return { ...b, checklists: had ? b.checklists.map((x) => (x.id === c.id ? next : x)) : [...b.checklists, next] };
 };
 
-export const withoutChecklist = (b: TripBundle, id: string): TripBundle => ({ ...b, checklists: b.checklists.filter((c) => c.id !== id) });
-
 export const withChecklistItem = (b: TripBundle, v: { checklistId: string; item: ChecklistItem }): TripBundle => ({
   ...b,
   checklists: b.checklists.map((c) => {

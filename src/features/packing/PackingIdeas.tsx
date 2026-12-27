@@ -1,5 +1,5 @@
 "use client";
-/** Packing ideas (M14, D88) at the top of the Checklists tab: tick, then add to the packing list. */
+/** Packing ideas (M14, D88) on the Packing tab: tick, then add to the packing list. */
 import { Luggage } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -11,7 +11,7 @@ import type { Checklist, TripBundle } from "@/domain/types";
 import { useTripWeather } from "@/features/conditions/trip-weather";
 import { fmtDeg } from "@/lib/format";
 import { bySortKey, keyBetween } from "@/lib/order";
-import { packingIdeas, type PackingId, type WeatherDay } from "./packing";
+import { packingIdeas, type PackingId, type WeatherDay } from "./ideas";
 
 /** temperatures in the reasons are shown in the reader's units */
 const deg = (why: Record<string, string | number>) =>

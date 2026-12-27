@@ -3,7 +3,7 @@ import { buildJapanSeed } from "./japan";
 import { buildSeoulSeed, HAS_SEOUL } from "./seoul";
 import { demoUserByName } from "./users";
 
-export { SEOUL_TRIP_ID, SEOUL_VERSION } from "./seoul";
+export { seoulSince, SEOUL_TRIP_ID, SEOUL_VERSION } from "./seoul";
 export { JAPAN_TRIP_ID } from "./japan";
 export { DEMO_USERS, type DemoUser } from "./users";
 

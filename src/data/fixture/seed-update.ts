@@ -1,6 +1,6 @@
 /** Brings a saved demo state in step with the Seoul trip this build carries. Pure. */
 import { bySortKey, keysBetween } from "@/lib/order";
-import { buildSeeds, SEOUL_TRIP_ID, SEOUL_VERSION } from "@/seed";
+import { buildSeeds, seoulSince, SEOUL_TRIP_ID, SEOUL_VERSION } from "@/seed";
 import type { TripBundle } from "@/domain/types";
 import type { FixtureState } from "./store";
 
@@ -10,20 +10,23 @@ export { SEOUL_VERSION };
 const untouched = (s: FixtureState, b: TripBundle) =>
   !s.activity?.[b.trip.id]?.length && !s.journals?.[b.trip.id] && !b.checklists.some((c) => c.items.some((i) => i.done || i.slot || i.qty || i.shop));
 
-export function seedUpdate(s: FixtureState, seeds = buildSeeds(), version = SEOUL_VERSION): FixtureState {
+export function seedUpdate(s: FixtureState, seeds = buildSeeds(), version = SEOUL_VERSION, since = seoulSince): FixtureState {
   const seed = seeds.find((b) => b.trip.id === SEOUL_TRIP_ID);
   // a build without the trip drops an untouched copy; one somebody has changed is theirs
   if (!seed) return { ...s, trips: s.trips.filter((b) => b.trip.id !== SEOUL_TRIP_ID || !untouched(s, b)) };
-  if ((s.seoulVersion ?? 0) >= version) return s;
+  const had = s.seoulVersion ?? 0;
+  if (had >= version) return s;
+  // what this browser was given before and no longer has was deleted: it stays gone
+  const isNew = (x: { id: string }) => since(x.id) > had;
   const trips = s.trips.map((b) => {
     if (b.trip.id !== SEOUL_TRIP_ID) return b;
-    if (untouched(s, b)) return seed;
+    if (!had && untouched(s, b)) return seed;
     const checklists = b.checklists.map((c) => {
-      const fresh = seed.checklists.find((x) => x.id === c.id)?.items.filter((i) => !c.items.some((h) => h.id === i.id)) ?? [];
+      const fresh = seed.checklists.find((x) => x.id === c.id)?.items.filter((i) => isNew(i) && !c.items.some((h) => h.id === i.id)) ?? [];
       const keys = keysBetween(bySortKey(c.items).at(-1)?.sortKey ?? null, null, fresh.length);
       return { ...c, items: [...c.items, ...fresh.map((i, k) => ({ ...i, sortKey: keys[k] }))] };
     });
-    const lists = seed.checklists.filter((x) => !b.checklists.some((c) => c.id === x.id));
+    const lists = seed.checklists.filter((x) => isNew(x) && !b.checklists.some((c) => c.id === x.id));
     const keys = keysBetween(bySortKey(b.checklists).at(-1)?.sortKey ?? null, null, lists.length);
     return { ...b, checklists: [...checklists, ...lists.map((c, k) => ({ ...c, sortKey: keys[k] }))] };
   });

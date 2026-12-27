@@ -10,7 +10,7 @@ import { mix } from "@/lib/colour";
 export const INK = "#14163a";
 /** each print and the width of its tile in px */
 const PRINTS = {
-  flights: 620, barcode: 400, streets: 480, sunpath: 460, passes: 420, banknote: 520, ticks: 470, knit: 400,
+  flights: 620, barcode: 400, streets: 480, sunpath: 460, passes: 420, banknote: 520, knit: 400,
   awning: 380, film: 430, isobars: 620, switches: 400, hills: 620, airmail: 340, detour: 560,
 };
 export interface Place {
@@ -39,7 +39,6 @@ export const SECTION: Record<PlannerTab, Place> = {
   today: dark("#1a6fc0", "#123a66", "sunpath"),
   log: dark("#b8243a", "#571829", "passes"),
   budget: dark("#0c7a58", "#0b4033", "banknote"),
-  checklists: light("#b9a5ff", "#35296e", "ticks"),
   packing: light("#ff9cc2", "#5a1f45", "knit"),
   shopping: dark("#0b7a6a", "#0a3d3b", "awning"),
   journal: light("#ffd23f", "#4b2350", "film"),

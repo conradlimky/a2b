@@ -6,10 +6,10 @@ import { NativeSelect } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { contents, qtyOf, SLOTS, slotOf, type Slot } from "@/domain/packing";
 import type { ChecklistItem, TripBundle } from "@/domain/types";
-import { PackingIdeas } from "@/features/checklists/PackingIdeas";
 import { AddBox } from "@/features/goods/AddBox";
 import { Stepper } from "@/features/goods/Stepper";
 import { usePlannerUi } from "@/features/planner/ui-store";
+import { PackingIdeas } from "./PackingIdeas";
 import { usePacking, usePackUi, type PackingApi } from "./use-packing";
 
 export function Packing({ bundle }: { bundle: TripBundle }) {

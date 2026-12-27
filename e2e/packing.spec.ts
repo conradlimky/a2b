@@ -30,9 +30,6 @@ test("packs things into compartments, names one, and it's all there after a relo
   await expect(pane.locator('[data-slot="A"]')).toContainText("Tops");
   await expect(pane.locator('[data-slot="A"]')).toContainText("T-shirts");
   await expect(page.locator('[data-slot-list="pocket"]')).toContainText("Umbrella");
-  // it's the same list as on the Checklists tab
-  await page.getByRole("tab", { name: "Checklists" }).click();
-  await expect(page.getByRole("checkbox", { name: "Umbrella" })).toBeChecked();
 });
 
 test("a trip with no packing list starts one with the first thing", async ({ page }) => {
@@ -42,8 +39,6 @@ test("a trip with no packing list starts one with the first thing", async ({ pag
   await page.getByLabel("Add something to pack").fill("Down jacket");
   await page.keyboard.press("Enter");
   await expect(page.locator("[data-packed]")).toHaveText("0 of 1 packed");
-  await page.getByRole("tab", { name: "Checklists" }).click();
-  await expect(page.getByLabel("Name of the list").nth(2)).toHaveValue("Packing");
 });
 
 test("viewers see the packed case but can't change it", async ({ page }) => {
