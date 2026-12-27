@@ -27,6 +27,17 @@ describe("free windows", () => {
   });
 });
 
+describe("travel is not free time", () => {
+  it("no gap on the ride to the airport, and no evening after the flight", () => {
+    const items = [
+      stop("hotel", { startTime: "07:45", durationMinutes: 10, lat: 37.5403, lng: 127.0702 }),
+      stop("airport", { kind: "transit", startTime: "09:45", durationMinutes: 150, lat: 37.4602, lng: 126.4407 }),
+    ];
+    expect(freeWindows(items)).toEqual([]);
+    expect(freeWindows([items[0], { ...items[1], startTime: "11:45" }])).toHaveLength(1);
+  });
+});
+
 describe("what fits", () => {
   const forest = day3.find((i) => i.name === "Seoul Forest")!;
   const w = freeWindows(day3)[0];

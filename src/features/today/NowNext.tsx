@@ -43,7 +43,7 @@ export function NowNext({ view, stops, items, all, legs, dir, bed, editable, now
   const fromBed = useRoute(prev ? null : bed, to);
   const stopLeg = prev ? legs?.get(prev.id) : undefined;
   const leg = prev ? (stopLeg?.toId === to?.id ? stopLeg : null) : fromBed;
-  const from = prev ?? bed;
+  const from = prev ?? (fromBed && bed);
   const leave = leg && next?.start != null ? leaveBy(next.start, leg.route.seconds) : null;
   const link = to && (from ? dir.url(from, to, leg?.mode ?? "transit") : dir.placeUrl(to));
 

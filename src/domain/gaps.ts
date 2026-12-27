@@ -31,8 +31,14 @@ export const EVENING_END = 21 * 60;
 export const MIN_GAP = 60;
 const STEP = 5;
 
+const located = (i: Item | null): LatLng | null => (i && i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : null);
+const travel = (a: LatLng | null, b: LatLng) => (a ? Math.ceil(usualMinutes("transit", haversineKm(a, b))) : 0);
 const end = (i: Item, start: number) => start + (i.durationMinutes ?? 30);
 
+/**
+ * The gaps worth filling. Getting to the next stop isn't free time, so the ride to the airport is
+ * no gap; and a day that ends at an airport or station has no evening after it.
+ */
 export function freeWindows(items: Item[], minMinutes = MIN_GAP): FreeWindow[] {
   const timed = items.flatMap((i) => {
     const s = parseHM(i.startTime);
@@ -42,7 +48,10 @@ export function freeWindows(items: Item[], minMinutes = MIN_GAP): FreeWindow[] {
   timed.forEach((x, k) => {
     const next = timed[k + 1];
     const to = next ? next.s : EVENING_END;
-    if (to - x.e >= minMinutes) out.push({ after: x.i, before: next?.i ?? null, from: x.e, to });
+    if (!next && x.i.kind === "transit") return;
+    const there = located(next?.i ?? null);
+    const onTheWay = there ? travel(located(x.i), there) : 0;
+    if (to - x.e - onTheWay >= minMinutes) out.push({ after: x.i, before: next?.i ?? null, from: x.e, to });
   });
   return out;
 }
@@ -56,8 +65,6 @@ export interface Fit {
   hoursKnown: boolean;
 }
 
-const located = (i: Item | null): LatLng | null => (i && i.lat != null && i.lng != null ? { lat: i.lat, lng: i.lng } : null);
-const travel = (a: LatLng | null, b: LatLng) => (a ? Math.ceil(usualMinutes("transit", haversineKm(a, b))) : 0);
 
 /** Is `c` open for [start, end) on `weekday` (0 = Sunday)? null when its hours are unknown. */
 export function openFor(c: Candidate, weekday: number | null, start: number, finish: number): boolean | null {

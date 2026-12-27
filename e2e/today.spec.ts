@@ -67,6 +67,16 @@ test.describe("Today (M13)", () => {
     await expect(stop(page, name)).toBeVisible();
   });
 
+  test("the last day: no free time on the way to the airport or after the flight, and no missing bed", async ({ page }) => {
+    await page.clock.setFixedTime(kst("2027-01-11", "06:00"));
+    await signIn(page, "You", SEOUL);
+    await expect(page.locator("[data-next]")).toContainText("Leave JULI302 at 07:45");
+    await expect(page.locator("[data-leave-by]")).toHaveCount(0);
+    await expect(page.locator("[data-window]:visible")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Check-out" })).toBeVisible();
+    await expect(page.getByText("No stay booked")).toHaveCount(0);
+  });
+
   test("Been here ticks the stop off in the Journal", async ({ page }) => {
     await page.clock.setFixedTime(kst("2026-12-28", "10:00"));
     await signIn(page, "You", SEOUL);

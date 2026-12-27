@@ -55,9 +55,12 @@ export function useLegs(planId: string, items: Item[]) {
   return useQuery(legsQuery(planId, items));
 }
 
-/** A single leg that isn't between two stops: from the hotel in the morning, or back to it. By public transport, or on foot when it's close. */
+/** Nearer than this (km), it's the same spot: nothing to travel. */
+const HERE_KM = 0.15;
+
+/** A single leg that isn't between two stops: from the hotel in the morning, or back to it. By public transport, or on foot when it's close; null when already there. */
 export function useRoute(from: LatLng | null, to: LatLng | null, depart: number | null = null) {
-  const request = from && to && { from, to, mode: haversineKm(from, to) < WALK_KM ? ("walk" as const) : ("transit" as const), departMinutes: depart };
+  const request = from && to && haversineKm(from, to) > HERE_KM ? { from, to, mode: haversineKm(from, to) < WALK_KM ? ("walk" as const) : ("transit" as const), departMinutes: depart } : null;
   const { data } = useQuery({
     queryKey: ["route", request && `${request.mode}:${depart}:${request.from.lat},${request.from.lng}>${request.to.lat},${request.to.lng}`],
     queryFn: () => providers().routing.route(request!),

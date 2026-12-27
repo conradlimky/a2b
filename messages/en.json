@@ -1312,6 +1312,7 @@
     "beenHere": "Been here",
     "noteDone": "Done",
     "tonight": "Tonight",
+    "checkOutTitle": "Check-out",
     "checkOut": "Check out of {name} today.",
     "stay": "{name}, night {night} of {of}.",
     "noStay": "No stay booked for tonight.",

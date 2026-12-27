@@ -16,7 +16,7 @@ import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useDayWeather } from "@/features/conditions/trip-weather";
 import { fmtDeg } from "@/lib/format";
-import { hasLatLng, haversineKm, type LatLng } from "@/lib/geo";
+import { hasLatLng, type LatLng } from "@/lib/geo";
 import { fmtDuration, fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
@@ -50,9 +50,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const stay = d.stays.sleeping[0];
   const { start: bed, end: home, startName, endName } = dayEnds(d.stays);
   const last = items.filter((i): i is Item & LatLng => hasLatLng(i)).at(-1);
-  // no way back to show when the day already ends at the hotel
-  const from = last && home && haversineKm(last, home) > 0.15 ? last : null;
-  const back = useRoute(from, home, from && departOf(from));
+  const back = useRoute(last ?? null, home, last && departOf(last));
   // the map follows the day on show
   useEffect(() => usePlannerUi.getState().focusDay(d.day.id), [d.day.id]);
 
@@ -138,7 +136,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
       {(stay || d.stays.checkOut.length > 0) && (
         <section aria-labelledby="today-stay" className="grid gap-1 rounded-2xl border-2 border-line p-3">
           <h3 id="today-stay" className="inline-flex items-center gap-1.5 font-semibold">
-            <BedDouble className="size-4 text-mute" aria-hidden /> {t("tonight")}
+            <BedDouble className="size-4 text-mute" aria-hidden /> {t(stay || next ? "tonight" : "checkOutTitle")}
           </h3>
           {d.stays.checkOut.map((r) => (
             <p key={r.id} className="text-[14px]">{t("checkOut", { name: r.title })}</p>
@@ -158,13 +156,13 @@ export function TodayDay({ view, d, nowMin }: Props) {
               )}
             </p>
           ) : (
-            <p className="text-[14px] text-mute">{t("noStay")}</p>
+            next && <p className="text-[14px] text-mute">{t("noStay")}</p>
           )}
-          {back && from && (
+          {back && last && (
             <p className="text-[14px]" data-way-back>
-              {t("wayBack", { name: from.name, time: fmtDuration(Math.max(1, Math.round(back.route.seconds / 60))), mode: back.mode })}{" "}
+              {t("wayBack", { name: last.name, time: fmtDuration(Math.max(1, Math.round(back.route.seconds / 60))), mode: back.mode })}{" "}
               {back.mode === "transit" && view.city?.lastTransit != null && <>{t("lastTrains", { time: fmtHM(view.city.lastTransit) })} </>}
-              <a className="font-semibold text-action hover:underline" href={dir.url(from, { ...home!, name: endName! }, back.mode)} target="_blank" rel="noreferrer">
+              <a className="font-semibold text-action hover:underline" href={dir.url(last, { ...home!, name: endName! }, back.mode)} target="_blank" rel="noreferrer">
                 {t("directions")}
                 <span className="sr-only"> ({endName})</span>
               </a>

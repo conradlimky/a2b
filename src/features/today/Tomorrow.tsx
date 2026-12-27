@@ -6,7 +6,7 @@ import { leaveBy } from "@/domain/today";
 import type { DayView } from "@/features/planner/derive";
 import { useRoute } from "@/features/planner/legs";
 import { usePlannerUi } from "@/features/planner/ui-store";
-import { hasLatLng, haversineKm } from "@/lib/geo";
+import { hasLatLng } from "@/lib/geo";
 import { fmtHM, parseHM } from "@/lib/time";
 
 export function Tomorrow({ d }: { d: DayView }) {
@@ -14,10 +14,7 @@ export function Tomorrow({ d }: { d: DayView }) {
   const activeId = usePlannerUi((s) => s.activePlan[d.day.id]);
   const plan = d.plans.find((p) => p.plan.id === activeId) ?? d.plans[0];
   const first = plan.items.find((i) => i.type === "place" && parseHM(i.startTime) != null);
-  const bed = dayEnds(d.stays).start;
-  const to = first && hasLatLng(first) ? first : null;
-  // a day that starts at the hotel ("Leave JULI302") has nowhere to leave for
-  const leg = useRoute(bed, bed && to && haversineKm(bed, to) > 0.15 ? to : null);
+  const leg = useRoute(dayEnds(d.stays).start, first && hasLatLng(first) ? first : null);
   if (!first) return null;
   const start = parseHM(first.startTime)!;
   return (
