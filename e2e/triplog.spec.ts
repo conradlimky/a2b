@@ -104,7 +104,9 @@ test.describe("Trip Log", () => {
     await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
     await expect(card).toHaveCount(0);
     await page.getByRole("tab", { name: "Itinerary" }).click();
-    await expect(page.getByText("Hakone Ryokan")).toHaveCount(0);
+    // on the days themselves: the "Deleted …" message with its Undo still says the name
+    await expect(day(page, 2)).toBeVisible();
+    await expect(page.locator("section[id^=day-]").getByText("Hakone Ryokan")).toHaveCount(0);
   });
 
   test("a viewer sees bookings but can't change them", async ({ page }) => {

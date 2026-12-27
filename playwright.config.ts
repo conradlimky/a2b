@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 3100;
 // Point at a running server (e.g. E2E_BASE_URL=http://localhost:3000) to skip the build.
 const BASE = process.env.E2E_BASE_URL;
+/** Chromium on the Mac's own graphics chip, as people see it (CI has none). */
+const GPU = { ...devices["Desktop Chrome"], channel: "chromium", launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])] } };
 
 export default defineConfig({
   testDir: "e2e",
@@ -29,7 +31,7 @@ export default defineConfig({
     // Frame rate on the 300-stop trip: last of all, alone, for the same reason.
     {
       name: "perf",
-      use: { ...devices["Desktop Chrome"] },
+      use: process.env.CI ? { ...devices["Desktop Chrome"] } : GPU,
       testMatch: /perf\.spec/,
       dependencies: ["collab"],
     },
@@ -39,7 +41,7 @@ export default defineConfig({
       : [
           {
             name: "3d",
-            use: { ...devices["Desktop Chrome"], channel: "chromium", launchOptions: { args: ["--enable-gpu", "--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])] } },
+            use: GPU,
             testMatch: /3d\.spec/,
             dependencies: ["desktop"],
           },
