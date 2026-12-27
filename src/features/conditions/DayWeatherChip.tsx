@@ -1,7 +1,7 @@
 "use client";
 /**
  * The weather in a day card's header: the live forecast when there is one for the date, else the
- * city's typical weather (the only figures with mock providers, or beyond the 16-day forecast).
+ * typical weather (the only figures with mock providers, or beyond the 16-day forecast).
  */
 import { CloudSnow } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -13,11 +13,13 @@ import { useDayWeather } from "./trip-weather";
 export function DayWeatherChip({ view }: { view: Pick<DayView, "day" | "normal" | "snowChance"> }) {
   const t = useTranslations("planner");
   const daily = useDayWeather(view.day.id)?.daily;
-  const live = daily?.basis === "forecast" ? daily : null;
+  // the city's own typical figures come with the trip; anything fetched beats them
+  const live = daily && daily.basis !== "normal" ? daily : null;
+  const forecast = live?.basis === "forecast";
   const range = live ?? view.normal;
   if (!range) return null;
   return (
-    <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute" data-day-weather={live ? "forecast" : "normal"}>
+    <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute" data-day-weather={forecast ? "forecast" : "normal"}>
       <Thermo lo={range.lo} hi={range.hi} />
       <b className="num font-semibold text-ink">
         {fmtDeg(range.lo)} / {fmtDeg(range.hi)}
@@ -30,7 +32,7 @@ export function DayWeatherChip({ view }: { view: Pick<DayView, "day" | "normal" 
             </span>
           )
         : view.snowChance != null && <span>❄ {Math.round(view.snowChance * 100)}%</span>}
-      <span>{t(live ? "forecast" : "typical")}</span>
+      <span>{t(forecast ? "forecast" : "typical")}</span>
     </span>
   );
 }

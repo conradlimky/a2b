@@ -424,6 +424,8 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Undo** messages stay 10 s (`UNDO_MS`). The budget's rate date reads "4 Dec".
 - **Guides** count stops as trips do (places on the main plans): Explore said 11, the guide 9. Migration `20261227120000_guide_stop_count.sql`.
 - **Trip file** (D104): save a trip from Overview, open it on another device from the home page.
+- **Typical weather anywhere** (D105): five years of records where there's no city pack, e.g. the Japan trip.
+- **CI**: the database job uses the project's own Supabase CLI (looking up the latest one hit GitHub's rate limit); the frame rate is judged only where there's a graphics chip.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

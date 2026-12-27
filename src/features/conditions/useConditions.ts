@@ -34,6 +34,8 @@ export function useConditions(view: TripView) {
     summary: summarise(days.map((c) => ({ n: c.day.n, weather: c.weather, sunset: c.sun?.set ?? null }))),
     scale: tempScale(days.map((c) => c.weather)),
     sources: [...new Set(days.flatMap((c) => (c.weather ? [c.weather.source] : [])))],
+    /** chances count any rain or snow, not only snow */
+    anyFall: days.some((c) => c.weather && c.weather.basis !== "normal"),
     hasForecast: days.some((c) => c.weather?.basis === "forecast"),
   };
 }

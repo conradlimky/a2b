@@ -50,6 +50,8 @@ export interface GraphInput {
   city: CityPack | null;
   normal: { hi: number; lo: number } | null;
   snowChance: number | null;
+  /** `snowChance` counts any rain or snow (from past records), not only snow */
+  anyFall?: boolean;
   /** 24 hourly values from a live forecast, or null */
   hours: HourWeather[] | null;
   /** typical wind for the wind chill when there is no live data, km/h */
@@ -100,6 +102,9 @@ export interface DayModel extends GraphInput {
   quiet: Quiet | null;
   events: CrowdEvent[];
 }
+
+/** what falls from the sky on a day with this low */
+export const fallKind = (lo: number): "rain" | "wet" => (lo > 3 ? "rain" : "wet");
 
 export function dayModel(input: GraphInput): DayModel {
   const { hours, normal, sun, snowChance, city, date } = input;
@@ -166,6 +171,8 @@ const skyPart = (sun: SunDay, m: number): Part => {
 
 const cloudKey = (c: number | null) => (c == null ? null : c < 20 ? "clear" : c < 60 ? "partly" : c < 90 ? "mostly" : "overcast");
 
+const wetValues = (M: DayModel) => ({ pct: Math.round((M.snowChance ?? 0) * 100), kind: fallKind(M.normal?.lo ?? 0) });
+
 /** What the graph says at minute `m` in `mode`: parts joined with " · " after the time. */
 export function readout(M: DayModel, mode: GraphMode, m: number): Part[] {
   const out: Part[] = [];
@@ -178,6 +185,8 @@ export function readout(M: DayModel, mode: GraphMode, m: number): Part[] {
       if (sky && fall) out.push(["skyAnd", { sky, level, kind: M.snowing(m) ? "snow" : "rain", mm: mm.toFixed(1) }]);
       else if (fall) out.push(fall);
       else out.push(sky ? ["skyOnly", { sky }] : ["dry"]);
+    } else if (M.snowChance != null && M.anyFall) {
+      out.push(["typicalWet", wetValues(M)]);
     } else if (M.snowChance != null) {
       out.push(M.snowing(m) ? ["typicalSnow", { pct: Math.round(M.snowChance * 100) }] : ["typicalRain"]);
     }
@@ -216,6 +225,7 @@ export function finding(M: DayModel, mode: GraphMode): Part[] {
   if (mode === "weather") {
     if (M.sun) out.push(["fSun", { rise: fmtHM(M.sun.rise), set: fmtHM(M.sun.set), golden: fmtHM(goldenEvening(M.sun)[0] ?? M.sun.set) }]);
     if (M.live) out.push(["fLive"]);
+    else if (M.anyFall && M.snowChance != null) out.push(["fWet", wetValues(M)]);
     else if (M.snowChance) out.push(["fSnow", { n: Math.max(1, Math.round(1 / M.snowChance)) }]);
   } else if (mode === "temp") {
     const x = tempExtremes(M);

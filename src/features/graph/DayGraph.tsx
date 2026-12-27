@@ -78,6 +78,7 @@ export function DayGraph({ day, plan, legs, city, place, big = false }: Props) {
       city: w ? w.city : city,
       normal: w?.daily ? { hi: w.daily.hi, lo: w.daily.lo } : day.normal,
       snowChance: w?.daily?.precipChance ?? day.snowChance,
+      anyFall: w?.daily?.basis === "past",
       hours: w?.hours ?? null,
       stops,
       legs: graphLegs,

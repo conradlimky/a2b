@@ -63,6 +63,7 @@ export function ConditionsGraph({ view }: { view: TripView }) {
             city: w ? w.city : view.city,
             normal: w?.daily ? { hi: w.daily.hi, lo: w.daily.lo } : d.normal,
             snowChance: w?.daily?.precipChance ?? d.snowChance,
+            anyFall: w?.daily?.basis === "past",
             hours: w?.hours ?? null,
             stops: [],
             legs: [],

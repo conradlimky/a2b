@@ -8,6 +8,7 @@
 import { CalendarDays, CloudSnow, Moon, Sun, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { wearFor, type ConditionsSummary } from "@/domain/conditions";
+import { fallKind } from "@/domain/day-graph";
 import type { TripView } from "@/features/planner/derive";
 import { fmtDay, fmtDeg } from "@/lib/format";
 import { fmtDuration, fmtHM } from "@/lib/time";
@@ -18,12 +19,12 @@ import { useConditions, type DayConditions } from "./useConditions";
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
-function Tiles({ s, forecast }: { s: ConditionsSummary; forecast: boolean }) {
+function Tiles({ s, anyFall }: { s: ConditionsSummary; anyFall: boolean }) {
   const t = useTranslations("conditions");
   const tiles = [
     s.coldest && { key: "coldest", value: fmtDeg(s.coldest.lo), note: t("onDay", { n: s.coldest.n }) },
     s.warmest && { key: "warmest", value: fmtDeg(s.warmest.hi), note: t("onDay", { n: s.warmest.n }) },
-    s.wetDays != null && { key: "wetDays", value: s.wetDays.toFixed(s.wetDays < 10 ? 1 : 0), note: t(forecast ? "wetDaysNote" : "snowDaysNote") },
+    s.wetDays != null && { key: "wetDays", value: s.wetDays.toFixed(s.wetDays < 10 ? 1 : 0), note: t(anyFall ? "wetDaysNote" : "snowDaysNote") },
     s.earliestSunset && { key: "earliestSunset", value: fmtHM(s.earliestSunset.set), note: t("onDay", { n: s.earliestSunset.n }) },
   ].filter((x): x is { key: string; value: string; note: string } => !!x);
   return (
@@ -67,7 +68,7 @@ function DayRow({ c, scale }: { c: DayConditions; scale: { min: number; max: num
           {chance != null && (
             <span className="inline-flex items-center gap-1">
               <CloudSnow className="size-3.5 text-mute" aria-hidden />
-              {t(w?.basis === "forecast" ? "chanceForecast" : "chanceTypical", { pct: pct(chance) })}
+              {w?.basis === "past" ? t("chancePast", { pct: pct(chance), kind: fallKind(w.lo) }) : t(w?.basis === "forecast" ? "chanceForecast" : "chanceTypical", { pct: pct(chance) })}
               {w?.snowCm ? ` · ${t("snowCm", { cm: w.snowCm.toFixed(1) })}` : ""}
             </span>
           )}
@@ -111,7 +112,7 @@ export function Conditions({ view }: { view: TripView }) {
     <section className="@container grid gap-6 px-[max(3vw,14px)] py-5" aria-label={t("title")}>
       <ConditionsGraph view={view} />
       <div className="grid gap-3">
-        <Tiles s={c.summary} forecast={c.hasForecast} />
+        <Tiles s={c.summary} anyFall={c.anyFall} />
         {c.scale && (
           <p className="text-[13px] text-mute">{t("scale", { min: fmtDeg(c.scale.min), max: fmtDeg(c.scale.max) })}</p>
         )}
