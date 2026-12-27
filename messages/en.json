@@ -1321,6 +1321,7 @@
     "lastTrains": "Last trains from about {time}.",
     "tomorrow": "Tomorrow starts at {time}: {name}.",
     "tomorrowLeave": "Leave by {time}.",
+    "tomorrowFeels": "Feels like {feels} at {time}.",
     "onMap": "Open in maps",
     "nowNext": "Now and next",
     "nowLabel": "Now:",

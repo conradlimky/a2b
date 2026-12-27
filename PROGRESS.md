@@ -448,6 +448,7 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Rain and snow warnings**: an outdoor stop or event says "Rain from 15:00" when the live hourly forecast has at least 0.5 mm in an hour of the visit (Itinerary and Today).
 - The last lines of Today, Journal and Conditions scroll clear of the phone's Map button.
 - Offline changes are saved on the device at once, so closing the app straight after a change no longer makes it look undone on reopening.
+- **Tonight also says what weather to dress for tomorrow**: the range, how cold it feels when you set off, and the first rain or snow.
 - **Review of everything since the last push**, seven fixes: rain and snow are counted in the hour they fall (day graph and warnings were an hour late); streets and nearby places that couldn't be fetched are asked for again after a minute; two stops at one address no longer switch street routes off for a minute; an arrival day keeps its free evening; Today takes the travel out of what's left of a gap; one lost request no longer blanks place search; a photo that can't be removed says so.
 
 ## Known issues

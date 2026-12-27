@@ -42,6 +42,7 @@ test.describe("Today (M13)", () => {
     await page.clock.setFixedTime(kst("2026-12-28", "11:02"));
     await signIn(page, "You", SEOUL);
     await expect(page.locator("[data-tomorrow]")).toHaveText(/^Tomorrow starts at 09:30: Mesh Coffee, Seongsu\. Leave by 09:\d\d\.$/);
+    await expect(page.locator("[data-tomorrow-weather]")).toHaveText(/^\S+ to \S+ \(typical\)\.$/);
     const spent = page.locator("[data-today-spent]");
     const before = await spent.locator("[data-spent-total]").textContent();
     await spent.getByRole("button", { name: "Add cost" }).click();

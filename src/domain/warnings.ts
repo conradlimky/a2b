@@ -75,8 +75,12 @@ const WET_MM = 0.5;
 const EXPOSED = new Set(["outdoor", "event"]);
 
 /** Rain or snow forecast during a stop that's out in the open (parks, trails, markets, festivals). */
-export function wetAt(item: Item, start: number, end: number, hours: HourWeather[] | null): Wet | null {
-  if (!hours || !EXPOSED.has(item.kind)) return null;
+export const wetAt = (item: Item, start: number, end: number, hours: HourWeather[] | null): Wet | null =>
+  EXPOSED.has(item.kind) ? firstWet(start, end, hours) : null;
+
+/** The first rain or snow forecast between two times of a day. */
+export function firstWet(start: number, end: number, hours: HourWeather[] | null): Wet | null {
+  if (!hours) return null;
   for (let h = Math.floor(start / 60); h < Math.min(24, Math.max(end, start + 1) / 60); h++) {
     const w = hours[h];
     if (w && w.p >= WET_MM) return { from: Math.max(start, h * 60), fall: (w.snow ?? 0) > 0 ? "snow" : "rain" };

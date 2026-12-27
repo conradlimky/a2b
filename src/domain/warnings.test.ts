@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import type { Item } from "./types";
-import { parseHours, schedule, warningsFor } from "./warnings";
+import { firstWet, parseHours, schedule, warningsFor } from "./warnings";
 
 const [seoul] = buildSeeds();
 const base = seoul.items[0];
@@ -30,6 +30,11 @@ describe("rain and snow on outdoor stops", () => {
     expect(kinds({ startTime: "09:00", durationMinutes: 60 })).toEqual([]);
     expect(kinds({ startTime: "14:00", durationMinutes: 120, kind: "cafe" })).toEqual([]);
     expect(kinds({ startTime: "14:00", durationMinutes: 120 }, null)).toEqual([]);
+  });
+  it("finds a day's first wet hour, whatever is planned", () => {
+    expect(firstWet(480, 1440, hours)).toEqual({ from: 900, fall: "snow" });
+    expect(firstWet(960, 1440, hours)).toBeNull();
+    expect(firstWet(480, 1440, null)).toBeNull();
   });
 });
 
