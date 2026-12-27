@@ -38,7 +38,7 @@ export function Today({ view }: { view: TripView }) {
           : t("undated");
 
   return (
-    <div className="grid gap-4 px-[max(3vw,10px)] py-4" data-today>
+    <div className="grid gap-4 px-[max(3vw,10px)] pt-4 pb-24" data-today>
       <header className="grid gap-2">
         <p className="text-[15px]" data-today-status>{status}</p>
         <div className="flex flex-wrap items-center gap-2">

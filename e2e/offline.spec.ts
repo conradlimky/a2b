@@ -38,8 +38,7 @@ test.describe("offline app", () => {
     await expect(cafe).toHaveCount(visits - 1);
     await expect(banner).toContainText("1 change saved on this device will sync when you reconnect.");
 
-    // still gone after a reload without a connection (the device copy has the change)
-    await page.waitForTimeout(600);
+    // still gone after an immediate reload without a connection (the device copy has the change)
     await page.reload();
     await expect(page.getByRole("heading", { name: "Winter School @ Hanyang University" })).toBeVisible();
     await expect(cafe).toHaveCount(visits - 1);

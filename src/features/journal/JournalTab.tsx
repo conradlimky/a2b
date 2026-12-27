@@ -55,7 +55,7 @@ export function JournalTab({ view }: { view: TripView }) {
     j.photos.some((p) => p.dayId === x.day.id) ||
     x.plans.some((p) => p.items.some((i) => i.visited));
   return (
-    <div className="grid gap-5 px-[max(3vw,10px)] py-4">
+    <div className="grid gap-5 px-[max(3vw,10px)] pt-4 pb-24">
       {role === "owner" && <ShareJournal tripId={view.bundle.trip.id} token={j.shareToken} />}
       <NativeSelect aria-label={t("pickDay")} value={d.day.id} onChange={(e) => setPicked(e.target.value)} className="max-w-md">
         {view.days.map((x) => (

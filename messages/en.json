@@ -760,6 +760,7 @@
     "afterDark": "Outdoors after dark (sunset {sunset})",
     "rush": "Leaves in rush hour ({at})",
     "lastTransit": "After the last trains (from about {at})",
+    "wet": "{fall, select, snow {Snow} other {Rain}} from {at}",
     "travel": "{time} of travel this day"
   },
   "undo": {

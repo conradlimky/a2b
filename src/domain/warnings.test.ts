@@ -17,6 +17,20 @@ describe("opening hours", () => {
   });
 });
 
+describe("rain and snow on outdoor stops", () => {
+  const hours = Array.from({ length: 24 }, (_, h) => ({ t: 1, feels: null, p: h === 15 ? 1.2 : h === 9 ? 0.1 : 0, snow: h === 15 ? 0.8 : 0, cloud: 90 }));
+  const kinds = (over: Partial<Item>, hs: typeof hours | null = hours) =>
+    warningsFor({ items: [it_("x", { kind: "outdoor", ...over })], date: null, travel: new Map(), ...none, hours: hs }).byItem.get("x") ?? [];
+  it("names the first wet hour of the visit, and leaves drizzle, dry visits and indoor stops alone", () => {
+    expect(kinds({ startTime: "14:00", durationMinutes: 120 })).toEqual([{ kind: "wet", from: 900, fall: "snow" }]);
+    expect(kinds({ startTime: "15:20", durationMinutes: 60, kind: "event" })).toEqual([{ kind: "wet", from: 920, fall: "snow" }]);
+    expect(kinds({ startTime: "14:00", durationMinutes: 60 })).toEqual([]);
+    expect(kinds({ startTime: "09:00", durationMinutes: 60 })).toEqual([]);
+    expect(kinds({ startTime: "14:00", durationMinutes: 120, kind: "cafe" })).toEqual([]);
+    expect(kinds({ startTime: "14:00", durationMinutes: 120 }, null)).toEqual([]);
+  });
+});
+
 describe("warnings", () => {
   it("Ulsanbawi (Plan B, Tue 5 Jan) is fine at 09:30 and outside hours after 12:00", () => {
     const ulsan = seoul.items.find((i) => i.name === "Ulsanbawi")!;

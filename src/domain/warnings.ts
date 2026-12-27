@@ -1,8 +1,9 @@
 /**
  * Planner warnings for one day plan: closed that day, outside opening hours (or past a trail's
  * entry cut-off), overlapping the previous stop, outdoors after dark, leaving in rush hour,
- * after the last trains, and too much travel in a day. Pure; times are minutes after local midnight.
+ * after the last trains, rain or snow on an outdoor stop, and too much travel in a day. Pure; times are minutes after local midnight.
  */
+import type { HourWeather } from "./day-graph";
 import type { Item, TravelMode } from "./types";
 import { parseHM, weekday } from "@/lib/time";
 
@@ -60,7 +61,28 @@ export type Warning =
   | { kind: "afterDark"; sunset: number }
   | { kind: "rush"; at: number }
   | { kind: "lastTransit"; at: number }
+  | ({ kind: "wet" } & Wet)
   | { kind: "travel"; seconds: number };
+
+export interface Wet {
+  /** the first wet hour of the visit, or its start when already wet */
+  from: number;
+  fall: "rain" | "snow";
+}
+
+/** mm in an hour before it's worth a coat; a trace of drizzle isn't */
+const WET_MM = 0.5;
+const EXPOSED = new Set(["outdoor", "event"]);
+
+/** Rain or snow forecast during a stop that's out in the open (parks, trails, markets, festivals). */
+export function wetAt(item: Item, start: number, end: number, hours: HourWeather[] | null): Wet | null {
+  if (!hours || !EXPOSED.has(item.kind)) return null;
+  for (let h = Math.floor(start / 60); h < Math.min(24, Math.max(end, start + 1) / 60); h++) {
+    const w = hours[h];
+    if (w && w.p >= WET_MM) return { from: Math.max(start, h * 60), fall: (w.snow ?? 0) > 0 ? "snow" : "rain" };
+  }
+  return null;
+}
 
 export interface WarningInput {
   items: Item[];
@@ -71,6 +93,8 @@ export interface WarningInput {
   /** weekday rush windows (already empty on weekends and holidays) */
   rush: [number, number][];
   lastTransit: number | null;
+  /** the live hourly forecast for the day, when there is one */
+  hours?: HourWeather[] | null;
   /** a day's total travel above this warns; default 3 h */
   travelLimitSeconds?: number;
 }
@@ -114,6 +138,8 @@ export function warningsFor(input: WarningInput): { byItem: Map<string, Warning[
         add(it.id, { kind: "overlap", with: prev.name, minutes: arrive - slot.start });
     }
     if (OUTDOOR.has(it.kind) && input.sunset != null && slot.end > input.sunset) add(it.id, { kind: "afterDark", sunset: input.sunset });
+    const wet = wetAt(it, slot.start, slot.end, input.hours ?? null);
+    if (wet) add(it.id, { kind: "wet", ...wet });
     const leg = input.travel.get(it.id);
     if (leg && (leg.mode === "transit" || leg.mode === "drive")) {
       const leave = slot.end;

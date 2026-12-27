@@ -7,11 +7,13 @@ import { Segmented } from "@/components/form";
 import { useUpdateItem } from "@/data/hooks";
 import { dayEnds } from "@/domain/optimise";
 import { dayStatus } from "@/domain/today";
+import { wetAt } from "@/domain/warnings";
 import type { Item } from "@/domain/types";
 import type { DayView, TripView } from "@/features/planner/derive";
 import { FreeTime } from "@/features/planner/FreeTime";
 import { StopBadge } from "@/features/planner/ItemRow";
 import { departOf, useLegs, useRoute } from "@/features/planner/legs";
+import { WarningChips } from "@/features/planner/Warnings";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useDayWeather } from "@/features/conditions/trip-weather";
@@ -95,6 +97,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
           {rows.map((item) => {
             const { start, end, status } = placed.get(item.id) ?? { start: null, end: null, status: item.visited ? "done" : "note" };
             const isNote = !placed.has(item.id);
+            const wet = start != null && end != null && status !== "done" ? wetAt(item, start, end, w?.hours ?? null) : null;
             return (
               <li key={item.id} data-today-stop={status} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-2 max-sm:gap-2 max-sm:px-1", status === "now" && "bg-sunk")}>
                 <span className="num w-[92px] shrink-0 max-sm:w-[78px] max-sm:text-[12px] text-[13px] text-mute">
@@ -105,6 +108,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
                 </span>
                 <button type="button" onClick={() => openDetails(item.id)} className={cn("min-w-0 flex-1 py-1 text-left hover:underline", status === "done" && "text-mute")}>
                   <span className="line-clamp-2">{item.name}</span>
+                  {wet && <span className="text-[13px]"><WarningChips warnings={[{ kind: "wet", ...wet }]} /></span>}
                 </button>
                 {(status === "now" || status === "next") && (
                   <span className="rounded bg-action px-1.5 text-[12px] font-semibold text-action-ink">{t(`status.${status}`)}</span>

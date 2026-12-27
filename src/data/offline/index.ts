@@ -89,7 +89,9 @@ export function persistTrips(qc: QueryClient, uid: () => string | null) {
     if (!who || data == null || (typeof data === "object" && fromCopy.has(data))) return;
     const k = JSON.stringify(q.queryKey);
     clearTimeout(timers.get(k));
-    timers.set(k, setTimeout(() => void putSnapshot(who, q.queryKey, data), 300));
+    // without a connection this copy is the only one: save it at once, the app may be closed next
+    if (!isOnline()) void putSnapshot(who, q.queryKey, data);
+    else timers.set(k, setTimeout(() => void putSnapshot(who, q.queryKey, data), 300));
   });
 }
 

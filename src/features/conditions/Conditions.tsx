@@ -109,7 +109,7 @@ export function Conditions({ view }: { view: TripView }) {
   const t = useTranslations("conditions");
   const c = useConditions(view);
   return (
-    <section className="@container grid gap-6 px-[max(3vw,14px)] py-5" aria-label={t("title")}>
+    <section className="@container grid gap-6 px-[max(3vw,14px)] pt-5 pb-24" aria-label={t("title")}>
       <ConditionsGraph view={view} />
       <div className="grid gap-3">
         <Tiles s={c.summary} anyFall={c.anyFall} />

@@ -9,6 +9,7 @@ import { severity, warningsFor, type Warning } from "@/domain/warnings";
 import { cn } from "@/lib/utils";
 import { rushOn } from "@/domain/traffic";
 import { fmtDuration, fmtHM } from "@/lib/time";
+import { useDayWeather } from "@/features/conditions/trip-weather";
 import type { DayView } from "./derive";
 import type { Leg } from "./legs";
 
@@ -18,6 +19,7 @@ export function useWarnings(
   legs: Map<string, Leg> | undefined,
   city: CityPack | null,
 ) {
+  const hours = useDayWeather(view.day.id)?.hours ?? null;
   return useMemo(() => {
     return warningsFor({
       items,
@@ -35,8 +37,9 @@ export function useWarnings(
       sunset: view.sun?.set ?? null,
       rush: rushOn(city, view.date),
       lastTransit: city?.lastTransit ?? null,
+      hours,
     });
-  }, [view.date, view.sun, items, legs, city]);
+  }, [view.date, view.sun, items, legs, city, hours]);
 }
 
 export function useWarningText() {
@@ -60,6 +63,8 @@ export function useWarningText() {
         return t("rush", { at: fmtHM(w.at) });
       case "lastTransit":
         return t("lastTransit", { at: fmtHM(w.at) });
+      case "wet":
+        return t("wet", { fall: w.fall, at: fmtHM(w.from) });
       case "travel":
         return t("travel", { time: fmtDuration(Math.round(w.seconds / 60)) });
     }

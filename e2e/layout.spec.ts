@@ -29,6 +29,24 @@ test("no section scrolls sideways on a small phone, whatever things are called",
   }
 });
 
+test("the Map button never sits on a section's last line", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signIn(page, "You", SEOUL);
+  const button = page.getByRole("button", { name: "Map", exact: true });
+  for (const s of ["today", "journal", "conditions"]) {
+    await page.locator(`#tab-${s}:visible`).click();
+    await expect(page.locator(`#tab-${s}:visible`)).toHaveAttribute("aria-selected", "true");
+    const main = page.locator("#main:visible");
+    await main.evaluate((m) => m.scrollTo(0, m.scrollHeight));
+    const top = (await button.boundingBox())!.y;
+    const room = await main.evaluate((m) => {
+      const inner = m.querySelector("#planner-panel")!.lastElementChild!;
+      return inner.getBoundingClientRect().bottom - parseFloat(getComputedStyle(inner).paddingBottom);
+    });
+    expect(room, s).toBeLessThan(top);
+  }
+});
+
 test("the open section's tab stays in sight when the tablet is turned", async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
   await signIn(page, "You", SEOUL);
