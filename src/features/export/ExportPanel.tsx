@@ -1,10 +1,11 @@
 "use client";
 /** Overview → Export: KML (My Maps / Earth), calendar (ICS), PDF and print. Anyone on the trip. */
-import { CalendarDays, FileDown, Map as MapIcon, Printer } from "lucide-react";
+import { CalendarDays, FileDown, Luggage, Map as MapIcon, Printer } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { auth } from "@/data";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { download, fileSlug } from "./download";
@@ -37,6 +38,10 @@ export function ExportPanel({ view, canEdit }: { view: TripView; canEdit: boolea
       setBusy(false);
     }
   };
+  const tripFile = async () => {
+    const { tripFile: read } = await import("@/data/fixture/trip-file");
+    download(`${name}.a2b.json`, read(view.bundle.trip.id), "application/json");
+  };
   const print = () => {
     const ui = usePlannerUi.getState();
     ui.setItineraryView("list");
@@ -59,6 +64,11 @@ export function ExportPanel({ view, canEdit }: { view: TripView; canEdit: boolea
         <Button variant="outline" onClick={print}>
           <Printer aria-hidden /> {t("print")}
         </Button>
+        {auth().kind === "fixture" && (
+          <Button variant="outline" onClick={tripFile}>
+            <Luggage aria-hidden /> {t("tripFile")}
+          </Button>
+        )}
       </div>
       {canEdit && (
         <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">

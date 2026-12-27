@@ -161,6 +161,7 @@ Earlier doc issues: the ERICA citation and the 1 Jan Lotte fast-track to-do are 
 | D101 | *(M24, M25)* **3D packing and the cart read the checklists** (new kinds and optional fields on the same items), and the plain list stays beside them. | One list, no copies to keep in step (D59, D65, D83, D88). |
 | D102 | *(M25)* **Shop details come from a built-in guide** (`src/providers/shopping`), picked by the trip's time zone: South Korea and Japan, elsewhere a map search. Prices with a source carry it in `src`; the rest are our own ranges. | No scraping and no account; live prices can replace the guide behind the same interface. |
 | D103 | *(M27)* **Formatted notes are plain text with light marks** (`**bold**`, `- ` lists, web links; `src/lib/rich.ts`), not Tiptap (replaces D8). Written notes open as they read, with an Edit button; exports drop the marks. | Keeps the shared plain-text model (D47) and every old note, with no new dependency. |
+| D104 | **Trip file** (demo only): Overview → Export → "Trip file" saves the whole trip (bookings, costs, lists, journal, attachments) as one JSON file; "Open a trip file" on the home page brings it to another browser and asks before replacing the trip there. Share and invite links stay out of the file; everything read back is checked with zod. | The demo keeps trips in one browser; this moves or backs one up without an account. |
 
 ---
 

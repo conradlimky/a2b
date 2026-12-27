@@ -23,6 +23,7 @@ import { useSavedTrips } from "@/features/offline/useSavedTrips";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { fmtDateRange } from "@/lib/format";
 import { useStage } from "@/three/useStage";
+import { OpenTripFile } from "./OpenTripFile";
 import { TripCard } from "./TripCard";
 
 const NONE: TripSummary[] = [];
@@ -126,7 +127,12 @@ export function TripList() {
           <Link href="/explore" className="inline-flex min-h-11 items-center gap-1.5 text-[16px] font-bold underline-offset-4 hover:underline">
             <Compass aria-hidden className="size-5" /> {t("explore")}
           </Link>
-          {auth().kind === "fixture" && <p className="text-[13px]">{t("demoData")}</p>}
+          {auth().kind === "fixture" && (
+            <>
+              <OpenTripFile />
+              <p className="text-[13px]">{t("demoData")}</p>
+            </>
+          )}
         </div>
       </main>
     </div>

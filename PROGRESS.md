@@ -423,10 +423,10 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Phone**: shopping names have room, side panels are wider so all four ways to split an expense fit, the checklist's bin sits by its title.
 - **Undo** messages stay 10 s (`UNDO_MS`). The budget's rate date reads "4 Dec".
 - **Guides** count stops as trips do (places on the main plans): Explore said 11, the guide 9. Migration `20261227120000_guide_stop_count.sql`.
+- **Trip file** (D104): save a trip from Overview, open it on another device from the home page.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.
 - The Supabase CLI suggests opting into an experimental stack; `supabase/config.jsonc` is left as generated.
-- Dragging on touch screens uses the handle (no long-press yet); the phone layout shows the plan and map one at a time, so drops onto the map aren't possible.
-- Fixture data lives in one browser's localStorage, so two demo users only "share" a trip inside the same browser.
-- The fixture store moved to `a2b.fixture.v2` in M4; demo data saved under v1 is replaced by the seed (sign in again).
+- The phone layout shows the plan and map one at a time, so drops onto the map aren't possible.
+- Fixture data lives in one browser's localStorage, so two demo users only "share" a trip inside the same browser; the trip file (D104) moves a trip to another one.

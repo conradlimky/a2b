@@ -23,7 +23,14 @@
     "deleted": "Trip deleted.",
     "renamed": "Trip renamed.",
     "tripActions": "Actions for {title}",
-    "undated": "Dates not set"
+    "undated": "Dates not set",
+    "file": {
+      "open": "Open a trip file",
+      "bad": "That isn't a trip file, or it's damaged.",
+      "replaceTitle": "Replace “{title}”?",
+      "replaceBody": "The file was saved on {when}. Changes made here since then will be lost.",
+      "replace": "Replace"
+    }
   },
   "planner": {
     "allTrips": "A2B: all trips",
@@ -1044,6 +1051,7 @@
     "kml": "Map file (KML)",
     "ics": "Calendar (ICS)",
     "print": "Print",
+    "tripFile": "Trip file",
     "making": "Making the PDF…",
     "failed": "Couldn't make the file: {message}",
     "pdf": {
