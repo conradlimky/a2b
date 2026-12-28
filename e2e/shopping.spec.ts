@@ -111,7 +111,7 @@ test("a product link shows its page's name; a shop without a preview keeps the l
   await expect(card.getByLabel("Product link")).toBeVisible();
 });
 
-test("things on the shopping and packing lists are dragged into your own order", async ({ page }) => {
+test("things on the shopping list are dragged into your own order", async ({ page }) => {
   // tall, so the page doesn't scroll along near its edge
   await page.setViewportSize({ width: 1280, height: 1100 });
   await signIn(page, "You", SEOUL);

@@ -48,3 +48,25 @@ test("viewers see the packed case but can't change it", async ({ page }) => {
   await expect(page.getByLabel("Add something to pack")).toHaveCount(0);
   await expect(page.locator("[data-packing] select")).toHaveCount(0);
 });
+
+test("things in a compartment are dragged into your own order, each on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1100 });
+  await signIn(page, "Maya", JAPAN);
+  await page.getByRole("tab", { name: "Packing" }).click();
+  for (const x of ["Socks", "Scarf", "Hat"]) {
+    await page.getByLabel("Add something to pack").fill(x);
+    await page.keyboard.press("Enter");
+  }
+  const rows = page.locator("li[data-pack]");
+  const names = () => rows.evaluateAll((l) => l.map((x) => x.getAttribute("data-pack")));
+  await expect.poll(async () => (await names()).filter((x) => ["Socks", "Scarf", "Hat"].includes(x!))).toEqual(["Socks", "Scarf", "Hat"]);
+  const socks = page.locator('[data-pack="Socks"]');
+  expect((await socks.boundingBox())!.height).toBeLessThan(70);
+  const grip = (await socks.getByRole("button", { name: "Drag Socks" }).boundingBox())!;
+  const to = (await page.locator('[data-pack="Hat"]').boundingBox())!;
+  await page.mouse.move(grip.x + 8, grip.y + grip.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(grip.x + 10, to.y + to.height * 0.7, { steps: 12 });
+  await page.mouse.up();
+  await expect.poll(async () => (await names()).filter((x) => ["Socks", "Scarf", "Hat"].includes(x!))).toEqual(["Scarf", "Hat", "Socks"]);
+});

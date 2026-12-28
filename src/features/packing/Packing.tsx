@@ -82,17 +82,19 @@ function Rows({ pack, items }: { pack: PackingApi; items: ChecklistItem[] }) {
           {pack.editable ? (
             <>
               <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => pack.count(i, n)} />
-              <NativeSelect aria-label={t("where", { name: i.text })} value={slotOf(i) ?? ""} onChange={(e) => pack.put(i, (e.target.value || null) as Slot | null)} className="w-44">
-                <option value="">{t("notPacked")}</option>
-                {SLOTS.map((s) => (
-                  <option key={s} value={s}>
-                    {pack.nameOf(s)}
-                  </option>
-                ))}
-              </NativeSelect>
-              <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => pack.remove(i)}>
-                <Trash2 />
-              </Button>
+              <span className="flex items-center gap-1">
+                <NativeSelect aria-label={t("where", { name: i.text })} value={slotOf(i) ?? ""} onChange={(e) => pack.put(i, (e.target.value || null) as Slot | null)} className="w-40">
+                  <option value="">{t("notPacked")}</option>
+                  {SLOTS.map((s) => (
+                    <option key={s} value={s}>
+                      {pack.nameOf(s)}
+                    </option>
+                  ))}
+                </NativeSelect>
+                <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => pack.remove(i)}>
+                  <Trash2 />
+                </Button>
+              </span>
             </>
           ) : (
             <span className="num font-extrabold">{qtyOf(i)}</span>
