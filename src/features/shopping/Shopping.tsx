@@ -82,6 +82,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
         {items.map((i) => {
           const need = forDay?.(i);
           const link = cleanLink(i.link);
+          const price = i.amount != null && i.currency ? { amount: i.amount * qtyOf(i), currency: i.currency } : null;
           return (
           <SortableRow key={i.id} id={i.id} name={i.text} editable={shop.editable} className="flex min-h-12 items-center gap-1 py-1 sm:gap-2" data-buy={i.text}>
             <input key={String(i.done)} type="checkbox" className="size-5 shrink-0 accent-[var(--action)]" defaultChecked={i.done} disabled={!shop.editable} aria-label={t("tick", { name: i.text })} onChange={(e) => shop.save(i, { done: e.target.checked })} />
@@ -106,12 +107,18 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
               >
                 <span className="sr-only">{t("open", { name: "" })}</span>
                 {i.text}
-                {need && <span className={small} data-for>{t("forStop", { stop: need.stop, n: need.day })}</span>}
+                {/* on a phone the price is here and the stop only read out, so the buttons fit beside it */}
+                {(need || price) && (
+                  <span className={cn(small, !need && "sm:hidden")} data-for={need ? "" : undefined}>
+                    {price && <span className="sm:hidden"><Money {...price} focusable={false} />{need && " · "}</span>}
+                    {need && t.rich("forStop", { name: need.stop, n: need.day, stop: (x) => <span className="max-sm:sr-only">{x}</span> })}
+                  </span>
+                )}
                 {i.shop && <span className={small}>{t("at", { shop: i.shop })}</span>}
               </button>
               )}
               <span className="ml-auto flex shrink-0 items-center">
-                {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="px-1 text-[14px] sm:px-1.5" />}
+                {price && <Money {...price} className="px-1.5 text-[14px] max-sm:hidden" />}
                 {shop.editable ? (
                   <>
                     <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => shop.count(i, n)} />

@@ -1444,7 +1444,7 @@
     "productPage": "Open the product page of {name}",
     "onPlan": "On your plan",
     "for": "Needed for",
-    "forStop": "for {stop}, Day {n}",
+    "forStop": "for <stop>{name}, </stop>Day {n}",
     "needDay": "{more, plural, =0 {Day {n}} one {Day {n} and one more day} other {Day {n} and # more days}}",
     "hire": "Hire it instead",
     "hireThere": "Ski resorts and the shops near them hire it by the day",

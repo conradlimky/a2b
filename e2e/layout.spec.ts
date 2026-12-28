@@ -37,13 +37,14 @@ test("the Map button never sits on a section's last line", async ({ page }) => {
     await page.locator(`#tab-${s}:visible`).click();
     await expect(page.locator(`#tab-${s}:visible`)).toHaveAttribute("aria-selected", "true");
     const main = page.locator("#main:visible");
-    await main.evaluate((m) => m.scrollTo(0, m.scrollHeight));
     const top = (await button.boundingBox())!.y;
-    const room = await main.evaluate((m) => {
+    // to the end again each time: a section still loading grows
+    const room = () => main.evaluate((m) => {
+      m.scrollTo(0, m.scrollHeight);
       const inner = m.querySelector("#planner-panel")!.lastElementChild!;
       return inner.getBoundingClientRect().bottom - parseFloat(getComputedStyle(inner).paddingBottom);
     });
-    expect(room, s).toBeLessThan(top);
+    await expect.poll(room, { message: s }).toBeLessThan(top);
   }
 });
 

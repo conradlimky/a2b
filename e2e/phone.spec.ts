@@ -149,3 +149,13 @@ test("phone: press and hold a thing on the shopping list to move it; a quick swi
   // letting go isn't a tap: the card stays closed
   await expect(page.locator("[data-item-card]")).toHaveCount(0);
 });
+
+test("Shopping rows keep to one line of buttons, with the price and day under the name", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping", exact: true }).click();
+  await page.getByLabel("Add something to buy").fill("Crampons, 20000");
+  await page.getByLabel("Add something to buy").press("Enter");
+  const row = page.locator('[data-buy="Crampons"]');
+  await expect(row).toContainText(/₩20,000 · for .*Day \d/);
+  expect((await row.boundingBox())!.height).toBeLessThan(60);
+});
