@@ -21,6 +21,9 @@ describe("reading a page's head", () => {
     expect(readHead("<title>\n Cream  30 ml </title>", at)).toEqual({ title: "Cream 30 ml", image: null });
     expect(readHead("<p>hi</p>", at)).toBeNull();
   });
+  it("leaves an unknown entity as it is", () => {
+    expect(readHead("<title>A &constructor; B</title>", at)?.title).toBe("A &constructor; B");
+  });
   it("never passes on an address that isn't a web page", () => {
     expect(readHead(`<meta property="og:title" content="x"><meta property="og:image" content="javascript:alert(1)">`, at)).toEqual({ title: "x", image: null });
   });

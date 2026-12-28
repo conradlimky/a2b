@@ -23,6 +23,14 @@ export function webUrl(text: string): string | null {
   }
 }
 
+/** a shop's picture is loaded by everyone who sees the list, so never from a bare number address or a port (a device at home) */
+function pictureUrl(text: string): string | null {
+  const url = webUrl(text);
+  if (!url) return null;
+  const { hostname, port } = new URL(url);
+  return port || /^\[|^[\d.]+$/.test(hostname) ? null : url;
+}
+
 /** what came from a file, a tripmate or a server, checked before it's saved or shown */
 export function cleanLink(x: unknown): ProductLink | null {
   if (!x || typeof x !== "object") return null;
@@ -30,7 +38,7 @@ export function cleanLink(x: unknown): ProductLink | null {
   const to = typeof url === "string" ? webUrl(url) : null;
   if (!to) return null;
   const own = typeof image === "string" && image.length <= MAX_OWN_IMAGE && OWN_IMAGE.test(image);
-  return { url: to, title: typeof title === "string" && title.trim() ? title.trim().slice(0, 300) : null, image: own ? (image as string) : typeof image === "string" ? webUrl(image) : null };
+  return { url: to, title: typeof title === "string" && title.trim() ? title.trim().slice(0, 300) : null, image: own ? (image as string) : typeof image === "string" ? pictureUrl(image) : null };
 }
 
 export const siteOf = (url: string) => new URL(url).hostname.replace(/^(www|m)\./, "");

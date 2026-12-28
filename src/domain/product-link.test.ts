@@ -12,6 +12,9 @@ describe("product links", () => {
     expect(cleanLink({ url: "https://shop.example/1", title: " Cream ", image: "data:image/svg+xml;base64,AAAA" })).toEqual({ url: "https://shop.example/1", title: "Cream", image: null });
     expect(cleanLink({ url: "https://shop.example/1", title: 3, image: "data:image/jpeg;base64,AAAA" })).toEqual({ url: "https://shop.example/1", title: null, image: "data:image/jpeg;base64,AAAA" });
   });
+  it.each(["https://192.168.1.1/reboot", "https://[fd00::1]/x.jpg", "https://nas.example:5001/x.jpg"])("never load a picture from %s", (image) => {
+    expect(cleanLink({ url: "https://shop.example/1", title: null, image })?.image).toBeNull();
+  });
   it("come apart from the name typed with them", () => {
     expect(splitLink("Santal Cream https://shop.example/1")).toEqual({ text: "Santal Cream", url: "https://shop.example/1" });
     expect(splitLink("https://shop.example/1")).toEqual({ text: "", url: "https://shop.example/1" });

@@ -85,10 +85,10 @@ function load(url: URL, signal: AbortSignal): Promise<Got> {
   });
 }
 
-const ENTITY: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const ENTITY = new Map([["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", '"'], ["apos", "'"], ["nbsp", " "]]);
 const decode = (s: string) =>
   s.replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(\w+));/gi, (all, dec, hex, name) => {
-    if (name) return ENTITY[name.toLowerCase()] ?? all;
+    if (name) return ENTITY.get(name.toLowerCase()) ?? all;
     const n = dec ? Number(dec) : parseInt(hex, 16);
     return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : all;
   });
