@@ -132,6 +132,8 @@ test("things on the shopping and packing lists are dragged into your own order",
   await grip.focus();
   await page.keyboard.press("Space");
   await expect(page.getByText(`Picked up ${a}`)).toBeAttached();
+  // the drag library listens for the arrows a moment after the row is picked up
+  await page.waitForTimeout(100);
   await page.keyboard.press("ArrowUp");
   await expect(page.getByText(`${a} is now 2 of`)).toBeAttached();
   await page.keyboard.press("Space");
