@@ -10,8 +10,9 @@ import { useTranslations } from "next-intl";
 import { wearFor, type ConditionsSummary } from "@/domain/conditions";
 import { fallKind } from "@/domain/day-graph";
 import type { TripView } from "@/features/planner/derive";
+import { clock } from "@/lib/display";
 import { fmtDay, fmtDeg } from "@/lib/format";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { fmtDuration } from "@/lib/time";
 import { ConditionsGraph } from "./ConditionsGraph";
 import { Sources } from "./Sources";
 import { TempRange } from "./TempRange";
@@ -25,7 +26,7 @@ function Tiles({ s, anyFall }: { s: ConditionsSummary; anyFall: boolean }) {
     s.coldest && { key: "coldest", value: fmtDeg(s.coldest.lo), note: t("onDay", { n: s.coldest.n }) },
     s.warmest && { key: "warmest", value: fmtDeg(s.warmest.hi), note: t("onDay", { n: s.warmest.n }) },
     s.wetDays != null && { key: "wetDays", value: s.wetDays.toFixed(s.wetDays < 10 ? 1 : 0), note: t(anyFall ? "wetDaysNote" : "snowDaysNote") },
-    s.earliestSunset && { key: "earliestSunset", value: fmtHM(s.earliestSunset.set), note: t("onDay", { n: s.earliestSunset.n }) },
+    s.earliestSunset && { key: "earliestSunset", value: clock(s.earliestSunset.set), note: t("onDay", { n: s.earliestSunset.n }) },
   ].filter((x): x is { key: string; value: string; note: string } => !!x);
   return (
     <dl className="grid grid-cols-2 gap-3 @xl:grid-cols-4">
@@ -75,13 +76,13 @@ function DayRow({ c, scale }: { c: DayConditions; scale: { min: number; max: num
           {sun && (
             <span className="inline-flex items-center gap-1" data-sun>
               <Sun className="size-3.5 text-mute" aria-hidden />
-              {t("sun", { rise: fmtHM(sun.rise), set: fmtHM(sun.set), length: fmtDuration(Math.round(sun.length)) })}
+              {t("sun", { rise: clock(sun.rise), set: clock(sun.set), length: fmtDuration(Math.round(sun.length)) })}
             </span>
           )}
           {sun && (
             <span className="inline-flex items-center gap-1 text-mute">
               <Moon className="size-3.5" aria-hidden />
-              {t("dark", { dusk: fmtHM(sun.dusk) })}
+              {t("dark", { dusk: clock(sun.dusk) })}
             </span>
           )}
         </p>
@@ -96,7 +97,7 @@ function DayRow({ c, scale }: { c: DayConditions; scale: { min: number; max: num
           <p key={e.title} className="inline-flex items-start gap-1 text-[13px]" data-event>
             <Users className="mt-0.5 size-3.5 shrink-0 text-mute" aria-hidden />
             <span>
-              <b className="font-semibold">{e.title}</b> ({fmtHM(e.from)}–{fmtHM(e.to % 1440)}): {e.detail}
+              <b className="font-semibold">{e.title}</b> ({clock(e.from)}–{clock(e.to % 1440)}): {e.detail}
             </span>
           </p>
         ))}

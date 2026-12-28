@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import { rushQuorum, rushWindows } from "@/domain/traffic";
 import type { TripView } from "@/features/planner/derive";
-import { fmtHM } from "@/lib/time";
+import { clock } from "@/lib/display";
 
-const span = (w: [number, number] | null) => (w ? `${fmtHM(w[0])}–${fmtHM(w[1])}` : "–");
+const span = (w: [number, number] | null) => (w ? `${clock(w[0])}–${clock(w[1])}` : "–");
 
 export function Sources({ view, weather, forecast }: { view: TripView; weather: string[] | null; forecast: boolean }) {
   const t = useTranslations("conditions");

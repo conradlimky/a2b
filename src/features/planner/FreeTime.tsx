@@ -6,11 +6,12 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useAddPlace } from "@/data/hooks";
+import { useAddPlace, useProfile } from "@/data/hooks";
 import { freeWindows, gapIdeas, type FreeWindow } from "@/domain/gaps";
 import { buildPlaceItem } from "@/domain/item-ops";
 import { recommend, type Candidate } from "@/domain/recommend";
 import { candidates, nearbyPoint } from "@/features/guides/Ideas";
+import { clock } from "@/lib/display";
 import { hasLatLng } from "@/lib/geo";
 import { keyBetween } from "@/lib/order";
 import { fmtDuration, fmtHM, weekday } from "@/lib/time";
@@ -34,7 +35,7 @@ export function FreeTime({ day, plan, trip, now }: Props) {
   return (
     <div className="mt-2 grid gap-1.5 print:hidden" data-free-time>
       {windows.map((w) => (
-        <Window key={w.after.id} w={w} day={day} plan={plan} trip={trip} label={t("free", { from: fmtHM(w.from), to: fmtHM(w.to), length: fmtDuration(w.to - w.from) })} />
+        <Window key={w.after.id} w={w} day={day} plan={plan} trip={trip} label={t("free", { from: clock(w.from), to: clock(w.to), length: fmtDuration(w.to - w.from) })} />
       ))}
     </div>
   );
@@ -65,6 +66,7 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
   const t = useTranslations("gaps");
   const tripId = view.bundle.trip.id;
   const add = useAddPlace(tripId);
+  const usual = useProfile().data?.defaultTravelMode;
   // the same list (and cache) as Itinerary → Ideas
   const { data, isPending } = useQuery({ queryKey: ["trips", tripId, "ideas"], queryFn: () => candidates(view.bundle), staleTime: 5 * 60_000 });
   const spot = [w.after, w.before].find(hasLatLng) ?? null;
@@ -84,13 +86,13 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
     const k = plan.items.indexOf(w.after);
     const sortKey = keyBetween(w.after.sortKey, plan.items[k + 1]?.sortKey ?? null);
     const item = {
-      ...buildPlaceItem(view.bundle, { dayPlanId: plan.plan.id }, { name: c.name, lat: c.lat, lng: c.lng, address: c.address, kind: c.kind }, crypto.randomUUID()),
+      ...buildPlaceItem(view.bundle, { dayPlanId: plan.plan.id }, { name: c.name, lat: c.lat, lng: c.lng, address: c.address, kind: c.kind }, crypto.randomUUID(), usual),
       sortKey,
       startTime: fmtHM(start),
       durationMinutes: minutes,
     };
     add.mutate(item, {
-      onSuccess: () => toast.success(t("added", { name: c.name, time: fmtHM(start) })),
+      onSuccess: () => toast.success(t("added", { name: c.name, time: clock(start) })),
       onError: (e) => toast.error(e.message),
     });
   };
@@ -103,7 +105,7 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
             <span className="font-semibold">{c.name}</span>
             <span className="block text-[13px] text-mute">
               {[
-                t("slot", { from: fmtHM(fit.start), to: fmtHM(fit.start + fit.minutes) }),
+                t("slot", { from: clock(fit.start), to: clock(fit.start + fit.minutes) }),
                 t("travel", { there: fit.travelIn, on: fit.travelOut, next: w.before ? "yes" : "no" }),
                 !fit.hoursKnown && t("hoursUnknown"),
               ].filter(Boolean).join(" · ")}
@@ -111,7 +113,7 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
           </span>
           <button type="button" onClick={() => put(c, fit.start, fit.minutes)}
             className="inline-flex min-h-10 items-center gap-1 rounded-lg bg-action px-3 font-semibold text-action-ink hover:opacity-90">
-            <Plus className="size-4" aria-hidden /> {t("addAt", { time: fmtHM(fit.start) })}
+            <Plus className="size-4" aria-hidden /> {t("addAt", { time: clock(fit.start) })}
             <span className="sr-only"> ({c.name})</span>
           </button>
         </li>

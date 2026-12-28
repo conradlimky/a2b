@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { DiffDay, RowState } from "@/domain/ai/diff";
 import type { Skip } from "@/domain/ai/proposal";
+import { clockText } from "@/lib/display";
 import { fmtDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -44,12 +45,12 @@ export function ProposalView({ diff, skipped, status, busy, onAccept, onReject }
                 {p.rows.map((r) => (
                   <li key={r.id} data-change={r.state} className={cn("flex gap-2", TONE[r.state])}>
                     <span aria-hidden className="w-3 shrink-0 text-center">{MARK[r.state]}</span>
-                    <span className="num w-11 shrink-0">{r.time ?? ""}</span>
+                    <span className="num min-w-11 shrink-0">{clockText(r.time)}</span>
                     <span className="min-w-0 flex-1">
                       {r.name}
                       {r.state !== "same" && (
                         <span className="ml-1.5 text-[12px] font-medium no-underline">
-                          {r.state === "time" ? t("state.time", { was: r.was ?? "–" }) : t(`state.${r.state}`)}
+                          {r.state === "time" ? t("state.time", { was: clockText(r.was) || "–" }) : t(`state.${r.state}`)}
                         </span>
                       )}
                     </span>

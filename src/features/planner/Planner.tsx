@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useTrip } from "@/data/hooks";
+import { useProfile, useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
+import { DEFAULT_DISPLAY, setDisplay } from "@/lib/display";
 import { fmtDateRange } from "@/lib/format";
 import { deriveTrip } from "./derive";
 import { Overview } from "@/features/overview/Overview";
@@ -60,6 +61,9 @@ export function Planner({ tripId }: { tripId: string }) {
   const t = useTranslations("planner");
   const { data, isPending } = useTrip(tripId);
   const view = useMemo(() => (data ? deriveTrip(data) : null), [data]);
+  const profile = useProfile().data;
+  const { units, timeFormat } = profile ?? DEFAULT_DISPLAY;
+  setDisplay({ units, timeFormat });
   if (isPending) return <PlannerSkeleton />;
   if (!view)
     return (
@@ -75,7 +79,7 @@ export function Planner({ tripId }: { tripId: string }) {
   return (
     <>
       <TripLive tripId={tripId} />
-      <PlannerBody view={view} />
+      <PlannerBody key={units + timeFormat} view={view} />
     </>
   );
 }

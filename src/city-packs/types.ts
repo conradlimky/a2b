@@ -51,6 +51,8 @@ export interface CityPack {
   center: LatLng;
   radiusKm: number;
   timezone: string;
+  /** what `fares` and the stored routes' fares are in, whatever currency a trip is kept in */
+  currency: string;
   holidays: Record<string, string>;
   rush: RushSource[];
   normals: Record<number, ClimateNormal[]>;

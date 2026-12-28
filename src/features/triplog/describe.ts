@@ -1,6 +1,7 @@
 /** Words for a booking's times, through a translator so the logic stays testable. */
 import { nights, tzCity, zoneSpan } from "@/domain/reservations";
 import type { Reservation, ReservationType } from "@/domain/types";
+import { clockText } from "@/lib/display";
 import { fmtDay } from "@/lib/format";
 import { fmtDuration } from "@/lib/time";
 import { TRANSPORT } from "./icons";
@@ -30,7 +31,7 @@ export function describeBooking(r: Reservation, t: T, tripTz: string): BookingLi
   const s = zoneSpan(r, tripTz);
   if (!s) return null;
   const [a, b] = endWords(r.type);
-  const at = (time: string | null, place: string) => [time, place].filter(Boolean).join(" ");
+  const at = (time: string | null, place: string) => [clockText(time), place].filter(Boolean).join(" ");
   if (!s.from) {
     // arrival only
     const to = s.to!;
@@ -43,10 +44,10 @@ export function describeBooking(r: Reservation, t: T, tripTz: string): BookingLi
     const detail = [fmtDay(s.from.date), s.minutes != null && s.minutes > 0 ? fmtDuration(s.minutes) : null].filter(Boolean).join(" · ");
     return { main: from + to, detail, zones: zoneNote(r, t, tripTz) };
   }
-  const when = (date: string, time: string | null) => [fmtDay(date), time].filter(Boolean).join(" ");
+  const when = (date: string, time: string | null) => [fmtDay(date), clockText(time)].filter(Boolean).join(" ");
   const main = s.to && s.to.date !== s.from.date
     ? `${t(a, { at: when(s.from.date, s.from.time) })} → ${t(b, { at: when(s.to.date, s.to.time) })}`
-    : `${when(s.from.date, s.from.time)}${s.to?.time ? `–${s.to.time}` : ""}`;
+    : `${when(s.from.date, s.from.time)}${s.to?.time ? `–${clockText(s.to.time)}` : ""}`;
   const n = nights(r).length;
   const detail = r.type === "lodging" && n ? t("nights", { n }) : "";
   return { main, detail, zones: zoneNote(r, t, tripTz) };

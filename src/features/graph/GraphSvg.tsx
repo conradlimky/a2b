@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import { clamp, GRAPH_FROM, GRAPH_TO, tempExtremes, type DayModel, type GraphMode } from "@/domain/day-graph";
 import { rushCount } from "@/domain/traffic";
+import { clock } from "@/lib/display";
 import { fmtDeg } from "@/lib/format";
 import { skyColour, tempColour } from "@/lib/sky";
 import { altitudeAt, goldenEvening } from "@/lib/sun";
-import { fmtHM } from "@/lib/time";
 import { textOn } from "@/lib/colour";
 
 export interface Geo {
@@ -25,7 +25,8 @@ export const geometry = (W: number, big: boolean): Geo => {
   return { W, H, ph: H - axH - stH, stH, big, X: (m) => ((m - GRAPH_FROM) / (GRAPH_TO - GRAPH_FROM)) * W };
 };
 
-const fmtTick = (m: number) => (m >= 1440 ? "24:00" : fmtHM(m));
+/** "9:00", "24:00" at the end; just "9 am" on a 12-hour clock, which has less room. */
+const fmtTick = (m: number) => (m >= 1440 ? clock(m).replace("00:00", "24:00") : clock(m)).replace(":00\u00a0", "\u00a0");
 
 function ridge(W: number, base: number, seed: number) {
   let s = seed;
@@ -61,7 +62,7 @@ function Weather({ M, g, gid, seed }: { M: DayModel; g: Geo; gid: string; seed: 
       <g key={up ? "rise" : "set"} data-sun-edge={up ? "rise" : "set"}>
         <path d={`M${x - r} ${hy} A${r} ${r} 0 0 1 ${x + r} ${hy}Z`} fill="var(--win)" stroke="#fff" strokeWidth={1.5} />
         <text x={clamp(x, 22, W - 22)} y={Math.min(ph - 3, hy + (big ? 20 : 13))} textAnchor="middle" fill="#fff" fontWeight={700} fontSize={big ? 13 : 10.5} paintOrder="stroke" stroke="#0008" strokeWidth={2.5}>
-          {up ? "↑" : "↓"} {fmtHM(m)}
+          {up ? "↑" : "↓"} {clock(m)}
         </text>
       </g>
     );
@@ -79,7 +80,7 @@ function Weather({ M, g, gid, seed }: { M: DayModel; g: Geo; gid: string; seed: 
       <rect width={W} height={ph} fill={`url(#${gid}v)`} />
       {gold != null && glowEnd != null && (
         <rect data-golden x={X(gold)} width={Math.max(0, X(glowEnd) - X(gold))} height={ph} fill="var(--win)" opacity={0.22}>
-          <title>{t("golden", { from: fmtHM(gold), to: fmtHM(glowEnd) })}</title>
+          <title>{t("golden", { from: clock(gold), to: clock(glowEnd) })}</title>
         </rect>
       )}
       <line x1={0} x2={W} y1={hy} y2={hy} stroke="#fff" strokeOpacity={0.5} strokeDasharray="2 5" />
@@ -123,7 +124,7 @@ function Temperature({ M, g, gid }: { M: DayModel; g: Geo; gid: string }) {
     <g key={key} data-temp-pin={key}>
       <circle cx={X(m)} cy={Y(T(m))} r={big ? 5 : 3.5} fill="var(--surface)" stroke="var(--ink)" strokeWidth={2} />
       <text x={clamp(X(m), 26, W - 26)} y={clamp(Y(T(m)) + (above ? -9 : big ? 20 : 14), 11, ph - 2)} textAnchor="middle" fill="var(--ink)" fontWeight={700} fontSize={big ? 13 : 11}>
-        {big ? t("pinAt", { t: fmtDeg(T(m)), at: fmtHM(m) }) : fmtDeg(T(m))}
+        {big ? t("pinAt", { t: fmtDeg(T(m)), at: clock(m) }) : fmtDeg(T(m))}
       </text>
     </g>
   );
@@ -193,11 +194,11 @@ function Traffic({ M, g, gid }: { M: DayModel; g: Geo; gid: string }) {
   else if (M.quiet) {
     const near = M.events.some((e) => Math.abs(X((Math.max(e.from, GRAPH_FROM) + Math.min(e.to, GRAPH_TO)) / 2) - W / 2) < W * 0.3);
     labels.push(lab(near ? W * 0.75 : W / 2, M.quiet.why === "holiday" ? t("noRushHoliday", { name: M.quiet.holiday ?? "" }) : t("noRushWeekend"), "quiet", "no-rush"));
-  } else M.rush.forEach(([a, b]) => labels.push(lab(X((a + b) / 2), t("rushLabel", { from: fmtHM(a), to: fmtHM(b) }), `r${a}`, "rush")));
+  } else M.rush.forEach(([a, b]) => labels.push(lab(X((a + b) / 2), t("rushLabel", { from: clock(a), to: clock(b) }), `r${a}`, "rush")));
   const events = M.events.map((e) => {
     const a = Math.max(e.from, GRAPH_FROM);
     const b = Math.min(e.to, GRAPH_TO);
-    const text = big || b - a >= 150 ? t("eventLabel", { label: e.short, from: fmtHM(e.from), to: fmtHM(e.to) }) : e.short;
+    const text = big || b - a >= 150 ? t("eventLabel", { label: e.short, from: clock(e.from), to: clock(e.to) }) : e.short;
     return { e, a, b, text };
   });
   const eventBands = events.map(({ e, a, b, text }) => (

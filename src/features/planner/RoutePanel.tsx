@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import { seoulTaxiBand } from "@/city-packs/seoul";
 import type { CityPack, CrowdEvent, RouteStep } from "@/city-packs/types";
 import { Money } from "@/features/budget/MoneyText";
+import { clock, fmtKm } from "@/lib/display";
 import { textOn } from "@/lib/colour";
-import { fmtKm } from "@/lib/format";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { fmtDuration } from "@/lib/time";
 import type { NamedPoint } from "@/providers/directions";
 import { providers } from "@/providers/registry";
 import { SPEED_KMH } from "@/providers/routing/usual";
@@ -72,7 +72,7 @@ export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) 
   } else basis = t.rich("bike", { fee: () => m(1000) });
   return (
     <div id={id} data-route-panel className="mb-1 ml-6 grid gap-2 rounded-lg border-2 border-line bg-sunk/50 p-3 text-[13px] text-mute">
-      {leg.depart != null && <p className="num font-semibold text-ink">{t("leaves", { time: fmtHM(leg.depart) })}</p>}
+      {leg.depart != null && <p className="num font-semibold text-ink">{t("leaves", { time: clock(leg.depart) })}</p>}
       {route.quality === "known" && route.steps.length > 0 && (
         <>
           <p>

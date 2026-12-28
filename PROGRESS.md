@@ -457,6 +457,10 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Tonight also says what weather to dress for tomorrow**: the range, how cold it feels when you set off, and the first rain or snow.
 - **Review of everything since the last push**, seven fixes: rain and snow are counted in the hour they fall (day graph and warnings were an hour late); streets and nearby places that couldn't be fetched are asked for again after a minute; two stops at one address no longer switch street routes off for a minute; an arrival day keeps its free evening; Today takes the travel out of what's left of a gap; one lost request no longer blanks place search; a photo that can't be removed says so.
 - **A stop's ⋯ menu has Delete** (with Undo), and a day's ⋯ menu has **Focus on day N**: the map goes to that day and hides the other days' pins, routes and bookings; the same item then reads Show all days.
+- **Settings that did nothing now work**: Distances (miles), Clock (12-hour) and Usual way of getting around (new stops start with it) were saved but never read.
+- Focus follows you: opening a stop, chip or Trip Log visit on another day takes the map there instead of leaving it on hidden pins.
+- **Fixed**: Seoul fares were labelled in the trip's currency (US$1,550.00 for a subway ride in the public guide); they're in won now, whatever the trip is kept in. No tilde before a visit's end time.
+- **Fixed**: a booking priced in the home currency (a flight in S$ on a yen trip) was left out of the planned costs; it counts at the trip's home rate.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

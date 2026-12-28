@@ -29,7 +29,5 @@ export function fmtMoney(amount: number, currency: string): string {
   return f.format(amount);
 }
 
-export const fmtKm = (meters: number) => (meters < 950 ? `${Math.round(meters / 10) * 10} m` : `${(meters / 1000).toFixed(meters < 9500 ? 1 : 0)} km`);
-
 /** −3° with a true minus sign. */
 export const fmtDeg = (v: number) => `${Math.round(v) < 0 ? "−" : ""}${Math.abs(Math.round(v))}°`;

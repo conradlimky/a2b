@@ -8,7 +8,8 @@ import type { Item } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
 import { useRoute, type Leg } from "@/features/planner/legs";
 import { usePlannerUi } from "@/features/planner/ui-store";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { clock } from "@/lib/display";
+import { fmtDuration } from "@/lib/time";
 import type { DirectionsLinkProvider, NamedPoint } from "@/providers/directions";
 import { usePushTimes } from "./push";
 
@@ -62,22 +63,22 @@ export function NowNext({ view, stops, items, all, legs, dir, bed, editable, now
       {now ? (
         <p data-now>
           <span className="font-semibold">{t("nowLabel")}</span> {now.item.name}{" "}
-          <span className="text-mute">{t("until", { time: fmtHM(now.end!) })}</span>
+          <span className="text-mute">{t("until", { time: clock(now.end!) })}</span>
         </p>
       ) : null}
       {next ? (
         <div className="grid gap-1" data-next>
           <p>
             <span className="font-semibold">{t("nextLabel")}</span> {next.item.name}{" "}
-            <span className="text-mute">{t("at", { time: fmtHM(next.start!) })}</span>
+            <span className="text-mute">{t("at", { time: clock(next.start!) })}</span>
           </p>
           <p className="flex flex-wrap items-center gap-x-3 text-[14px]">
             {leave != null && (
               <span className="inline-flex items-center gap-1" data-leave-by>
                 <Clock className="size-3.5 text-mute" aria-hidden />
                 {leave > nowMin
-                  ? t("leaveBy", { time: fmtHM(leave), wait: fmtDuration(leave - nowMin) })
-                  : t("leaveNow", { time: fmtHM(leave) })}
+                  ? t("leaveBy", { time: clock(leave), wait: fmtDuration(leave - nowMin) })
+                  : t("leaveNow", { time: clock(leave) })}
               </span>
             )}
             {link && (

@@ -17,9 +17,10 @@ import { WarningChips } from "@/features/planner/Warnings";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useDayWeather } from "@/features/conditions/trip-weather";
+import { clock, clockText } from "@/lib/display";
 import { fmtDeg } from "@/lib/format";
 import { hasLatLng, type LatLng } from "@/lib/geo";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { fmtDuration } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
 import { NowNext } from "./NowNext";
@@ -72,7 +73,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
         {d.sun && (
           <span className="inline-flex items-center gap-1">
             <Sun className="size-3.5 text-mute" aria-hidden />
-            {t("sun", { rise: fmtHM(d.sun.rise), set: fmtHM(d.sun.set) })}
+            {t("sun", { rise: clock(d.sun.rise), set: clock(d.sun.set) })}
           </span>
         )}
       </section>
@@ -100,8 +101,8 @@ export function TodayDay({ view, d, nowMin }: Props) {
             const wet = start != null && end != null && status !== "done" ? wetAt(item, start, end, w?.hours ?? null) : null;
             return (
               <li key={item.id} data-today-stop={status} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-2 max-sm:gap-2 max-sm:px-1", status === "now" && "bg-sunk")}>
-                <span className="num w-[92px] shrink-0 max-sm:w-[78px] max-sm:text-[12px] text-[13px] text-mute">
-                  {start != null && end != null ? `${fmtHM(start)}–${fmtHM(end)}` : isNote ? item.startTime : t("noTime")}
+                <span className="w-[92px] shrink-0 tabular-nums max-sm:w-[78px] max-sm:text-[12px] text-[13px] text-mute">
+                  {start != null && end != null ? `${clock(start)}–\u200b${clock(end)}` : isNote ? clockText(item.startTime) : t("noTime")}
                 </span>
                 <span className="grid w-7 shrink-0 place-items-center" aria-hidden>
                   {isNote ? <StickyNote className="size-4 text-mute" /> : <StopBadge label={current.labels.get(item.id) ?? ""} colour={d.colour} />}
@@ -165,7 +166,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
           {back && last && (
             <p className="text-[14px]" data-way-back>
               {t("wayBack", { name: last.name, time: fmtDuration(Math.max(1, Math.round(back.route.seconds / 60))), mode: back.mode })}{" "}
-              {back.mode === "transit" && view.city?.lastTransit != null && <>{t("lastTrains", { time: fmtHM(view.city.lastTransit) })} </>}
+              {back.mode === "transit" && view.city?.lastTransit != null && <>{t("lastTrains", { time: clock(view.city.lastTransit) })} </>}
               <a className="font-semibold text-action hover:underline" href={dir.url(last, { ...home!, name: endName! }, back.mode)} target="_blank" rel="noreferrer">
                 {t("directions")}
                 <span className="sr-only"> ({endName})</span>

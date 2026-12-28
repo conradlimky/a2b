@@ -4,9 +4,9 @@
  * Drawing lives in src/features/graph/.
  */
 import type { CityPack, CrowdEvent } from "@/city-packs/types";
+import { clock } from "@/lib/display";
 import { fmtDeg } from "@/lib/format";
 import { altitudeAt, goldenEvening, type SunDay } from "@/lib/sun";
-import { fmtHM } from "@/lib/time";
 import { commuterDay, eventsOn, type DayKind, rushCount, rushQuorum, rushWindows } from "./traffic";
 
 /** The x axis: 05:00 to 24:00 in the trip's time zone. */
@@ -192,8 +192,8 @@ export function readout(M: DayModel, mode: GraphMode, m: number): Part[] {
     }
     if (M.sun) {
       out.push(skyPart(M.sun, m));
-      if (Math.abs(m - M.sun.rise) <= 12) out.push(["sunrise", { at: fmtHM(M.sun.rise) }]);
-      if (Math.abs(m - M.sun.set) <= 12) out.push(["sunset", { at: fmtHM(M.sun.set) }]);
+      if (Math.abs(m - M.sun.rise) <= 12) out.push(["sunrise", { at: clock(M.sun.rise) }]);
+      if (Math.abs(m - M.sun.set) <= 12) out.push(["sunset", { at: clock(M.sun.set) }]);
     }
   } else if (mode === "temp") {
     const t = M.temp(m);
@@ -223,19 +223,19 @@ export function readout(M: DayModel, mode: GraphMode, m: number): Part[] {
 export function finding(M: DayModel, mode: GraphMode): Part[] {
   const out: Part[] = [];
   if (mode === "weather") {
-    if (M.sun) out.push(["fSun", { rise: fmtHM(M.sun.rise), set: fmtHM(M.sun.set), golden: fmtHM(goldenEvening(M.sun)[0] ?? M.sun.set) }]);
+    if (M.sun) out.push(["fSun", { rise: clock(M.sun.rise), set: clock(M.sun.set), golden: clock(goldenEvening(M.sun)[0] ?? M.sun.set) }]);
     if (M.live) out.push(["fLive"]);
     else if (M.anyFall && M.snowChance != null) out.push(["fWet", wetValues(M)]);
     else if (M.snowChance) out.push(["fSnow", { n: Math.max(1, Math.round(1 / M.snowChance)) }]);
   } else if (mode === "temp") {
     const x = tempExtremes(M);
-    if (x) out.push(["fTemp", { lo: fmtDeg(M.temp(x.min)!), loAt: fmtHM(x.min), hi: fmtDeg(M.temp(x.max)!), hiAt: fmtHM(x.max) }]);
+    if (x) out.push(["fTemp", { lo: fmtDeg(M.temp(x.min)!), loAt: clock(x.min), hi: fmtDeg(M.temp(x.max)!), hiAt: clock(x.max) }]);
     else out.push(["noTemp"]);
   } else {
     if (!M.city) out.push(["away"]);
     else if (M.quiet) out.push(["fNoRush"]);
-    else out.push(["fRush", { windows: M.rush.map(([a, b]) => `${fmtHM(a)}–${fmtHM(b)}`).join("|") }]);
-    for (const e of M.events) out.push(["fEvent", { title: e.title, from: fmtHM(e.from), to: fmtHM(e.to) }]);
+    else out.push(["fRush", { windows: M.rush.map(([a, b]) => `${clock(a)}–${clock(b)}`).join("|") }]);
+    for (const e of M.events) out.push(["fEvent", { title: e.title, from: clock(e.from), to: clock(e.to) }]);
   }
   return out;
 }

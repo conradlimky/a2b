@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { mapContent, routesGeoJson } from "@/features/map/features";
 import { PALETTE } from "@/lib/colour";
-import { fmtDateRange, fmtDeg, fmtKm, fmtMoney } from "@/lib/format";
+import { fmtDateRange, fmtDeg, fmtMoney } from "@/lib/format";
+import { fareCurrency } from "@/city-packs";
+import { fmtKm } from "@/lib/display";
 import { stopLabels } from "@/lib/labels";
 import { buildSeeds } from "@/seed";
 import { snowfieldStyle } from "@/providers/map/styles";
@@ -94,6 +96,14 @@ describe("map content", () => {
     const kept = japan.reservations.filter((r) => r.lat != null && (!r.startAt || (r.startAt.slice(0, 10) <= d2.date! && (r.endAt ?? r.startAt).slice(0, 10) >= d2.date!)));
     expect(c.bookings.map((b) => b.id)).toEqual(kept.map((r) => r.id));
     expect(kept.length).toBeLessThan(mapContent(japan).bookings.length);
+    // opening something on another day takes the focus there
+    usePlannerUi.getState().focusDay(all[3]);
+    expect(all.filter((id) => !usePlannerUi.getState().hiddenDays[id])).toEqual([all[3]]);
+    // days hidden by hand stay hidden
+    showOnly(null, all);
+    usePlannerUi.getState().toggleDay(all[0]);
+    usePlannerUi.getState().focusDay(all[0]);
+    expect(usePlannerUi.getState().hiddenDays[all[0]]).toBe(true);
     showOnly(null, all);
     expect(mapContent(japan, { hiddenDays: usePlannerUi.getState().hiddenDays })).toEqual(mapContent(japan));
   });
@@ -113,6 +123,13 @@ describe("map content", () => {
   it("has a tile-free fallback style", () => {
     const s = snowfieldStyle("dark", { lat: 37.5, lng: 127 });
     expect(s.layers.map((l) => l.id)).toEqual(["field", "grid"]);
+  });
+});
+
+describe("fares", () => {
+  it("are in the city's own money, whatever the trip is kept in", () => {
+    expect(fareCurrency([{ lat: null, lng: null }, { lat: 37.5796, lng: 126.977 }])).toBe("KRW");
+    expect(fareCurrency([{ lat: 35.68, lng: 139.76 }])).toBeNull();
   });
 });
 

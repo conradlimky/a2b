@@ -13,7 +13,7 @@ import { changeDates } from "@/domain/trip-ops";
 import type { Item, Role, TripBundle } from "@/domain/types";
 import { auth, recordCalls, repository } from ".";
 import { enqueue, isNetworkError, mustQueue, offlineRead } from "./offline";
-import type { AuthUser, ProfilePatch, TripPatch } from "./types";
+import type { AuthUser, Profile, ProfilePatch, TripPatch } from "./types";
 
 export const keys = {
   trips: ["trips"] as const,
@@ -238,7 +238,7 @@ export function useAddPlace(tripId: string) {
   return {
     ...m,
     add(target: Target, place: NewPlace, opts?: Parameters<typeof m.mutate>[1]) {
-      const item = buildPlaceItem(qc.getQueryData<TripBundle>(keys.trip(tripId))!, target, place, crypto.randomUUID());
+      const item = buildPlaceItem(qc.getQueryData<TripBundle>(keys.trip(tripId))!, target, place, crypto.randomUUID(), qc.getQueryData<Profile>(keys.profile)?.defaultTravelMode);
       m.mutate(item, opts);
       return item.id;
     },

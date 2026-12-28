@@ -13,7 +13,8 @@ import { useDayWeather } from "@/features/conditions/trip-weather";
 import type { DayView, PlanView } from "@/features/planner/derive";
 import type { Leg } from "@/features/planner/legs";
 import { useSun } from "@/design/sun-store";
-import { parseHM, fmtHM } from "@/lib/time";
+import { clock } from "@/lib/display";
+import { parseHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { mount, roadScene, setVisible, snowScene, unmount, type Scene } from "./anim";
 import { useGraphStore, type GraphPlace } from "./graph-store";
@@ -127,7 +128,7 @@ export function DayGraph({ day, plan, legs, city, place, big = false }: Props) {
     return GRAPH_FROM + ((clientX - r.left) / r.width) * (GRAPH_TO - GRAPH_FROM);
   };
   const show = (m: number) => setAt(clamp(Math.round(m / 5) * 5, GRAPH_FROM, GRAPH_TO));
-  const text = at == null ? "" : [fmtHM(at), ...readout(model, mode, at).map(say)].join(" · ");
+  const text = at == null ? "" : [clock(at), ...readout(model, mode, at).map(say)].join(" · ");
   const x = at != null && g ? g.X(at) : 0;
   const tipLeft = g ? (x > g.W * 0.55 ? undefined : x + 10) : 0;
   const tipRight = g && x > g.W * 0.55 ? g.W - x + 10 : undefined;

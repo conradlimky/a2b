@@ -57,6 +57,8 @@ test.describe("M11 guides, ideas, journal", () => {
   test("using a guide copies its days and Plan B into a new trip", async ({ page }) => {
     await signIn(page, "Maya", "/");
     await page.goto("/guides/seoul-in-two-winter-days");
+    // fares are in the city's money, though the guide itself has no currency
+    await expect(day(page, 1).locator("[data-leg-cost]").first()).toHaveText(/^₩/);
     await page.getByRole("button", { name: "Use this guide" }).click();
     await expect(page).toHaveURL(/\/trips\/[0-9a-f-]{36}$/);
     await expect(page.locator("[data-day-chip]:visible")).toHaveCount(2);

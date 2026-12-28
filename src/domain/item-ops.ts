@@ -1,7 +1,7 @@
 /** Pure item operations shared by both backends: build a new place item, move it, hours text. */
 import type { OpeningHours, PlaceDetails } from "@/providers/places/types";
 import { bySortKey, keyBetween } from "@/lib/order";
-import type { Item, ItemKind, TripBundle } from "./types";
+import type { Item, ItemKind, TravelMode, TripBundle } from "./types";
 
 /** Where an item lives: a day's plan (D60: there are no lists). */
 export type Target = { dayPlanId: string };
@@ -36,7 +36,7 @@ export function targetExists(b: TripBundle, t: Target): boolean {
   return b.plans.some((p) => p.id === t.dayPlanId);
 }
 
-export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string): Item {
+export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string, mode: TravelMode = "transit"): Item {
   return {
     id,
     tripId: b.trip.id,
@@ -59,7 +59,7 @@ export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string
     costCurrency: null,
     urls: p.urls ?? [],
     bookingStatus: "none",
-    travelModeToNext: "transit",
+    travelModeToNext: mode,
     openingHoursText: p.openingHoursText ?? "",
     closedWeekdays: p.closedWeekdays ?? [],
     locked: false,

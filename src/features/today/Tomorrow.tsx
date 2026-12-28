@@ -9,9 +9,10 @@ import type { DayView } from "@/features/planner/derive";
 import { useRoute } from "@/features/planner/legs";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { useWarningText } from "@/features/planner/Warnings";
+import { clock } from "@/lib/display";
 import { fmtDeg } from "@/lib/format";
 import { hasLatLng } from "@/lib/geo";
-import { fmtHM, parseHM } from "@/lib/time";
+import { parseHM } from "@/lib/time";
 
 export function Tomorrow({ d }: { d: DayView }) {
   const t = useTranslations("today");
@@ -30,14 +31,14 @@ export function Tomorrow({ d }: { d: DayView }) {
   return (
     <>
       <p className="text-[14px]" data-tomorrow>
-        {t("tomorrow", { time: fmtHM(start), name: first.name })}{" "}
-        {leg && <span className="font-semibold">{t("tomorrowLeave", { time: fmtHM(leaveBy(start, leg.route.seconds)) })}</span>}
+        {t("tomorrow", { time: clock(start), name: first.name })}{" "}
+        {leg && <span className="font-semibold">{t("tomorrowLeave", { time: clock(leaveBy(start, leg.route.seconds)) })}</span>}
       </p>
       {w?.daily && (
         <p className="text-[14px]" data-tomorrow-weather>
           {[
             t("weather", { lo: fmtDeg(w.daily.lo), hi: fmtDeg(w.daily.hi), basis: w.daily.basis }) + ".",
-            feels != null && t("tomorrowFeels", { feels: fmtDeg(feels), time: fmtHM(out) }),
+            feels != null && t("tomorrowFeels", { feels: fmtDeg(feels), time: clock(out) }),
             wet && warning({ kind: "wet", ...wet }) + ".",
           ].filter(Boolean).join(" ")}
         </p>

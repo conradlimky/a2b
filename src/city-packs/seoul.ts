@@ -83,6 +83,7 @@ export const seoul: CityPack = {
   center: C.center,
   radiusKm: C.radius,
   timezone: "Asia/Seoul",
+  currency: "KRW",
   holidays: C.holidays,
   rush,
   normals: Object.fromEntries(Object.entries(C.normals).map(([m, list]) => [Number(m), list.map((n) => ({ source: n.short, hi: n.hi, lo: n.lo }))])),

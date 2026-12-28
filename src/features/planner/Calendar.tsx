@@ -8,8 +8,8 @@ import { useUpdateItem } from "@/data/hooks";
 import { calendarPatch, hourRange, lanes } from "@/domain/calendar";
 import { liveIndex } from "@/domain/today";
 import { schedule } from "@/domain/warnings";
+import { clock } from "@/lib/display";
 import { fmtDay } from "@/lib/format";
-import { fmtHM } from "@/lib/time";
 import { CalendarBlock, type BlockMove } from "./CalendarBlock";
 import type { DayView, TripView } from "./derive";
 import { usePlannerUi } from "./ui-store";
@@ -78,7 +78,7 @@ export function Calendar({ view, editable }: { view: TripView; editable: boolean
           <div className="relative" style={{ height: (hi - lo) * ppm }}>
             {hours.map((h) => (
               <span key={h} className="num absolute right-1.5 -translate-y-1/2 text-[11px] text-mute" style={{ top: (h - lo) * ppm }}>
-                {fmtHM(h)}
+                {clock(h)}
               </span>
             ))}
           </div>

@@ -12,8 +12,9 @@ import { NotificationBell } from "@/features/notifications/Bell";
 import type { TripView } from "@/features/planner/derive";
 import { TABS } from "@/features/planner/tabs";
 import type { PlannerTab } from "@/features/planner/ui-store";
+import { clock } from "@/lib/display";
 import { fmtDateRange, fmtDay } from "@/lib/format";
-import { fmtHM, minutesInTz } from "@/lib/time";
+import { minutesInTz } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { useStage } from "@/three/useStage";
 import { buildCase, type CaseData, type CaseScene } from "./caseScene";
@@ -41,8 +42,8 @@ function caseData(view: TripView, words: { toGo: (n: number) => string; day: (n:
       .filter((r) => r.points.length > 1),
     phone: {
       top: d?.date ? fmtDay(d.date) : d ? words.day(d.n) : "",
-      big: mins != null ? fmtHM(mins) : phase.phase === "before" ? words.toGo(phase.daysToGo) : words.day(d?.n ?? 1),
-      rows: stops.slice(0, 3).map((s) => ({ small: s.start != null ? fmtHM(s.start) : words.day(d.n), text: s.item.name })),
+      big: mins != null ? clock(mins) : phase.phase === "before" ? words.toGo(phase.daysToGo) : words.day(d?.n ?? 1),
+      rows: stops.slice(0, 3).map((s) => ({ small: s.start != null ? clock(s.start) : words.day(d.n), text: s.item.name })),
     },
   };
 }

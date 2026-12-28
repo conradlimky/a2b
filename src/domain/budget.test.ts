@@ -81,6 +81,15 @@ describe("Seoul seed", () => {
     expect(Math.round(total / 10_000) * 10_000).toBe(190_000);
   });
 
+  it("a booking paid in the home currency counts, at the trip's home rate; one in another currency can't", () => {
+    const b = buildJapanSeed();
+    const flight = b.reservations.find((r) => r.currency === "SGD" && r.cost)!;
+    const bare = { ...b, expenses: [] };
+    expect(plannedCosts(bare).find((p) => p.id === flight.id)?.minor).toBe(Math.round(flight.cost! / b.trip.homeRate!));
+    const eur = { ...bare, reservations: b.reservations.map((r) => (r.id === flight.id ? { ...r, currency: "EUR" } : r)) };
+    expect(plannedCosts(eur).some((p) => p.id === flight.id)).toBe(false);
+  });
+
   it("splits the totals by day and category", () => {
     const s = summarise(buildSeoulSeed());
     expect(s.spent).toBe(164_000);

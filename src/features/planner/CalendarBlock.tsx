@@ -7,8 +7,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { MIN_DURATION, SNAP, snap } from "@/domain/calendar";
 import type { Item } from "@/domain/types";
+import { clock } from "@/lib/display";
 import { textOn } from "@/lib/colour";
-import { fmtHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 export interface BlockMove {
@@ -124,7 +124,7 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
       role="button"
       tabIndex={0}
       data-cal-item={item.name}
-      aria-label={t("block", { name: item.name, from: fmtHM(start), to: fmtHM(start + duration) })}
+      aria-label={t("block", { name: item.name, from: clock(start), to: clock(start + duration) })}
       aria-keyshortcuts={editable ? "ArrowUp ArrowDown Shift+ArrowUp Shift+ArrowDown ArrowLeft ArrowRight" : undefined}
       onKeyDown={(e) => (e.key === "Enter" ? onOpen() : key(e))}
       onPointerDown={(e) => down(e, "move")}
@@ -154,7 +154,7 @@ export function CalendarBlock({ item, label, start, duration, estimated, colour,
       </span>
       {lines > 1 && (
         <span className="block opacity-85">
-          {fmtHM(shown.start)}–{fmtHM(shown.start + shown.duration)}
+          {clock(shown.start)}–{clock(shown.start + shown.duration)}
         </span>
       )}
       {editable && (

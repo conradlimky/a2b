@@ -8,8 +8,9 @@ import { useMemo, useState } from "react";
 import { NativeSelect } from "@/components/form";
 import { tripPhase } from "@/domain/today";
 import type { TripView } from "@/features/planner/derive";
+import { clock } from "@/lib/display";
 import { fmtDay } from "@/lib/format";
-import { fmtHM, minutesInTz } from "@/lib/time";
+import { minutesInTz } from "@/lib/time";
 import { tzCity } from "@/domain/reservations";
 import { TodayDay } from "./TodayDay";
 import { useNow } from "./use-now";
@@ -30,7 +31,7 @@ export function Today({ view }: { view: TripView }) {
 
   const status =
     phase.phase === "during"
-      ? t("during", { n: live! + 1, of: days.length, time: fmtHM(minutesInTz(now, days[live!].tz)), place: tzCity(days[live!].tz) })
+      ? t("during", { n: live! + 1, of: days.length, time: clock(minutesInTz(now, days[live!].tz)), place: tzCity(days[live!].tz) })
       : phase.phase === "before"
         ? t("before", { count: phase.daysToGo })
         : phase.phase === "after"

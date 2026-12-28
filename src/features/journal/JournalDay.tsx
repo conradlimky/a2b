@@ -11,6 +11,7 @@ import type { DayView, TripView } from "@/features/planner/derive";
 import { StopBadge } from "@/features/planner/ItemRow";
 import { Photos } from "./Photos";
 import { RouteSketch } from "./RouteSketch";
+import { clockText } from "@/lib/display";
 
 function Entry({ tripId, dayId, body, canEdit, label }: { tripId: string; dayId: string; body: string; canEdit: boolean; label: string }) {
   const t = useTranslations("journal.entry");
@@ -53,7 +54,7 @@ export function JournalDay({ view, d, journal, canEdit }: { view: TripView; d: D
                     onChange={(e) => update.mutate({ id: i.id, patch: { visited: e.target.checked } })} />
                   <span className="grid w-7 shrink-0 place-items-center">{label && <StopBadge label={label} colour={d.colour} />}</span>
                   <span className="min-w-0 flex-1 truncate">{i.name}</span>
-                  {i.startTime && <span className="num text-[13px] text-mute">{i.startTime}</span>}
+                  {i.startTime && <span className="num text-[13px] text-mute">{clockText(i.startTime)}</span>}
                 </label>
               </li>
             ))}

@@ -10,10 +10,11 @@ import type { ReactNode, TouchEventHandler } from "react";
 import type { Target } from "@/domain/item-ops";
 import { visitSpan } from "@/domain/plan-ops";
 import type { Item } from "@/domain/types";
+import { clock } from "@/lib/display";
 import { textOn } from "@/lib/colour";
 import { Money } from "@/features/budget/MoneyText";
 import { KIND_COLOUR } from "@/lib/kinds";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { fmtDuration } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { endWords } from "@/features/triplog/describe";
 import { personColour, useEditors } from "@/features/live/live-store";
@@ -162,8 +163,8 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
           )}
           {span && (
             <span className="num font-medium text-ink" title={span.assumed ? t("planner.assumedLength") : undefined}>
-              {fmtHM(span.start)}
-              {span.end != null ? `–${span.assumed ? "~" : ""}${fmtHM(span.end)}` : ""}
+              {clock(span.start)}
+              {span.end != null ? `–${clock(span.end)}` : ""}
             </span>
           )}
           {!span && item.durationMinutes ? <span>{fmtDuration(item.durationMinutes)}</span> : null}

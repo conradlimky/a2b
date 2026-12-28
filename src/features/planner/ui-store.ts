@@ -62,6 +62,8 @@ interface PlannerUi {
   toggleDay(dayId: string): void;
   /** Focus: only this day on the map, and the map goes there; null brings every day back */
   showOnly(dayId: string | null, allDayIds: string[]): void;
+  /** Focus is on: opening something on another day moves it there. Picking days by hand ends it. */
+  oneDay: boolean;
   /** goes up to send the map to the focused day again, though the day hasn't changed */
   refit: number;
   hideBookings: boolean;
@@ -122,7 +124,11 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   select: (selectedId) => set({ selectedId }),
   togglePlan: (planId, hidden) =>
     set((s) => ({ hiddenPlans: { ...s.hiddenPlans, [planId]: hidden } })),
-  focusDay: (focusDayId) => set({ focusDayId }),
+  focusDay: (focusDayId) =>
+    set((s) => ({
+      focusDayId,
+      ...(s.oneDay && focusDayId && s.hiddenDays[focusDayId] && { hiddenDays: Object.fromEntries(Object.keys(s.hiddenDays).map((id) => [id, id !== focusDayId])) }),
+    })),
   detailsId: null,
   openDetails: (detailsId) => {
     // remember what opened the drawer so closing it can hand focus back
@@ -138,12 +144,14 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   activePlan: {},
   showPlan: (dayId, planId) => set((s) => ({ activePlan: { ...s.activePlan, [dayId]: planId } })),
   hiddenDays: {},
-  toggleDay: (dayId) => set((s) => ({ hiddenDays: { ...s.hiddenDays, [dayId]: !s.hiddenDays[dayId] } })),
+  toggleDay: (dayId) => set((s) => ({ oneDay: false, hiddenDays: { ...s.hiddenDays, [dayId]: !s.hiddenDays[dayId] } })),
   showOnly: (dayId, allDayIds) =>
     set((s) => ({
+      oneDay: dayId !== null,
       hiddenDays: Object.fromEntries(allDayIds.map((id) => [id, dayId !== null && id !== dayId])),
       ...(dayId && { focusDayId: dayId, refit: s.refit + 1, mobileView: "map" }),
     })),
+  oneDay: false,
   refit: 0,
   hideBookings: false,
   toggleLayer: (layer) =>

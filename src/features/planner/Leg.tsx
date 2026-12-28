@@ -11,8 +11,8 @@ import type { CityPack } from "@/city-packs/types";
 import { useUpdateItem } from "@/data/hooks";
 import { legTraffic, rushCount } from "@/domain/traffic";
 import type { TravelMode } from "@/domain/types";
-import { fmtKm } from "@/lib/format";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { clock, fmtKm } from "@/lib/display";
+import { fmtDuration } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import type { NamedPoint } from "@/providers/directions";
 import { Money } from "@/features/budget/MoneyText";
@@ -39,6 +39,7 @@ interface Props {
   to: NamedPoint;
   city: CityPack | null;
   date: string | null;
+  /** what the fare is in: the city's money, not the trip's */
   currency: string;
   editable: boolean;
 }
@@ -108,7 +109,7 @@ export function LegRow({ tripId, fromId, mode, leg, from, to, city, date, curren
             {traffic.rush && city && (
               <span
                 data-flag="rush"
-                title={t("rushFlagTitle", { time: fmtHM(leg.depart!), count: rushCount(city, leg.depart!), total: city.rush.length })}
+                title={t("rushFlagTitle", { time: clock(leg.depart!), count: rushCount(city, leg.depart!), total: city.rush.length })}
                 className="rounded-full bg-rush px-1.5 text-[11.5px] font-semibold text-action-ink"
               >
                 {t("rushFlag")}

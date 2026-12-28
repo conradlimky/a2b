@@ -4,6 +4,7 @@
  * Pretendard is served from /fonts so Korean names print. Each day with two or more located stops
  * gets a map of Plan A drawn as vectors (D94): no tiles, so nothing to fetch or license.
  */
+import { clockText } from "@/lib/display";
 import { plainText } from "@/lib/rich";
 import type { DayView, TripView } from "@/features/planner/derive";
 import { fmtDateRange, fmtDay } from "@/lib/format";
@@ -33,7 +34,7 @@ export interface PdfText {
 }
 
 /** "2026-12-26T17:25" → "Sat 26 Dec 17:25" */
-const when = (local: string) => `${fmtDay(local.slice(0, 10))} ${local.slice(11, 16)}`.trim();
+const when = (local: string) => `${fmtDay(local.slice(0, 10))} ${clockText(local.slice(11, 16))}`.trim();
 
 export async function tripPdf(v: TripView, t: PdfText, origin = window.location.origin): Promise<Blob> {
   const { Circle, Document, Font, G, Line, Page, Polyline, Rect, StyleSheet, Svg, Text, View, pdf } = await import("@react-pdf/renderer");
@@ -56,7 +57,7 @@ export async function tripPdf(v: TripView, t: PdfText, origin = window.location.
     plan: { fontSize: 10.5, fontWeight: 700, marginTop: 6, marginBottom: 2, color: "#5b6475" },
     row: { flexDirection: "row", paddingVertical: 3, borderBottomWidth: 0.5, borderBottomColor: "#e3e6ec" },
     badge: { width: 22, height: 14, borderRadius: 7, fontSize: 8, fontWeight: 700, textAlign: "center", paddingTop: 2, marginRight: 6 },
-    time: { width: 36, color: "#5b6475" },
+    time: { width: 46, color: "#5b6475" },
     body: { flex: 1 },
     name: { fontWeight: 700 },
     small: { fontSize: 8.5, color: "#5b6475", marginTop: 1 },
@@ -139,7 +140,7 @@ export async function tripPdf(v: TripView, t: PdfText, origin = window.location.
                     ) : (
                       <View style={[s.badge, { backgroundColor: "transparent" }]} />
                     )}
-                    <Text style={s.time}>{i.startTime ?? ""}</Text>
+                    <Text style={s.time}>{clockText(i.startTime)}</Text>
                     <View style={s.body}>
                       <Text style={s.name}>{i.name}</Text>
                       {(i.address || i.notes) && <Text style={s.small}>{[i.address, plainText(i.notes)].filter(Boolean).join(" · ")}</Text>}

@@ -12,6 +12,7 @@ import { LEFT_OUT, LOG_KINDS, type LogEntry } from "@/domain/trip-log";
 import type { ItemKind } from "@/domain/types";
 import { Money } from "@/features/budget/MoneyText";
 import type { TripView } from "@/features/planner/derive";
+import { clockText } from "@/lib/display";
 import { fmtDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,7 @@ export function PlaceRow({ e, view, editable, onJump, onAddDetails }: Props) {
                 <i aria-hidden className="size-2 rounded-full" style={{ background: colour }} />
                 {v.plan ? t("visitPlan", { n: v.day, plan: v.plan }) : t("visit", { n: v.day })}
                 {v.date && <span>{fmtDay(v.date).split(" ").slice(1).join(" ")}</span>}
-                {v.time && <span>{v.time}</span>}
+                {v.time && <span>{clockText(v.time)}</span>}
               </span>
             );
           })}

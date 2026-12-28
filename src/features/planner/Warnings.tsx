@@ -6,9 +6,10 @@ import { useMemo } from "react";
 import type { CityPack } from "@/city-packs";
 import type { Item } from "@/domain/types";
 import { severity, warningsFor, type Warning } from "@/domain/warnings";
+import { clock } from "@/lib/display";
 import { cn } from "@/lib/utils";
 import { rushOn } from "@/domain/traffic";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { fmtDuration } from "@/lib/time";
 import { useDayWeather } from "@/features/conditions/trip-weather";
 import type { DayView } from "./derive";
 import type { Leg } from "./legs";
@@ -50,21 +51,21 @@ export function useWarningText() {
         return t("closed");
       case "hours":
         return w.hours.entryOnly
-          ? t("entry", { close: fmtHM(w.hours.close) })
+          ? t("entry", { close: clock(w.hours.close) })
           : t("hours", {
-              open: fmtHM(w.hours.open),
-              close: fmtHM(w.hours.close),
+              open: clock(w.hours.open),
+              close: clock(w.hours.close),
             });
       case "overlap":
         return t("overlap", { name: w.with, minutes: w.minutes });
       case "afterDark":
-        return t("afterDark", { sunset: fmtHM(w.sunset) });
+        return t("afterDark", { sunset: clock(w.sunset) });
       case "rush":
-        return t("rush", { at: fmtHM(w.at) });
+        return t("rush", { at: clock(w.at) });
       case "lastTransit":
-        return t("lastTransit", { at: fmtHM(w.at) });
+        return t("lastTransit", { at: clock(w.at) });
       case "wet":
-        return t("wet", { fall: w.fall, at: fmtHM(w.from) });
+        return t("wet", { fall: w.fall, at: clock(w.from) });
       case "travel":
         return t("travel", { time: fmtDuration(Math.round(w.seconds / 60)) });
     }

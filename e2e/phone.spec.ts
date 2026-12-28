@@ -73,6 +73,8 @@ test("phone: every way to split an expense is within reach, once there's someone
 
 test("phone: a menu's second menu stays on the screen, and messages can be read over the page", async ({ page }) => {
   await signIn(page, "You", SEOUL);
+  // signing in left a mouse pointer mid-screen, which a phone hasn't got: it closes a menu opening under it
+  await page.mouse.move(0, 0);
   const d3 = page.locator("section[id^=day-]").nth(2);
   const sub = page.locator("[data-slot=dropdown-menu-sub-content]");
   await d3.getByRole("button", { name: "Plans for day 3" }).tap();

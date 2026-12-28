@@ -3,15 +3,16 @@ import { FreeTime } from "./FreeTime";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import type { CityPack } from "@/city-packs";
+import { fareCurrency, type CityPack } from "@/city-packs";
 import { DayWeatherChip } from "@/features/conditions/DayWeatherChip";
 import { AddPlace } from "@/features/places/AddPlace";
 import { DayGraph } from "@/features/graph/DayGraph";
 import { eventsOn } from "@/domain/traffic";
-import { fmtDay, fmtKm } from "@/lib/format";
+import { clock, clockText, fmtKm } from "@/lib/display";
+import { fmtDay } from "@/lib/format";
 import { Money } from "@/features/budget/MoneyText";
 import type { LatLng } from "@/lib/geo";
-import { fmtDuration, fmtHM } from "@/lib/time";
+import { fmtDuration } from "@/lib/time";
 import { BedDouble } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DayColour } from "./DayColour";
@@ -50,6 +51,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const stops = current.items.filter(located);
   const nextStop = new Map(stops.slice(0, -1).map((s, k) => [s.id, stops[k + 1]]));
   const warnings = useWarnings(view, current.items, legs, city);
+  const fares = fareCurrency(current.items) ?? currency;
   const totals = dayTotals(current.items, legs?.values() ?? [], currency);
   const planLabel = plans.length > 1 ? `${t("day", { n })}, ${t("plan", { label: current.plan.label })}` : t("day", { n });
   const first = stops[0];
@@ -69,7 +71,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         )}
         {crowds.map((e) => (
           <span key={e.title} data-day-event title={e.detail} className="num rounded bg-[var(--event-fill)] px-1.5 text-[12px] font-semibold text-[#0b1220]">
-            {t("eventChip", { label: e.short, from: fmtHM(e.from), to: fmtHM(e.to) })}
+            {t("eventChip", { label: e.short, from: clock(e.from), to: clock(e.to) })}
           </span>
         ))}
         <span className="ml-auto flex items-center gap-1.5">
@@ -117,7 +119,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
                     to={{ name: next.name, lat: next.lat!, lng: next.lng! }}
                     city={city}
                     date={date}
-                    currency={currency}
+                    currency={fares}
                     editable={editable}
                   />
                 ) : null,
@@ -145,7 +147,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
               {t("totals.travel", { time: fmtDuration(Math.round(totals.travelSeconds / 60)), distance: fmtKm(totals.meters) })}
             </span>
           )}
-          {totals.fares > 0 && <span>{t.rich("totals.fares", { amount: () => <Money amount={totals.fares} currency={currency} /> })}</span>}
+          {totals.fares > 0 && <span>{t.rich("totals.fares", { amount: () => <Money amount={totals.fares} currency={fares} /> })}</span>}
           {totals.costs > 0 && <span>{t.rich("totals.costs", { amount: () => <Money amount={totals.costs} currency={currency} /> })}</span>}
           <WarningChips warnings={warnings.day} />
         </p>
@@ -192,7 +194,7 @@ function Stays({ view }: { view: DayView }) {
   const t = useTranslations("triplog.stay");
   const { sleeping, checkOut } = view.stays;
   if (!sleeping.length && !checkOut.length) return null;
-  const hm = (wall: string | null) => (wall && wall.length >= 16 ? wall.slice(11, 16) : "");
+  const hm = (wall: string | null) => clockText(wall?.slice(11, 16));
   return (
     <ul aria-label={t("label")} data-stays className="mt-1.5 grid gap-0.5 text-[13px]">
       {checkOut.map((r) => (

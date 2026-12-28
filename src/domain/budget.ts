@@ -138,21 +138,30 @@ export interface PlannedCost {
   dayId: string | null;
 }
 
-/** Costs on stops and bookings (in the trip currency) that no expense points at yet. */
+/** An amount in trip-currency minor units: home currency at the trip's home rate, null for any other. */
+function inTripMoney(amount: number, currency: string | null, t: TripBundle["trip"]): number | null {
+  if (!currency || currency === t.currency) return toMinor(amount, t.currency);
+  return currency === t.homeCurrency && t.homeRate ? toMinor(amount / t.homeRate, t.currency) : null;
+}
+
+/** Costs on stops and bookings that no expense points at yet, in the trip currency. */
 export function plannedCosts(b: TripBundle): PlannedCost[] {
-  const cur = b.trip.currency;
   const linkedItems = new Set(b.expenses.map((e) => e.itemId).filter(Boolean));
   const linkedRes = new Set(b.expenses.map((e) => e.reservationId).filter(Boolean));
   const dayOfPlan = new Map(b.plans.map((p) => [p.id, p.dayId]));
   const out: PlannedCost[] = [];
-  for (const i of b.items)
-    if (i.cost && (!i.costCurrency || i.costCurrency === cur) && !linkedItems.has(i.id) && !i.reservationId)
-      out.push({ source: "item", id: i.id, label: i.name, category: itemCategory(i), minor: toMinor(i.cost, cur),
+  for (const i of b.items) {
+    const minor = i.cost ? inTripMoney(i.cost, i.costCurrency, b.trip) : null;
+    if (minor != null && !linkedItems.has(i.id) && !i.reservationId)
+      out.push({ source: "item", id: i.id, label: i.name, category: itemCategory(i), minor,
         dayId: i.dayPlanId ? (dayOfPlan.get(i.dayPlanId) ?? null) : null });
-  for (const r of b.reservations)
-    if (r.cost && (!r.currency || r.currency === cur) && !linkedRes.has(r.id))
-      out.push({ source: "reservation", id: r.id, label: r.title, category: reservationCategory(r), minor: toMinor(r.cost, cur),
+  }
+  for (const r of b.reservations) {
+    const minor = r.cost ? inTripMoney(r.cost, r.currency, b.trip) : null;
+    if (minor != null && !linkedRes.has(r.id))
+      out.push({ source: "reservation", id: r.id, label: r.title, category: reservationCategory(r), minor,
         dayId: b.days.find((d) => d.date && r.startAt?.startsWith(d.date))?.id ?? null });
+  }
   return out;
 }
 

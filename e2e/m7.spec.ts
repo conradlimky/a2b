@@ -76,8 +76,13 @@ test.describe("M7: warnings, optimise, undo, calendar", () => {
     await expect.poll(() => pins.count()).toBeLessThan(all);
     const chips = page.getByRole("group", { name: "Map legend" });
     await expect(chips.getByRole("button", { name: /^Day /, pressed: true })).toHaveCount(1);
+    // opening a stop on another day takes the focus there
+    await day(page, 3).getByRole("button", { name: "Tokyo Station", exact: true }).first().click();
+    await page.getByRole("dialog").waitFor();
+    await page.keyboard.press("Escape");
+    await expect(chips.getByRole("button", { name: /^Day /, pressed: true })).toHaveText(/3/);
     // the same item brings the others back
-    await dayMenu.click();
+    await day(page, 3).getByRole("button", { name: "Plans for day 3" }).click();
     await page.getByRole("menuitem", { name: "Show all days" }).click();
     await expect(pins).toHaveCount(all);
   });
