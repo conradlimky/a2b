@@ -106,6 +106,7 @@
     "viewAs": "Show the itinerary as",
     "asList": "List",
     "asCalendar": "Calendar",
+    "pastDays": "{count, plural, one {# earlier day} other {# earlier days}}",
     "calendarHint": "Drag a stop to change its time or day, or drag its bottom edge to change how long. With the keyboard: ↑/↓ moves 15 min, Shift+↑/↓ changes the length, ←/→ moves a day. Dashed stops have no set time yet.",
     "calendarHintReadOnly": "Dashed stops have no set time yet.",
     "free": "Free",

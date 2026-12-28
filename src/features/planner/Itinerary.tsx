@@ -1,6 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { ChevronRight } from "lucide-react";
 import { liveIndex } from "@/domain/today";
 import { fmtDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -58,11 +60,37 @@ function useStartOnToday(view: TripView) {
   }, [id, today, view.days]);
 }
 
+/**
+ * During the trip, days that are over are folded away. They open for whatever leads to one of them
+ * (a chip, a pin, Find) and for the printer. Closed, their cards aren't drawn at all: hidden drop targets would catch drags.
+ */
+function usePastDays(view: TripView) {
+  const gone = liveIndex(view.days, useNow()) ?? 0;
+  const past = view.days.slice(0, gone);
+  const leadsThere = (s: { focusDayId: string | null; selectedId: string | null }) =>
+    past.some((d) => d.day.id === s.focusDayId || d.plans.some((p) => p.items.some((i) => i.id === s.selectedId)));
+  const [open, setOpen] = useState(() => leadsThere(usePlannerUi.getState()));
+  useEffect(() => {
+    // at once: the link or scroll that follows needs the card to be there
+    const show = () => flushSync(() => setOpen(true));
+    const off = usePlannerUi.subscribe((s, was) => {
+      if ((s.focusDayId !== was.focusDayId || s.selectedId !== was.selectedId) && leadsThere(s)) show();
+    });
+    window.addEventListener("beforeprint", show);
+    return () => {
+      off();
+      window.removeEventListener("beforeprint", show);
+    };
+  });
+  return { gone, open, setOpen };
+}
+
 export function Itinerary({ view }: { view: TripView }) {
   const t = useTranslations("planner");
   const editable = canEdit(useRole(view.bundle));
   const bias = view.city?.center ?? view.bundle.trip.center;
   const mode = usePlannerUi((s) => s.itineraryView);
+  const { gone, open, setOpen } = usePastDays(view);
   useStartOnToday(view);
   const setMode = usePlannerUi((s) => s.setItineraryView);
   const toggle = (
@@ -92,7 +120,13 @@ export function Itinerary({ view }: { view: TripView }) {
             <DayChip key={d.day.id} d={d} editable={editable} />
           ))}
         </nav>
-        {view.days.map((d) => (
+        {gone > 0 && (
+          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-5 flex min-h-11 items-center gap-2 font-semibold print:hidden" data-past-days>
+            <ChevronRight aria-hidden className={cn("size-4 transition-transform", open && "rotate-90")} />
+            {t("pastDays", { count: gone })}
+          </button>
+        )}
+        {view.days.slice(open ? 0 : gone).map((d) => (
           <DayCard
             key={d.day.id}
             view={d}

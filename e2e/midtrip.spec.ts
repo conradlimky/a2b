@@ -26,6 +26,34 @@ test.describe("Halfway through a trip", () => {
     await expect(page.locator('[data-conditions-day="1"]')).toBeVisible();
   });
 
+  test("finished days are folded in the Itinerary, and open for whatever leads to one", async ({ page }) => {
+    const card = (n: number) => page.locator("section[id^=day-]", { has: page.getByRole("heading", { name: new RegExp(`^Day ${n}(?!\\d)`) }) });
+    await page.getByRole("tab", { name: "Itinerary", exact: true }).click();
+    await expect(card(4)).toBeInViewport();
+    await expect(card(2)).toHaveCount(0);
+    const fold = page.getByRole("button", { name: "3 earlier days" });
+    await fold.click();
+    await expect(card(2)).toHaveCount(1);
+    await fold.click();
+    await expect(card(2)).toHaveCount(0);
+    // the day's chip
+    await page.locator('[data-day-chip="2"]').click();
+    await expect(card(2)).toBeInViewport();
+    await fold.click();
+    // paper gets every day
+    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await expect(card(1)).toHaveCount(1);
+  });
+
+  test("the journal opens on writing about today; sharing comes last", async ({ page }) => {
+    await page.getByRole("tab", { name: "Journal", exact: true }).click();
+    const y = async (l: ReturnType<typeof page.locator>) => (await l.boundingBox())!.y;
+    const entry = page.getByLabel("Day 4 entry");
+    await expect(entry).toBeInViewport();
+    expect(await y(entry)).toBeLessThan(await y(page.getByRole("heading", { name: "Where you went" })));
+    expect(await y(page.getByRole("heading", { name: "Where you went" }))).toBeLessThan(await y(page.getByLabel("Public journal link")));
+  });
+
   test("the budget says what's left for each day, and shows every day without scrolling", async ({ page }) => {
     await page.getByRole("tab", { name: "Overview" }).click();
     await page.getByLabel(/^Budget/).fill("1500000");

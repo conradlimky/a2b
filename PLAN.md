@@ -160,6 +160,7 @@ The owner's own itinerary is not in this repository. The tests use a made-up tri
 | D118 | **For the days on the road**: the budget says what's left for each day still to come, Conditions starts at today (earlier days folded), Undo and Redo show up with the first change so every section fits the bar, and the interface explains itself without helper text. |
 | D119 | **Find** (the magnifier in the section bar, ⌘/Ctrl+K): days, stops, bookings, packing with its compartment, shopping and expenses; choosing one opens its section at it. |
 | D120 | **Repack**: takes everything out in one step to undo. A thing that's out remembers its compartment (`slot` stays, `done` is false), so a tick puts it back. Undoing an edit to things on a list puts back only what that edit changed. |
+| D121 | **Finished days fold away** in the Itinerary during the trip ("3 earlier days"); a day chip, a map pin, Find and printing open them. The Journal starts with writing and photos; sharing comes last. |
 | D116 | **Product links** *(owner's request)*: a pasted link is read once by our own server for the title and picture the page publishes for link previews, nothing else. Shops that refuse keep a plain link with your own photo. | Not scraping: one page, asked for by a person, only its preview tags. The server opens public https pages only, checked at the connection and at every redirect. |
 
 ---

@@ -110,8 +110,10 @@ test.describe("Today (M13)", () => {
     await page.clock.setFixedTime(kst("2026-12-31", "10:00"));
     await signIn(page, "You", SEOUL);
     await page.getByRole("tab", { name: "Itinerary", exact: true }).click();
-    await expect(page.locator("section[id^=day-]:visible").nth(5)).toBeInViewport();
-    await expect(page.locator("section[id^=day-]:visible").first()).not.toBeInViewport();
+    // the days before it are folded away
+    const first = page.locator("section[id^=day-]:visible").first();
+    await expect(first).toContainText("Day 6");
+    await expect(first).toBeInViewport();
     await expect(page.locator('[data-day-chip="6"]:visible')).toBeInViewport();
     await page.getByRole("radio", { name: "Calendar" }).click();
     await expect(page.locator("[data-calendar]").getByText("Day 6", { exact: true })).toBeInViewport();

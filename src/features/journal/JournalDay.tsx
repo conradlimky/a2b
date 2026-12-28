@@ -1,5 +1,5 @@
 "use client";
-/** One day of the journal: stops ticked off as visited, the entry, photos and the route taken. */
+/** One day of the journal: the entry and photos, then stops ticked off as visited and the route taken. */
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -41,6 +41,14 @@ export function JournalDay({ view, d, journal, canEdit }: { view: TripView; d: D
   const dayName = t("dayN", { n: d.n });
   return (
     <div className="grid gap-5" data-journal-day={d.n}>
+      <Entry tripId={tripId} dayId={d.day.id} body={journal.entries.find((e) => e.dayId === d.day.id)?.body ?? ""} canEdit={canEdit} label={t("entry.label", { day: dayName })} key={d.day.id} />
+      <section aria-label={t("photos.title")} className="grid gap-2">
+        <h3 className="font-semibold">{t("photos.title")}</h3>
+        <Photos tripId={tripId} dayId={d.day.id} photos={journal.photos.filter((p) => p.dayId === d.day.id)} canEdit={canEdit} dayName={dayName}
+          days={view.days.map((x) => ({ id: x.day.id, date: x.date, items: x.plans.flatMap((p) => p.items) }))}
+          stops={d.plans.flatMap((p) => p.items).filter((i) => i.type === "place")}
+          nameOf={(id) => t("dayN", { n: view.days.find((x) => x.day.id === id)?.n ?? 0 })} />
+      </section>
       <section aria-labelledby={`visited-${d.day.id}`} className="grid gap-2">
         <h3 id={`visited-${d.day.id}`} className="font-semibold">{t("visited.title")}</h3>
         {stops.length === 0 ? (
@@ -62,14 +70,6 @@ export function JournalDay({ view, d, journal, canEdit }: { view: TripView; d: D
         )}
       </section>
       <RouteSketch planned={plannedRoute(view.bundle, d.day.id)} route={actualRoute(view.bundle, d.day.id)} colour={d.colour} />
-      <Entry tripId={tripId} dayId={d.day.id} body={journal.entries.find((e) => e.dayId === d.day.id)?.body ?? ""} canEdit={canEdit} label={t("entry.label", { day: dayName })} key={d.day.id} />
-      <section aria-label={t("photos.title")} className="grid gap-2">
-        <h3 className="font-semibold">{t("photos.title")}</h3>
-        <Photos tripId={tripId} dayId={d.day.id} photos={journal.photos.filter((p) => p.dayId === d.day.id)} canEdit={canEdit} dayName={dayName}
-          days={view.days.map((x) => ({ id: x.day.id, date: x.date, items: x.plans.flatMap((p) => p.items) }))}
-          stops={d.plans.flatMap((p) => p.items).filter((i) => i.type === "place")}
-          nameOf={(id) => t("dayN", { n: view.days.find((x) => x.day.id === id)?.n ?? 0 })} />
-      </section>
     </div>
   );
 }
