@@ -117,6 +117,7 @@ export interface TripRepository {
   addAttachment(tripId: string, owner: { reservationId?: string | null; itemId?: string | null }, file: File): Promise<Attachment>;
   /** a short-lived link to open the file */
   attachmentUrl(a: Attachment): Promise<string>;
+  renameAttachment(tripId: string, id: string, name: string): Promise<void>;
   deleteAttachment(tripId: string, id: string): Promise<void>;
   // ---- collaboration (M5) ----
   /** owner only; the owner role moves only through `transferOwnership` */
@@ -131,6 +132,8 @@ export interface TripRepository {
   acceptInvite(token: string): Promise<string>;
   /** any member, viewers included */
   addComment(c: Comment): Promise<void>;
+  /** the author only */
+  updateComment(tripId: string, id: string, patch: Pick<Comment, "body" | "mentions">): Promise<void>;
   /** the author, or the owner */
   deleteComment(tripId: string, id: string): Promise<void>;
   /** newest first */

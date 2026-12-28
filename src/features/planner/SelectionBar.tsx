@@ -24,7 +24,7 @@ export function SelectionBar() {
   const live = multi.filter((id) => view.bundle.items.some((i) => i.id === id));
   useEffect(() => {
     if (!live.length) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMulti([]);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && setMulti([]);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [live.length, setMulti]);

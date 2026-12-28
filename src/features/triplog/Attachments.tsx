@@ -1,11 +1,16 @@
 "use client";
 /** Files kept with a booking: open through a short-lived link; editors attach and remove. */
-import { CloudDownload, FileText, HardDriveDownload, ImageIcon, Paperclip, X } from "lucide-react";
+import { CloudDownload, FileText, HardDriveDownload, ImageIcon, Paperclip, Pencil, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
+import { NameInput } from "@/components/Rename";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { openAttachment, useAddAttachment, useDeleteAttachment, useKeptFiles } from "@/data/triplog-hooks";
+import { openAttachment, useAddAttachment, useDeleteAttachment, useKeptFiles, useRenameAttachment } from "@/data/triplog-hooks";
 import { isNetworkError } from "@/data/offline";
 import { ATTACHMENT_TYPES, MAX_BYTES, MAX_BYTES_DEMO } from "@/domain/attachments";
 import type { Attachment } from "@/domain/types";
@@ -19,6 +24,8 @@ export function Attachments({ tripId, reservationId, title, files, editable }: {
   const t = useTranslations("triplog.files");
   const add = useAddAttachment(tripId);
   const del = useDeleteAttachment(tripId);
+  const rename = useRenameAttachment(tripId);
+  const [naming, setNaming] = useState<string | null>(null);
   const to = useTranslations("offline");
   const { kept, toggle } = useKeptFiles(tripId);
   const input = useRef<HTMLInputElement>(null);
@@ -45,6 +52,15 @@ export function Attachments({ tripId, reservationId, title, files, editable }: {
         <ul aria-label={t("label")} className="flex flex-wrap gap-1.5">
           {files.map((a) => {
             const Icon = a.mime.startsWith("image/") ? ImageIcon : FileText;
+            const ext = /\.\w{1,5}$/.exec(a.name)?.[0] ?? "";
+            if (naming === a.id)
+              return (
+                <li key={a.id} className="flex items-center">
+                  <NameInput name={a.name.slice(0, a.name.length - ext.length)} label={t("name", { name: a.name })} max={200 - ext.length} className="h-10 w-56 text-[14px]"
+                    onSave={(name) => rename.mutate({ id: a.id, name: name + ext }, { onError: (e) => toast.error(e.message) })} onClose={() => setNaming(null)} />
+                  {ext && <span className="px-2 text-[13px] text-mute">{ext}</span>}
+                </li>
+              );
             return (
               <li key={a.id} className="flex items-center rounded-full border-2 border-line bg-sunk text-[13px]">
                 <button
@@ -69,14 +85,29 @@ export function Attachments({ tripId, reservationId, title, files, editable }: {
                   {kept.has(a.id) ? <HardDriveDownload aria-hidden className="size-3.5" /> : <CloudDownload aria-hidden className="size-3.5" />}
                 </button>
                 {editable && (
-                  <button
-                    type="button"
-                    aria-label={t("remove", { name: a.name })}
-                    onClick={() => del.mutate(a.id, { onSuccess: () => toast.success(t("removed", { name: a.name })), onError: (e) => toast.error(e.message) })}
-                    className="grid size-9 place-items-center rounded-full text-mute hover:text-ink"
-                  >
-                    <X aria-hidden className="size-3.5" />
-                  </button>
+                  <>
+                    <button type="button" data-rename aria-label={t("rename", { name: a.name })} onClick={() => setNaming(a.id)} className="grid size-9 place-items-center rounded-full text-mute hover:text-ink">
+                      <Pencil aria-hidden className="size-3.5" />
+                    </button>
+                    <AlertDialog>
+                      <AlertDialogTrigger aria-label={t("remove", { name: a.name })} className="grid size-9 place-items-center rounded-full text-mute hover:text-ink">
+                        <X aria-hidden className="size-3.5" />
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>{t("removeTitle")}</AlertDialogTitle>
+                          <AlertDialogDescription>{t("removeBody", { name: a.name })}</AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                          {/* the promise, not mutate's callbacks: with the last file, this list goes too */}
+                          <AlertDialogAction onClick={() => void del.mutateAsync(a.id).then(() => toast.success(t("removed", { name: a.name })), (e: Error) => toast.error(e.message))}>
+                            {t("removeYes")}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </>
                 )}
               </li>
             );

@@ -1,7 +1,8 @@
 "use client";
 /** The ⋯ menu on an item row: details, select, move up/down, "Move to day ▸" (keyboard-friendly moves), delete. */
-import { ArrowDown, ArrowUp, CheckSquare, Clock, Info, MoreHorizontal, Square, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, CheckSquare, Clock, Copy, Info, MoreHorizontal, Pencil, Square, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 import { toast } from "sonner";
 import {
   DropdownMenu,
@@ -13,7 +14,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useDeleteItem } from "@/data/hooks";
+import { useAddPlace, useDeleteItem } from "@/data/hooks";
 import { usePlaceItems } from "@/data/planner-hooks";
 import type { Target } from "@/domain/item-ops";
 import type { Item } from "@/domain/types";
@@ -43,9 +44,10 @@ interface Props {
   index: number;
   count: number;
   picked: boolean;
+  onRename: () => void;
 }
 
-export function RowMenu({ item, target, index, count, picked }: Props) {
+export function RowMenu({ item, target, index, count, picked, onRename }: Props) {
   const t = useTranslations("dnd");
   const { view } = usePlannerView();
   const placer = usePlaceItems(view.bundle.trip.id);
@@ -53,6 +55,8 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
   const onError = (e: Error) => toast.error(e.message);
   const step = (to: number) => placer.place([item.id], target, to, { onError });
   const del = useDeleteItem(view.bundle.trip.id);
+  const add = useAddPlace(view.bundle.trip.id);
+  const naming = useRef(false);
   const push = usePushTimes(view.bundle.trip.id);
   const planItems = view.days.flatMap((d) => d.plans).find((p) => p.plan.id === target.dayPlanId)?.items ?? [];
   const shiftable = !!item.startTime && !isFixed(item);
@@ -60,14 +64,33 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("menu", { name: item.name })}
+        data-rename
         className="-my-1 grid size-8 shrink-0 place-items-center self-start rounded-md text-mute opacity-60 outline-none group-hover:opacity-100 hover:bg-sunk focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-action data-[state=open]:opacity-100"
       >
         <MoreHorizontal className="size-4" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuContent
+        align="end"
+        className="w-60"
+        // the field takes over once the menu has let go of the focus
+        onCloseAutoFocus={(e) => {
+          if (!naming.current) return;
+          naming.current = false;
+          e.preventDefault();
+          onRename();
+        }}
+      >
         <DropdownMenuItem onSelect={() => openDetails(item.id)}>
           <Info /> {t("details")}
         </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void (naming.current = true)}>
+          <Pencil /> {t("rename")}
+        </DropdownMenuItem>
+        {!item.reservationId && (
+          <DropdownMenuItem onSelect={() => add.copy(item.id, { onError })}>
+            <Copy /> {t("copy")}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onSelect={() => toggleMulti(item.id)}>
           {picked ? <CheckSquare /> : <Square />} {picked ? t("deselect") : t("select")}
         </DropdownMenuItem>

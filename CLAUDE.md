@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D116) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D117) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -92,6 +92,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Typed amounts go through `parseAmount()` and typed currencies through `isCurrency()` (`src/domain/budget.ts`), never `Number()`. A field that saves on blur keeps only what's being typed (`useState<string | null>(null)`, shown as `typed ?? saved`), or it puts an old value back over a tripmate's. User-written names can be one long word: give buttons that show them `max-w-full` (`e2e/layout.spec.ts` renames everything and checks every section at 360 px).
 - Things on lists (D101, D102): the suitcase (`src/features/packing/`) and the cart (`src/features/shopping/`) are views of checklists: `packingLists`/`shoppingLists`, `slotOf`, `parseCount` in `src/domain/packing.ts`; shared list writes `useGoodsList`, models by name `goodFor`/`tintFor` and `makeThing` in `src/features/goods/`. New kind of thing → a rule in `goods.ts` and, for shops and prices, an entry in `src/providers/shopping/guide.ts` (`src` when the price has a source; patterns match from the start of a word, end them with `\b` when needed).
 - **Lists in a hand-made order are dragged** (owner's rule): wrap rows in `SortableList` / `SortableRow` (`src/components/SortableList.tsx`: grip for the mouse, `LONG_PRESS_MS` press on touch, keyboard, announcements) and save with a fractional key (`move` in `useGoodsList`). Lists ordered by date, place or size keep that order.
+- **Whatever a person typed in can be renamed and deleted where it's shown** (D117): `RenameButton` + `NameInput` from `src/components/Rename.tsx`. From a dropdown menu, open the field in `onCloseAutoFocus` (with `preventDefault`), or the closing menu takes the focus back. A field with `data-own-escape` keeps Escape from closing the stop's drawer.
 - Shopping advice (D115): pure `neededFor` / `onTheWay` in `src/features/shopping/advice.ts`; shop places in `src/city-packs/seoul-shops.ts` (OpenStreetMap, not every branch: never write "nearest"); hire prices in the shopping guide (`hire(place)`).
 - Product links (D116): `ProductLink` on a list item, always through `cleanLink()` (`src/domain/product-link.ts`) before it's shown or saved; `providers().preview` → `/api/preview` → `src/server/link-preview.ts` (public https only, checked at connect time: keep that when editing). A picture is an https address or a small `data:` JPEG of your own.
 - Pages outside the planner use `PageHead` / `PageCard` (`src/design/PageHead.tsx`, ground from `PAGE` in `places.ts`, optional 3D `toys`). A quick second write must start from the newest cached copy, not from props (`latest` in `useGoodsList`).

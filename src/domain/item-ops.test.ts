@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import { mockPlaces } from "@/providers/places/mock";
 import { bySortKey } from "@/lib/order";
-import { buildPlaceItem, closedDays, hoursText, moveTo, placeFromDetails } from "./item-ops";
+import { buildPlaceItem, closedDays, copyItem, hoursText, moveTo, placeFromDetails } from "./item-ops";
 
 const seoul = buildSeeds()[0];
 const plan = seoul.plans.find((p) => p.isPrimary)!;
@@ -19,6 +19,13 @@ describe("item ops", () => {
     const it = buildPlaceItem(seoul, { dayPlanId: other.id }, { name: " ", lat: 1, lng: 2 }, "new");
     expect(it).toMatchObject({ name: "Dropped pin", kind: "other", dayPlanId: other.id, notesYdoc: null });
     expect(it).not.toHaveProperty("listId");
+  });
+  it("copies a stop right after itself, without its time, booking or tick", () => {
+    const items = bySortKey(seoul.items.filter((i) => i.dayPlanId === plan.id));
+    const b = { ...seoul, items: seoul.items.map((i) => (i.id === items[0].id ? { ...i, startTime: "09:00", bookingStatus: "booked" as const, visited: true, locked: true, notes: "Go early" } : i)) };
+    const copy = copyItem(b, items[0].id, "copy");
+    expect(copy).toMatchObject({ id: "copy", name: items[0].name, dayPlanId: plan.id, notes: "Go early", startTime: null, bookingStatus: "none", visited: false, locked: false, reservationId: null });
+    expect(bySortKey([...items, copy]).map((i) => i.id).slice(0, 3)).toEqual([items[0].id, "copy", items[1].id]);
   });
   it("moves an item to the end of another day", () => {
     const item = seoul.items.find((i) => i.dayPlanId === plan.id)!;

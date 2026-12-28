@@ -14,7 +14,7 @@ import { dataUrl, files, putFiles } from "./files";
 
 type TripLogMethods = Pick<
   TripRepository,
-  "saveReservation" | "deleteReservation" | "addAttachment" | "attachmentUrl" | "deleteAttachment"
+  "saveReservation" | "deleteReservation" | "addAttachment" | "attachmentUrl" | "renameAttachment" | "deleteAttachment"
 >;
 
 const PROBLEM = {
@@ -75,6 +75,11 @@ export const tripLogMethods: TripLogMethods = {
     const url = files()[a.path];
     if (!url) throw new RepoError("not_found", "That file is no longer in this browser.");
     return url;
+  },
+  async renameAttachment(tripId, id, name) {
+    const s = load();
+    const { b, i } = tripFor(s, tripId, "editor");
+    write(s, i, { ...b, attachments: b.attachments.map((a) => (a.id === id ? { ...a, name } : a)) });
   },
   async deleteAttachment(tripId, id) {
     const s = load();

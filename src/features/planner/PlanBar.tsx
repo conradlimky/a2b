@@ -3,7 +3,7 @@
 import { textOn } from "@/lib/colour";
 import { ArrowLeftRight, Eye, EyeOff, MoreHorizontal, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   DropdownMenu,
@@ -29,10 +29,11 @@ interface Props {
   view: DayView;
   current: PlanView;
   editable: boolean;
+  onNameDay: () => void;
 }
 
 /** Plan actions for a day (editors): add the next plan, rename, make main, delete. */
-export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "editable"> & { onRename: () => void }) {
+export function PlanMenu({ tripId, view, current, onRename, onNameDay }: Omit<Props, "editable"> & { onRename: () => void }) {
   const t = useTranslations("plans");
   const { day, n, plans } = view;
   const plan = current.plan;
@@ -42,16 +43,31 @@ export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "edita
   const del = useDeletePlan(tripId);
   const onError = (e: Error) => toast.error(e.message);
   const next = nextPlanLabel(plans.map((p) => p.plan));
+  const after = useRef<(() => void) | null>(null);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("menu", { n })}
+        data-rename
         className="grid size-8 place-items-center rounded-md text-mute outline-none hover:bg-sunk focus-visible:ring-2 focus-visible:ring-action"
       >
         <MoreHorizontal className="size-4" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuContent
+        align="end"
+        className="w-60"
+        // a name field takes over once the menu has let go of the focus
+        onCloseAutoFocus={(e) => {
+          if (!after.current) return;
+          e.preventDefault();
+          after.current();
+          after.current = null;
+        }}
+      >
         <FocusDayItem dayId={day.id} />
+        <DropdownMenuItem onSelect={() => void (after.current = onNameDay)}>
+          <Pencil /> {t(day.title ? "renameDay" : "nameDay")}
+        </DropdownMenuItem>
         {next && (
           <DropdownMenuItem onSelect={() => showPlan(day.id, add.add(day.id))}>
             <Plus /> {t("add", { label: next })}
@@ -67,7 +83,7 @@ export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "edita
         </DropdownMenuSub>
         {plans.length > 1 && (
           <>
-            <DropdownMenuItem onSelect={onRename}>
+            <DropdownMenuItem onSelect={() => void (after.current = onRename)}>
               <Pencil /> {t("rename", { label: plan.label })}
             </DropdownMenuItem>
             {!plan.isPrimary && (
@@ -99,7 +115,7 @@ promote.mutate(plan.id, { onError })
 }
 
 /** The other days whose main plan can trade stops with this one. */
-function SwapDays({ tripId, view, current }: Omit<Props, "editable">) {
+function SwapDays({ tripId, view, current }: Omit<Props, "editable" | "onNameDay">) {
   const t = useTranslations("planner");
   const trip = usePlannerView().view;
   const { swap } = useSwapDays(tripId);
@@ -117,7 +133,7 @@ function SwapDays({ tripId, view, current }: Omit<Props, "editable">) {
 }
 
 /** Tabs for a day with more than one plan, the map eye toggle and the plan menu. */
-export function PlanBar({ tripId, view, current, editable }: Props) {
+export function PlanBar({ tripId, view, current, editable, onNameDay }: Props) {
   const t = useTranslations("plans");
   const tp = useTranslations("planner");
   const { day, n, colour, plans } = view;
@@ -180,7 +196,7 @@ export function PlanBar({ tripId, view, current, editable }: Props) {
         {hidden ? tp("planHidden") : t("onMap")}
         <span className="sr-only"> ({tp("plan", { label: plan.label })})</span>
       </button>
-      {editable && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => setEditing(true)} />}
+      {editable && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => setEditing(true)} onNameDay={onNameDay} />}
     </div>
   );
 }

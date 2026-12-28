@@ -2,7 +2,9 @@
 /** The packing list beside the 3D suitcase (M24): what's still to pack, then each compartment. */
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { NativeSelect } from "@/components/form";
+import { NameInput, RenameButton } from "@/components/Rename";
 import { SortableList, SortableRow } from "@/components/SortableList";
 import { Button } from "@/components/ui/button";
 import { contents, qtyOf, SLOTS, slotOf, type Slot } from "@/domain/packing";
@@ -74,16 +76,21 @@ export function Packing({ bundle }: { bundle: TripBundle }) {
 function Rows({ pack, items }: { pack: PackingApi; items: ChecklistItem[] }) {
   const t = useTranslations("suitcase");
   const tg = useTranslations("goods");
+  const [naming, setNaming] = useState<string | null>(null);
   return (
     <SortableList rows={items.map((i) => ({ id: i.id, name: i.text }))} onMove={pack.move} className="grid divide-y divide-line">
       {items.map((i) => (
         <SortableRow key={i.id} id={i.id} name={i.text} editable={pack.editable} className="flex min-h-12 flex-wrap items-center gap-x-2 py-1" data-pack={i.text}>
-          <span className="min-w-28 flex-1 font-semibold">{i.text}</span>
+          {naming === i.id ? (
+            <NameInput name={i.text} onSave={(text) => pack.save(i, { text })} onClose={() => setNaming(null)} className="min-w-24 flex-1" />
+          ) : (
+            <span className="min-w-24 flex-1 font-semibold">{i.text}</span>
+          )}
           {pack.editable ? (
             <>
               <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => pack.count(i, n)} />
-              <span className="flex items-center gap-1">
-                <NativeSelect aria-label={t("where", { name: i.text })} value={slotOf(i) ?? ""} onChange={(e) => pack.put(i, (e.target.value || null) as Slot | null)} className="w-40">
+              <span className="flex items-center">
+                <NativeSelect aria-label={t("where", { name: i.text })} value={slotOf(i) ?? ""} onChange={(e) => pack.put(i, (e.target.value || null) as Slot | null)} className="w-40 sm:w-32">
                   <option value="">{t("notPacked")}</option>
                   {SLOTS.map((s) => (
                     <option key={s} value={s}>
@@ -91,6 +98,7 @@ function Rows({ pack, items }: { pack: PackingApi; items: ChecklistItem[] }) {
                     </option>
                   ))}
                 </NativeSelect>
+                <RenameButton name={i.text} onClick={() => setNaming(i.id)} />
                 <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => pack.remove(i)}>
                   <Trash2 />
                 </Button>

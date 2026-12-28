@@ -48,6 +48,14 @@ export function useAddAttachment(tripId: string) {
   });
 }
 
+export function useRenameAttachment(tripId: string) {
+  return useTripMutation<{ id: string; name: string }>(
+    tripId,
+    (v) => repository().renameAttachment(tripId, v.id, v.name),
+    (b, v) => ({ ...b, attachments: b.attachments.map((a) => (a.id === v.id ? { ...a, name: v.name } : a)) }),
+  );
+}
+
 export function useDeleteAttachment(tripId: string) {
   return useTripMutation<string>(
     tripId,

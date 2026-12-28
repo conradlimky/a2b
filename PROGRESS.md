@@ -473,7 +473,9 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Product links on the shopping list**: paste a link (in the add box or on a thing's card) and the card shows the product's photo, name and shop, and opens its page. A shop that shares no preview keeps the link, with your own photo.
 - **What a thing is for**: "Ski helmet" says it's for the ski day, what hiring costs there, and which shop is near a stop before then.
 - **Shopping and packing lists are dragged into your own order** (grip, long press on a phone, or keyboard).
-- Not run yet: the migration `20261228000000_product_links.sql` needs Docker (`npx supabase db reset`, `npm run db:types`); the types were edited by hand.
+- **Rename, delete and rearrange wherever you typed it in**: a pencil on every thing to buy and to pack (and on a thing's card); an open compartment has rename, take out, delete and drag; days get a name (day menu); a stop's menu has Rename and Duplicate; links on a stop are added and removed; your own comments can be edited; attached files are renamed, and ask before being removed for good.
+- On a narrow screen a long thing-to-buy name takes the whole line, with its buttons under it.
+- Not run yet: the migrations `20261228000000_product_links.sql` and `20261228120000_edit_comments.sql` need Docker (`npx supabase db reset`, `npm run db:types`); the types were edited by hand.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

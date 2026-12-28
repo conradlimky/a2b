@@ -59,6 +59,14 @@ export function useAddComment(tripId: string) {
   );
 }
 
+export function useUpdateComment(tripId: string) {
+  return useTripMutation<Pick<Comment, "id" | "body" | "mentions">>(
+    tripId,
+    ({ id, ...patch }) => repository().updateComment(tripId, id, patch),
+    (b, v) => ({ ...b, comments: b.comments.map((c) => (c.id === v.id ? { ...c, ...v } : c)) }),
+  );
+}
+
 export function useDeleteComment(tripId: string) {
   return useTripMutation<string>(
     tripId,

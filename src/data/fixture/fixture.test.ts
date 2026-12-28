@@ -158,6 +158,10 @@ describe("fixture Trip Log", () => {
     expect(a.path.startsWith(`${JAPAN_TRIP_ID}/`)).toBe(true);
     expect(await repo.attachmentUrl(a)).toMatch(/^data:application\/pdf;base64,JVBERg==/);
     expect(await code(repo.addAttachment(JAPAN_TRIP_ID, {}, new File(["x"], "a.exe", { type: "application/x-msdownload" })))).toBe("invalid");
+    await repo.renameAttachment(JAPAN_TRIP_ID, a.id, "Dinner.pdf");
+    const renamed = (await repo.getTrip(JAPAN_TRIP_ID))!.attachments[0];
+    expect(renamed.name).toBe("Dinner.pdf");
+    expect(await repo.attachmentUrl(renamed)).toMatch(/^data:application\/pdf/);
     await repo.deleteReservation(JAPAN_TRIP_ID, r.id);
     after = (await repo.getTrip(JAPAN_TRIP_ID))!;
     expect(after.reservations.some((x) => x.id === r.id)).toBe(false);
@@ -170,5 +174,6 @@ describe("fixture Trip Log", () => {
     const b = (await repo.getTrip(JAPAN_TRIP_ID))!;
     expect(await code(repo.saveReservation(b.reservations[0], { add: [], update: [], remove: [] }))).toBe("forbidden");
     expect(await code(repo.addAttachment(JAPAN_TRIP_ID, {}, new File(["x"], "a.txt", { type: "text/plain" })))).toBe("forbidden");
+    expect(await code(repo.renameAttachment(JAPAN_TRIP_ID, "any", "b.txt"))).toBe("forbidden");
   });
 });

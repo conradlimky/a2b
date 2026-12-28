@@ -1,7 +1,7 @@
 "use client";
 import { diffTrip, noChanges } from "@/domain/undo-trip";
 import { useUndoStore, type UndoLabel } from "./undo-store";
-import { buildPlaceItem, moveTo, type ItemPatch, type NewPlace, type Target } from "@/domain/item-ops";
+import { buildPlaceItem, copyItem, moveTo, type ItemPatch, type NewPlace, type Target } from "@/domain/item-ops";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
 import type {
@@ -242,6 +242,8 @@ export function useAddPlace(tripId: string) {
       m.mutate(item, opts);
       return item.id;
     },
+    /** the same stop again, right after it */
+    copy: (id: string, opts?: Parameters<typeof m.mutate>[1]) => m.mutate(copyItem(qc.getQueryData<TripBundle>(keys.trip(tripId))!, id, crypto.randomUUID()), opts),
   };
 }
 

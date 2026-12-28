@@ -7,7 +7,7 @@ import * as M from "./mappers";
 type CollabMethods = Pick<
   TripRepository,
   | "setMemberRole" | "transferOwnership" | "leaveTrip" | "invitePreview" | "acceptInvite"
-  | "addComment" | "deleteComment" | "listActivity" | "setSharing" | "getSharedTrip"
+  | "addComment" | "updateComment" | "deleteComment" | "listActivity" | "setSharing" | "getSharedTrip"
 >;
 
 type Rows = Record<string, unknown>[];
@@ -39,6 +39,10 @@ export const collabMethods: CollabMethods = {
     fail((await db().from("comments").insert({
       id: c.id, trip_id: c.tripId, item_id: c.itemId, day_id: c.dayId, body: c.body, mentions: c.mentions,
     })).error);
+  },
+  async updateComment(tripId, id, { body, mentions }) {
+    const done = rows(await db().from("comments").update({ body, mentions }).eq("trip_id", tripId).eq("id", id).select("id"));
+    if (!done.length) throw new RepoError("forbidden", "You can only change your own comments.");
   },
   async deleteComment(tripId, id) {
     const done = rows(await db().from("comments").delete().eq("trip_id", tripId).eq("id", id).select("id"));

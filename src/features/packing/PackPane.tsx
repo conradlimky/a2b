@@ -3,9 +3,12 @@
  * The packed suitcase in 3D (M24). Tap a compartment to look inside and add to it; tap or drag a
  * thing, then a compartment, to pack it. Without 3D the compartments are a grid of the same buttons.
  */
-import { X } from "lucide-react";
+import { PackageMinus, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { NameInput, RenameButton } from "@/components/Rename";
+import { SortableList, SortableRow } from "@/components/SortableList";
+import { Button } from "@/components/ui/button";
 import { groundStyle, SECTION } from "@/design/places";
 import { contents, qtyOf, SLOTS, slotOf, type Slot } from "@/domain/packing";
 import type { TripBundle } from "@/domain/types";
@@ -145,6 +148,8 @@ export function PackPane({ bundle }: { bundle: TripBundle }) {
 
 function Compartment({ slot, pack, items, onHeight }: { slot: Slot; pack: PackingApi; items: PackingApi["items"]; onHeight: (px: number) => void }) {
   const t = useTranslations("suitcase");
+  const tg = useTranslations("goods");
+  const [naming, setNaming] = useState<string | null>(null);
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!el.current) return;
@@ -174,23 +179,33 @@ function Compartment({ slot, pack, items, onHeight }: { slot: Slot; pack: Packin
         </button>
       </div>
       {items.length ? (
-        <ul className="grid auto-rows-min divide-y divide-line overflow-y-auto px-2">
+        <SortableList rows={items.map((i) => ({ id: i.id, name: i.text }))} onMove={pack.move} className="grid auto-rows-min divide-y divide-line overflow-y-auto px-2">
           {items.map((i) => (
-            <li key={i.id} className="flex min-h-11 items-center gap-1">
-              <span className="min-w-0 flex-1 font-semibold">{i.text}</span>
+            <SortableRow key={i.id} id={i.id} name={i.text} editable={pack.editable} className="flex min-h-11 items-center gap-1">
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1">
+              {naming === i.id ? (
+                <NameInput name={i.text} onSave={(text) => pack.save(i, { text })} onClose={() => setNaming(null)} className="min-w-[min(100%,8rem)] flex-1" />
+              ) : (
+                <span className="max-w-full flex-[1_1_auto] font-semibold [overflow-wrap:anywhere]">{i.text}</span>
+              )}
               {pack.editable ? (
-                <>
+                <span className="ml-auto flex shrink-0 items-center">
                   <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => pack.count(i, n)} />
-                  <button type="button" className="grid size-10 place-items-center rounded-full hover:bg-pop hover:text-pop-ink" aria-label={t("takeOut", { name: i.text })} onClick={() => pack.put(i, null)}>
-                    <X aria-hidden className="size-4" />
-                  </button>
-                </>
+                  <RenameButton name={i.text} onClick={() => setNaming(i.id)} />
+                  <Button variant="ghost" size="icon" className="size-10" aria-label={t("takeOut", { name: i.text })} title={t("takeOut", { name: i.text })} onClick={() => pack.put(i, null)}>
+                    <PackageMinus />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => pack.remove(i)}>
+                    <Trash2 />
+                  </Button>
+                </span>
               ) : (
                 <span className="num font-extrabold">{qtyOf(i)}</span>
               )}
-            </li>
+              </div>
+            </SortableRow>
           ))}
-        </ul>
+        </SortableList>
       ) : (
         <p className="px-2 text-mute">{t("empty")}</p>
       )}

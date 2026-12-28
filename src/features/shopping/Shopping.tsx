@@ -2,7 +2,9 @@
 /** The shopping list beside the 3D cart (M25). Tapping a thing opens its card: shops, price, deals, tax refund. */
 import { ExternalLink, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { NativeSelect } from "@/components/form";
+import { NameInput, RenameButton } from "@/components/Rename";
 import { SortableList, SortableRow } from "@/components/SortableList";
 import { Button } from "@/components/ui/button";
 import { stillToBuy } from "@/domain/checklist-ops";
@@ -65,10 +67,14 @@ export function Shopping({ view }: { view: TripView }) {
   );
 }
 
+/** wraps within the name's width, never widens it */
+const small = "block w-0 min-w-full text-pretty text-[13px] font-medium opacity-80";
+
 function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistItem[]; shop: ShoppingApi; forDay?: (i: ChecklistItem) => Need | null }) {
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
   const open = useCartUi((s) => s.open);
+  const [naming, setNaming] = useState<string | null>(null);
   return (
     <section aria-label={title} className="panel-flat p-4">
       <h2 className="a2b-title text-[20px]">{title}</h2>
@@ -84,11 +90,15 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
                 <ProductImage key={link.image} src={link.image} className="size-full object-cover" instead={<ExternalLink aria-hidden className="size-5" />} />
               </a>
             )}
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
+            {/* a long name takes the whole line, with the buttons under it */}
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 sm:gap-x-2">
+              {naming === i.id ? (
+                <NameInput name={i.text} onSave={(text) => shop.save(i, { text })} onClose={() => setNaming(null)} className="min-w-[min(100%,8rem)] flex-1" />
+              ) : (
               <button
                 type="button"
                 aria-pressed={open === i.id}
-                className={cn("min-h-11 min-w-[min(100%,8rem)] flex-1 rounded-lg px-1 text-left sm:px-1.5 font-semibold [overflow-wrap:anywhere] hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
+                className={cn("min-h-11 max-w-full flex-[1_1_auto] rounded-lg px-1 text-left sm:px-1.5 font-semibold [overflow-wrap:anywhere] hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
                 onClick={() => {
                   useCartUi.getState().set({ open: i.id });
                   usePlannerUi.getState().setMobileView("map");
@@ -96,21 +106,25 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
               >
                 <span className="sr-only">{t("open", { name: "" })}</span>
                 {i.text}
-                {need && <span className="block text-[13px] font-medium opacity-80" data-for>{t("forStop", { stop: need.stop, n: need.day })}</span>}
-                {i.shop && <span className="block text-[13px] font-medium opacity-80">{t("at", { shop: i.shop })}</span>}
+                {need && <span className={small} data-for>{t("forStop", { stop: need.stop, n: need.day })}</span>}
+                {i.shop && <span className={small}>{t("at", { shop: i.shop })}</span>}
               </button>
-              {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="px-1 text-[14px] sm:px-1.5" />}
-            </div>
-            {shop.editable ? (
-              <span className="flex shrink-0 items-center sm:gap-2">
-                <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => shop.count(i, n)} />
-                <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => shop.remove(i)}>
-                  <Trash2 />
-                </Button>
+              )}
+              <span className="ml-auto flex shrink-0 items-center">
+                {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="px-1 text-[14px] sm:px-1.5" />}
+                {shop.editable ? (
+                  <>
+                    <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => shop.count(i, n)} />
+                    <RenameButton name={i.text} onClick={() => setNaming(i.id)} />
+                    <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => shop.remove(i)}>
+                      <Trash2 />
+                    </Button>
+                  </>
+                ) : (
+                  <span className="num font-extrabold">{qtyOf(i)}</span>
+                )}
               </span>
-            ) : (
-              <span className="num font-extrabold">{qtyOf(i)}</span>
-            )}
+            </div>
           </SortableRow>
           );
         })}

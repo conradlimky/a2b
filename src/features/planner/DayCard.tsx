@@ -2,7 +2,10 @@
 import { FreeTime } from "./FreeTime";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { toast } from "sonner";
+import { NameInput, RenameButton } from "@/components/Rename";
+import { useUpdateDay } from "@/data/planner-hooks";
 import { fareCurrency, type CityPack } from "@/city-packs";
 import { DayWeatherChip } from "@/features/conditions/DayWeatherChip";
 import { AddPlace } from "@/features/places/AddPlace";
@@ -42,6 +45,8 @@ const located = (i: { lat: number | null; lng: number | null; type: string }) =>
 export function DayCard({ view, city, currency, tripId, editable, bias }: Props) {
   const t = useTranslations("planner");
   const { day, n, date, colour, plans } = view;
+  const update = useUpdateDay(tripId);
+  const [naming, setNaming] = useState(false);
   const crowds = eventsOn(city, date).filter((e) => e.date === date);
   const activeId = usePlannerUi((s) => s.activePlan[day.id]);
   const current = plans.find((p) => p.plan.id === activeId) ?? plans[0];
@@ -76,13 +81,31 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         ))}
         <span className="ml-auto flex items-center gap-1.5">
           <DayWeatherChip view={view} />
-          {editable && plans.length < 2 && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => {}} />}
+          {editable && plans.length < 2 && <PlanMenu tripId={tripId} view={view} current={current} onRename={() => {}} onNameDay={() => setNaming(true)} />}
         </span>
       </header>
-      {day.title && <p className="mt-0.5 text-[14px] text-mute">{day.title}</p>}
+      {naming ? (
+        <NameInput
+          name={day.title}
+          label={t("dayName", { n })}
+          placeholder={t("dayNameHint")}
+          max={80}
+          clearable
+          onSave={(title) => update.mutate({ id: day.id, patch: { title } }, { onError: (e) => toast.error(e.message) })}
+          onClose={() => setNaming(false)}
+          className="mt-1.5"
+        />
+      ) : (
+        day.title && (
+          <p className="mt-0.5 flex items-center gap-1 text-[14px] text-mute">
+            <span className="min-w-0 [overflow-wrap:anywhere]">{day.title}</span>
+            {editable && <RenameButton name={day.title} onClick={() => setNaming(true)} className="-my-1 size-8 shrink-0 print:hidden" />}
+          </p>
+        )
+      )}
       <Stays view={view} />
 
-      <PlanBar tripId={tripId} view={view} current={current} editable={editable} />
+      <PlanBar tripId={tripId} view={view} current={current} editable={editable} onNameDay={() => setNaming(true)} />
 
       {(view.date || current.items.length > 0) && <DayGraph day={view} plan={current} legs={legs} city={city} place="card" />}
 

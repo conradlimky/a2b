@@ -1,6 +1,6 @@
 /** Pure item operations shared by both backends: build a new place item, move it, hours text. */
 import type { OpeningHours, PlaceDetails } from "@/providers/places/types";
-import { bySortKey, keyBetween } from "@/lib/order";
+import { bySortKey, keyBetween, keyForIndex } from "@/lib/order";
 import type { Item, ItemKind, TravelMode, TripBundle } from "./types";
 
 /** Where an item lives: a day's plan (D60: there are no lists). */
@@ -62,6 +62,24 @@ export function buildPlaceItem(b: TripBundle, t: Target, p: NewPlace, id: string
     travelModeToNext: mode,
     openingHoursText: p.openingHoursText ?? "",
     closedWeekdays: p.closedWeekdays ?? [],
+    locked: false,
+    visited: false,
+    reservationId: null,
+    reservationRole: null,
+  };
+}
+
+/** The same stop again, right after the first: its time, booking and tick stay with the original. */
+export function copyItem(b: TripBundle, itemId: string, id: string): Item {
+  const item = b.items.find((i) => i.id === itemId)!;
+  const plan = bySortKey(b.items.filter(inTarget(item)));
+  return {
+    ...item,
+    id,
+    sortKey: keyForIndex(plan, plan.findIndex((i) => i.id === itemId) + 1),
+    startTime: null,
+    notesYdoc: null,
+    bookingStatus: "none",
     locked: false,
     visited: false,
     reservationId: null,

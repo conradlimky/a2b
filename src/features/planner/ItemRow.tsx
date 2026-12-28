@@ -6,7 +6,10 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Check, GripVertical, Lock, MapPin, StickyNote } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode, TouchEventHandler } from "react";
+import { useState, type ReactNode, type TouchEventHandler } from "react";
+import { toast } from "sonner";
+import { NameInput } from "@/components/Rename";
+import { useUpdateItem } from "@/data/hooks";
 import type { Target } from "@/domain/item-ops";
 import { visitSpan } from "@/domain/plan-ops";
 import type { Item } from "@/domain/types";
@@ -110,7 +113,9 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
   const { openDetails, toggleMulti } = usePlannerUi.getState();
   const span = visitSpan(item);
   const isNote = item.type === "note";
+  const [naming, setNaming] = useState(false);
   const { view } = usePlannerView();
+  const update = useUpdateItem(view.bundle.trip.id);
   const booking = item.reservationId ? view.bundle.reservations.find((r) => r.id === item.reservationId) : null;
   const role = booking && item.reservationRole ? endWords(booking.type)[item.reservationRole === "start" ? 0 : 1] : null;
   const editors = useEditors(item.id);
@@ -138,6 +143,9 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
         <StickyNote aria-hidden className="mt-0.5 size-[18px] shrink-0 text-mute" />
       )}
       <div className="min-w-0 flex-1">
+        {naming ? (
+          <NameInput name={item.name} max={200} onSave={(name) => update.mutate({ id: item.id, patch: { name } }, { onError: (e) => toast.error(e.message) })} onClose={() => setNaming(false)} />
+        ) : (
         <button
           type="button"
           data-name
@@ -153,6 +161,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
         >
           {item.name}
         </button>
+        )}
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-mute">
           {role && <span className="font-semibold text-violet">{t(`triplog.role.${role}`)}</span>}
           {comments > 0 && (
@@ -192,7 +201,7 @@ export function ItemRow({ item, label, colour, currency, warnings, target, index
           {editors.map((p) => p.name).join(", ")}
         </span>
       )}
-      {editable && <RowMenu item={item} target={target} index={index} count={count} picked={picked} />}
+      {editable && <RowMenu item={item} target={target} index={index} count={count} picked={picked} onRename={() => setNaming(true)} />}
     </SortableRow>
   );
 }

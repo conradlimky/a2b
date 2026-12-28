@@ -9,7 +9,7 @@ import { itemPatchRow, itemRow, reservationRow, toAttachment } from "./mappers";
 
 type TripLogMethods = Pick<
   TripRepository,
-  "saveReservation" | "deleteReservation" | "addAttachment" | "attachmentUrl" | "deleteAttachment"
+  "saveReservation" | "deleteReservation" | "addAttachment" | "attachmentUrl" | "renameAttachment" | "deleteAttachment"
 >;
 
 const BUCKET = "attachments";
@@ -69,6 +69,10 @@ export const tripLogMethods: TripLogMethods = {
     const { data, error } = await db().storage.from(BUCKET).createSignedUrl(a.path, SIGNED_SECONDS);
     if (error || !data) throw new RepoError("not_found", error?.message ?? "That file is gone.");
     return data.signedUrl;
+  },
+  async renameAttachment(tripId, id, name) {
+    const done = rows(await db().from("attachments").update({ name }).eq("trip_id", tripId).eq("id", id).select("id"));
+    if (!done.length) throw new RepoError("forbidden", "Only editors can change this trip.");
   },
   async deleteAttachment(tripId, id) {
     const c = db();

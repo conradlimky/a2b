@@ -57,12 +57,16 @@ describe("fixture collaboration", () => {
     const c = { id: crypto.randomUUID(), tripId: JAPAN_TRIP_ID, itemId: b.items[0].id, dayId: null, authorId: me.id, body: "@Ken can we go early?", mentions: [ken.id], createdAt: new Date().toISOString() };
     await repo.addComment(c);
     expect(await code(repo.addComment({ ...c, id: crypto.randomUUID(), authorId: ken.userId! }))).toBe("forbidden");
+    await repo.updateComment(JAPAN_TRIP_ID, c.id, { body: "@Ken can we go early?!", mentions: [ken.id] });
+    expect((await trip()).comments[0]).toMatchObject({ body: "@Ken can we go early?!", authorId: me.id, createdAt: c.createdAt });
     await as("ken@a2b.test");
+    expect(await code(repo.updateComment(JAPAN_TRIP_ID, c.id, { body: "No", mentions: [] }))).toBe("forbidden");
     expect(await code(repo.deleteComment(JAPAN_TRIP_ID, c.id))).toBe("forbidden");
     await repo.updateItem(JAPAN_TRIP_ID, b.items[0].id, { name: "Renamed stop" });
     const log = await repo.listActivity(JAPAN_TRIP_ID);
     expect(log[0]).toMatchObject({ verb: "update", entity: "items", label: "Renamed stop", fields: ["name"], actorId: ken.userId });
-    expect(log[1]).toMatchObject({ verb: "insert", entity: "comments", label: "@Ken can we go early?" });
+    expect(log[1]).toMatchObject({ verb: "update", entity: "comments", label: "@Ken can we go early?!" });
+    expect(log[2]).toMatchObject({ verb: "insert", entity: "comments", label: "@Ken can we go early?" });
     await as("maya@a2b.test");
     await repo.deleteComment(JAPAN_TRIP_ID, c.id);
     expect((await trip()).comments).toEqual([]);

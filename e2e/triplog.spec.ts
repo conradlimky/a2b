@@ -89,7 +89,12 @@ test.describe("Trip Log", () => {
     await expect(card.getByRole("button", { name: "Open ryokan.pdf" })).toBeVisible();
     await card.locator("input[data-attach]").setInputFiles({ name: "virus.exe", mimeType: "application/x-msdownload", buffer: Buffer.from("MZ") });
     await expect(page.getByText("Only PDFs, images and text files can be attached.")).toBeVisible();
-    await card.getByRole("button", { name: "Remove ryokan.pdf" }).click();
+    await card.getByRole("button", { name: "Rename ryokan.pdf" }).click();
+    await page.getByLabel("Name of ryokan.pdf").fill("Voucher");
+    await page.keyboard.press("Enter");
+    await expect(card.getByRole("button", { name: "Rename Voucher.pdf" })).toBeFocused();
+    await card.getByRole("button", { name: "Remove Voucher.pdf" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Remove" }).click();
     await expect(card.getByRole("button", { name: "Open ryokan.pdf" })).toHaveCount(0);
 
     await page.getByRole("tab", { name: "Itinerary" }).click();

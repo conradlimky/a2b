@@ -33,6 +33,8 @@
     }
   },
   "planner": {
+    "dayName": "Name of Day {n}",
+    "dayNameHint": "Ski day, palaces…",
     "allTrips": "A2B: all trips",
     "sections": "In this suitcase",
     "openCase": "Open the suitcase",
@@ -328,6 +330,11 @@
     "closed": "Closed",
     "rating": "{rating} ({count} reviews)",
     "website": "Website",
+    "links": "Links",
+    "linkAdd": "Add a link",
+    "linkAddButton": "Add",
+    "linkRemove": "Remove the link to {site}",
+    "linkBad": "That isn't a web address.",
     "directions": "Directions",
     "address": "Address",
     "coords": "Coordinates",
@@ -384,6 +391,8 @@
     "details": "Details",
     "select": "Select",
     "deselect": "Deselect",
+    "rename": "Rename",
+    "copy": "Duplicate",
     "up": "Move up",
     "down": "Move down",
     "moveTo": "Move to day",
@@ -409,6 +418,8 @@
     "swap": "Swap with",
     "rename": "Rename Plan {label}",
     "titleHint": "Plan name",
+    "nameDay": "Name this day",
+    "renameDay": "Rename this day",
     "promote": "Make Plan {label} the main plan",
     "delete": "Delete Plan {label}",
     "confirmDelete": "Delete Plan {label} and its {count, plural, one {# place} other {# places}}?",
@@ -521,6 +532,12 @@
       "uploading": "Uploading {name}…",
       "added": "Attached {name}",
       "removed": "Removed {name}",
+      "rename": "Rename {name}",
+      "name": "Name of {name}",
+      "removeTitle": "Remove this file?",
+      "removeBody": "“{name}” goes for everyone on the trip, and can't be brought back.",
+      "removeYes": "Remove",
+      "cancel": "Cancel",
       "hint": "PDFs, images or text, up to {mb} MB. Links to open them last a few minutes."
     },
     "noun": {
@@ -658,6 +675,10 @@
     "label": "New comment",
     "post": "Post",
     "delete": "Delete comment by {name}",
+    "edit": "Edit your comment",
+    "editLabel": "Your comment",
+    "save": "Save",
+    "cancel": "Cancel",
     "mentionList": "People to mention",
     "you": "you",
     "mentionedYou": "mentioned you"
@@ -1375,6 +1396,10 @@
       "journal": "Open Journal",
       "conditions": "Open Conditions"
     }
+  },
+  "rename": {
+    "button": "Rename {name}",
+    "field": "Name of {name}"
   },
   "goods": {
     "more": "One more {name}",

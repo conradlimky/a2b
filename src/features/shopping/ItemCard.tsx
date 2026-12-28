@@ -5,6 +5,7 @@ import { Check, MapPin, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { TextInput } from "@/components/form";
+import { NameInput, RenameButton } from "@/components/Rename";
 import { Button } from "@/components/ui/button";
 import { parseAmount } from "@/domain/budget";
 import { qtyOf } from "@/domain/packing";
@@ -42,6 +43,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
   const way = onTheWay(view.bundle, tip?.shops ?? [], providers().shopping.branches, from, until);
   const stops = shopStops(view.bundle, tip?.shops ?? [], { from, until, only: way.length > 0 });
   const hire = need?.hire ? providers().shopping.hire(need.stop) : null;
+  const [naming, setNaming] = useState(false);
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!el.current) return;
@@ -71,7 +73,12 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
   return (
     <div ref={el} role="group" aria-label={item.text} data-item-card className="panel absolute inset-x-3 bottom-20 mx-auto grid max-h-[62%] max-w-[480px] grid-rows-[auto_minmax(0,1fr)_auto] gap-1 p-3 min-[900px]:bottom-4">
       <div className="flex items-center gap-1 pl-2">
-        <h2 className="a2b-title min-w-0 flex-1 text-[20px]">{item.text}</h2>
+        {naming ? (
+          <NameInput name={item.text} onSave={(text) => shop.save(item, { text })} onClose={() => setNaming(false)} className="flex-1" />
+        ) : (
+          <h2 className="a2b-title min-w-0 flex-1 text-[20px] [overflow-wrap:anywhere]">{item.text}</h2>
+        )}
+        {shop.editable && !naming && <RenameButton name={item.text} onClick={() => setNaming(true)} />}
         {shop.editable && <Stepper name={item.text} qty={qtyOf(item)} onChange={(n) => shop.count(item, n)} />}
         {shop.editable && (
           <Button

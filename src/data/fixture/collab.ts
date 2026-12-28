@@ -8,7 +8,7 @@ import { commentNotifications, joinedNotifications } from "./notifications";
 type CollabMethods = Pick<
   TripRepository,
   | "setMemberRole" | "transferOwnership" | "leaveTrip" | "invitePreview" | "acceptInvite"
-  | "addComment" | "deleteComment" | "listActivity" | "setSharing" | "getSharedTrip"
+  | "addComment" | "updateComment" | "deleteComment" | "listActivity" | "setSharing" | "getSharedTrip"
 >;
 
 function findInvite(token: string) {
@@ -76,6 +76,13 @@ export const collabMethods: CollabMethods = {
     if (c.itemId ? !b.items.some((x) => x.id === c.itemId) : !b.days.some((d) => d.id === c.dayId))
       throw new RepoError("not_found", "That stop or day is gone.");
     write(s, i, { ...b, comments: [...b.comments, c] }, { notifications: commentNotifications(s, b, c) });
+  },
+  async updateComment(tripId, id, { body, mentions }) {
+    const s = load();
+    const { b, i } = tripFor(s, tripId, "viewer");
+    if (b.comments.find((x) => x.id === id)?.authorId !== me(s).id) throw new RepoError("forbidden", "You can only change your own comments.");
+    if (!body.trim() || body.length > 4000) throw new RepoError("invalid", "Comments are 1 to 4,000 characters.");
+    write(s, i, { ...b, comments: b.comments.map((x) => (x.id === id ? { ...x, body, mentions } : x)) });
   },
   async deleteComment(tripId, id) {
     const s = load();

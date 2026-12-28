@@ -1,6 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, Navigation, Star, Trash2 } from "lucide-react";
+import { Navigation, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -16,6 +16,7 @@ import { StopNotes } from "@/features/collab/StopNotes";
 import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import { moveTargets } from "@/features/planner/targets";
 import { usePlannerUi, takeDetailsOpener } from "@/features/planner/ui-store";
+import { StopLinks } from "./StopLinks";
 import { TimeFields } from "./TimeFields";
 import { KIND_COLOUR } from "@/lib/kinds";
 import { providers } from "@/providers/registry";
@@ -121,14 +122,8 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
             </a>
           </Button>
         )}
-        {[...new Set([...(details?.website ? [details.website] : []), ...item.urls])].map((u) => (
-          <Button key={u} asChild variant="outline" className="h-11 max-w-full">
-            <a href={u} target="_blank" rel="noreferrer">
-              <ExternalLink /> <span className="truncate">{new URL(u).hostname.replace(/^www\./, "")}</span>
-            </a>
-          </Button>
-        ))}
       </div>
+      <StopLinks urls={item.urls} site={details?.website ?? null} editable={editable} onSave={(urls) => save({ urls })} />
 
       <fieldset disabled={!editable} className="grid gap-3">
         {item.dayPlanId && <TimeFields key={`${item.id}:${item.startTime}:${item.durationMinutes}`} item={item} save={save} />}
@@ -200,6 +195,8 @@ export function ItemDrawer({ view }: { view: TripView }) {
           e.preventDefault();
           (e.currentTarget as HTMLElement).focus();
         }}
+        // Escape in a field that's being edited leaves the field, not the drawer
+        onEscapeKeyDown={(e) => (e.target as HTMLElement).closest?.("[data-own-escape]") && e.preventDefault()}
         onCloseAutoFocus={(e) => {
           const back = takeDetailsOpener();
           if (back) {
