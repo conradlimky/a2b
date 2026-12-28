@@ -38,7 +38,6 @@ export function AddressList({ view, open: startOpen = false }: { view: TripView;
       <header className="flex items-start gap-2 border-b border-line p-3">
         <div className="flex-1">
           <h2 className="font-semibold">{t("addressesTitle")}</h2>
-          <p className="text-[13px] text-mute">{t("addressesHint")}</p>
         </div>
         <button type="button" aria-label={t("close")} onClick={() => setOpen(false)} className="grid size-10 place-items-center rounded-full hover:bg-sunk">
           <X aria-hidden className="size-4" />

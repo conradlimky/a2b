@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import { deriveTrip } from "@/features/planner/derive";
 import type { Item } from "./types";
-import { dateInTz, dayStatus, lateAnchor, leaveBy, liveIndex, pushLater, tripPhase } from "./today";
+import { dateInTz, dayStatus, daysLeft, lateAnchor, leaveBy, liveIndex, pushLater, tripPhase } from "./today";
 
 const view = deriveTrip(buildSeeds()[0]);
 const days = view.days.map((d) => ({ date: d.date, tz: d.tz }));
@@ -28,6 +28,13 @@ describe("the day that is today", () => {
   it("just after midnight in Seoul it is already the new day, whatever UTC says", () => {
     expect(liveIndex(days, kst("2026-12-28", "00:30"))).toBe(2);
     expect(liveIndex(days, kst("2026-12-10", "12:00"))).toBeNull();
+  });
+
+  it("counts the days left, today included", () => {
+    expect(daysLeft(days, kst("2026-12-10", "12:00"))).toBe(days.length);
+    expect(daysLeft(days, kst("2026-12-28", "23:30"))).toBe(days.length - 2);
+    expect(daysLeft(days, kst("2027-02-01", "12:00"))).toBe(0);
+    expect(daysLeft([{ date: null, tz: "Asia/Seoul" }], 0)).toBe(1);
   });
 });
 

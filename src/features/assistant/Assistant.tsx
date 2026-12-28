@@ -112,7 +112,7 @@ export function Assistant({ view }: { view: TripView }) {
         <SheetContent className="flex w-full flex-col gap-0 sm:max-w-md" data-assistant>
           <SheetHeader>
             <SheetTitle>{t("title")}</SheetTitle>
-            <SheetDescription>{t("description")}</SheetDescription>
+            <SheetDescription className="sr-only">{t("description")}</SheetDescription>
           </SheetHeader>
           <div ref={logRef} role="log" aria-live="polite" aria-label={t("log")} className="min-h-0 flex-1 overflow-y-auto px-4 pb-3">
             {entries.length === 0 && (

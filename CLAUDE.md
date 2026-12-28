@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D117) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D120) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -96,6 +96,9 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Shopping advice (D115): pure `neededFor` / `onTheWay` in `src/features/shopping/advice.ts`; shop places in `src/city-packs/seoul-shops.ts` (OpenStreetMap, not every branch: never write "nearest"); hire prices in the shopping guide (`hire(place)`).
 - Product links (D116): `ProductLink` on a list item, always through `cleanLink()` (`src/domain/product-link.ts`) before it's shown or saved; `providers().preview` → `/api/preview` → `src/server/link-preview.ts` (public https only, checked at connect time: keep that when editing). A picture is an https address or a small `data:` JPEG of your own.
 - Pages outside the planner use `PageHead` / `PageCard` (`src/design/PageHead.tsx`, ground from `PAGE` in `places.ts`, optional 3D `toys`). A quick second write must start from the newest cached copy, not from props (`latest` in `useGoodsList`).
+- On the road (D118): `usePerDay()` (`src/features/budget/use-per-day.ts`) is what's left for each day still to come. No helper sentences in the UI: labels and errors only (descriptions a dialog needs are `sr-only`). All sections must fit the bar at 1440 px (`e2e/midtrip.spec.ts`), so a new button there has to make its own room.
+- Find (D119): pure `findInTrip` in `src/features/find/search.ts`, box `Find.tsx`. To open a section at one thing use `goToStop` / `goToDay` / `goToRow` (`src/features/planner/go-to.ts`; rows carry their id in `data-row`), never a scroll of your own.
+- Repack (D120): `packedInto(null)` leaves `slot` as it was: whether a thing is packed is `done`, so read its place with `slotOf()` (null = out) or `homeOf()` (where a tick puts it), never `item.slot`.
 - Notes (D103): `src/lib/rich.ts` (`parseRich`, `plainText`, `toggleBold`, `toggleList`), shown with `<RichText>`; use `plainText()` in anything exported.
 - Mini city (D100): pure `src/features/city/{layout,models}.ts` (`cityPlan`, `modelFor`), scene `cityScene.ts`, panel `CityMap.tsx`; `src/features/map/MapPane.tsx` picks city or street map (`mapView` in the UI store).
 

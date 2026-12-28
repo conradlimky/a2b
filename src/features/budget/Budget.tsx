@@ -16,11 +16,13 @@ import { Expenses } from "./Expenses";
 import { HomeRate } from "./HomeRate";
 import { moneyFor, useShowHome } from "./money";
 import { SettleUp } from "./SettleUp";
+import { usePerDay } from "./use-per-day";
 
 export function Budget({ bundle }: { bundle: TripBundle }) {
   const t = useTranslations("budget");
   const editable = canEdit(useRole(bundle));
   const s = useMemo(() => summarise(bundle), [bundle]);
+  const perDay = usePerDay(bundle);
   const wantHome = useShowHome((x) => x.home);
   const setHome = useShowHome((x) => x.set);
   const trip = bundle.trip;
@@ -55,7 +57,7 @@ export function Budget({ bundle }: { bundle: TripBundle }) {
         )}
       </div>
       <Section title={t("title")}>
-        <BudgetMeter s={s} show={money.show} node={money.node} />
+        <BudgetMeter s={s} show={money.show} node={money.node} perDay={perDay} />
         <HomeRate trip={trip} editable={editable} />
       </Section>
       <Section title={t("byCategory")}>
@@ -64,9 +66,11 @@ export function Budget({ bundle }: { bundle: TripBundle }) {
       <Section title={t("byDay")}>
         <DayBars s={s} days={bundle.days} show={money.show} />
       </Section>
-      <Section title={t("settle")}>
-        <SettleUp bundle={bundle} show={money.show} node={money.node} editable={editable} />
-      </Section>
+      {(bundle.members.length > 1 || bundle.settlements.length > 0) && (
+        <Section title={t("settle")}>
+          <SettleUp bundle={bundle} show={money.show} node={money.node} editable={editable} />
+        </Section>
+      )}
       <Section title={t("expenses")}>
         <Expenses bundle={bundle} node={money.node} editable={editable} />
       </Section>

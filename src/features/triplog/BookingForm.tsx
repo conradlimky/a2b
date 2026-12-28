@@ -33,7 +33,7 @@ export function BookingForm({ bundle, state, onClose }: { bundle: TripBundle; st
       <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
         <SheetHeader>
           <SheetTitle>{state?.reservation ? t("form.editTitle") : t("form.newTitle")}</SheetTitle>
-          <SheetDescription>{t("form.description")}</SheetDescription>
+          <SheetDescription className="sr-only">{t("form.description")}</SheetDescription>
         </SheetHeader>
         {state && <Body key={state.reservation?.id ?? "new"} bundle={bundle} state={state} onClose={onClose} />}
       </SheetContent>

@@ -32,13 +32,15 @@ export function Expenses({ bundle, node, editable }: { bundle: TripBundle; node:
               const Icon = CAT_ICON[e.category];
               const shared = e.shares.filter((s) => s.value > 0).length;
               return (
-                <li key={e.id} className="flex min-h-14 items-center gap-3 py-2" data-expense={e.description}>
+                <li key={e.id} className="flex min-h-14 items-center gap-3 py-2" data-expense={e.description} data-row={e.id}>
                   <Icon className="size-5 shrink-0 text-mute" aria-label={t(`cat.${e.category}`)} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{e.description}</p>
-                    <p className="text-[13px] text-mute">
-                      {t("paidBySplit", { name: name(e.paidBy), split: t(`split.${e.splitType}`), n: shared })}
-                    </p>
+                    <p className="line-clamp-2 font-semibold [overflow-wrap:anywhere]">{e.description}</p>
+                    {bundle.members.length > 1 && (
+                      <p className="text-[13px] text-mute">
+                        {t("paidBySplit", { name: name(e.paidBy), split: t(`split.${e.splitType}`), n: shared })}
+                      </p>
+                    )}
                   </div>
                   <p className="text-right tabular-nums">
                     {node(expenseMinor(e, cur))}

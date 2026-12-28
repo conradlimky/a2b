@@ -1,7 +1,9 @@
 "use client";
 /** The packing list on show, what's picked up and which compartment is open; and the writes. */
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { create } from "zustand";
+import { useRepack } from "@/data/checklist-hooks";
 import { packedInto, packingLists, parseCount, type Slot } from "@/domain/packing";
 import type { ChecklistItem, TripBundle } from "@/domain/types";
 import { useGoodsList } from "@/features/goods/use-goods-list";
@@ -20,10 +22,14 @@ export function usePacking(bundle: TripBundle) {
   const listId = usePackUi((s) => s.listId);
   const goods = useGoodsList(bundle, packingLists, listId, { title: tp("listTitle"), kind: "packing" });
   const names = goods.list?.slotNames;
+  const out = useRepack(bundle.trip.id);
   return {
     ...goods,
     nameOf: (s: Slot) => names?.[s]?.trim() || t(`slots.${s}`),
     put: (item: ChecklistItem, slot: Slot | null) => goods.save(item, packedInto(slot)),
+    /** everything out, to pack again */
+    repack: () =>
+      goods.list && out.mutate({ checklistId: goods.list.id, items: goods.items.filter((i) => i.done).map((i) => ({ ...i, ...packedInto(null) })) }, { onError: (e) => toast.error(e.message) }),
     add: (text: string, slot: Slot | null) => goods.addItem({ ...parseCount(text), done: slot != null, slot }),
     rename: (slot: Slot, name: string) =>
       goods.saveHead((l) => {

@@ -50,7 +50,7 @@ function Tip({ children, content }: { children: ReactNode; content: ReactNode })
   );
 }
 
-export function BudgetMeter({ s, show, node }: { s: BudgetSummary; show: Show; node: Node }) {
+export function BudgetMeter({ s, show, node, perDay }: { s: BudgetSummary; show: Show; node: Node; perDay: { amount: number; days: number } | null }) {
   const t = useTranslations("budget");
   const used = s.spent + s.planned;
   const of = Math.max(s.budget ?? 0, used);
@@ -79,6 +79,7 @@ export function BudgetMeter({ s, show, node }: { s: BudgetSummary; show: Show; n
           </p>
         )}
       </div>
+      {perDay && <p className="text-[15px]" data-per-day>{t.rich("perDay", { amount: () => <b className="font-extrabold tabular-nums">{node(perDay.amount)}</b>, days: perDay.days })}</p>}
     </div>
   );
 }
@@ -118,7 +119,7 @@ export function DayBars({ s, days, show }: { s: BudgetSummary; days: Day[]; show
   const max = Math.max(1, ...cols.map((c) => c.spent + c.planned));
   const label = (id: string | null) => {
     const d = days.find((x) => x.id === id);
-    return d ? t("dayN", { n: d.dayIndex + 1 }) : t("otherDates");
+    return d ? d.dayIndex + 1 : t("otherDates");
   };
   const long = (id: string | null) => {
     const d = days.find((x) => x.id === id);
@@ -133,7 +134,7 @@ export function DayBars({ s, days, show }: { s: BudgetSummary; days: Day[]; show
           const total = c.spent + c.planned;
           return (
             <Tip key={c.dayId ?? "other"} content={<>{long(c.dayId)}<br />{t("spent")}: {show(c.spent)} · {t("planned")}: {show(c.planned)}</>}>
-              <div tabIndex={-1} className="flex h-full w-0 min-w-9 flex-1 flex-col justify-end" data-day-bar={c.dayId ?? "other"}>
+              <div tabIndex={-1} className={cn("flex h-full w-0 flex-1 flex-col justify-end", c.dayId ? "min-w-4" : "min-w-9")} data-day-bar={c.dayId ?? "other"}>
                 <div className="flex flex-col-reverse gap-[2px]" style={{ height: `${(total / max) * 100}%` }}>
                   {c.spent > 0 && <i className="block rounded-b-none rounded-t-[4px]" style={{ height: `${(c.spent / total) * 100}%`, background: SPENT, minHeight: 2 }} />}
                   {c.planned > 0 && <i className="block rounded-t-[4px]" style={{ height: `${(c.planned / total) * 100}%`, background: PLANNED, minHeight: 2 }} />}
@@ -144,7 +145,7 @@ export function DayBars({ s, days, show }: { s: BudgetSummary; days: Day[]; show
         })}
       </div>
       <div className="flex w-full min-w-fit gap-[2px] pt-2 text-center text-[11.5px] text-mute">
-        {cols.map((c) => <span key={c.dayId ?? "o"} className="w-0 min-w-9 flex-1 truncate">{label(c.dayId)}</span>)}
+        {cols.map((c) => <span key={c.dayId ?? "o"} className={cn("w-0 flex-1", c.dayId ? "min-w-4" : "min-w-9")}>{label(c.dayId)}</span>)}
       </div>
       </div>
       <details className="text-[13.5px]">

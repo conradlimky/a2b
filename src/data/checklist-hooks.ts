@@ -21,3 +21,12 @@ export const useDeleteChecklistItem = (tripId: string) =>
     values: { name: b.checklists.flatMap((c) => c.items).find((i) => i.id === id)?.text ?? "" },
     toast: true,
   }));
+
+/** Everything on a list at once, as one step to undo. */
+export const useRepack = (tripId: string) =>
+  useTripMutation<{ checklistId: string; items: ChecklistItem[] }>(
+    tripId,
+    async (v) => void (await Promise.all(v.items.map((i) => repository().saveChecklistItem(tripId, v.checklistId, i)))),
+    (b, v) => v.items.reduce((x, item) => withChecklistItem(x, { checklistId: v.checklistId, item }), b),
+    (v) => ({ key: "repack", values: { count: v.items.length }, toast: true }),
+  );

@@ -31,7 +31,7 @@ export function ExpenseSheet({ bundle }: { bundle: TripBundle }) {
       <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
         <SheetHeader>
           <SheetTitle>{editing ? t("form.editTitle") : t("form.newTitle")}</SheetTitle>
-          <SheetDescription>{t("form.description", { currency: bundle.trip.currency })}</SheetDescription>
+          <SheetDescription className="sr-only">{t("form.description", { currency: bundle.trip.currency })}</SheetDescription>
         </SheetHeader>
         {draft && <Body key={draft.id ?? JSON.stringify(draft)} bundle={bundle} initial={draft} onClose={close} />}
       </SheetContent>
@@ -109,7 +109,7 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
         <datalist id="a2b-currencies">{[...new Set([trip.currency, trip.homeCurrency ?? "", ...CURRENCIES])].filter(Boolean).map((c) => <option key={c} value={c} />)}</datalist>
       </div>
       {foreign && (
-        <Field label={t("form.rate", { from: d.currency, to: trip.currency })} hint={d.rateNote || t("form.rateHint")}>
+        <Field label={t("form.rate", { from: d.currency, to: trip.currency })} hint={d.rateNote || undefined}>
           {(id, hint) => <TextInput id={id} aria-describedby={hint} inputMode="decimal" value={d.rate}
             onChange={(e) => {
               typedRate.current = true;

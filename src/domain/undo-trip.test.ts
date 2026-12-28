@@ -25,6 +25,18 @@ function roundTrip(before: TripBundle, after: TripBundle) {
 const withPlanB = seoul.plans.find((p) => !p.isPrimary)!;
 
 describe("undo beyond items (D92)", () => {
+  it("taking an edit back to things on a list keeps what was changed since, and what's gone stays gone", () => {
+    const list = seoul.checklists.find((c) => c.items.length > 2)!;
+    const [one, two] = list.items;
+    const set = (b: TripBundle, id: string, x: Partial<typeof one>): TripBundle =>
+      ({ ...b, checklists: b.checklists.map((c) => ({ ...c, items: c.items.map((i) => (i.id === id ? { ...i, ...x } : i)) })) });
+    const packed = set(set(seoul, one.id, { done: true }), two.id, { done: true });
+    const out = set(set(packed, one.id, { done: false }), two.id, { done: false });
+    const c = roundTrip(packed, out);
+    const since = withoutChecklistItem(set(out, one.id, { text: "Wool socks", qty: 4 }), two.id);
+    expect(restoreTrip(since, c, "before").thingsSave.map((x) => x.item)).toEqual([expect.objectContaining({ id: one.id, text: "Wool socks", qty: 4, done: true })]);
+  });
+
   it("a deleted expense comes back with its shares", () => {
     expect(seoul.expenses.length).toBeGreaterThan(0);
     roundTrip(seoul, withoutExpense(seoul, seoul.expenses[0].id));

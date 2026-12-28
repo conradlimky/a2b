@@ -20,7 +20,7 @@ describe("conditions", () => {
       { n: 2, weather: { hi: 2, lo: -8, precipChance: 0.5, snowCm: 3 }, sunset: 1038 },
       { n: 3, weather: null, sunset: null },
     ]);
-    expect(s).toEqual({ coldest: { lo: -8, n: 2 }, warmest: { hi: 4, n: 1 }, wetDays: 0.7, earliestSunset: { set: 1038, n: 2 } });
+    expect(s).toEqual({ coldest: { lo: -8, n: 2 }, warmest: { hi: 4, n: 1 }, wetLikely: [2], earliestSunset: { set: 1038, n: 2 } });
     expect(tempScale([{ hi: 9, lo: 2, precipChance: null, snowCm: null }])).toEqual({ min: 0, max: 9 });
     expect(tempScale([null])).toBeNull();
     expect([wearFor(-8, 2), wearFor(-1, 6), wearFor(8, 17), wearFor(18, 27)]).toEqual(["thermal", "coat", "jacket", "light"]);

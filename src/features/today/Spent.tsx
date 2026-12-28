@@ -6,11 +6,13 @@ import { expenseMinor, fromMinor } from "@/domain/budget";
 import type { TripBundle } from "@/domain/types";
 import { useExpenseSheet } from "@/features/budget/expense-sheet";
 import { Money } from "@/features/budget/MoneyText";
+import { usePerDay } from "@/features/budget/use-per-day";
 
 export function Spent({ bundle, date, live, editable }: { bundle: TripBundle; date: string; live: boolean; editable: boolean }) {
   const t = useTranslations("today");
   const show = useExpenseSheet((s) => s.show);
   const cur = bundle.trip.currency;
+  const perDay = usePerDay(bundle);
   const spent = bundle.expenses.filter((e) => e.date === date);
   if (!spent.length && !(live && editable)) return null;
   const total = spent.reduce((n, e) => n + expenseMinor(e, cur), 0);
@@ -25,6 +27,11 @@ export function Spent({ bundle, date, live, editable }: { bundle: TripBundle; da
           </button>
         )}
       </div>
+      {live && perDay && (
+        <p className="text-[14px]" data-per-day>
+          {t.rich("perDay", { amount: () => <Money amount={fromMinor(perDay.amount, cur)} currency={cur} className="font-semibold" /> })}
+        </p>
+      )}
       {spent.length > 0 && (
         <ul>
           {spent.map((e) => (

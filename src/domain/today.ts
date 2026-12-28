@@ -42,6 +42,12 @@ export function liveIndex(days: { date: string | null; tz: string }[], nowMs: nu
   return p.phase === "during" ? p.index : null;
 }
 
+/** Days still to spend money on, today included. */
+export function daysLeft(days: { date: string | null; tz: string }[], nowMs: number): number {
+  const p = tripPhase(days.map((d) => ({ date: d.date, tz: d.tz })), nowMs);
+  return p.phase === "after" ? 0 : days.length - (p.phase === "during" ? p.index : 0);
+}
+
 /** Today's date where this device is ("YYYY-MM-DD"), not in UTC. */
 export const localDate = (nowMs = Date.now()) => dateInTz(nowMs, Intl.DateTimeFormat().resolvedOptions().timeZone);
 

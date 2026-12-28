@@ -127,7 +127,14 @@ export function restoreTrip(b: TripBundle, c: TripChanges, side: "before" | "aft
   }
   for (const x of c.things) {
     const want = x[side];
-    if (!want) out.thingsRemove.push(x.id);
+    const from = x[side === "before" ? "after" : "before"];
+    if (want && from) {
+      // an edit: only what it changed goes back, on the thing as it is now
+      const list = b.checklists.find((l) => l.items.some((i) => i.id === x.id));
+      const have = list?.items.find((i) => i.id === x.id);
+      const patch = patchOf(from.item, want.item, Object.keys({ ...from.item, ...want.item }) as (keyof ChecklistItem)[]);
+      if (list && have && patch) out.thingsSave.push({ checklistId: list.id, item: { ...have, ...patch } });
+    } else if (!want) out.thingsRemove.push(x.id);
     else if (b.checklists.some((l) => l.id === want.checklistId)) out.thingsSave.push({ checklistId: want.checklistId, item: want.item });
   }
   for (const x of c.expenses) {

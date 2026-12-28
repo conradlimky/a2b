@@ -14,6 +14,7 @@ import { ItemDrawer } from "@/features/places/ItemDrawer";
 import { Budget } from "@/features/budget/Budget";
 import { ExpenseSheet } from "@/features/budget/ExpenseForm";
 import { MoneyRates } from "@/features/budget/MoneyText";
+import { Find } from "@/features/find/Find";
 import { UndoBar } from "@/features/undo/Undo";
 import { Assistant } from "@/features/assistant/Assistant";
 import { Conditions } from "@/features/conditions/Conditions";
@@ -132,8 +133,8 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
               <h1 className="text-[22px] font-bold">{view.bundle.trip.title}</h1>
               <p className="text-mute">{[view.bundle.trip.destinationLabel, fmtDateRange(view.bundle.trip.startDate, view.bundle.trip.endDate)].filter(Boolean).join(" · ")}</p>
             </div>
-            <div className="sticky top-0 z-10 flex items-center gap-1 border-y-[2.5px] border-edge bg-surface px-[max(3vw,10px)] print:hidden">
-            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-1 fade-ends overflow-x-auto py-1.5 [scrollbar-width:none]"
+            <div className="sticky top-0 z-10 flex items-center gap-1 border-y-[2.5px] border-edge bg-surface px-2.5 print:hidden">
+            <div role="tablist" aria-label={view.bundle.trip.title} className="flex min-w-0 flex-1 gap-0.5 fade-ends overflow-x-auto py-1.5 [scrollbar-width:none]"
               onKeyDown={(e) => {
                 // tab pattern: arrows, Home and End move between tabs and open them
                 const i = tabs.findIndex((x) => x.id === tab);
@@ -161,7 +162,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                     e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
                   }}
                   className={cn(
-                    "grid min-h-12 min-w-[52px] shrink-0 justify-items-center gap-0.5 rounded-2xl border-[2.5px] border-transparent px-1.5 py-1 text-[11.5px] leading-tight font-bold whitespace-nowrap",
+                    "grid min-h-12 min-w-[50px] shrink-0 justify-items-center gap-0.5 rounded-2xl border-[2.5px] border-transparent px-1 py-1 text-[11.5px] leading-tight font-bold whitespace-nowrap",
                     tab === x.id ? "ground border-edge" : "text-ink hover:bg-pop hover:text-pop-ink",
                   )}
                   style={tab === x.id ? groundStyle(SECTION[x.id]) : undefined}
@@ -171,6 +172,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
                 </button>
               ))}
             </div>
+            {!shared && <Find view={view} />}
             {!shared && <Assistant view={view} />}
             {!shared && <UndoBar tripId={view.bundle.trip.id} />}
             </div>

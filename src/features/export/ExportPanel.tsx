@@ -52,7 +52,6 @@ export function ExportPanel({ view, canEdit }: { view: TripView; canEdit: boolea
   };
   return (
     <div className="grid gap-3">
-      <p className="text-[14px] text-mute">{t("hint")}</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" onClick={() => download(`${name}.kml`, tripKml(view, streets), "application/vnd.google-earth.kml+xml")}>
           <MapIcon aria-hidden /> {t("kml")}

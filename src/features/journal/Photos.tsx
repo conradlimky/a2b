@@ -152,7 +152,6 @@ export function Photos({ tripId, dayId, photos, canEdit, dayName, days, stops, n
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-line px-3 font-semibold text-action hover:bg-sunk focus-within:ring-2 focus-within:ring-action">
             <ImagePlus aria-hidden className="size-4" /> {add.isPending ? t("adding") : t("add")}
           </label>
-          <p className="mt-1 text-[13px] text-mute">{t("hint")}</p>
         </div>
       )}
     </div>

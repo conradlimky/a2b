@@ -5,11 +5,13 @@
  * snow, sun times at the day's own location, a clothing hint, holidays, crowd events); then
  * "Sources and cross-checks", the only place outside route panels that cites sources.
  */
-import { CalendarDays, CloudSnow, Moon, Sun, Users } from "lucide-react";
+import { CalendarDays, ChevronRight, CloudSnow, Moon, Sun, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { wearFor, type ConditionsSummary } from "@/domain/conditions";
 import { fallKind } from "@/domain/day-graph";
+import { liveIndex } from "@/domain/today";
 import type { TripView } from "@/features/planner/derive";
+import { useNow } from "@/features/today/use-now";
 import { clock } from "@/lib/display";
 import { fmtDay, fmtDeg } from "@/lib/format";
 import { fmtDuration } from "@/lib/time";
@@ -25,16 +27,16 @@ function Tiles({ s, anyFall }: { s: ConditionsSummary; anyFall: boolean }) {
   const tiles = [
     s.coldest && { key: "coldest", value: fmtDeg(s.coldest.lo), note: t("onDay", { n: s.coldest.n }) },
     s.warmest && { key: "warmest", value: fmtDeg(s.warmest.hi), note: t("onDay", { n: s.warmest.n }) },
-    s.wetDays != null && { key: "wetDays", value: s.wetDays.toFixed(s.wetDays < 10 ? 1 : 0), note: t(anyFall ? "wetDaysNote" : "snowDaysNote") },
+    s.wetLikely && { key: "wetDays", label: anyFall ? "wetDays" : "snowDays", value: String(s.wetLikely.length), note: s.wetLikely.length ? t("likelyDays", { days: s.wetLikely.join(", "), count: s.wetLikely.length }) : "" },
     s.earliestSunset && { key: "earliestSunset", value: clock(s.earliestSunset.set), note: t("onDay", { n: s.earliestSunset.n }) },
-  ].filter((x): x is { key: string; value: string; note: string } => !!x);
+  ].filter((x): x is { key: string; label?: string; value: string; note: string } => !!x);
   return (
     <dl className="grid grid-cols-2 gap-3 @xl:grid-cols-4">
       {tiles.map((x) => (
         <div key={x.key} className="panel-flat p-3" data-tile={x.key}>
-          <dt className="text-[13px] text-mute">{t(`tiles.${x.key}`)}</dt>
+          <dt className="text-[13px] text-mute">{t(`tiles.${x.label ?? x.key}`)}</dt>
           <dd className="a2b-title text-[26px] tabular-nums">{x.value}</dd>
-          <dd className="text-[13px] text-mute">{x.note}</dd>
+          {x.note && <dd className="text-[13px] text-mute">{x.note}</dd>}
         </div>
       ))}
     </dl>
@@ -109,19 +111,24 @@ function DayRow({ c, scale }: { c: DayConditions; scale: { min: number; max: num
 export function Conditions({ view }: { view: TripView }) {
   const t = useTranslations("conditions");
   const c = useConditions(view);
+  // during the trip the days still to come are first
+  const gone = liveIndex(view.days, useNow()) ?? 0;
+  const rows = (days: DayConditions[]) => days.map((d) => <DayRow key={d.day.day.id} c={d} scale={c.scale} />);
   return (
     <section className="@container grid gap-6 px-[max(3vw,14px)] pt-5 pb-24" aria-label={t("title")}>
       <ConditionsGraph view={view} />
       <div className="grid gap-3">
         <Tiles s={c.summary} anyFall={c.anyFall} />
-        {c.scale && (
-          <p className="text-[13px] text-mute">{t("scale", { min: fmtDeg(c.scale.min), max: fmtDeg(c.scale.max) })}</p>
+        <ol>{rows(c.days.slice(gone))}</ol>
+        {gone > 0 && (
+          <details className="group" data-past-days>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold">
+              <ChevronRight aria-hidden className="size-4 transition-transform group-open:rotate-90" />
+              {t("pastDays", { count: gone })}
+            </summary>
+            <ol>{rows(c.days.slice(0, gone))}</ol>
+          </details>
         )}
-        <ol>
-          {c.days.map((d) => (
-            <DayRow key={d.day.day.id} c={d} scale={c.scale} />
-          ))}
-        </ol>
       </div>
       <Sources view={view} weather={c.loading ? null : c.sources} forecast={c.hasForecast} />
     </section>

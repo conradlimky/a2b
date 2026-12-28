@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import type { ChecklistItem } from "./types";
-import { contents, packedInto, packingLists, parseCount, shoppingLists, slotOf } from "./packing";
+import { contents, homeOf, packedInto, packingLists, parseCount, shoppingLists, slotOf } from "./packing";
 
 const item = (id: string, x: Partial<ChecklistItem> = {}): ChecklistItem => ({ id, text: id, done: false, assigneeId: null, amount: null, currency: null, sortKey: id, ...x });
 
@@ -22,7 +22,9 @@ describe("packing", () => {
     expect(slotOf(item("a", { done: true }))).toBe("loose");
     expect(slotOf(item("a", { done: true, slot: "gone" }))).toBe("loose");
     expect(slotOf(item("a", { slot: "B" }))).toBeNull();
-    expect({ ...item("a"), ...packedInto("wash"), ...packedInto(null) }).toMatchObject({ done: false, slot: null });
+    expect({ ...item("a"), ...packedInto("wash"), ...packedInto(null) }).toMatchObject({ done: false, slot: "wash" });
+    expect(homeOf(item("a", { slot: "wash" }))).toBe("wash");
+    expect(homeOf(item("a"))).toBe("loose");
     const c = contents([item("b", { done: true, slot: "A" }), item("a", { done: true, slot: "A" }), item("c")]);
     expect(c.get("A")!.map((i) => i.id)).toEqual(["a", "b"]);
     expect(c.get(null)!.map((i) => i.id)).toEqual(["c"]);

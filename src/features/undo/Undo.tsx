@@ -91,6 +91,8 @@ export function UndoBar({ tripId }: { tripId: string }) {
     [tripId, undo, label, t],
   );
 
+  // nothing to take back yet: the room goes to the sections
+  if (!canUndo && !canRedo) return null;
   return (
     <div className="flex shrink-0 items-center">
       <Button variant="ghost" size="icon" className="size-11" aria-label={t("undo")} title={t("undoHint")} disabled={!canUndo} onClick={undo}>

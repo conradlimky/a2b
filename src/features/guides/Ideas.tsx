@@ -99,7 +99,6 @@ export function Ideas({ view }: { view: TripView }) {
         <Lightbulb aria-hidden className="size-4 text-action" /> {t("title")}
       </summary>
       <div className="grid gap-2 px-3 pb-3">
-        <p className="text-[13px] text-mute">{t("what")}</p>
         {open && <IdeasList view={view} />}
       </div>
     </details>

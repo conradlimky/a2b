@@ -91,8 +91,10 @@ export function BookingCard({ r, tripTz, currency, files, editable, onEdit, extr
             {t("confirmReview")}
           </Button>
         )}
-        <Attachments tripId={r.tripId} reservationId={r.id} title={r.title} files={files} editable={editable} />
-        {extra && <div className="mt-2">{extra}</div>}
+        <div className={files.length ? undefined : "flex flex-wrap items-center gap-x-3"}>
+          <Attachments tripId={r.tripId} reservationId={r.id} title={r.title} files={files} editable={editable} />
+          {extra && <div className="mt-2">{extra}</div>}
+        </div>
       </div>
     </li>
   );

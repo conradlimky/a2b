@@ -76,7 +76,7 @@ export function Itinerary({ view }: { view: TripView }) {
       <div className="px-[max(3vw,14px)] pb-24">
         {toggle}
         <Calendar view={view} editable={editable} />
-        <p className="mt-2 text-[13px] text-mute">{t(editable ? "calendarHint" : "calendarHintReadOnly")}</p>
+        <p className="sr-only">{t(editable ? "calendarHint" : "calendarHintReadOnly")}</p>
       </div>
     );
   return (

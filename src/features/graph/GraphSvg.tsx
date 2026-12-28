@@ -88,11 +88,6 @@ function Weather({ M, g, gid, seed }: { M: DayModel; g: Geo; gid: string; seed: 
       <path d={ridge(W, ph, seed)} fill="var(--ridge2)" opacity={0.7} />
       <path d={ridge(W, ph, seed + 3)} fill="var(--cap)" opacity={0.35} transform={`translate(0 ${big ? 6 : 3})`} />
       <circle cx={X(sun.noon)} cy={Y(top)} r={big ? 12 : 6} fill="#fff6d8" stroke="var(--win)" strokeWidth={big ? 4 : 2} />
-      {big && (
-        <text x={X(sun.noon)} y={Y(top) + 30} textAnchor="middle" fill="#1d2050" fontWeight={700}>
-          {Math.round(top)}°
-        </text>
-      )}
       {half(sun.rise, true)}
       {half(sun.set, false)}
     </>

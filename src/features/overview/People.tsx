@@ -156,7 +156,6 @@ export function People({ tripId, members, userId, isOwner }: {
           </Button>
         </form>
       )}
-      {isOwner && <p className="text-[12.5px] text-mute">{t("inviteHint")}</p>}
       {mine && mine.role !== "owner" && (
         <Confirm
           trigger={<Button variant="outline" className="h-11 w-fit"><LogOut /> {t("leave")}</Button>}

@@ -38,8 +38,8 @@ export interface DayWeather {
 export interface ConditionsSummary {
   coldest: { lo: number; n: number } | null;
   warmest: { hi: number; n: number } | null;
-  /** expected number of days with snow or rain (sum of chances) */
-  wetDays: number | null;
+  /** days at least as likely as not to have rain or snow; null when no chances are known */
+  wetLikely: number[] | null;
   earliestSunset: { set: number; n: number } | null;
 }
 
@@ -47,7 +47,7 @@ export function summarise(days: { n: number; weather: DayWeather | null; sunset:
   let coldest: ConditionsSummary["coldest"] = null;
   let warmest: ConditionsSummary["warmest"] = null;
   let earliestSunset: ConditionsSummary["earliestSunset"] = null;
-  let wet = 0;
+  const wet: number[] = [];
   let wetKnown = false;
   for (const d of days) {
     const w = d.weather;
@@ -55,13 +55,18 @@ export function summarise(days: { n: number; weather: DayWeather | null; sunset:
       if (!coldest || w.lo < coldest.lo) coldest = { lo: w.lo, n: d.n };
       if (!warmest || w.hi > warmest.hi) warmest = { hi: w.hi, n: d.n };
       if (w.precipChance != null) {
-        wet += w.precipChance;
+        if (w.precipChance >= 0.5) wet.push(d.n);
         wetKnown = true;
       }
     }
     if (d.sunset != null && (!earliestSunset || d.sunset < earliestSunset.set)) earliestSunset = { set: d.sunset, n: d.n };
   }
-  return { coldest, warmest, wetDays: wetKnown ? Math.round(wet * 10) / 10 : null, earliestSunset };
+  return {
+    coldest,
+    warmest,
+    wetLikely: wetKnown ? wet : null,
+    earliestSunset,
+  };
 }
 
 /** The scale for the temperature bars: the trip's range, widened to include 0 °C when close. */

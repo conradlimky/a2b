@@ -276,7 +276,6 @@
     "roleChanged": "{name} is now {role, select, editor {an editor} other {a viewer}}",
     "copyInvite": "Copy invite link for {email}",
     "inviteCopied": "Invite link copied. Send it to {email}; it works once, for that address.",
-    "inviteHint": "Invitees join with the link (signed in with the invited email). Emails go out once sending is set up.",
     "leave": "Leave this trip",
     "leaveTitle": "Leave this trip?",
     "leaveBody": "You'll lose access until someone invites you again.",
@@ -284,7 +283,7 @@
     "cancel": "Cancel",
     "share": "Share link",
     "shareOn": "Anyone with the link can view",
-    "shareHint": "A read-only copy of the plan and map. Emails, money, confirmation numbers, files and comments stay private.",
+    "shareHint": "Shows the plan and map only.",
     "shareOffHint": "Only people on the trip can see it.",
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
@@ -578,7 +577,6 @@
     "dayGroup": "Day {n}",
     "allPlaces": "All places",
     "leftOut": "Left out of the log",
-    "leftOutHint": "Getting around, lodging and stops that aren’t places of interest. Change a category to bring one back.",
     "visit": "Day {n}",
     "visitPlan": "Day {n} · Plan {plan}",
     "booking": {
@@ -719,6 +717,7 @@
     "meterLabel": "Spent {spent}, planned {planned}, budget {budget}",
     "over": "{amount} over budget",
     "left": "{amount} left",
+    "perDay": "<amount></amount> a day for {days, plural, one {the last day} other {the # days left}}",
     "nothingYet": "No costs yet. Add an expense, or a cost on a stop or booking.",
     "ofWhichPlanned": "{amount} planned",
     "dayN": "Day {n}",
@@ -763,7 +762,6 @@
       "description": "Amounts in other currencies are converted to {currency} at the rate you see, and that rate is kept with the expense.",
       "rateFrom": "Rate from {source} for {date}. You can change it.",
       "rateUnknown": "No rate found for this pair. Type the rate from your receipt or card statement.",
-      "rateHint": "The rate is saved with this expense, so later rate changes don't affect it.",
       "saved": "Expense saved.",
       "addsUp": "The split adds up.",
       "leftAmount": "{amount} still to assign",
@@ -816,6 +814,7 @@
     "redone": "Redone: {what}",
     "failed": "Couldn't undo that: {message}",
     "labels": {
+      "repack": "Took {count, plural, one {# thing} other {# things}} out",
       "add": "Added {name}",
       "edit": "Edited {name}",
       "move": "Moved {count, plural, one {# stop} other {# stops}}",
@@ -865,15 +864,17 @@
     "tiles": {
       "coldest": "Coldest night",
       "warmest": "Warmest day",
-      "wetDays": "Days with rain or snow",
+      "wetDays": "Rain or snow likely",
+      "snowDays": "Snow likely",
       "earliestSunset": "Earliest sunset"
     },
-    "wetDaysNote": "expected, from the daily chances",
     "day": "Day {n}",
     "forecast": "Forecast",
     "typical": "Typical",
     "noWeather": "No weather data for this place yet.",
     "noDate": "No date set.",
+    "likelyDays": "{count, plural, one {Day} other {Days}} {days}",
+    "pastDays": "{count, plural, one {# earlier day} other {# earlier days}}",
     "chanceForecast": "{pct} chance of rain or snow",
     "chancePast": "{kind, select, rain {Rain} other {Rain or snow}} on {pct} of days in past years",
     "chanceTypical": "Snow on {pct} of days in a typical year",
@@ -891,9 +892,7 @@
     "sources": "Weather: {sources}.",
     "noSources": "No weather source covers these places yet; sun times are calculated.",
     "forecastRange": "Forecasts reach 16 days ahead; later days show typical weather.",
-    "scale": "Bars run from {min} to {max}; the thin line is 0°.",
     "range": "Low {lo}, high {hi}",
-    "snowDaysNote": "expected, from typical snowy days",
     "sourcesTitle": "Sources and cross-checks",
     "sunCalc": "Sun times are calculated for each day’s own location.",
     "rushTitle": "Rush hours",
@@ -920,7 +919,6 @@
     "fileNeedsConnection": "This file isn't on this device. Connect to open it, or choose “Keep on this device” next time.",
     "addresses": "Addresses",
     "addressesTitle": "Stops and addresses",
-    "addressesHint": "For a taxi driver or when the map can't load: each day's stops in order.",
     "copy": "Copy",
     "copied": "Copied.",
     "noAddress": "No address saved",
@@ -1081,7 +1079,6 @@
     }
   },
   "export": {
-    "hint": "Take the plan elsewhere: Google My Maps or Earth (one folder per day), your calendar, a PDF or paper.",
     "kml": "Map file (KML)",
     "ics": "Calendar (ICS)",
     "print": "Print",
@@ -1186,7 +1183,7 @@
   },
   "guides": {
     "publish": {
-      "what": "Publish this plan as a public guide anyone can read and copy. Guides show days, plans and stops with their notes and times; never dates, costs, bookings, links, files, comments or people.",
+      "what": "Public: days, plans and stops with their notes and times.",
       "live": "Live: {title}",
       "copy": "Copy link",
       "copied": "Guide link copied",
@@ -1220,7 +1217,6 @@
     },
     "ideas": {
       "title": "Ideas for this trip",
-      "what": "From published guides for this city and well-known places nearby. Places already in your trip are left out.",
       "failed": "Couldn't load ideas just now.",
       "none": "No new ideas: everything we know of nearby is already in your trip.",
       "fromGuides": "{count, plural, one {In “{title}”} other {In # guides}}",
@@ -1237,7 +1233,7 @@
     "dayN": "Day {n}",
     "share": {
       "toggle": "Public journal link",
-      "what": "Anyone with the link sees your entries, photos and the routes you took. Not costs, bookings, comments or people.",
+      "what": "Shows your entries, photos and routes.",
       "link": "Journal link",
       "copy": "Copy",
       "copied": "Journal link copied"
@@ -1258,7 +1254,6 @@
       "title": "Photos",
       "add": "Add photos",
       "adding": "Adding…",
-      "hint": "Photos are shrunk to 1600 px before they upload. The time and place a photo was taken pick its day and stop; the location itself isn't uploaded.",
       "remove": "Remove photo",
       "alt": "{day}, photo {n}",
       "notImage": "{name} isn't a photo.",
@@ -1309,6 +1304,7 @@
   "today": {
     "spent": "Spent",
     "addCost": "Add cost",
+    "perDay": "<amount></amount> left a day",
     "noDays": "This trip has no days yet.",
     "during": "Day {n} of {of} · {time} in {place}",
     "before": "Your trip starts in {count, plural, one {# day} other {# days}}. Pick a day to see how it will run.",
@@ -1458,6 +1454,17 @@
     "markNot": "Put it back in the cart",
     "at": "at {shop}"
   },
+  "find": {
+    "open": "Find",
+    "title": "Find in this trip",
+    "results": "Results",
+    "none": "Nothing found",
+    "day": "Day {n}",
+    "plan": "Plan {label}",
+    "times": "×{n}",
+    "toBuy": "To buy",
+    "bought": "Bought"
+  },
   "suitcase": {
     "label": "Packed suitcase",
     "packed": "{done} of {total} packed",
@@ -1476,6 +1483,8 @@
     "putHere": "Put {name} here",
     "holding": "Where does it go? {name}",
     "takeOut": "Take out {name}",
+    "repack": "Repack",
+    "tick": "Pack {name} in {place}",
     "empty": "Empty",
     "show": "Suitcase",
     "slots": {

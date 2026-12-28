@@ -222,7 +222,7 @@ export interface ChecklistItem {
   sortKey: SortKey;
   /** how many (none = 1) */
   qty?: number;
-  /** the suitcase compartment it's packed in (M24) */
+  /** the suitcase compartment it's packed in (M24), or goes back to while it's out */
   slot?: string | null;
   /** the shop it's to be bought from (M25) */
   shop?: string | null;

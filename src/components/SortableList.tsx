@@ -79,6 +79,7 @@ export function SortableRow({ id, name, editable, className, children, ...li }: 
   return (
     <li
       {...li}
+      data-row={id}
       ref={setNodeRef}
       onTouchStart={editable ? (onTouchStart as TouchEventHandler<HTMLLIElement>) : undefined}
       style={{ transform: CSS.Translate.toString(transform), transition }}

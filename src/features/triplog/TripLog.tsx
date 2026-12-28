@@ -13,8 +13,8 @@ import { groupLog, logEntries, type LogSort } from "@/domain/trip-log";
 import type { Reservation } from "@/domain/types";
 import { ExpenseLink } from "@/features/budget/ExpenseLink";
 import type { TripView } from "@/features/planner/derive";
+import { goToStop } from "@/features/planner/go-to";
 import { canEdit, useRole } from "@/features/planner/role";
-import { usePlannerUi } from "@/features/planner/ui-store";
 import { addDays } from "@/lib/time";
 import { BookingCard } from "./BookingCard";
 import { BookingForm, type FormState } from "./BookingForm";
@@ -49,25 +49,7 @@ export function TripLog({ view }: { view: TripView }) {
   const flights = bookings.filter((r) => r.type !== "lodging");
   const stays = bookings.filter((r) => r.type === "lodging");
 
-  const jump = (itemId: string) => {
-    const it = b.items.find((i) => i.id === itemId);
-    const plan = it && b.plans.find((p) => p.id === it.dayPlanId);
-    if (!plan) return;
-    const ui = usePlannerUi.getState();
-    ui.setItineraryView("list");
-    ui.showPlan(plan.dayId, plan.id);
-    ui.setTab("itinerary");
-    ui.select(itemId);
-    ui.focusDay(plan.dayId);
-    const scroll = (tries: number) => {
-      const el = document.querySelector<HTMLElement>(`[data-item="${itemId}"]`);
-      if (el) {
-        el.scrollIntoView({ block: "center" });
-        el.querySelector<HTMLElement>("button[data-name]")?.focus({ preventScroll: true });
-      } else if (tries) requestAnimationFrame(() => scroll(tries - 1));
-    };
-    requestAnimationFrame(() => scroll(20));
-  };
+  const jump = (itemId: string) => goToStop(b, itemId);
   const addDetails = (itemId: string) => {
     const it = b.items.find((i) => i.id === itemId)!;
     const day = b.days.find((d) => b.plans.some((p) => p.id === it.dayPlanId && p.dayId === d.id));
@@ -139,7 +121,6 @@ export function TripLog({ view }: { view: TripView }) {
               <ChevronRight aria-hidden className="size-4 transition-transform group-open:rotate-90" />
               {t("leftOut")} <span className="num text-mute">{leftOut.length}</span>
             </summary>
-            <p className="px-3 text-[13px] text-mute">{t("leftOutHint")}</p>
             <ul className="grid divide-y divide-line px-3">
               {leftOut.map((e) => (
                 <PlaceRow key={e.key + e.itemIds[0]} e={e} view={view} editable={editable} onJump={jump} onAddDetails={addDetails} />
