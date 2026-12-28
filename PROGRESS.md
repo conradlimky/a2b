@@ -461,6 +461,9 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - Focus follows you: opening a stop, chip or Trip Log visit on another day takes the map there instead of leaving it on hidden pins.
 - **Fixed**: Seoul fares were labelled in the trip's currency (US$1,550.00 for a subway ride in the public guide); they're in won now, whatever the trip is kept in. No tilde before a visit's end time.
 - **Fixed**: a booking priced in the home currency (a flight in S$ on a yen trip) was left out of the planned costs; it counts at the trip's home rate.
+- **Fixed**: a half-typed currency ("US") could be saved, on a booking it then broke the whole page; an unknown one took the previous currency's rate, and a rate typed while today's was loading got replaced.
+- **Fixed**: clicking through a stop's name, start or length put the old value back over a tripmate's newer one (the day colour's hex field too).
+- "1 day" and "1 stop" in the trip's header; a trip over 120 days says so instead of only greying out the button.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PALETTE, contrastRatio, dayColour, luminance, ramp, textOn } from "./colour";
+import { fmtMoney } from "./format";
 import { haversineKm, routeKey } from "./geo";
 import { bySortKey, deduplicateKey, initialKeys, keyBetween, keyForIndex } from "./order";
 import { SKY, skyColour } from "./sky";
@@ -108,5 +109,13 @@ describe("fractional order", () => {
     const withNew = bySortKey([...xs, { id: "new", sortKey: k }]);
     const again = deduplicateKey(withNew, k);
     expect(again > k && again < xs[2].sortKey).toBe(true);
+  });
+});
+
+describe("money", () => {
+  it("shows an amount whose currency code is broken instead of failing", () => {
+    expect(fmtMoney(100, "US")).toBe("US 100");
+    expect(fmtMoney(100, "")).toBe("100");
+    expect(fmtMoney(100, "SGD")).toMatch(/100\.00$/);
   });
 });

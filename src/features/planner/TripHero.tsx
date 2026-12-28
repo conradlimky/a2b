@@ -29,8 +29,8 @@ export function TripHero({ view, tab, shared = false, badge }: { view: TripView;
     else if (-n < view.days.length)
       glance.push([`${1 - n}/${view.days.length}`, t("glance.today")]);
   }
-  glance.push([String(view.days.length), t("glance.days")]);
-  glance.push([String(view.stopCount), t("glance.stops")]);
+  glance.push([String(view.days.length), t("glance.days", { count: view.days.length })]);
+  glance.push([String(view.stopCount), t("glance.stops", { count: view.stopCount })]);
   if (view.avgDaylight)
     glance.push([
       fmtDuration(Math.round(view.avgDaylight)).replace(" min", ""),

@@ -145,6 +145,11 @@ export function DatesEditor({
                   {tn("endBeforeStart")}
                 </p>
               )}
+              {start && end && tripLength(start, end, 1) > MAX_DAYS && (
+                <p className="col-span-2 text-[13px] text-warn">
+                  {tn("tooLong", { count: MAX_DAYS })}
+                </p>
+              )}
             </div>
           ) : (
             <Field label={tn("howMany")}>

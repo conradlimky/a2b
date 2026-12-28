@@ -2,7 +2,7 @@
  * The expense form's state as strings, and how it becomes an Expense. Per-person values mean
  * different things per split type: equal (included or not), exact (amount), percent, shares.
  */
-import { owed, parseAmount, splitProblem, toMinor } from "@/domain/budget";
+import { isCurrency, owed, parseAmount, splitProblem, toMinor } from "@/domain/budget";
 import { localDate } from "@/domain/today";
 import type { Expense, ExpenseCategory, Member, SplitType, TripBundle } from "@/domain/types";
 
@@ -29,7 +29,7 @@ export function newExpenseDraft(b: TripBundle, me: string | null, over: Partial<
   const ps = people(b);
   const payer = ps.find((m) => m.userId === me)?.id ?? ps[0]?.id ?? "";
   return {
-    id: null, description: "", amount: "", currency: b.trip.currency, rate: "1", rateNote: "", category: "other",
+    id: null, description: "", amount: "", currency: b.trip.currency, rate: over.currency && over.currency !== b.trip.currency ? "" : "1", rateNote: "", category: "other",
     date: b.trip.startDate && localDate() < b.trip.startDate ? b.trip.startDate : localDate(), paidBy: payer, splitType: "equal",
     values: Object.fromEntries(ps.map((m) => [m.id, "1"])), itemId: null, reservationId: null, ...over,
   };
@@ -62,7 +62,7 @@ export function resetValues(d: ExpenseDraft, b: TripBundle, type: SplitType): Re
 export function draftToExpense(d: ExpenseDraft, tripId: string, tripCurrency: string): Expense {
   return {
     id: d.id ?? crypto.randomUUID(), tripId, description: d.description.trim(), amount: parseAmount(d.amount), currency: d.currency,
-    fxRate: d.currency === tripCurrency ? 1 : Number(d.rate), category: d.category, date: d.date, paidBy: d.paidBy, splitType: d.splitType,
+    fxRate: d.currency === tripCurrency ? 1 : parseAmount(d.rate), category: d.category, date: d.date, paidBy: d.paidBy, splitType: d.splitType,
     shares: Object.entries(d.values).map(([memberId, v]) => ({ memberId, value: d.splitType === "equal" ? (v === "1" ? 1 : 0) : parseAmount(v) || 0 })),
     itemId: d.itemId, reservationId: d.reservationId,
   };
@@ -70,18 +70,19 @@ export function draftToExpense(d: ExpenseDraft, tripId: string, tripCurrency: st
 
 export type DraftCheck =
   | { ok: true; each: Map<string, number> }
-  | { ok: false; reason: "description" | "amount" | "rate" | "nobody" | "exact" | "percent"; diff?: number };
+  | { ok: false; reason: "description" | "amount" | "currency" | "rate" | "nobody" | "exact" | "percent"; diff?: number };
 
 /** Live check under the form, with each person's part (trip-currency minor units) when it adds up. */
 export function checkDraft(d: ExpenseDraft, tripCurrency: string): DraftCheck {
   if (!d.description.trim()) return { ok: false, reason: "description" };
   const amount = parseAmount(d.amount);
-  if (!(amount > 0)) return { ok: false, reason: "amount" };
-  if (d.currency !== tripCurrency && !(Number(d.rate) > 0)) return { ok: false, reason: "rate" };
+  if (!isCurrency(d.currency)) return { ok: false, reason: "currency" };
+  if (!(toMinor(amount, d.currency) > 0)) return { ok: false, reason: "amount" };
+  if (d.currency !== tripCurrency && !(parseAmount(d.rate) > 0)) return { ok: false, reason: "rate" };
   const e = draftToExpense(d, "", tripCurrency);
   const p = splitProblem(e);
   if (p) return p.kind === "nobody" ? { ok: false, reason: "nobody" } : { ok: false, reason: p.kind, diff: p.diff };
   return { ok: true, each: owed(e, tripCurrency) };
 }
 
-export const amountMinor = (d: ExpenseDraft, tripCurrency: string) => toMinor((parseAmount(d.amount) || 0) * (Number(d.rate) || 0), tripCurrency);
+export const amountMinor = (d: ExpenseDraft, tripCurrency: string) => toMinor((parseAmount(d.amount) || 0) * (parseAmount(d.rate) || 0), tripCurrency);

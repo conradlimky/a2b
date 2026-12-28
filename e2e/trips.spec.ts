@@ -52,6 +52,9 @@ test("shortening a trip asks what to do with stops on the removed days", async (
   await page.getByRole("button", { name: "Cancel" }).click();
   await page.getByRole("button", { name: "Change dates" }).click();
   await expect(page.getByLabel("Start", { exact: true })).toHaveValue("2027-04-03");
+  await page.getByLabel("End", { exact: true }).fill("2029-04-05");
+  await expect(page.getByText("A trip can be up to 120 days.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Apply" })).toBeDisabled();
   await page.getByLabel("End", { exact: true }).fill("2027-04-05");
   await page.getByRole("button", { name: "Apply" }).click();
   const dialog = page.getByRole("alertdialog");

@@ -151,8 +151,8 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
                   </p>
                 )}
                 {start && end && end >= start && (
-                  <p className="col-span-2 text-[13.5px] text-mute">
-                    {t("days", { count: n })}
+                  <p className={`col-span-2 text-[13.5px] ${n > MAX_DAYS ? "text-warn" : "text-mute"}`}>
+                    {n > MAX_DAYS ? t("tooLong", { count: MAX_DAYS }) : t("days", { count: n })}
                   </p>
                 )}
               </div>

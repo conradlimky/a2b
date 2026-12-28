@@ -81,6 +81,13 @@ test.describe("editing the Seoul trip", () => {
     await expect(
       page.locator('[data-map-pin][aria-label="1. Daelim Changgo"] [data-pin-glyph]'),
     ).toHaveCSS("color", "rgb(255, 255, 255)");
+    // a swatch wins over the hex typed before it, also after passing through the field
+    await page.getByRole("group", { name: /colour/i }).getByRole("button").first().click();
+    await expect(hex).not.toHaveValue(/E11D48/i);
+    const swatch = await hex.inputValue();
+    await hex.focus();
+    await hex.blur();
+    await expect(hex).toHaveValue(swatch);
     await page.getByRole("button", { name: "Reset to the default" }).click();
     await expect(
       page.locator('[data-map-pin][aria-label="1. Daelim Changgo"] [data-pin-glyph]'),

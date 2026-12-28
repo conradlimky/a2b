@@ -49,6 +49,12 @@ describe("booking draft", async () => {
     expect(fromDraft(back, sq, "JPY").ok).toBe(true);
     expect(fromDraft({ ...f, endTz: "Mars/Olympus" }, sq, "JPY")).toMatchObject({ ok: false, error: "errTz" });
   });
+  it("takes a cost as typed, and only a real currency code", () => {
+    const f = toDraft(sq, true, "Asia/Tokyo");
+    expect(fromDraft({ ...f, cost: "1,234.50", currency: "sgd" }, sq, "JPY")).toMatchObject({ ok: true, r: { cost: 1234.5, currency: "SGD" } });
+    expect(fromDraft({ ...f, cost: "100", currency: "US" }, sq, "JPY")).toMatchObject({ ok: false, error: "errCurrency" });
+    expect(fromDraft({ ...f, cost: "-5" }, sq, "JPY")).toMatchObject({ ok: false, error: "errCost" });
+  });
   it("starts a stay from a to-book item without a second itinerary entry", () => {
     const konjiam = seoul.items.find((i) => i.name.startsWith("Konjiam"))!;
     const f = newDraft(seoul, { ...konjiam, kind: "lodging" }, "2027-01-02");

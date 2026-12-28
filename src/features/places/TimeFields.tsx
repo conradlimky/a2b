@@ -9,15 +9,20 @@ import { DEFAULT_MINUTES } from "@/lib/kinds";
 
 export function TimeFields({ item, save }: { item: Item; save: (p: ItemPatch) => void }) {
   const t = useTranslations("places");
-  const [start, setStart] = useState(item.startTime ?? "");
-  const [mins, setMins] = useState(item.durationMinutes?.toString() ?? "");
+  // only what's typed here; untouched, the fields follow the stop (a tripmate may be changing it)
+  const [start, setStart] = useState<string | null>(null);
+  const [mins, setMins] = useState<string | null>(null);
   const commitStart = () => {
+    if (start === null) return;
+    setStart(null);
     const v = start || null;
     if (v !== item.startTime) save({ startTime: v });
   };
   const commitMins = () => {
+    if (mins === null) return;
+    setMins(null);
     const n = mins.trim() === "" ? null : Math.round(Number(mins));
-    if (n != null && (!Number.isFinite(n) || n < 0 || n > 24 * 60)) return setMins(item.durationMinutes?.toString() ?? "");
+    if (n != null && (!Number.isFinite(n) || n < 0 || n > 24 * 60)) return;
     if (n !== item.durationMinutes) save({ durationMinutes: n });
   };
   return (
@@ -28,7 +33,7 @@ export function TimeFields({ item, save }: { item: Item; save: (p: ItemPatch) =>
             id={id}
             type="time"
             step={300}
-            value={start}
+            value={start ?? item.startTime ?? ""}
             onChange={(e) => setStart(e.target.value)}
             onBlur={commitStart}
             className={inputClass}
@@ -46,7 +51,7 @@ export function TimeFields({ item, save }: { item: Item; save: (p: ItemPatch) =>
             max={1440}
             step={5}
             placeholder={String(DEFAULT_MINUTES[item.kind])}
-            value={mins}
+            value={mins ?? item.durationMinutes ?? ""}
             onChange={(e) => setMins(e.target.value)}
             onBlur={commitMins}
             className={inputClass}

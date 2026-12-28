@@ -1,4 +1,5 @@
 /** The booking form's editable copy of a reservation (all strings), and turning it back into one. */
+import { isCurrency, parseAmount } from "@/domain/budget";
 import { instant } from "@/domain/reservations";
 import type { Item, Reservation, ReservationType, TripBundle } from "@/domain/types";
 import { addDays, isValidTz } from "@/lib/time";
@@ -85,7 +86,7 @@ export function newDraft(b: TripBundle, from: Item | null, dayDate: string | nul
   };
 }
 
-export type DraftError = "errTitle" | "errTz" | "errOrder" | "errCost";
+export type DraftError = "errTitle" | "errTz" | "errOrder" | "errCost" | "errCurrency";
 
 const wall = (date: string, time: string) => (date ? (time ? `${date}T${time}` : date) : null);
 
@@ -93,8 +94,10 @@ export function fromDraft(f: Draft, base: Pick<Reservation, "id" | "tripId" | "l
   { ok: true; r: Reservation } | { ok: false; error: DraftError; tz?: string } {
   if (!f.title.trim()) return { ok: false, error: "errTitle" };
   for (const tz of [f.startTz, f.endTz]) if (tz.trim() && !isValidTz(tz.trim())) return { ok: false, error: "errTz", tz };
-  const cost = f.cost.trim() ? Number(f.cost) : null;
-  if (cost != null && (!Number.isFinite(cost) || cost < 0)) return { ok: false, error: "errCost" };
+  const cost = f.cost.trim() ? parseAmount(f.cost) : null;
+  if (Number.isNaN(cost)) return { ok: false, error: "errCost" };
+  const currency = f.currency.trim().toUpperCase() || fallbackCurrency;
+  if (cost != null && !isCurrency(currency)) return { ok: false, error: "errCurrency" };
   const transport = TRANSPORT.includes(f.type);
   const r: Reservation = {
     ...base,
@@ -108,7 +111,7 @@ export function fromDraft(f: Draft, base: Pick<Reservation, "id" | "tripId" | "l
     endTz: f.endDate ? f.endTz.trim() || null : null,
     flightNo: f.type === "flight" && f.flightNo.trim() ? f.flightNo.replace(/\s+/g, "").toUpperCase() : null,
     cost,
-    currency: cost != null ? (f.currency.trim().toUpperCase() || fallbackCurrency) : null,
+    currency: cost != null ? currency : null,
     status: f.status,
     notes: f.notes,
     details: clean({

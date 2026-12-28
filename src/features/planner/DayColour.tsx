@@ -15,17 +15,18 @@ const norm = (s: string) => (s.startsWith("#") ? s : `#${s}`).toUpperCase();
 export function DayColour({ tripId, day, n, colour, editable }: { tripId: string; day: Day; n: number; colour: string; editable: boolean }) {
   const t = useTranslations("dayColour");
   const update = useUpdateDay(tripId);
-  const [hex, setHex] = useState(colour);
+  const [hex, setHex] = useState<string | null>(null); // only while it's being typed
   const dot = <i aria-hidden className="block size-3.5 shrink-0 rounded-full ring-2 ring-white" style={{ background: colour }} />;
   if (!editable) return dot;
   const set = (c: string | null) => update.mutate({ id: day.id, patch: { colour: c } }, { onError: (e) => toast.error(e.message) });
   const commit = () => {
-    if (!HEX6.test(hex.trim())) return setHex(colour);
+    setHex(null);
+    if (hex === null || !HEX6.test(hex.trim())) return;
     const c = norm(hex.trim());
     if (c !== colour.toUpperCase()) set(c);
   };
   return (
-    <Popover onOpenChange={(o) => o && setHex(colour)}>
+    <Popover onOpenChange={() => setHex(null)}>
       <PopoverTrigger
         aria-label={t("change", { n })}
         className="grid size-7 shrink-0 place-items-center rounded-full outline-none hover:bg-sunk focus-visible:ring-2 focus-visible:ring-action"
@@ -55,7 +56,7 @@ export function DayColour({ tripId, day, n, colour, editable }: { tripId: string
         <label className="mt-3 flex items-center gap-2 text-[13px]">
           <span className="text-mute">{t("hex")}</span>
           <input
-            value={hex}
+            value={hex ?? colour}
             onChange={(e) => setHex(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => e.key === "Enter" && commit()}
@@ -63,7 +64,7 @@ export function DayColour({ tripId, day, n, colour, editable }: { tripId: string
             maxLength={7}
             className="num h-9 w-28 rounded-md border-2 border-line bg-surface px-2 uppercase outline-none focus-visible:border-action"
           />
-          <i aria-hidden className="size-6 rounded-full border-2 border-line" style={{ background: HEX6.test(hex.trim()) ? norm(hex.trim()) : colour }} />
+          <i aria-hidden className="size-6 rounded-full border-2 border-line" style={{ background: hex !== null && HEX6.test(hex.trim()) ? norm(hex.trim()) : colour }} />
         </label>
         <button
           type="button"

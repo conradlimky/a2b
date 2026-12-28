@@ -246,4 +246,35 @@ test.describe("collaboration", () => {
     await page.getByRole("tab", { name: "Shopping" }).click();
     await expect(page.locator('[data-buy="Umbrella"]')).toContainText("5,000");
   });
+
+  test("passing through a stop's fields keeps a tripmate's newer name and time", async ({ page, context }) => {
+    await signIn(page, "Maya", JAPAN);
+    await day(page, 3).getByRole("button", { name: "Tokyo Station", exact: true }).click();
+    const drawer = page.getByRole("dialog");
+    await expect(drawer.getByLabel("Name", { exact: true })).toHaveValue("Tokyo Station");
+
+    const ken = await context.newPage();
+    await signIn(ken, "Ken", JAPAN);
+    await day(ken, 3).getByRole("button", { name: "Tokyo Station", exact: true }).click();
+    const his = ken.getByRole("dialog");
+    for (const [label, value] of [["Start", "11:20"], ["Minutes there", "25"], ["Name", "Tokyo Station, Yaesu side"]]) {
+      await his.getByLabel(label, { exact: true }).fill(value);
+      await his.getByLabel(label, { exact: true }).blur();
+    }
+
+    await page.bringToFront();
+    await expect(day(page, 3)).toContainText("11:20–11:45");
+    for (const label of ["Start", "Minutes there", "Name"]) {
+      await drawer.getByLabel(label, { exact: true }).focus();
+      await drawer.getByLabel(label, { exact: true }).blur();
+    }
+    await expect(drawer.getByLabel("Name", { exact: true })).toHaveValue("Tokyo Station, Yaesu side");
+    // an emptied name goes back to the one that's kept
+    await drawer.getByLabel("Name", { exact: true }).fill("");
+    await drawer.getByLabel("Name", { exact: true }).blur();
+    await expect(drawer.getByLabel("Name", { exact: true })).toHaveValue("Tokyo Station, Yaesu side");
+    await page.reload();
+    await expect(day(page, 3)).toContainText("11:20–11:45");
+    await expect(day(page, 3).getByRole("button", { name: "Tokyo Station, Yaesu side", exact: true })).toBeVisible();
+  });
 });

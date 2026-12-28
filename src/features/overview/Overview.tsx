@@ -164,7 +164,7 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
       </Section>
       {/* key: reset the form when the saved trip changes */}
       <AboutForm
-        key={`${bundle.trip.title}|${bundle.trip.currency}|${bundle.trip.budgetAmount}`}
+        key={[bundle.trip.title, bundle.trip.description, bundle.trip.currency, bundle.trip.homeCurrency, bundle.trip.budgetAmount].join("|")}
         bundle={bundle}
         canEdit={canEdit}
       />

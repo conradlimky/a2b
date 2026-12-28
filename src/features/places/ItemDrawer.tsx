@@ -31,8 +31,13 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
   const update = useUpdateItem(tripId);
   const move = useMoveItem(tripId);
   const del = useDeleteItem(tripId);
-  const [name, setName] = useState(item.name);
+  const [name, setName] = useState<string | null>(null); // only while it's being typed
   const save = (patch: Parameters<typeof update.mutate>[0]["patch"]) => update.mutate({ id: item.id, patch }, { onError: (e) => toast.error(e.message) });
+  const commitName = () => {
+    setName(null);
+    const v = name?.trim();
+    if (v && v !== item.name) save({ name: v });
+  };
   const details = useQuery({
     queryKey: ["places", "details", item.placeRef],
     queryFn: () => providers().places.details(item.placeRef!),
@@ -49,7 +54,7 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
     <div className="grid gap-4 px-4 pb-8">
       <fieldset disabled={!editable} className="grid gap-3">
         <Field label={t("name")}>
-          {(id) => <TextInput id={id} value={name} maxLength={200} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name !== item.name && save({ name: name.trim() })} />}
+          {(id) => <TextInput id={id} value={name ?? item.name} maxLength={200} onChange={(e) => setName(e.target.value)} onBlur={commitName} />}
         </Field>
         <Field label={t("kind")}>
           {(id) => (

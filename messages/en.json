@@ -54,8 +54,8 @@
       "journal": "Journal"
     },
     "glance": {
-      "days": "days",
-      "stops": "stops",
+      "days": "{count, plural, one {day} other {days}}",
+      "stops": "{count, plural, one {stop} other {stops}}",
       "daylight": "of daylight a day",
       "coldest": "coldest typical night",
       "toGo": "{count, plural, one {day to go} other {days to go}}",
@@ -233,6 +233,7 @@
     "step": "Step {n} of 3",
     "removeDest": "Remove {name}",
     "endBeforeStart": "The end date is before the start.",
+    "tooLong": "A trip can be up to {count} days.",
     "pickDates": "Pick dates"
   },
   "overview": {
@@ -491,7 +492,8 @@
       "errTitle": "Give the booking a name.",
       "errTz": "“{tz}” isn't a time zone. Try one like Asia/Tokyo.",
       "errOrder": "It ends before it starts.",
-      "errCost": "Enter a cost of 0 or more."
+      "errCost": "Enter a cost of 0 or more.",
+      "errCurrency": "Use a three-letter currency code, like SGD."
     },
     "files": {
       "label": "Files",
@@ -731,6 +733,7 @@
       "need": {
         "description": "Say what it was for.",
         "amount": "Enter an amount above zero.",
+        "currency": "Use a three-letter currency code, like SGD.",
         "rate": "Enter the exchange rate.",
         "nobody": "Pick who shares it."
       },

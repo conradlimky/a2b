@@ -21,6 +21,8 @@ const money = new Map<string, Intl.NumberFormat>();
 export function fmtMoney(amount: number, currency: string): string {
   let f = money.get(currency);
   if (!f) {
+    // Intl throws on anything else, which would take the whole page down with it
+    if (!/^[A-Za-z]{3}$/.test(currency)) return `${currency} ${amount}`.trim();
     const whole = ["KRW", "JPY"].includes(currency);
     // ₩ and ¥ are unambiguous; "$" alone is not, so other currencies keep their full symbol (S$, US$…)
     f = new Intl.NumberFormat(LOCALE, { style: "currency", currency, currencyDisplay: whole ? "narrowSymbol" : "symbol", maximumFractionDigits: whole ? 0 : 2 });

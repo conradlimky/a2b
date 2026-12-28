@@ -55,6 +55,25 @@ test.describe("Budget", () => {
     await expect(balance(page, "Maya")).toContainText("gets back ¥240,204");
   });
 
+  test("an unknown currency can't be saved, nor at another currency's rate", async ({ page }) => {
+    await signIn(page, "Maya", JAPAN);
+    await budget(page);
+    await page.getByRole("button", { name: "Add expense" }).click();
+    const form = page.getByRole("dialog", { name: "Add an expense" });
+    const save = form.getByRole("button", { name: "Save" });
+    await form.getByLabel("What was it?").fill("Snacks");
+    await form.getByLabel("Amount", { exact: true }).fill("10");
+    await form.getByLabel("Currency").fill("SGD");
+    await expect(form.getByLabel("1 SGD in JPY")).toHaveValue(/\d/);
+    await form.getByLabel("Currency").fill("SG");
+    await expect(form.getByRole("status")).toHaveText("Use a three-letter currency code, like SGD.");
+    await expect(save).toBeDisabled();
+    await form.getByLabel("Currency").fill("ZZZ");
+    await expect(form.getByText("No rate found for this pair.")).toBeVisible();
+    await expect(form.getByLabel("1 ZZZ in JPY")).toHaveValue("");
+    await expect(save).toBeDisabled();
+  });
+
   test("a deleted expense can be brought back, split and all", async ({ page }) => {
     await signIn(page, "Maya", JAPAN);
     await budget(page);

@@ -1,14 +1,14 @@
 "use client";
 /** Add or edit an expense: amount in any currency (rate stored with it), who paid, how it's split. */
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Field, NativeSelect, Segmented, TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useDeleteExpense, useSaveExpense } from "@/data/budget-hooks";
 import { useSession } from "@/data/hooks";
-import { CATEGORIES, fromMinor } from "@/domain/budget";
+import { CATEGORIES, fromMinor, isCurrency } from "@/domain/budget";
 import type { SplitType, TripBundle } from "@/domain/types";
 import { fmtShortDate } from "@/lib/format";
 import { providers } from "@/providers/registry";
@@ -47,6 +47,9 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
   const del = useDeleteExpense(trip.id);
   const [d, setD] = useState(initial);
   const set = <K extends keyof ExpenseDraft>(k: K, v: ExpenseDraft[K]) => setD((x) => ({ ...x, [k]: v }));
+  // the old currency's rate must not stay behind: Save waits for the new one
+  const setCurrency = (currency: string) =>
+    setD((x) => ({ ...x, currency, rate: currency === trip.currency ? "1" : currency === initial.currency ? initial.rate : "", rateNote: "" }));
   const people = bundle.members.filter((m) => m.status === "active");
   const check = checkDraft(d, trip.currency);
   // nobody to split with, unless an older expense says otherwise
@@ -55,13 +58,15 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
   const linked = d.itemId ? bundle.items.find((i) => i.id === d.itemId)?.name : d.reservationId ? bundle.reservations.find((r) => r.id === d.reservationId)?.title : null;
 
   // a new foreign amount gets today's rate for its date; the rate is then stored with the expense
-  const needRate = foreign && (initial.currency !== d.currency || initial.id === null);
+  const needRate = foreign && isCurrency(d.currency) && (initial.currency !== d.currency || initial.id === null);
+  const typedRate = useRef(false); // a rate typed while the lookup is out stays
   useEffect(() => {
     if (!needRate) return;
     let live = true;
+    typedRate.current = false;
     providers().fx.rate(d.currency, trip.currency, d.date).then(
-      (r) => live && setD((x) => ({ ...x, rate: String(Number(r.rate.toPrecision(6))), rateNote: t("form.rateFrom", { source: r.source, date: fmtShortDate(r.date) }) })),
-      () => live && setD((x) => ({ ...x, rateNote: t("form.rateUnknown") })),
+      (r) => live && !typedRate.current && setD((x) => ({ ...x, rate: String(Number(r.rate.toPrecision(6))), rateNote: t("form.rateFrom", { source: r.source, date: fmtShortDate(r.date) }) })),
+      () => live && !typedRate.current && setD((x) => ({ ...x, rateNote: t("form.rateUnknown") })),
     );
     return () => {
       live = false;
@@ -98,14 +103,18 @@ function Body({ bundle, initial, onClose }: { bundle: TripBundle; initial: Expen
         <Field label={t("form.currency")}>
           {(id) => (
             <TextInput id={id} list="a2b-currencies" value={d.currency} maxLength={3}
-              onChange={(e) => set("currency", e.target.value.toUpperCase())} />
+              onChange={(e) => setCurrency(e.target.value.toUpperCase())} />
           )}
         </Field>
         <datalist id="a2b-currencies">{[...new Set([trip.currency, trip.homeCurrency ?? "", ...CURRENCIES])].filter(Boolean).map((c) => <option key={c} value={c} />)}</datalist>
       </div>
       {foreign && (
         <Field label={t("form.rate", { from: d.currency, to: trip.currency })} hint={d.rateNote || t("form.rateHint")}>
-          {(id, hint) => <TextInput id={id} aria-describedby={hint} inputMode="decimal" value={d.rate} onChange={(e) => set("rate", e.target.value)} />}
+          {(id, hint) => <TextInput id={id} aria-describedby={hint} inputMode="decimal" value={d.rate}
+            onChange={(e) => {
+              typedRate.current = true;
+              set("rate", e.target.value);
+            }} />}
         </Field>
       )}
       <div className="grid grid-cols-2 gap-2">
