@@ -2,6 +2,7 @@
  * The Seoul trip. `data/seoul-trip.json` is a made-up one for the tests; `next.config.ts` swaps in
  * the owner's own (git-ignored) on their computer, and `data/no-trip.json` in every public build.
  */
+import type { ProductLink } from "@/domain/product-link";
 import { parsePriced } from "@/domain/checklist-ops";
 import raw from "@/seed/data/seoul-trip.json";
 import { initialKeys } from "@/lib/order";
@@ -92,7 +93,7 @@ const S = raw.sample as unknown as {
   }[];
   expenses: { id: string; description: string; amount: number; category: string; date: string; paidBy: string }[];
   /** `since` = the version that added it (1 when left out) */
-  checklists: { id: string; title: string; since?: number; slotNames?: Record<string, string>; items: { id: string; text: string; done: boolean; since?: number; qty?: number; slot?: string; shop?: string }[] }[];
+  checklists: { id: string; title: string; since?: number; slotNames?: Record<string, string>; items: { id: string; text: string; done: boolean; since?: number; qty?: number; slot?: string; shop?: string; link?: ProductLink }[] }[];
 };
 
 /** false in public builds, which carry no Seoul trip */
@@ -247,7 +248,7 @@ export function buildSeoulSeed(): TripBundle {
       kind: /buy|pack/i.test(c.title) ? "packing" : "todo",
       sortKey: ckKeys[k],
       ...(c.slotNames && { slotNames: c.slotNames }),
-      items: c.items.map(({ id: key, text, done, qty, slot, shop }, j) => ({ ...(qty && { qty }), ...(slot && { slot }), ...(shop && { shop }), id: id(key), ...priced(text), done, assigneeId: null, sortKey: keys[j] })),
+      items: c.items.map(({ id: key, text, done, qty, slot, shop, link }, j) => ({ ...(qty && { qty }), ...(slot && { slot }), ...(shop && { shop }), ...(link && { link }), id: id(key), ...priced(text), done, assigneeId: null, sortKey: keys[j] })),
     };
   });
   return {

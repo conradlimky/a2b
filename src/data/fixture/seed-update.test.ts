@@ -39,6 +39,19 @@ describe("the built-in Seoul trip in a saved state (D113)", () => {
     expect(lists.some((c) => c.id === dropped.id)).toBe(false);
   });
 
+  it("gives a product link to things that never had one, not to one with its own or with its link taken off", () => {
+    const saved = { ...freshState(), seoulVersion: 1 };
+    const mine = { url: "https://mine.example/1", title: null, image: null };
+    const [, own, off] = seoulOf(saved)!.checklists[0].items;
+    own.link = mine;
+    off.link = null;
+    const seeds = buildSeeds();
+    for (const i of seeds[0].checklists[0].items.slice(0, 3)) i.link = { url: "https://shop.example/1", title: "Shop", image: null };
+    const items = seoulOf(seedUpdate(saved, seeds, 2))!.checklists[0].items;
+    expect(items.slice(0, 4).map((i) => i.link?.url)).toEqual(["https://shop.example/1", mine.url, undefined, undefined]);
+    expect(items[2].link).toBeNull();
+  });
+
   it("is replaced whole when nobody has changed it", () => {
     const seeds = buildSeeds();
     seeds[0].items[0].name = "New plan";
