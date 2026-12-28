@@ -21,6 +21,7 @@ import { fmtDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { DayView, PlanView } from "./derive";
 import { usePlannerView } from "./dnd";
+import { FocusDayItem } from "./FocusDayItem";
 import { usePlannerUi } from "./ui-store";
 
 interface Props {
@@ -50,6 +51,7 @@ export function PlanMenu({ tripId, view, current, onRename }: Omit<Props, "edita
         <MoreHorizontal className="size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
+        <FocusDayItem dayId={day.id} />
         {next && (
           <DropdownMenuItem onSelect={() => showPlan(day.id, add.add(day.id))}>
             <Plus /> {t("add", { label: next })}

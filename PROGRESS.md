@@ -456,6 +456,7 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Ready check lists outdoor stops with rain or snow forecast**, with their days, until they're over.
 - **Tonight also says what weather to dress for tomorrow**: the range, how cold it feels when you set off, and the first rain or snow.
 - **Review of everything since the last push**, seven fixes: rain and snow are counted in the hour they fall (day graph and warnings were an hour late); streets and nearby places that couldn't be fetched are asked for again after a minute; two stops at one address no longer switch street routes off for a minute; an arrival day keeps its free evening; Today takes the travel out of what's left of a gap; one lost request no longer blanks place search; a photo that can't be removed says so.
+- **A stop's ⋯ menu has Delete** (with Undo), and **Focus on day N** (also in the day's own menu): the map goes to that day and hides the other days' pins, routes and bookings; the same item then reads Show all days.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

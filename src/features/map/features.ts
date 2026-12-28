@@ -64,8 +64,15 @@ export function mapContent(view: TripView, filters: Partial<MapFilters> = {}): M
         });
     }
   }
+  // a booking goes when every trip day it touches is switched off
+  const off = (r: TripView["reservations"][number]) => {
+    const from = r.startAt?.slice(0, 10);
+    const to = r.endAt?.slice(0, 10) ?? from;
+    const on = view.days.filter((d) => from && to && d.date && d.date >= from && d.date <= to);
+    return on.length > 0 && on.every((d) => hiddenDays[d.day.id] ?? d.day.hiddenOnMap);
+  };
   const bookings: MapPin[] = hideBookings ? [] : view.reservations
-    .filter((r) => r.lat != null && r.lng != null)
+    .filter((r) => r.lat != null && r.lng != null && !off(r))
     .map((r) => ({
       id: r.id,
       location: { lat: r.lat!, lng: r.lng! },

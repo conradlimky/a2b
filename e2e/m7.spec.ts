@@ -58,6 +58,29 @@ test.describe("M7: warnings, optimise, undo, calendar", () => {
     await expect(d1.getByRole("button", { name: "Narita Airport Terminal 1", exact: true })).toBeVisible();
   });
 
+  test("a stop's menu deletes it (Undo brings it back) and focuses its day on the map", async ({ page }) => {
+    await signIn(page, "Maya", JAPAN);
+    const stop = day(page, 1).getByRole("button", { name: "Narita Airport Terminal 1", exact: true });
+    const menu = day(page, 1).getByRole("button", { name: "More for Narita Airport Terminal 1" });
+    await menu.click();
+    await page.getByRole("menuitem", { name: "Delete" }).click();
+    await expect(stop).toHaveCount(0);
+    await page.locator("[data-sonner-toast]", { hasText: "Deleted Narita Airport Terminal 1" }).getByRole("button", { name: "Undo" }).click();
+    await expect(stop).toBeVisible();
+
+    const pins = page.locator("[data-map-pin]");
+    const all = await pins.count();
+    await menu.click();
+    await page.getByRole("menuitem", { name: "Focus on day 1" }).click();
+    await expect.poll(() => pins.count()).toBeLessThan(all);
+    const chips = page.getByRole("group", { name: "Map legend" });
+    await expect(chips.getByRole("button", { name: /^Day /, pressed: true })).toHaveCount(1);
+    // the day's own menu brings the others back
+    await day(page, 1).getByRole("button", { name: "Plans for day 1" }).click();
+    await page.getByRole("menuitem", { name: "Show all days" }).click();
+    await expect(pins).toHaveCount(all);
+  });
+
   test("calendar: the keyboard moves a stop 15 min and lengthens it; the list follows", async ({ page }) => {
     await signIn(page, "You", SEOUL);
     await page.getByRole("radio", { name: "Calendar" }).click();

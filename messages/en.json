@@ -37,6 +37,8 @@
     "sections": "In this suitcase",
     "openCase": "Open the suitcase",
     "daysToGo": "{count, plural, one {# day} other {# days}}",
+    "focusDay": "Focus on day {n}",
+    "showAllDays": "Show all days",
     "loading": "Loading the trip…",
     "notFound": "This trip doesn't exist or you don't have access.",
     "backHome": "Back to all trips",
@@ -378,6 +380,7 @@
     "outside": "Not over a day.",
     "dropped": "Dropped {name} on {target}.",
     "cancelled": "Move cancelled.",
+    "delete": "Delete",
     "shift": "Shift times",
     "shiftBy": "{minutes, plural, =-15 {15 min earlier} other {# min later}}",
     "shiftHint": "Moves this stop and the ones after it, up to the next fixed stop."

@@ -23,6 +23,7 @@ export function CityMap({ view, onFail }: { view: TripView; onFail: () => void }
   const hiddenDays = usePlannerUi((s) => s.hiddenDays);
   const hideBookings = usePlannerUi((s) => s.hideBookings);
   const focusDayId = usePlannerUi((s) => s.focusDayId);
+  const refit = usePlannerUi((s) => s.refit);
   const hoveredId = usePlannerUi((s) => s.hoveredId);
   const selectedId = usePlannerUi((s) => s.selectedId);
   const tab = usePlannerUi((s) => s.tab);
@@ -56,7 +57,7 @@ export function CityMap({ view, onFail }: { view: TripView; onFail: () => void }
     if (!scene) return;
     scene.focus(focusDayId, !first.current);
     first.current = false;
-  }, [scene, focusDayId, spun]);
+  }, [scene, focusDayId, refit, spun]);
   useEffect(() => {
     if (!scene || !stage) return;
     scene.highlight(hoveredId, selectedId);

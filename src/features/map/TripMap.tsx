@@ -71,6 +71,7 @@ export function TripMap({ view }: { view: TripView }) {
   const hiddenDays = usePlannerUi((s) => s.hiddenDays);
   const hideBookings = usePlannerUi((s) => s.hideBookings);
   const focusDayId = usePlannerUi((s) => s.focusDayId);
+  const refit = usePlannerUi((s) => s.refit);
   const streets = useStreetPaths(view);
   const content = useMemo(
     () => mapContent(view, { hiddenPlans, hiddenDays, hideBookings, streets }),
@@ -245,9 +246,9 @@ export function TripMap({ view }: { view: TripView }) {
 
   useEffect(() => {
     const map = mapRef.current;
-    // only when the day changes: an edit or a route that arrives mustn't pull the map back after a pan
+    // only when the day changes (or Focus asks again): an edit or a route that arrives mustn't pull the map back after a pan
     if (map && focusDayId) fit(map, contentRef.current.dayPoints[focusDayId] ?? []);
-  }, [focusDayId]);
+  }, [focusDayId, refit]);
 
   return (
     <div className="absolute inset-0">

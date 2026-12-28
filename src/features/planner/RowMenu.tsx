@@ -1,6 +1,6 @@
 "use client";
-/** The ⋯ menu on an item row: details, select, move up/down, "Move to day ▸" (keyboard-friendly moves). */
-import { ArrowDown, ArrowUp, CheckSquare, Clock, Info, MoreHorizontal, Square } from "lucide-react";
+/** The ⋯ menu on an item row: details, select, focus its day on the map, move up/down, "Move to day ▸" (keyboard-friendly moves), delete. */
+import { ArrowDown, ArrowUp, CheckSquare, Clock, Info, MoreHorizontal, Square, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
@@ -13,10 +13,12 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useDeleteItem } from "@/data/hooks";
 import { usePlaceItems } from "@/data/planner-hooks";
 import type { Target } from "@/domain/item-ops";
 import type { Item } from "@/domain/types";
 import { usePlannerView } from "./dnd";
+import { FocusDayItem } from "./FocusDayItem";
 import { targetKey, type MoveTarget } from "./targets";
 import { usePlannerUi } from "./ui-store";
 import { isFixed } from "@/domain/today";
@@ -51,8 +53,10 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
   const { openDetails, toggleMulti } = usePlannerUi.getState();
   const onError = (e: Error) => toast.error(e.message);
   const step = (to: number) => placer.place([item.id], target, to, { onError });
+  const del = useDeleteItem(view.bundle.trip.id);
   const push = usePushTimes(view.bundle.trip.id);
-  const planItems = view.days.flatMap((d) => d.plans).find((p) => p.plan.id === target.dayPlanId)?.items ?? [];
+  const day = view.days.find((d) => d.plans.some((p) => p.plan.id === target.dayPlanId));
+  const planItems = day?.plans.find((p) => p.plan.id === target.dayPlanId)?.items ?? [];
   const shiftable = !!item.startTime && !isFixed(item);
   return (
     <DropdownMenu>
@@ -69,6 +73,7 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
         <DropdownMenuItem onSelect={() => toggleMulti(item.id)}>
           {picked ? <CheckSquare /> : <Square />} {picked ? t("deselect") : t("select")}
         </DropdownMenuItem>
+        {day && <FocusDayItem dayId={day.day.id} />}
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={index === 0} onSelect={() => step(index - 1)}>
           <ArrowUp /> {t("up")}
@@ -105,6 +110,11 @@ export function RowMenu({ item, target, index, count, picked }: Props) {
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         )}
+        <DropdownMenuSeparator />
+        {/* the promise, not mutate's onError: this row is gone by the time a save fails */}
+        <DropdownMenuItem variant="destructive" onSelect={() => void del.mutateAsync(item.id).catch(onError)}>
+          <Trash2 /> {t("delete")}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

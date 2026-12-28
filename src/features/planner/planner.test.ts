@@ -6,6 +6,7 @@ import { stopLabels } from "@/lib/labels";
 import { buildSeeds } from "@/seed";
 import { snowfieldStyle } from "@/providers/map/styles";
 import { deriveTrip } from "./derive";
+import { usePlannerUi } from "./ui-store";
 
 const [seoulBundle, japanBundle] = buildSeeds();
 const seoul = deriveTrip(seoulBundle);
@@ -80,6 +81,21 @@ describe("map content", () => {
     expect(c.stops.some((s) => s.dayId === d2)).toBe(false);
     expect(c.routes.some((r) => r.dayId === d2)).toBe(false);
     expect(c.bookings).toEqual([]);
+  });
+  it("Focus leaves one day's pins, and only the bookings that touch it", () => {
+    const { showOnly } = usePlannerUi.getState();
+    const japan = deriveTrip(japanBundle);
+    const all = japan.days.map((d) => d.day.id);
+    const d2 = japan.days[1];
+    showOnly(d2.day.id, all);
+    const c = mapContent(japan, { hiddenDays: usePlannerUi.getState().hiddenDays });
+    expect(new Set(c.stops.map((s) => s.dayId))).toEqual(new Set([d2.day.id]));
+    // a booking without a date belongs to no day, so it stays
+    const kept = japan.reservations.filter((r) => r.lat != null && (!r.startAt || (r.startAt.slice(0, 10) <= d2.date! && (r.endAt ?? r.startAt).slice(0, 10) >= d2.date!)));
+    expect(c.bookings.map((b) => b.id)).toEqual(kept.map((r) => r.id));
+    expect(kept.length).toBeLessThan(mapContent(japan).bookings.length);
+    showOnly(null, all);
+    expect(mapContent(japan, { hiddenDays: usePlannerUi.getState().hiddenDays })).toEqual(mapContent(japan));
   });
   it("a day colour override reaches the pins and route at once (§4.9)", () => {
     const d2 = seoulBundle.days.find((d) => d.dayIndex === 1)!;
