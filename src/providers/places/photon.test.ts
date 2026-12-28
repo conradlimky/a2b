@@ -30,3 +30,41 @@ describe("nearby places (Photon)", () => {
     await expect(photonPlaces.nearby("cafe", box(48.85, 2.35, 0.009), 8)).resolves.toEqual([]);
   });
 });
+
+describe("keeping to a region (Photon)", () => {
+  const at = (name: string, id: number, where: object, key = "amenity") => {
+    const f = place(name, key, "restaurant", 35 + id / 10, 135.7, id);
+    return { ...f, properties: { ...f.properties, city: undefined, country: "Japan", countrycode: "JP", ...where } };
+  };
+  const answer = (...features: object[]) => {
+    const fetch = vi.fn(async (u: string) => (void u, new Response(JSON.stringify({ features }))));
+    vi.stubGlobal("fetch", fetch);
+    return fetch;
+  };
+  it("names the prefecture most of the neighbours are in; Tokyo is a city without one", async () => {
+    answer(at("a", 1, { state: "Nara Prefecture" }), at("b", 2, { state: "Kyoto Prefecture" }), at("c", 3, { state: "Kyoto Prefecture" }));
+    await expect(photonPlaces.region({ lat: 35.01, lng: 135.77 })).resolves.toEqual({ countryCode: "JP", country: "Japan", area: "Kyoto Prefecture" });
+    answer(at("a", 1, { city: "Tokyo" }));
+    await expect(photonPlaces.region({ lat: 35.68, lng: 139.65 })).resolves.toMatchObject({ area: "Tokyo" });
+  });
+  it("asks for the country, and leaves out other prefectures", async () => {
+    const fetch = answer(at("Ichiran", 4, { state: "Osaka Prefecture" }), at("Ichiran", 5, { state: "Kyoto Prefecture" }));
+    const req = { query: "ichiran", bias: { lat: 35.01, lng: 135.77 }, sessionToken: "" };
+    const kyoto = await photonPlaces.autocomplete({ ...req, within: { countryCode: "JP", area: "Kyoto Prefecture" } });
+    expect(kyoto.map((s) => s.providerPlaceId)).toEqual(["osm:N5"]);
+    expect(new URL(fetch.mock.calls[0][0]).searchParams.get("countrycode")).toBe("JP");
+    expect(await photonPlaces.autocomplete({ ...req, within: { countryCode: "JP" } })).toHaveLength(2);
+  });
+  it("puts the very place that was typed first, before built-in ones that share a word", async () => {
+    const gwangjang = { lat: 37.57, lng: 127 };
+    answer(at("Gwangjang Market Annex", 20, { country: "South Korea", countrycode: "KR" }), at("Market", 21, { country: "South Korea", countrycode: "KR" }));
+    const names = async (query: string) => (await photonPlaces.autocomplete({ query, bias: gwangjang, sessionToken: "" })).map((s) => s.name);
+    expect((await names("market"))[0]).toBe("Market");
+    expect((await names("gwangjang market")).slice(0, 2)).toEqual(["Gwangjang Market", "Gwangjang Market Annex"]);
+  });
+  it("puts bus stops and signboards of the same name last", async () => {
+    answer(at("Blue Teahouse", 6, {}, "highway"), at("Blue Teahouse", 40, {}, "information"), at("Blue Teahouse", 80, {}, "historic"));
+    const [first] = await photonPlaces.autocomplete({ query: "blue teahouse", bias: null, sessionToken: "" });
+    expect(first.providerPlaceId).toBe("osm:N80");
+  });
+});

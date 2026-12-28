@@ -464,6 +464,9 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Fixed**: a half-typed currency ("US") could be saved, on a booking it then broke the whole page; an unknown one took the previous currency's rate, and a rate typed while today's was loading got replaced.
 - **Fixed**: clicking through a stop's name, start or length put the old value back over a tripmate's newer one (the day colour's hex field too).
 - "1 day" and "1 stop" in the trip's header; a trip over 120 days says so instead of only greying out the button.
+- **Place search keeps to where you are**: the country (South Korea), or the prefecture or state in big ones (Kyoto Prefecture), with a "Search in" menu to change it, remembered per trip; one button widens a search that found nothing. The exact name comes first, bus stops and signboards last.
+- **Fixed**: `npm run dev` searched only the built-in practice places, so Seoul Station couldn't be added there; it uses the live services now, like the site.
+- **Fixed** (demo mode): a second tab could keep showing the old value when the "saved" message beat the data; it reads again when the data lands.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

@@ -1,7 +1,8 @@
 import { buildSeeds } from "@/seed";
+import { CITIES, type City } from "@/lib/cities";
 import { haversineKm, type Bounds, type LatLng } from "@/lib/geo";
 import type { ItemKind } from "@/domain/types";
-import type { PlaceDetails, PlaceSuggestion, PlacesProvider } from "./types";
+import type { AutocompleteRequest, PlaceDetails, PlaceSuggestion, PlacesProvider } from "./types";
 
 /**
  * Offline gazetteer: every located place in the seed trips plus a few extras, searched by
@@ -101,10 +102,27 @@ function score(p: PlaceDetails, q: string, bias: LatLng | null | undefined): num
   return s;
 }
 
+/** the nearest city we know, for want of borders */
+function cityNear(p: LatLng): City | null {
+  const [best] = CITIES.map((c) => ({ c, km: haversineKm(p, c) })).sort((a, b) => a.km - b.km);
+  return best.km < 300 ? best.c : null;
+}
+const inside = (p: LatLng, within: AutocompleteRequest["within"]) => {
+  if (!within) return true;
+  const c = cityNear(p);
+  // "Kyoto Prefecture" holds Kyoto
+  return c?.countryCode === within.countryCode && (!within.area || within.area.startsWith(c.name));
+};
+
 export const mockPlaces: PlacesProvider = {
   id: "mock",
-  async autocomplete({ query, bias, limit = 6 }): Promise<PlaceSuggestion[]> {
+  async region(at) {
+    const c = cityNear(at);
+    return c && { countryCode: c.countryCode, country: c.country, area: c.name === c.country ? null : c.name };
+  },
+  async autocomplete({ query, bias, within, limit = 6 }): Promise<PlaceSuggestion[]> {
     return gazetteer()
+      .filter((p) => inside(p.location, within))
       .map((p) => ({ p, s: score(p, query, bias) }))
       .filter((x) => x.s >= 0)
       .sort((a, b) => b.s - a.s)

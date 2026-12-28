@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import { PALETTE } from "../src/lib/colour";
-import { hexToRgb, signIn, test } from "./helpers";
+import { hexToRgb, JAPAN, signIn, test } from "./helpers";
 
 const BUSAN_TRIP = async (page: import("@playwright/test").Page) => {
   await page.getByRole("button", { name: "New trip" }).click();
@@ -69,4 +69,23 @@ test("viewers get no add or edit controls", async ({ page }) => {
   await page.locator("section[id^=day-]").first().getByRole("button", { name: "Senso-ji" }).click();
   await expect(page.getByRole("dialog").getByText(/can view this trip but not change it/)).toBeVisible();
   await expect(page.getByRole("dialog").getByRole("button", { name: "Remove from trip" })).toHaveCount(0);
+});
+
+test("search keeps to the day's prefecture in Japan until it's told otherwise, and remembers it", async ({ page }) => {
+  await signIn(page, "Maya", JAPAN);
+  await page.getByRole("button", { name: /^Add a place to Day 1/ }).click();
+  const box = page.getByRole("combobox", { name: /^Add a place to Day 1/ });
+  const where = page.getByLabel("Search in");
+  await expect(where).toHaveValue("area");
+  await expect(where.locator("option")).toHaveText(["Tokyo", "Japan", "Anywhere"]);
+  await box.fill("Kinkaku");
+  await expect(page.getByText("Nothing found in Tokyo.")).toBeVisible();
+  await page.getByRole("button", { name: "Search all of Japan" }).click();
+  await expect(page.getByRole("option", { name: /Kinkaku-ji/ })).toBeVisible();
+  await box.fill("Gwangjang");
+  await page.getByRole("button", { name: "Search anywhere" }).click();
+  await expect(page.getByRole("option", { name: /Gwangjang Market/ })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: /^Add a place to Day 1/ }).click();
+  await expect(where).toHaveValue("world");
 });

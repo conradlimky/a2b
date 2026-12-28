@@ -9,6 +9,7 @@ import { placeFromDetails, type NewPlace, type Target } from "@/domain/item-ops"
 import { usePlannerUi } from "@/features/planner/ui-store";
 import type { LatLng } from "@/lib/geo";
 import { cn } from "@/lib/utils";
+import { useSearchRegion, type Scope } from "./search-region";
 import { usePlaceSearch } from "./usePlaceSearch";
 
 interface Option {
@@ -29,7 +30,8 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
   const [text, setText] = useState("");
   const [active, setActive] = useState(0);
   const listId = useId();
-  const search = usePlaceSearch(text, bias);
+  const { region, scope, within, setScope } = useSearchRegion(tripId, bias, open);
+  const search = usePlaceSearch(text, bias, within);
   const add = useAddPlace(tripId);
   const del = useDeleteItem(tripId);
 
@@ -135,8 +137,25 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
         )}
       </div>
       {p?.kind === "unresolved" && <p className="text-[13px] text-warn">{t("shortLink")}</p>}
-      {showEmpty && <p className="text-[13px] text-mute">{t("noResults")}</p>}
-      <div className="flex flex-wrap gap-1">
+      {showEmpty && (region && scope !== "world" ? (
+        <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-mute">
+          {t("noResultsIn", { region: scope === "area" ? region.area! : region.country })}
+          <button type="button" onClick={() => setScope(scope === "area" ? "country" : "world")} className="min-h-10 rounded-lg px-2 text-[13.5px] font-semibold text-action hover:bg-sunk">
+            {scope === "area" ? t("searchAll", { country: region.country }) : t("searchAnywhere")}
+          </button>
+        </p>
+      ) : <p className="text-[13px] text-mute">{t("noResults")}</p>)}
+      <div className="flex flex-wrap items-center gap-1">
+        {region && (
+          <label className="flex items-center gap-2 pl-1 text-[13.5px] text-mute">
+            {t("searchIn")}
+            <select value={scope} onChange={(e) => setScope(e.target.value as Scope)} className="min-h-10 max-w-44 rounded-lg border-2 border-line bg-surface px-2 font-semibold text-ink">
+              {region.area && <option value="area">{region.area}</option>}
+              <option value="country">{region.country}</option>
+              <option value="world">{t("anywhere")}</option>
+            </select>
+          </label>
+        )}
         <button
           type="button"
           onClick={() => usePlannerUi.getState().setPinDrop({ target, label: targetLabel })}

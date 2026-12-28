@@ -6,7 +6,7 @@ import type { ItemKind } from "@/domain/types";
 import { haversineKm, type Bounds, type LatLng } from "@/lib/geo";
 import { gentleSource, type GentleSource } from "../gentle";
 import { mockPlaces } from "./mock";
-import type { PlaceDetails, PlaceSuggestion, PlacesProvider } from "./types";
+import type { AutocompleteRequest, PlaceDetails, PlaceSuggestion, PlacesProvider } from "./types";
 
 /** how far from the trip a built-in place, or a name looked up without asking, may be */
 const NEAR_KM = 100;
@@ -16,7 +16,7 @@ const REACH_KM = 500;
 
 interface Feature {
   geometry: { coordinates: [number, number] };
-  properties: Partial<Record<"name" | "osm_type" | "osm_key" | "osm_value" | "type" | "housenumber" | "street" | "district" | "city" | "state" | "country", string>> & { osm_id: number };
+  properties: Partial<Record<"name" | "osm_type" | "osm_key" | "osm_value" | "type" | "housenumber" | "street" | "district" | "city" | "state" | "country" | "countrycode", string>> & { osm_id: number };
 }
 
 const KINDS: Record<string, Partial<Record<string, ItemKind>> & { "*"?: ItemKind }> = {
@@ -56,10 +56,17 @@ async function ask(source: GentleSource, path: "api" | "reverse", query: string[
   return a?.features ?? [];
 }
 
-async function search(query: string, near: LatLng | null | undefined, source = typed): Promise<PlaceDetails[]> {
-  const features = await ask(source, "api", [["q", query], ["limit", "12"], ...(near ? [["lat", near.lat.toFixed(2)], ["lon", near.lng.toFixed(2)]] : [])]);
-  // a street of that name is rarely what someone means: those go last
-  const street = (f: Feature) => Number(f.properties.osm_key === "highway");
+type Within = AutocompleteRequest["within"];
+/** Tokyo and Seoul are cities without a state */
+const areaOf = (f: Feature) => f.properties.state ?? f.properties.city ?? null;
+
+async function search(query: string, near: LatLng | null | undefined, source = typed, within?: Within): Promise<PlaceDetails[]> {
+  // Photon can keep to a country; a part of one is picked out of a longer answer
+  const { countryCode, area } = within ?? {};
+  const all = await ask(source, "api", [["q", query], ["limit", area ? "50" : "12"], ...(countryCode ? [["countrycode", countryCode]] : []), ...(near ? [["lat", near.lat.toFixed(2)], ["lon", near.lng.toFixed(2)]] : [])]);
+  const features = area ? all.filter((f) => f.properties.state === area || f.properties.city === area) : all;
+  // a street, bus stop or signboard of that name is rarely what someone means: those go last
+  const street = (f: Feature) => Number(["highway", "information", "junction"].includes(f.properties.osm_key ?? ""));
   return [...features].sort((a, b) => street(a) - street(b)).flatMap((f) => toDetails(f) ?? []);
 }
 
@@ -88,9 +95,17 @@ const same = (a: PlaceSuggestion, b: PlaceSuggestion) => {
   return a.providerPlaceId === b.providerPlaceId || (x === y && km < 1) || (km < 0.15 && (x.includes(y) || y.includes(x)));
 };
 
-async function builtIn(query: string, near: LatLng | null | undefined): Promise<PlaceSuggestion[]> {
-  const all = await mockPlaces.autocomplete({ query, bias: near, sessionToken: "", limit: 6 });
+async function builtIn(query: string, near: LatLng | null | undefined, within?: Within): Promise<PlaceSuggestion[]> {
+  const all = await mockPlaces.autocomplete({ query, bias: near, within, sessionToken: "", limit: 6 });
   return near ? all.filter((s) => haversineKm(near, s.location) <= NEAR_KM) : all;
+}
+
+/** 0 = the name itself, then names that start with it, names with every word in them, and the rest */
+function rank(name: string, query: string): number {
+  const [n, q] = [norm(name), norm(query)];
+  if (n === q) return 0;
+  if (n.startsWith(q)) return 1;
+  return query.trim().split(/\s+/).every((w) => n.includes(norm(w))) ? 2 : 3;
 }
 
 /** names looked up without someone typing (imports, the assistant) go one at a time */
@@ -98,9 +113,21 @@ let queue: Promise<unknown> = Promise.resolve();
 
 export const photonPlaces: PlacesProvider = {
   id: "photon",
-  async autocomplete({ query, bias, limit = 6 }) {
-    const [near, world] = await Promise.all([builtIn(query, bias), search(query, bias)]);
-    const out = near.slice(0, 3);
+  async region(at) {
+    const near = await ask(typed, "reverse", [["lat", at.lat.toFixed(2)], ["lon", at.lng.toFixed(2)], ["radius", "5"], ["limit", "9"]]);
+    const f = near.find((x) => x.properties.countrycode && x.properties.country);
+    if (!f) return mockPlaces.region(at);
+    const { countrycode, country } = f.properties;
+    // one feature may be mislabelled: what most of them say
+    const names = near.filter((x) => x.properties.countrycode === countrycode).map(areaOf);
+    const votes = (n: string | null) => names.filter((x) => x === n).length;
+    const area = names.reduce((a, b) => (votes(b) > votes(a) ? b : a));
+    return { countryCode: countrycode!, country: country!, area: area === country ? null : area };
+  },
+  async autocomplete({ query, bias, within, limit = 6 }) {
+    const [near, world] = await Promise.all([builtIn(query, bias, within), search(query, bias, typed, within)]);
+    // a built-in place that only matches by its address isn't what was typed
+    const out = near.filter((s) => rank(s.name, query) < 3).slice(0, 3);
     for (const d of world) {
       const s = { providerPlaceId: d.providerPlaceId, name: d.name, secondary: d.address, location: d.location };
       if (out.some((o) => same(o, s))) continue;
@@ -108,7 +135,8 @@ export const photonPlaces: PlacesProvider = {
       found.set(d.providerPlaceId, d);
     }
     // no connection: everything built in that matches
-    return (world.length ? out : near).slice(0, limit);
+    if (!world.length) return near.slice(0, limit);
+    return out.sort((a, b) => rank(a.name, query) - rank(b.name, query)).slice(0, limit);
   },
   async details(id) {
     return found.get(id.startsWith("osm:") ? id : `osm:${id}`) ?? mockPlaces.details(id);

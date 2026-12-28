@@ -133,6 +133,13 @@ function channel(): BroadcastChannel | null {
     state = null; // re-read what the other tab saved (keeping this tab's user)
     listeners.forEach((f) => f(e.data.trips));
   };
+  // the message can get here before the data does: read again once it's really there
+  if (typeof window !== "undefined")
+    window.addEventListener("storage", (e) => {
+      if (e.key !== STORE_KEY || e.newValue === lastRaw) return;
+      state = null;
+      listeners.forEach((f) => f(null));
+    });
   return bus;
 }
 /** Called when another tab saved; `null` = anything may have changed. */

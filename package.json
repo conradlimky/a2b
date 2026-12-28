@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/copy-maplibre-worker.mjs",
     "prebuild": "node scripts/copy-maplibre-worker.mjs",
-    "dev": "next dev -H localhost",
+    "dev": "NEXT_PUBLIC_PROVIDER_SET=${NEXT_PUBLIC_PROVIDER_SET:-open} next dev -H localhost",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
