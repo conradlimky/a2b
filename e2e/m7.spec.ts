@@ -58,7 +58,7 @@ test.describe("M7: warnings, optimise, undo, calendar", () => {
     await expect(d1.getByRole("button", { name: "Narita Airport Terminal 1", exact: true })).toBeVisible();
   });
 
-  test("a stop's menu deletes it (Undo brings it back) and focuses its day on the map", async ({ page }) => {
+  test("a stop's menu deletes it (Undo brings it back); a day's menu focuses it on the map", async ({ page }) => {
     await signIn(page, "Maya", JAPAN);
     const stop = day(page, 1).getByRole("button", { name: "Narita Airport Terminal 1", exact: true });
     const menu = day(page, 1).getByRole("button", { name: "More for Narita Airport Terminal 1" });
@@ -70,13 +70,14 @@ test.describe("M7: warnings, optimise, undo, calendar", () => {
 
     const pins = page.locator("[data-map-pin]");
     const all = await pins.count();
-    await menu.click();
+    const dayMenu = day(page, 1).getByRole("button", { name: "Plans for day 1" });
+    await dayMenu.click();
     await page.getByRole("menuitem", { name: "Focus on day 1" }).click();
     await expect.poll(() => pins.count()).toBeLessThan(all);
     const chips = page.getByRole("group", { name: "Map legend" });
     await expect(chips.getByRole("button", { name: /^Day /, pressed: true })).toHaveCount(1);
-    // the day's own menu brings the others back
-    await day(page, 1).getByRole("button", { name: "Plans for day 1" }).click();
+    // the same item brings the others back
+    await dayMenu.click();
     await page.getByRole("menuitem", { name: "Show all days" }).click();
     await expect(pins).toHaveCount(all);
   });
