@@ -1,14 +1,19 @@
 /**
  * Turn what someone pasted into the place box into a location:
- * "37.5446, 127.0581", a Google Maps link or a Kakao Map link. Pure; no network.
- * Short links (maps.app.goo.gl, kko.to) need a redirect lookup and are reported as `unresolved`.
+ * "37.5446, 127.0581", a Google, Kakao or Naver Maps link, or what a phone's map app shares
+ * (the name, then a link). Pure; no network.
+ * A link that says neither where nor what the place is (short links, bare place numbers, other
+ * sites) is reported as `unresolved`.
  */
 import type { LatLng } from "@/lib/geo";
 
+type Provider = "google" | "kakao" | "naver";
 export type ParsedInput =
   | { kind: "coords"; location: LatLng }
-  | { kind: "link"; provider: "google" | "kakao"; name: string | null; location: LatLng | null; placeId: string | null }
-  | { kind: "unresolved"; provider: "google" | "kakao"; url: string };
+  | { kind: "link"; provider: Provider; name: string | null; location: LatLng | null; placeId: string | null }
+  | { kind: "unresolved"; provider: Provider | null; url: string };
+
+type Link = Extract<ParsedInput, { kind: "link" }>;
 
 const valid = (lat: number, lng: number): LatLng | null =>
   Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0) ? { lat, lng } : null;
@@ -28,7 +33,7 @@ const decode = (s: string) => {
   }
 };
 
-function google(url: URL): ParsedInput {
+function google(url: URL): Link {
   const path = url.pathname;
   const href = decode(url.href);
   // the place's own pin (!3d lat !4d lng) beats the viewport centre (@lat,lng)
@@ -42,7 +47,7 @@ function google(url: URL): ParsedInput {
   return { kind: "link", provider: "google", name: name ? decode(name) : q && !qCoords ? q : null, location, placeId };
 }
 
-function kakao(url: URL): ParsedInput {
+function kakao(url: URL): Link {
   // map.kakao.com/link/map/Name,lat,lng · /link/to/Name,lat,lng · /link/by/walk/A,lat,lng/B,lat,lng (last stop wins)
   const parts = decode(url.pathname).split("/").filter(Boolean);
   if (parts[0] === "link") {
@@ -57,11 +62,39 @@ function kakao(url: URL): ParsedInput {
   return { kind: "link", provider: "kakao", name: q ? decode(q) : null, location: null, placeId: null };
 }
 
+function naver(url: URL): Link {
+  // map.naver.com/p/search/Name/place/12345 names it; /p/entry/place/12345 only has a number
+  const parts = decode(url.pathname).split("/").filter(Boolean);
+  const at = parts.indexOf("search");
+  return { kind: "link", provider: "naver", name: (at >= 0 && parts[at + 1]) || null, location: null, placeId: null };
+}
+
+const LINK = /https?:\/\/\S+/i;
+
+/** a link on its own may have a space in it ("…/link/map/어니언 성수,37.5,127"); one after a name ends at the first */
+export const linkIn = (text: string): string | null => (/^\s*https?:\/\//i.test(text) && !/[\r\n]/.test(text.trim()) ? text.trim() : (LINK.exec(text)?.[0] ?? null));
+
+/** A map app shares "[Map app]", the name, the address and a link on lines of their own: keep the name and the link. */
+export function sharedText(text: string): string | null {
+  const link = linkIn(text);
+  const lines = text.split(/[\r\n]+/).map((l) => l.replace(LINK, "").replace(/^\s*\[[^\]]*\]/, "").trim()).filter(Boolean);
+  return link && lines.length && /[\r\n]/.test(text.trim()) ? `${lines[0]} ${link}` : null;
+}
+
 export function parsePlaceInput(text: string): ParsedInput | null {
   const coords = parseCoords(text);
   if (coords) return { kind: "coords", location: coords };
-  const raw = text.trim();
-  if (!/^https?:\/\//i.test(raw)) return null;
+  const raw = linkIn(text);
+  if (!raw) return null;
+  const written = text.slice(0, text.indexOf(raw)).replace(/^\s*\[[^\]]*\]/, "").trim() || null;
+  const p = parseLink(raw);
+  const provider = p?.provider ?? null;
+  if (p?.kind === "link" && (p.location || p.name)) return { ...p, name: p.name ?? written };
+  // the link doesn't help, the name written with it does
+  return written && provider ? { kind: "link", provider, name: written, location: null, placeId: null } : { kind: "unresolved", provider, url: raw };
+}
+
+function parseLink(raw: string): Exclude<ParsedInput, { kind: "coords" }> | null {
   let url: URL;
   try {
     url = new URL(raw);
@@ -72,6 +105,8 @@ export function parsePlaceInput(text: string): ParsedInput | null {
   if (host === "maps.app.goo.gl" || host === "goo.gl") return { kind: "unresolved", provider: "google", url: raw };
   if (host === "kko.to") return { kind: "unresolved", provider: "kakao", url: raw };
   if (/^(maps\.)?google\.[a-z.]+$/.test(host) && (host.startsWith("maps.") || url.pathname.startsWith("/maps"))) return google(url);
+  if (host === "naver.me") return { kind: "unresolved", provider: "naver", url: raw };
+  if (host.endsWith("map.naver.com") || host.endsWith("place.naver.com")) return naver(url);
   if (host.endsWith("map.kakao.com") || host === "kakaomap.com") return kakao(url);
   return null;
 }

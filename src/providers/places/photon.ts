@@ -51,19 +51,21 @@ function toDetails(f: Feature): PlaceDetails | null {
 const typed = gentleSource({ gapMs: 400, restMs: 10_000, lostMs: 0 });
 const quiet = gentleSource({ keep: "a2b-places" });
 
-async function ask(source: GentleSource, path: "api" | "reverse", query: string[][]): Promise<Feature[]> {
+/** null = no answer (offline, refused): not the same as nothing found */
+async function ask(source: GentleSource, path: "api" | "reverse", query: string[][]): Promise<Feature[] | null> {
   const a = await source.ask<{ features?: Feature[] }>(`https://photon.komoot.io/${path}?${new URLSearchParams([...query, ["lang", "en"]])}`);
-  return a?.features ?? [];
+  return a ? (a.features ?? []) : null;
 }
 
 type Within = AutocompleteRequest["within"];
 /** Tokyo and Seoul are cities without a state */
 const areaOf = (f: Feature) => f.properties.state ?? f.properties.city ?? null;
 
-async function search(query: string, near: LatLng | null | undefined, source = typed, within?: Within): Promise<PlaceDetails[]> {
+async function search(query: string, near: LatLng | null | undefined, source = typed, within?: Within): Promise<PlaceDetails[] | null> {
   // Photon can keep to a country; a part of one is picked out of a longer answer
   const { countryCode, area } = within ?? {};
   const all = await ask(source, "api", [["q", query], ["limit", area ? "50" : "12"], ...(countryCode ? [["countrycode", countryCode]] : []), ...(near ? [["lat", near.lat.toFixed(2)], ["lon", near.lng.toFixed(2)]] : [])]);
+  if (!all) return null;
   const features = area ? all.filter((f) => f.properties.state === area || f.properties.city === area) : all;
   // a street, bus stop or signboard of that name is rarely what someone means: those go last
   const street = (f: Feature) => Number(["highway", "information", "junction"].includes(f.properties.osm_key ?? ""));
@@ -85,7 +87,7 @@ async function around(kind: ItemKind, area: Bounds): Promise<PlaceDetails[]> {
   if (k == null || km > AROUND_KM) return [];
   const query = [["lat", middle.lat.toFixed(3)], ["lon", middle.lng.toFixed(3)], ["radius", km.toFixed(1)], ["limit", "24"]];
   const features = await ask(quiet, "reverse", [...query, ...WORTH[k].map((x) => ["osm_tag", x])]);
-  return features.flatMap((f) => toDetails(f) ?? []).filter((d) => d.kind === kind);
+  return (features ?? []).flatMap((f) => toDetails(f) ?? []).filter((d) => d.kind === kind);
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
@@ -114,7 +116,7 @@ let queue: Promise<unknown> = Promise.resolve();
 export const photonPlaces: PlacesProvider = {
   id: "photon",
   async region(at) {
-    const near = await ask(typed, "reverse", [["lat", at.lat.toFixed(2)], ["lon", at.lng.toFixed(2)], ["radius", "5"], ["limit", "9"]]);
+    const near = (await ask(typed, "reverse", [["lat", at.lat.toFixed(2)], ["lon", at.lng.toFixed(2)], ["radius", "5"], ["limit", "9"]])) ?? [];
     const f = near.find((x) => x.properties.countrycode && x.properties.country);
     if (!f) return mockPlaces.region(at);
     const { countrycode, country } = f.properties;
@@ -128,14 +130,14 @@ export const photonPlaces: PlacesProvider = {
     const [near, world] = await Promise.all([builtIn(query, bias, within), search(query, bias, typed, within)]);
     // a built-in place that only matches by its address isn't what was typed
     const out = near.filter((s) => rank(s.name, query) < 3).slice(0, 3);
-    for (const d of world) {
+    if (!world && !out.length) throw new Error("no answer from the place search");
+    for (const d of world ?? []) {
       const s = { providerPlaceId: d.providerPlaceId, name: d.name, secondary: d.address, location: d.location };
       if (out.some((o) => same(o, s))) continue;
       out.push(s);
       found.set(d.providerPlaceId, d);
     }
-    // no connection: everything built in that matches
-    if (!world.length) return near.slice(0, limit);
+    if (world && !world.length) return near.slice(0, limit);
     return out.sort((a, b) => rank(a.name, query) - rank(b.name, query)).slice(0, limit);
   },
   async details(id) {
@@ -151,7 +153,7 @@ export const photonPlaces: PlacesProvider = {
     const run = queue.then(async () => {
       const [known] = await builtIn(text, near);
       if (known) return mockPlaces.details(known.providerPlaceId);
-      return (await search(text, near, quiet)).find((d) => !near || haversineKm(near, d.location) <= REACH_KM) ?? null;
+      return ((await search(text, near, quiet)) ?? []).find((d) => !near || haversineKm(near, d.location) <= REACH_KM) ?? null;
     });
     queue = run.catch(() => null);
     return run;

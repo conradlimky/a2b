@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCoords, parsePlaceInput } from "./parse";
+import { linkIn, parseCoords, parsePlaceInput, sharedText } from "./parse";
 
 describe("parseCoords", () => {
   it("reads lat, lng in common forms", () => {
@@ -51,13 +51,36 @@ describe("parsePlaceInput: Kakao Map links", () => {
   it("uses the last stop of a directions link", () => {
     expect(parsePlaceInput("https://map.kakao.com/link/by/walk/A,37.55,126.99/B,37.56,127.00")).toMatchObject({ name: "B", location: { lat: 37.56, lng: 127 } });
   });
-  it("keeps place ids it can't place yet", () => {
-    expect(parsePlaceInput("https://place.map.kakao.com/8221245")).toMatchObject({ provider: "kakao", placeId: "8221245", location: null });
+  it("says so when there's only a place number or a short link", () => {
+    expect(parsePlaceInput("https://place.map.kakao.com/8221245")).toMatchObject({ kind: "unresolved", provider: "kakao" });
     expect(parsePlaceInput("https://kko.to/xyz")).toMatchObject({ kind: "unresolved", provider: "kakao" });
   });
 });
 
-it("ignores plain text and other sites", () => {
+describe("parsePlaceInput: Naver Map links", () => {
+  it("looks up the name in a search link", () => {
+    expect(parsePlaceInput(`https://map.naver.com/p/search/${encodeURIComponent("어니언 성수")}/place/123?c=15.00,0,0,0,dh`)).toMatchObject({ kind: "link", provider: "naver", name: "어니언 성수", location: null });
+  });
+  it.each(["https://map.naver.com/p/entry/place/123", "https://naver.me/xyz", "https://m.place.naver.com/restaurant/123/home"])("says so when the link has no name: %s", (url) =>
+    expect(parsePlaceInput(url)).toEqual({ kind: "unresolved", provider: "naver", url }));
+});
+
+describe("what a phone's map app shares", () => {
+  it("keeps the name and the link, not the address", () => {
+    expect(sharedText("[네이버지도]\n어니언 성수\n서울 성동구 아차산로9길 8\nhttps://naver.me/xyz")).toBe("어니언 성수 https://naver.me/xyz");
+    expect(sharedText("[카카오맵] 어니언 성수\r\nhttps://kko.to/xyz")).toBe("어니언 성수 https://kko.to/xyz");
+    expect(sharedText("https://naver.me/xyz")).toBeNull();
+    expect(sharedText("Cafe Onion\nSeoul")).toBeNull();
+  });
+  it("looks up the name when the link can't be read, and names a pin that has none", () => {
+    expect(parsePlaceInput("Cafe Onion https://maps.app.goo.gl/AbC")).toMatchObject({ kind: "link", provider: "google", name: "Cafe Onion", location: null });
+    expect(parsePlaceInput("Cafe Onion https://maps.google.com/?q=37.5796,126.977")).toMatchObject({ name: "Cafe Onion", location: { lat: 37.5796, lng: 126.977 } });
+    expect(linkIn("Cafe Onion https://kko.to/x")).toBe("https://kko.to/x");
+    expect(linkIn("https://map.kakao.com/link/map/어니언 성수,37.5,127.1")).toBe("https://map.kakao.com/link/map/어니언 성수,37.5,127.1");
+  });
+});
+
+it("leaves plain text alone and never searches for another site's address", () => {
   expect(parsePlaceInput("Cafe Onion")).toBeNull();
-  expect(parsePlaceInput("https://example.com/maps/place/x")).toBeNull();
+  expect(parsePlaceInput("https://example.com/maps/place/x")).toMatchObject({ kind: "unresolved", provider: null });
 });

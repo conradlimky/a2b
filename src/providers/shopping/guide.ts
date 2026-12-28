@@ -38,6 +38,8 @@ const KOREA: Country = {
   entries: [
     { match: /sheet ?masks?|face ?masks?|mask ?packs?/i, shops: [KR_.olive, KR_.daiso, KR_.lotte], price: [1000, 4000, "a sheet"], deals: ["Boxes of 10 cost less a sheet, often 1+1", OLIVE_SALE] },
     { match: /sun ?(screen|cream|block|stick)/i, shops: [KR_.olive, KR_.daiso], price: [10000, 25000, "a tube"], deals: ["Look for 1+1 boxes", OLIVE_SALE] },
+    // a perfume house, whose Santal Cream is a scent: https://kream.co.kr/brands/nonfiction, https://www.kurly.com/goods/1000085013
+    { match: /nonfiction/i, shops: [s("Nonfiction", "논픽션")], price: [88000, 198000, "a bottle, 30 to 100 ml"], src: "kream.co.kr, kurly.com" },
     { match: /serum|toner|(?<!ice[ -])cream|cushion|essence|lip|make-?up|cosmetic|skin ?care|cleanser|perfume|lotion/i, shops: [KR_.olive, KR_.daiso], price: [10000, 35000, "each"], deals: ["Look for 1+1 boxes", OLIVE_SALE] },
     { match: /hand ?warmers?|hot ?packs?|heat ?packs?/i, shops: [KR_.daiso, KR_.cu, KR_.gs], price: [500, 1500, "each"], deals: ["Packs of 10 at Daiso or a supermarket cost less each", DAISO] },
     { match: /crampon|aizen|aijen|spikes?\b/i, shops: [KR_.jongno, KR_.decathlon, KR_.daiso], price: [5000, 30000, "a pair"], deals: [OUTDOOR] },

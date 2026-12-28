@@ -30,11 +30,15 @@ export function usePlaceSearch(text: string, bias: LatLng | null, within: Autoco
     enabled: query.length >= 2 && within !== undefined,
     // what was found is remembered by the provider; an empty answer may only have been a bad connection
     staleTime: 0,
+    retry: false,
   });
   return {
     parsed,
     suggestions: query.length >= 2 ? (results.data ?? []) : [],
     loading: query.length >= 2 && (results.isFetching || within === undefined),
+    /** the search couldn't be reached, which isn't "nothing found" */
+    failed: query.length >= 2 && results.isError && !results.isFetching,
+    retry: () => void results.refetch(),
     pending: text.trim() !== q && !parsed,
     /** details for a picked suggestion, closing the session */
     async pick(providerPlaceId: string) {

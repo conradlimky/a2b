@@ -54,6 +54,7 @@ export interface AutocompleteRequest {
 
 export interface PlacesProvider {
   readonly id: string;
+  /** rejects when the service can't be reached; an empty list means it found nothing */
   autocomplete(req: AutocompleteRequest): Promise<PlaceSuggestion[]>;
   /** null = unknown (at sea, no connection) */
   region(at: LatLng): Promise<Region | null>;

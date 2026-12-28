@@ -16,6 +16,11 @@ describe("built-in shopping guide", () => {
   });
   it.each([["Lip balm", "KR", "Olive Young"], ["Lipstick", "JP", "Matsumoto Kiyoshi"], ["Hand cream", "KR", "Olive Young"], ["Pain relief patches", "KR", "Pharmacy"], ["Ski jacket", "JP", "Montbell"], ["Tshirts", "JP", "Uniqlo"], ["Raincoat", "JP", "Montbell"]])("%s (%s): %s", async (text, country, shop) =>
     expect((await G.tip({ text, country })).shops.map((s) => s.name)).toContain(shop));
+  it("sends Nonfiction's Santal Cream to the perfume shop, not for skincare", async () => {
+    const t = await G.tip({ text: "NONFICTION Santal Cream", country: "KR" });
+    expect(t.shops.map((s) => s.name)).toEqual(["Nonfiction"]);
+    expect(t.price).toMatchObject({ low: 88000, high: 198000 });
+  });
   it("knows each country's refund, and stays quiet where it knows nothing", async () => {
     expect(G.refund("KR")).toMatchObject({ min: 15000, currency: "KRW" });
     expect(G.refund("JP")).toMatchObject({ min: 5000, currency: "JPY" });

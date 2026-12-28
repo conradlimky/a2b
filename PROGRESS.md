@@ -467,6 +467,9 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Place search keeps to where you are**: the country (South Korea), or the prefecture or state in big ones (Kyoto Prefecture), with a "Search in" menu to change it, remembered per trip; one button widens a search that found nothing. The exact name comes first, bus stops and signboards last.
 - **Fixed**: `npm run dev` searched only the built-in practice places, so Seoul Station couldn't be added there; it uses the live services now, like the site.
 - **Fixed** (demo mode): a second tab could keep showing the old value when the "saved" message beat the data; it reads again when the data lands.
+- **Pasted map links**: Naver links that name the place are looked up; sharing from a phone's map app (name, address, short link) looks up the name; a link that says neither where nor what says so, instead of being searched as if it were a name.
+- **Fixed**: when the place search couldn't be reached it said "Nothing found"; it now says it isn't answering, with Try again.
+- Shopping guide: Nonfiction (perfume) has its own shop and price, so "Santal Cream" isn't taken for skincare.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

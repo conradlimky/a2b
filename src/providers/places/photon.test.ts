@@ -55,6 +55,14 @@ describe("keeping to a region (Photon)", () => {
     expect(new URL(fetch.mock.calls[0][0]).searchParams.get("countrycode")).toBe("JP");
     expect(await photonPlaces.autocomplete({ ...req, within: { countryCode: "JP" } })).toHaveLength(2);
   });
+  it("says when it can't be reached, unless a built-in place fits; finding nothing is an answer", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new TypeError("refused"))));
+    const find = (query: string) => photonPlaces.autocomplete({ query, bias: { lat: 37.57, lng: 127 }, sessionToken: "" });
+    await expect(find("zzz nowhere")).rejects.toThrow();
+    expect((await find("gwangjang market"))[0].name).toBe("Gwangjang Market");
+    answer();
+    await expect(find("zzz still nowhere")).resolves.toEqual([]);
+  });
   it("puts the very place that was typed first, before built-in ones that share a word", async () => {
     const gwangjang = { lat: 37.57, lng: 127 };
     answer(at("Gwangjang Market Annex", 20, { country: "South Korea", countrycode: "KR" }), at("Market", 21, { country: "South Korea", countrycode: "KR" }));

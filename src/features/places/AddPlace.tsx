@@ -9,6 +9,7 @@ import { placeFromDetails, type NewPlace, type Target } from "@/domain/item-ops"
 import { usePlannerUi } from "@/features/planner/ui-store";
 import type { LatLng } from "@/lib/geo";
 import { cn } from "@/lib/utils";
+import { linkIn, sharedText } from "./parse";
 import { useSearchRegion, type Scope } from "./search-region";
 import { usePlaceSearch } from "./usePlaceSearch";
 
@@ -47,7 +48,7 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
       icon: "link",
       title: p.name ? t("fromLink", { name: p.name, provider }) : t("linkPin", { provider }),
       secondary: `${round(loc.lat)}, ${round(loc.lng)}`,
-      run: async () => ({ name: p.name ?? "", ...loc, urls: [text.trim()] }),
+      run: async () => ({ name: p.name ?? "", ...loc, urls: [linkIn(text) ?? text.trim()] }),
     });
   }
   for (const s of search.suggestions)
@@ -92,7 +93,7 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
       </button>
     );
 
-  const showEmpty = text.trim().length >= 2 && !search.pending && !search.loading && !options.length && p?.kind !== "unresolved";
+  const showEmpty = text.trim().length >= 2 && !search.pending && !search.loading && !options.length && !search.failed && p?.kind !== "unresolved";
   return (
     <div className="mt-2 grid gap-1.5">
       <div className="relative">
@@ -106,6 +107,14 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
           autoFocus
           value={text}
           onChange={(e) => (setText(e.target.value), setActive(0))}
+          onPaste={(e) => {
+            // a text box joins pasted lines together, and the name would run into the address
+            const shared = sharedText(e.clipboardData.getData("text"));
+            if (!shared) return;
+            e.preventDefault();
+            setText(shared);
+            setActive(0);
+          }}
           onKeyDown={onKey}
           className={cn(inputClass, "w-full pr-9")}
         />
@@ -136,7 +145,15 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
           </ul>
         )}
       </div>
-      {p?.kind === "unresolved" && <p className="text-[13px] text-warn">{t("shortLink")}</p>}
+      {p?.kind === "unresolved" && <p className="text-[13px] text-warn">{t(p.provider === "google" ? "shortLink" : "noPlaceLink")}</p>}
+      {search.failed && (
+        <p role="status" className="flex flex-wrap items-center gap-x-2 text-[13px] text-warn">
+          {t("noAnswer")}
+          <button type="button" onClick={search.retry} className="min-h-10 rounded-lg px-2 text-[13.5px] font-semibold text-action hover:bg-sunk">
+            {t("tryAgain")}
+          </button>
+        </p>
+      )}
       {showEmpty && (region && scope !== "world" ? (
         <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-mute">
           {t("noResultsIn", { region: scope === "area" ? region.area! : region.country })}
