@@ -40,9 +40,24 @@ test.describe("Halfway through a trip", () => {
     await page.locator('[data-day-chip="2"]').click();
     await expect(card(2)).toBeInViewport();
     await fold.click();
+    await expect(card(2)).toHaveCount(0);
+    await page.locator('[data-day-chip="2"]').click(); // the same one again
+    await expect(card(2)).toBeInViewport();
+    await fold.click();
     // paper gets every day
     await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await expect(card(1)).toHaveCount(1);
+  });
+
+  test("the day being worked on stays put past midnight", async ({ page }) => {
+    await page.getByRole("tab", { name: "Itinerary", exact: true }).click();
+    const today = page.locator("section[id^=day-]").first();
+    await today.getByRole("button", { name: /^Add a place/ }).click();
+    const add = today.locator("input[role=combobox]");
+    await add.fill("half a na");
+    await page.clock.setFixedTime(new Date("2026-12-30T00:01:00+09:00"));
+    await page.waitForTimeout(31_000); // the page looks at the clock every 30 s
+    await expect(add).toHaveValue("half a na");
   });
 
   test("the journal opens on writing about today; sharing comes last", async ({ page }) => {
@@ -52,6 +67,24 @@ test.describe("Halfway through a trip", () => {
     await expect(entry).toBeInViewport();
     expect(await y(entry)).toBeLessThan(await y(page.getByRole("heading", { name: "Where you went" })));
     expect(await y(page.getByRole("heading", { name: "Where you went" }))).toBeLessThan(await y(page.getByLabel("Public journal link")));
+  });
+
+  test("Today lists what a shop near a stop sells, to tick off there", async ({ page }) => {
+    await page.getByRole("tab", { name: "Today", exact: true }).click();
+    const shops = page.locator("[data-on-the-way]");
+    const jongno = shops.locator('[data-shop="Jongno 5-ga outdoor shops"]');
+    await expect(jongno).toContainText("from Gwangjang Market");
+    const thing = jongno.getByRole("checkbox").first();
+    const name = (await jongno.getByRole("listitem").first().innerText()).trim();
+    await thing.click(); // not check(): it goes from here once bought
+    await expect(shops.getByRole("checkbox", { name, exact: true })).toHaveCount(0);
+    await page.getByRole("tab", { name: "Shopping", exact: true }).click();
+    await expect(page.getByRole("region", { name: "Bought" }).locator(`[data-buy="${name}"]`)).toBeVisible();
+    // a day that's over has no shopping left to do
+    await page.getByRole("tab", { name: "Today", exact: true }).click();
+    await page.getByLabel("Day", { exact: true }).selectOption({ index: 1 });
+    await expect(page.locator("[data-today-stop]").first()).toBeVisible();
+    await expect(shops).toHaveCount(0);
   });
 
   test("the budget says what's left for each day, and shows every day without scrolling", async ({ page }) => {

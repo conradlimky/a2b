@@ -23,6 +23,7 @@ import { hasLatLng, type LatLng } from "@/lib/geo";
 import { fmtDuration } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
+import { OnTheWay } from "./OnTheWay";
 import { NowNext } from "./NowNext";
 import { Spent } from "./Spent";
 import { Tomorrow } from "./Tomorrow";
@@ -135,6 +136,8 @@ export function TodayDay({ view, d, nowMin }: Props) {
         </ol>
         {editable && <FreeTime day={d} plan={current} trip={view} now={nowMin} />}
       </section>
+
+      <OnTheWay view={view} d={d} items={stops.filter((s) => s.status !== "done").map((s) => s.item)} />
 
       {d.date && <Spent bundle={view.bundle} date={d.date} live={nowMin != null} editable={editable} />}
 

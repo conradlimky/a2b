@@ -161,6 +161,7 @@ The owner's own itinerary is not in this repository. The tests use a made-up tri
 | D119 | **Find** (the magnifier in the section bar, ⌘/Ctrl+K): days, stops, bookings, packing with its compartment, shopping and expenses; choosing one opens its section at it. |
 | D120 | **Repack**: takes everything out in one step to undo. A thing that's out remembers its compartment (`slot` stays, `done` is false), so a tick puts it back. Undoing an edit to things on a list puts back only what that edit changed. |
 | D121 | **Finished days fold away** in the Itinerary during the trip ("3 earlier days"); a day chip, a map pin, Find and printing open them. The Journal starts with writing and photos; sharing comes last. |
+| D122 | **Today names the shops on the way**: as few as cover the shopping list, within 1.5 km of a stop still to come, at most three, what is needed soonest first; ticking there marks it bought. |
 | D116 | **Product links** *(owner's request)*: a pasted link is read once by our own server for the title and picture the page publishes for link previews, nothing else. Shops that refuse keep a plain link with your own photo. | Not scraping: one page, asked for by a person, only its preview tags. The server opens public https pages only, checked at the connection and at every redirect. |
 
 ---

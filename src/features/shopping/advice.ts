@@ -45,9 +45,8 @@ export interface NearStop extends LatLng { shop: Shop; km: number; stop: Stop }
 /** farther than this from a stop isn't on the way */
 const FAR_KM = 1.5;
 
-/** for each shop that sells it, its branch closest to somewhere you're going anyway, from `from` to `until` */
-export function onTheWay(b: TripBundle, shops: Shop[], branches: (shop: string) => LatLng[], from: number, until: number, most = 3): NearStop[] {
-  const going = stops(b).flatMap((i) => (i.type !== "note" && i.lat != null && i.lng != null && i.day >= from && i.day <= until ? [{ name: i.name, lat: i.lat, lng: i.lng, day: i.day }] : []));
+/** for each shop, its branch closest to one of these stops */
+function closest(shops: Shop[], branches: (shop: string) => LatLng[], going: Stop[]): NearStop[] {
   return shops
     .flatMap((shop) => {
       let best: NearStop | null = null;
@@ -59,6 +58,30 @@ export function onTheWay(b: TripBundle, shops: Shop[], branches: (shop: string) 
         }
       return best ? [best] : [];
     })
-    .sort((x, y) => x.km - y.km)
-    .slice(0, most);
+    .sort((x, y) => x.km - y.km);
+}
+
+/** for each shop that sells it, its branch closest to somewhere you're going anyway, from `from` to `until` */
+export function onTheWay(b: TripBundle, shops: Shop[], branches: (shop: string) => LatLng[], from: number, until: number, most = 3): NearStop[] {
+  const going = stops(b).flatMap((i) => (i.type !== "note" && i.lat != null && i.lng != null && i.day >= from && i.day <= until ? [{ name: i.name, lat: i.lat, lng: i.lng, day: i.day }] : []));
+  return closest(shops, branches, going).slice(0, most);
+}
+
+/** One trip to the shops: as few of them as will do, near these stops, each with the things to get there; a thing with a shop picked for it (one of these stops, or a chain) is only bought there. */
+export function shopRun<T extends { shop?: string | null }>(things: { item: T; shops: Shop[] }[], branches: (shop: string) => LatLng[], going: Stop[], most = 3): (NearStop & { items: T[] })[] {
+  let left = things.map(({ item, shops }) => {
+    const there = going.find((s) => s.name === item.shop);
+    if (there) return { item, at: [{ shop: { name: there.name }, lat: there.lat, lng: there.lng, km: 0, stop: there }] };
+    return { item, at: closest(item.shop ? shops.filter((s) => s.name === item.shop) : shops, branches, going) };
+  });
+  const out: (NearStop & { items: T[] })[] = [];
+  while (out.length < most) {
+    const by = new Map<string, NearStop & { items: T[] }>();
+    for (const x of left) for (const n of x.at) by.set(n.shop.name, { ...n, items: [...(by.get(n.shop.name)?.items ?? []), x.item] });
+    const best = [...by.values()].sort((x, y) => y.items.length - x.items.length || x.km - y.km)[0];
+    if (!best) break;
+    out.push(best);
+    left = left.filter((x) => !best.items.includes(x.item));
+  }
+  return out;
 }

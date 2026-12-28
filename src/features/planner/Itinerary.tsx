@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { DayCard } from "./DayCard";
 import type { DayView, TripView } from "./derive";
 import { PlannerDnd, useDropTarget } from "./dnd";
+import { goToDay } from "./go-to";
 import { canEdit, useRole } from "./role";
 import { SelectionBar } from "./SelectionBar";
 import { Calendar } from "./Calendar";
@@ -25,7 +26,12 @@ function DayChip({ d, editable }: { d: DayView; editable: boolean }) {
     <a
       ref={dropRef}
       href={`#day-${d.day.id}`}
-      onClick={() => usePlannerUi.getState().focusDay(d.day.id)}
+      onClick={(e) => {
+        if (location.hash !== `#day-${d.day.id}`) return usePlannerUi.getState().focusDay(d.day.id);
+        // the same link twice looks like Back to the browser, and that leaves for the case
+        e.preventDefault();
+        goToDay(d.day.id);
+      }}
       data-day-chip={d.n}
       className={cn(
         "grid min-w-[62px] shrink-0 rounded-lg border-2 border-line bg-surface px-2 py-1 text-[12px] hover:border-action",
@@ -65,7 +71,10 @@ function useStartOnToday(view: TripView) {
  * (a chip, a pin, Find) and for the printer. Closed, their cards aren't drawn at all: hidden drop targets would catch drags.
  */
 function usePastDays(view: TripView) {
-  const gone = liveIndex(view.days, useNow()) ?? 0;
+  // as it was on opening: at midnight the day someone is still busy with stays put
+  const now = useNow();
+  const [was] = useState(() => liveIndex(view.days, now) ?? 0);
+  const gone = Math.min(was, view.days.length - 1);
   const past = view.days.slice(0, gone);
   const leadsThere = (s: { focusDayId: string | null; selectedId: string | null }) =>
     past.some((d) => d.day.id === s.focusDayId || d.plans.some((p) => p.items.some((i) => i.id === s.selectedId)));
@@ -74,7 +83,7 @@ function usePastDays(view: TripView) {
     // at once: the link or scroll that follows needs the card to be there
     const show = () => flushSync(() => setOpen(true));
     const off = usePlannerUi.subscribe((s, was) => {
-      if ((s.focusDayId !== was.focusDayId || s.selectedId !== was.selectedId) && leadsThere(s)) show();
+      if ((s.focusDayId !== was.focusDayId || s.selectedId !== was.selectedId) && !open && leadsThere(s)) show();
     });
     window.addEventListener("beforeprint", show);
     return () => {
@@ -82,7 +91,16 @@ function usePastDays(view: TripView) {
       window.removeEventListener("beforeprint", show);
     };
   });
-  return { gone, open, setOpen };
+  const toggle = () => {
+    const ui = usePlannerUi.getState();
+    // or the chip or pin that opened them would change nothing the next time
+    if (open && leadsThere(ui)) {
+      ui.select(null);
+      ui.focusDay(view.days[gone].day.id);
+    }
+    setOpen(!open);
+  };
+  return { gone, open, toggle };
 }
 
 export function Itinerary({ view }: { view: TripView }) {
@@ -90,7 +108,7 @@ export function Itinerary({ view }: { view: TripView }) {
   const editable = canEdit(useRole(view.bundle));
   const bias = view.city?.center ?? view.bundle.trip.center;
   const mode = usePlannerUi((s) => s.itineraryView);
-  const { gone, open, setOpen } = usePastDays(view);
+  const { gone, open, toggle: togglePast } = usePastDays(view);
   useStartOnToday(view);
   const setMode = usePlannerUi((s) => s.setItineraryView);
   const toggle = (
@@ -121,7 +139,7 @@ export function Itinerary({ view }: { view: TripView }) {
           ))}
         </nav>
         {gone > 0 && (
-          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="mt-5 flex min-h-11 items-center gap-2 font-semibold print:hidden" data-past-days>
+          <button type="button" aria-expanded={open} onClick={togglePast} className="mt-5 flex min-h-11 items-center gap-2 font-semibold print:hidden" data-past-days>
             <ChevronRight aria-hidden className={cn("size-4 transition-transform", open && "rotate-90")} />
             {t("pastDays", { count: gone })}
           </button>
