@@ -89,14 +89,14 @@ isOneToOne: false
                   ]
                 },"checklist_items": {
                   Row: {
-                    "amount": number | null,"assignee_id": string | null,"checklist_id": string,"created_at": string,"currency": string | null,"done": boolean,"id": string,"qty": number,"shop": string | null,"slot": string | null,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
+                    "amount": number | null,"assignee_id": string | null,"checklist_id": string,"created_at": string,"currency": string | null,"done": boolean,"id": string,"link": Json | null,"qty": number,"shop": string | null,"slot": string | null,"sort_key": string,"text": string,"trip_id": string,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"qty"?: number,"shop"?: string | null,"slot"?: string | null,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
+                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id": string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"link"?: Json | null,"qty"?: number,"shop"?: string | null,"slot"?: string | null,"sort_key": string,"text"?: string,"trip_id": string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"qty"?: number,"shop"?: string | null,"slot"?: string | null,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                    "amount"?: number | null,"assignee_id"?: string | null,"checklist_id"?: string,"created_at"?: string,"currency"?: string | null,"done"?: boolean,"id"?: string,"link"?: Json | null,"qty"?: number,"shop"?: string | null,"slot"?: string | null,"sort_key"?: string,"text"?: string,"trip_id"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {

@@ -5,6 +5,7 @@
 import { z } from "zod";
 import { isValidTz } from "@/lib/time";
 import type { Journal } from "./journal";
+import { cleanLink } from "./product-link";
 import type { TripBundle } from "./types";
 
 export const MAX_TRIP_FILE = 12 * 1024 * 1024;
@@ -71,6 +72,7 @@ const bundle = z.object({
     items: z.array(z.object({
       id, text, done: z.boolean(), assigneeId: id.nullable(), amount: num.nullable(), currency: currency.nullable(), sortKey: id,
       qty: num.int().positive().optional(), slot: text.nullish(), shop: text.nullish(),
+      link: z.object({ url: z.string().max(2000), title: text.nullable(), image: z.string().max(200_000).nullable() }).nullish().transform((l) => (l === undefined ? undefined : cleanLink(l))),
     })),
   })),
 }) satisfies z.ZodType<TripBundle>;

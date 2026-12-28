@@ -2,7 +2,8 @@
  * The built-in shopping guide: no key, no network. Prices are what to expect, not live ones.
  * `src` marks figures that come from a page (checked 27 Dec 2026); the rest are our own ranges.
  */
-import type { Shop, ShoppingProvider, ShoppingTip, TaxRefund } from "./types";
+import { SEOUL_SHOPS } from "@/city-packs/seoul-shops";
+import type { Hire, Shop, ShoppingProvider, ShoppingTip, TaxRefund } from "./types";
 
 interface Entry {
   /** read from the start of a word: "lip" is lipstick, not slippers */
@@ -108,6 +109,11 @@ const JAPAN: Country = {
 const matches = (e: Entry, text: string) => new RegExp(`\\b(?:${e.match.source})`, "i").test(text);
 
 const COUNTRIES: Record<string, Country> = { KR: KOREA, JP: JAPAN };
+/** https://www.newswire.co.kr/newsRead.php?no=1050213 (a hire shop by the resort, 2026/27; checked 28 Dec 2026) */
+const HIRE: { at: RegExp; hire: Hire }[] = [
+  { at: /konjiam|gonjiam|곤지암/i, hire: { notes: ["Helmets are compulsory at Konjiam", "Price at the Brothers hire shop (곤지암렌탈샵 브라더스) if you book by the day before. The lift pass is extra"], price: { amount: 55000, currency: "KRW", per: "6 h: skis or board, clothes, a helmet, and gloves or socks" } } },
+];
+
 /** booked ahead, not bought in a shop */
 const NOT_GOODS = /tickets?\b|\bpass\b|flight|hotel|resort|booking|insurance|e-?sim/i;
 
@@ -122,5 +128,7 @@ export const guideShopping: ShoppingProvider = {
       deals: e?.deals ?? [],
     };
   },
+  branches: (shop) => (SEOUL_SHOPS[shop] ?? []).map(([lat, lng]) => ({ lat, lng })),
+  hire: (place) => HIRE.find((h) => h.at.test(place))?.hire ?? null,
   refund: (country) => (country ? (COUNTRIES[country]?.refund ?? null) : null),
 };

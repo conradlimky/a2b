@@ -30,6 +30,7 @@ import type { Target } from "@/domain/item-ops";
 import { sameTarget, targetOf, type ItemUpdate } from "@/domain/plan-ops";
 import type { Item } from "@/domain/types";
 import { bySortKey } from "@/lib/order";
+import { LONG_PRESS_MS } from "@/lib/touch";
 import type { TripView } from "./derive";
 import { findTarget, moveTargets, type MoveTarget } from "./targets";
 import { usePlannerUi } from "./ui-store";
@@ -87,8 +88,6 @@ const snapshot = (items: Item[], ids: string[]): ItemUpdate[] =>
     const i = items.find((x) => x.id === id);
     return i ? [{ id, patch: { dayPlanId: i.dayPlanId, sortKey: i.sortKey } }] : [];
   });
-
-export const LONG_PRESS_MS = 350;
 
 export function PlannerDnd({ view, children }: { view: TripView; children: ReactNode }) {
   const t = useTranslations("dnd");

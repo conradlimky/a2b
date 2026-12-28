@@ -3,6 +3,7 @@
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { NativeSelect } from "@/components/form";
+import { SortableList, SortableRow } from "@/components/SortableList";
 import { Button } from "@/components/ui/button";
 import { contents, qtyOf, SLOTS, slotOf, type Slot } from "@/domain/packing";
 import type { ChecklistItem, TripBundle } from "@/domain/types";
@@ -74,9 +75,9 @@ function Rows({ pack, items }: { pack: PackingApi; items: ChecklistItem[] }) {
   const t = useTranslations("suitcase");
   const tg = useTranslations("goods");
   return (
-    <ul className="grid divide-y divide-line">
+    <SortableList rows={items.map((i) => ({ id: i.id, name: i.text }))} onMove={pack.move} className="grid divide-y divide-line">
       {items.map((i) => (
-        <li key={i.id} className="flex min-h-12 flex-wrap items-center gap-x-2 py-1" data-pack={i.text}>
+        <SortableRow key={i.id} id={i.id} name={i.text} editable={pack.editable} className="flex min-h-12 flex-wrap items-center gap-x-2 py-1" data-pack={i.text}>
           <span className="min-w-28 flex-1 font-semibold">{i.text}</span>
           {pack.editable ? (
             <>
@@ -96,8 +97,8 @@ function Rows({ pack, items }: { pack: PackingApi; items: ChecklistItem[] }) {
           ) : (
             <span className="num font-extrabold">{qtyOf(i)}</span>
           )}
-        </li>
+        </SortableRow>
       ))}
-    </ul>
+    </SortableList>
   );
 }

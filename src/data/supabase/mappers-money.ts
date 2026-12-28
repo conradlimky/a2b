@@ -1,4 +1,5 @@
 /** Rows → domain for expenses, repayments and checklists (re-exported from mappers.ts). */
+import { cleanLink } from "@/domain/product-link";
 import type { Checklist, Expense, Settlement } from "@/domain/types";
 import type { Row } from "./mappers";
 
@@ -57,5 +58,6 @@ export const toChecklist = (
       qty: i.qty,
       slot: i.slot,
       shop: i.shop,
+      link: cleanLink(i.link),
     })),
 });

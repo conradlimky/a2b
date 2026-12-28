@@ -1,4 +1,5 @@
 /** Domain model, camelCase mirror of the Postgres schema (supabase/migrations). IDs are UUIDs. */
+import type { ProductLink } from "./product-link";
 import type { SortKey } from "@/lib/order";
 
 export type Role = "owner" | "editor" | "viewer";
@@ -225,6 +226,8 @@ export interface ChecklistItem {
   slot?: string | null;
   /** the shop it's to be bought from (M25) */
   shop?: string | null;
+  /** its product page (D116) */
+  link?: ProductLink | null;
 }
 
 export interface Checklist {

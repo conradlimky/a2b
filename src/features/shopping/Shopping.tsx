@@ -1,8 +1,9 @@
 "use client";
 /** The shopping list beside the 3D cart (M25). Tapping a thing opens its card: shops, price, deals, tax refund. */
-import { Trash2 } from "lucide-react";
+import { ExternalLink, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { NativeSelect } from "@/components/form";
+import { SortableList, SortableRow } from "@/components/SortableList";
 import { Button } from "@/components/ui/button";
 import { stillToBuy } from "@/domain/checklist-ops";
 import { qtyOf } from "@/domain/packing";
@@ -13,12 +14,16 @@ import { Stepper } from "@/features/goods/Stepper";
 import type { TripView } from "@/features/planner/derive";
 import { usePlannerUi } from "@/features/planner/ui-store";
 import { cn } from "@/lib/utils";
-import { useCartUi, useShopping, type ShoppingApi } from "./use-shopping";
+import { cleanLink } from "@/domain/product-link";
+import { ProductImage } from "./ProductCard";
+import { neededFor, type Need } from "./advice";
+import { useCartUi, useFromDay, useShopping, type ShoppingApi } from "./use-shopping";
 
 export function Shopping({ view }: { view: TripView }) {
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
   const shop = useShopping(view.bundle);
+  const from = useFromDay(view);
   const { editable, lists, list, items } = shop;
   const left = items.filter((i) => !i.done);
   const bought = items.filter((i) => i.done);
@@ -52,30 +57,38 @@ export function Shopping({ view }: { view: TripView }) {
           </NativeSelect>
         )}
       </div>
-      {editable && <AddBox label={t("add")} hint={t("addHint")} button={t("addButton")} onAdd={(x) => void shop.add(x)} />}
+      {editable && <AddBox label={t("add")} hint={t("addHint")} button={t("addButton")} max={2100} onAdd={(x) => void shop.add(x)} />}
       {!editable && items.length === 0 && <p className="text-mute">{t("nothing")}</p>}
-      {items.length > 0 && <Rows title={left.length ? t("toBuy") : t("allBought")} items={left} shop={shop} />}
+      {items.length > 0 && <Rows title={left.length ? t("toBuy") : t("allBought")} items={left} shop={shop} forDay={(i) => neededFor(view.bundle, i.text, from)} />}
       {bought.length > 0 && <Rows title={t("inBag")} items={bought} shop={shop} />}
     </div>
   );
 }
 
-function Rows({ title, items, shop }: { title: string; items: ChecklistItem[]; shop: ShoppingApi }) {
+function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistItem[]; shop: ShoppingApi; forDay?: (i: ChecklistItem) => Need | null }) {
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
   const open = useCartUi((s) => s.open);
   return (
     <section aria-label={title} className="panel-flat p-4">
       <h2 className="a2b-title text-[20px]">{title}</h2>
-      <ul className="grid divide-y divide-line">
-        {items.map((i) => (
-          <li key={i.id} className="flex min-h-12 items-center gap-2 py-1" data-buy={i.text}>
+      <SortableList rows={items.map((i) => ({ id: i.id, name: i.text }))} onMove={shop.move} className="grid divide-y divide-line">
+        {items.map((i) => {
+          const need = forDay?.(i);
+          const link = cleanLink(i.link);
+          return (
+          <SortableRow key={i.id} id={i.id} name={i.text} editable={shop.editable} className="flex min-h-12 items-center gap-1 py-1 sm:gap-2" data-buy={i.text}>
             <input key={String(i.done)} type="checkbox" className="size-5 shrink-0 accent-[var(--action)]" defaultChecked={i.done} disabled={!shop.editable} aria-label={t("tick", { name: i.text })} onChange={(e) => shop.save(i, { done: e.target.checked })} />
+            {link && (
+              <a href={link.url} target="_blank" rel="noreferrer noopener" aria-label={t("productPage", { name: i.text })} className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg sm:size-11 border border-line text-action hover:border-edge">
+                <ProductImage key={link.image} src={link.image} className="size-full object-cover" instead={<ExternalLink aria-hidden className="size-5" />} />
+              </a>
+            )}
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
               <button
                 type="button"
                 aria-pressed={open === i.id}
-                className={cn("min-h-11 min-w-32 flex-1 rounded-lg px-1.5 text-left font-semibold hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
+                className={cn("min-h-11 min-w-[min(100%,8rem)] flex-1 rounded-lg px-1 text-left sm:px-1.5 font-semibold [overflow-wrap:anywhere] hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
                 onClick={() => {
                   useCartUi.getState().set({ open: i.id });
                   usePlannerUi.getState().setMobileView("map");
@@ -83,12 +96,13 @@ function Rows({ title, items, shop }: { title: string; items: ChecklistItem[]; s
               >
                 <span className="sr-only">{t("open", { name: "" })}</span>
                 {i.text}
+                {need && <span className="block text-[13px] font-medium opacity-80" data-for>{t("forStop", { stop: need.stop, n: need.day })}</span>}
                 {i.shop && <span className="block text-[13px] font-medium opacity-80">{t("at", { shop: i.shop })}</span>}
               </button>
-              {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="px-1.5 text-[14px]" />}
+              {i.amount != null && i.currency && <Money amount={i.amount * qtyOf(i)} currency={i.currency} className="px-1 text-[14px] sm:px-1.5" />}
             </div>
             {shop.editable ? (
-              <span className="flex shrink-0 items-center gap-1 sm:gap-2">
+              <span className="flex shrink-0 items-center sm:gap-2">
                 <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => shop.count(i, n)} />
                 <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => shop.remove(i)}>
                   <Trash2 />
@@ -97,9 +111,10 @@ function Rows({ title, items, shop }: { title: string; items: ChecklistItem[]; s
             ) : (
               <span className="num font-extrabold">{qtyOf(i)}</span>
             )}
-          </li>
-        ))}
-      </ul>
+          </SortableRow>
+          );
+        })}
+      </SortableList>
     </section>
   );
 }

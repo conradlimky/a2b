@@ -18,6 +18,7 @@ import type { RouteOptimiser } from "./optimiser/types";
 import { mockPlaces } from "./places/mock";
 import { photonPlaces } from "./places/photon";
 import type { PlacesProvider } from "./places/types";
+import { mockPreview, pagePreview, type PreviewProvider } from "./preview";
 import { mockRouting } from "./routing/mock";
 import { osrmRouting } from "./routing/osrm";
 import type { RoutingProvider } from "./routing/types";
@@ -44,6 +45,8 @@ export interface Providers {
   mailbox: MailboxSource;
   /** where to buy things, prices to expect, tax refunds (built-in guide; live prices would need an account) */
   shopping: ShoppingProvider;
+  /** a pasted product link's name and picture */
+  preview: PreviewProvider;
   /** deep-link directions; Kakao in South Korea, Google elsewhere (no key either way) */
   directions(kind: "google" | "kakao"): DirectionsLinkProvider;
 }
@@ -72,6 +75,7 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
     emailSender: mockEmailSender,
     mailbox: mockMailbox,
     shopping: guideShopping,
+    preview: live && process.env.NEXT_PUBLIC_PREVIEW_PROVIDER !== "mock" ? pagePreview : mockPreview,
     directions: directionsFor,
   };
 }

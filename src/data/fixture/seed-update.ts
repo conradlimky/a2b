@@ -8,7 +8,7 @@ export { SEOUL_VERSION };
 
 /** nobody has changed it: lists and the journal aren't in the activity log */
 const untouched = (s: FixtureState, b: TripBundle) =>
-  !s.activity?.[b.trip.id]?.length && !s.journals?.[b.trip.id] && !b.checklists.some((c) => c.items.some((i) => i.done || i.slot || i.qty || i.shop));
+  !s.activity?.[b.trip.id]?.length && !s.journals?.[b.trip.id] && !b.checklists.some((c) => c.items.some((i) => i.done || i.slot || i.qty || i.shop || i.link));
 
 export function seedUpdate(s: FixtureState, seeds = buildSeeds(), version = SEOUL_VERSION, since = seoulSince): FixtureState {
   const seed = seeds.find((b) => b.trip.id === SEOUL_TRIP_ID);

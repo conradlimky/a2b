@@ -56,3 +56,86 @@ test("a trip with no shopping list starts one, with that country's shops", async
   await expect(card.locator("[data-shops]")).toContainText("Don Quijote");
   await expect(card.locator("[data-refund]")).toContainText("From ¥5,000");
 });
+
+test("a thing for a stop on the plan says when it's needed, where to hire it, and which shop is on the way", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  await page.getByLabel("Add something to buy").fill("Ski helmet");
+  await page.keyboard.press("Enter");
+  const row = page.locator('[data-buy="Ski helmet"]');
+  await expect(row.locator("[data-for]")).toContainText("for Konjiam Resort, 6 h, Day");
+  await row.getByRole("button", { name: /Where to buy/ }).click();
+  const card = page.locator("[data-item-card]");
+  await expect(card.locator("[data-need]")).toContainText("and one more day");
+  await expect(card.locator("[data-hire]")).toContainText("₩55,000");
+  await expect(card.locator("[data-on-the-way]")).toContainText("from Gwangjang Market, Day");
+  await expect(card).not.toContainText("Lotte World Mall");
+});
+
+test("a product link shows its page's name; a shop without a preview keeps the link, with your own photo", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  // pasted straight into the list: the page names the thing
+  await page.getByLabel("Add something to buy").fill("https://shop.example/1");
+  await page.keyboard.press("Enter");
+  const first = page.locator('[data-buy="2 Pack Santal Cream, 3000"]');
+  await expect(first.getByRole("link", { name: /Open the product page/ })).toHaveAttribute("href", "https://shop.example/1");
+  await expect(first.locator("[data-qty]")).toHaveText("1");
+
+  // pasted onto a thing that's already there
+  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: /Where to buy/ }).click();
+  const card = page.locator("[data-item-card]");
+  await card.getByLabel("Product link").fill("https://closed.example/pants");
+  await page.keyboard.press("Enter");
+  const link = card.locator("[data-product]").getByRole("link");
+  await expect(link).toHaveAttribute("href", "https://closed.example/pants");
+  await expect(link).toContainText("closed.example");
+  const png = await page.evaluate(() => {
+    const c = Object.assign(document.createElement("canvas"), { width: 900, height: 600 });
+    c.getContext("2d")!.fillRect(0, 0, 900, 600);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  await card.locator("input[type=file]").setInputFiles({ name: "p.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await expect(card.locator("[data-product] img")).toHaveAttribute("src", /^data:image\/jpeg/);
+  await page.reload();
+  await expect(page.locator('[data-buy="Shell pants"] img')).toHaveCount(1);
+  // on a phone the picture, the name and the counter stand side by side
+  await page.setViewportSize({ width: 390, height: 844 });
+  const box = async (sel: string) => (await page.locator(`[data-buy="Shell pants"] ${sel}`).first().boundingBox())!;
+  const [pic, name, count] = [await box("a"), await box("button[aria-pressed]"), await box('[data-qty]')];
+  expect(pic.x + pic.width).toBeLessThanOrEqual(name.x);
+  expect(name.x + name.width).toBeLessThanOrEqual(count.x);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: /Where to buy/ }).click();
+  await card.getByRole("button", { name: "Remove link" }).click();
+  await expect(card.getByLabel("Product link")).toBeVisible();
+});
+
+test("things on the shopping and packing lists are dragged into your own order", async ({ page }) => {
+  // tall, so the page doesn't scroll along near its edge
+  await page.setViewportSize({ width: 1280, height: 1100 });
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  const rows = page.locator("[data-buy]");
+  const names = () => rows.evaluateAll((l) => l.slice(0, 3).map((x) => x.getAttribute("data-buy")!));
+  const [a, b, c] = await names();
+  // with the mouse, below the third
+  const grip = page.getByRole("button", { name: `Drag ${a}`, exact: true });
+  const from = (await grip.boundingBox())!;
+  const to = (await rows.nth(2).boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 5, to.y + to.height - 6, { steps: 12 });
+  await page.mouse.up();
+  await expect.poll(names).toEqual([b, c, a]);
+  // with the keyboard, back up one
+  await grip.focus();
+  await page.keyboard.press("Space");
+  await expect(page.getByText(`Picked up ${a}`)).toBeAttached();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByText(`${a} is now 2 of`)).toBeAttached();
+  await page.keyboard.press("Space");
+  await expect.poll(names).toEqual([b, a, c]);
+  await page.reload();
+  await expect.poll(names).toEqual([b, a, c]);
+});

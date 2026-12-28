@@ -127,3 +127,25 @@ test("phone: a swipe over the calendar scrolls it, press and hold moves a stop, 
   await expect(drawer).toBeVisible();
   await expect(drawer.getByLabel("Name", { exact: true })).not.toBeFocused();
 });
+
+test("phone: press and hold a thing on the shopping list to move it; a quick swipe scrolls instead", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping", exact: true }).click();
+  const rows = page.locator("[data-buy]");
+  const names = () => rows.evaluateAll((l) => l.slice(0, 3).map((x) => x.getAttribute("data-buy")!));
+  const [a, b, c] = await names();
+  await rows.nth(2).scrollIntoViewIfNeeded();
+  const drag = async (holdMs: number) => {
+    const from = (await rows.first().boundingBox())!;
+    const to = (await rows.nth(1).boundingBox())!;
+    const x = from.x + from.width * 0.45;
+    await touchDrag(page, { x, y: from.y + from.height / 2 }, { x, y: to.y + to.height * 0.85 }, holdMs);
+  };
+  await drag(0);
+  await page.waitForTimeout(300);
+  expect(await names()).toEqual([a, b, c]);
+  await drag(500);
+  await expect.poll(names).toEqual([b, a, c]);
+  // letting go isn't a tap: the card stays closed
+  await expect(page.locator("[data-item-card]")).toHaveCount(0);
+});

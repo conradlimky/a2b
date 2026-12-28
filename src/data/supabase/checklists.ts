@@ -16,7 +16,7 @@ export const checklistMethods: Methods = {
   async saveChecklistItem(tripId, checklistId, i) {
     const { error } = await db().from("checklist_items").upsert({
       id: i.id, trip_id: tripId, checklist_id: checklistId, text: i.text, done: i.done, assignee_id: i.assigneeId,
-      amount: i.amount, currency: i.currency, sort_key: i.sortKey, qty: i.qty ?? 1, slot: i.slot ?? null, shop: i.shop ?? null,
+      amount: i.amount, currency: i.currency, sort_key: i.sortKey, qty: i.qty ?? 1, slot: i.slot ?? null, shop: i.shop ?? null, link: i.link ? { ...i.link } : null,
     });
     fail(error);
   },

@@ -8,7 +8,7 @@ export function Stepper({ name, qty, onChange }: { name: string; qty: number; on
   const knob = "grid size-10 place-items-center rounded-full hover:bg-pop hover:text-pop-ink disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit";
   return (
     <span className="inline-flex shrink-0 items-center">
-      <button type="button" className={knob} aria-label={t("less", { name })} disabled={qty <= 1} onClick={() => onChange(-1)}>
+      <button type="button" className={`${knob} max-sm:disabled:hidden`} aria-label={t("less", { name })} disabled={qty <= 1} onClick={() => onChange(-1)}>
         <Minus aria-hidden className="size-4" />
       </button>
       <span className="num min-w-5 text-center font-extrabold" data-qty>

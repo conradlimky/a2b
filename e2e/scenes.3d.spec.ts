@@ -108,8 +108,8 @@ test("a thing beyond what the cart draws still shows when it's opened", async ({
     await add.fill(`Umbrella ${i}`);
     await page.keyboard.press("Enter");
   }
-  await expect(page.getByRole("button", { name: "Umbrella 32", exact: false }).first()).toBeVisible();
-  await page.getByRole("button", { name: "Umbrella 32", exact: false }).first().click();
+  await expect(page.getByRole("button", { name: "Where to buy Umbrella 32" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Where to buy Umbrella 32" }).first().click();
   await expect(page.locator("[data-item-card]")).toBeVisible();
   await page.waitForTimeout(1500);
   // it floats in the middle of what's free above its card

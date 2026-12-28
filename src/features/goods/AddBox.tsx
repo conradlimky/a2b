@@ -5,7 +5,7 @@ import { useState } from "react";
 import { TextInput } from "@/components/form";
 import { Button } from "@/components/ui/button";
 
-export function AddBox({ label, hint, button, onAdd }: { label: string; hint: string; button: string; onAdd: (text: string) => void }) {
+export function AddBox({ label, hint, button, max = 120, onAdd }: { label: string; hint: string; button: string; max?: number; onAdd: (text: string) => void }) {
   const [text, setText] = useState("");
   return (
     <form
@@ -17,7 +17,7 @@ export function AddBox({ label, hint, button, onAdd }: { label: string; hint: st
         setText("");
       }}
     >
-      <TextInput aria-label={label} placeholder={hint} value={text} maxLength={120} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1" />
+      <TextInput aria-label={label} placeholder={hint} value={text} maxLength={max} onChange={(e) => setText(e.target.value)} className="min-w-0 flex-1" />
       <Button type="submit" className="h-11">
         <Plus /> {button}
       </Button>

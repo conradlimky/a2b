@@ -13,10 +13,19 @@ import { Money } from "@/features/budget/MoneyText";
 import { Stepper } from "@/features/goods/Stepper";
 import type { TripView } from "@/features/planner/derive";
 import { countryOf } from "@/lib/cities";
+import { fmtKm } from "@/lib/display";
 import { cn } from "@/lib/utils";
 import { providers } from "@/providers/registry";
+import { neededFor, onTheWay } from "./advice";
+import { ProductCard } from "./ProductCard";
 import { shopStops } from "./stops";
-import { useCartUi, type ShoppingApi } from "./use-shopping";
+import { useCartUi, useFromDay, type ShoppingApi } from "./use-shopping";
+
+const MapLink = ({ href, label }: { href: string; label: string }) => (
+  <a href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid size-10 shrink-0 place-items-center rounded-full text-action hover:bg-pop hover:text-pop-ink">
+    <MapPin aria-hidden className="size-5" />
+  </a>
+);
 
 export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop: ShoppingApi; item: ChecklistItem; onHeight: (px: number) => void }) {
   const t = useTranslations("cart");
@@ -26,7 +35,13 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
   const { data: tip } = useQuery({ queryKey: ["shopping", country, item.text], queryFn: () => providers().shopping.tip({ text: item.text, country }), staleTime: Infinity });
   const refund = providers().shopping.refund(country);
   const maps = providers().directions(country === "KR" ? "kakao" : "google");
-  const stops = shopStops(view.bundle, tip?.shops ?? []);
+  const from = useFromDay(view);
+  const need = item.done ? null : neededFor(view.bundle, item.text, from);
+  // to have it in time: a day before, or on the day itself if that's today
+  const until = need ? Math.max(from, need.day - 1) : view.days.length;
+  const way = onTheWay(view.bundle, tip?.shops ?? [], providers().shopping.branches, from, until);
+  const stops = shopStops(view.bundle, tip?.shops ?? [], { from, until, only: way.length > 0 });
+  const hire = need?.hire ? providers().shopping.hire(need.stop) : null;
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!el.current) return;
@@ -34,6 +49,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
     ro.observe(el.current);
     return () => ro.disconnect();
   }, [onHeight]);
+  const product = <ProductCard item={item} editable={shop.editable} onSave={(link) => shop.save(item, { link })} />;
   const choose = (name: string) => shop.save(item, { shop: item.shop === name ? null : name });
   const goods = tip && (tip.shops.length > 0 || tip.price);
 
@@ -48,9 +64,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
           {item.shop === name && <Check aria-hidden className="size-4" />}
         </button>
       )}
-      <a href={href} target="_blank" rel="noreferrer" aria-label={t("mapOf", { name })} className="grid size-10 place-items-center rounded-full text-action hover:bg-pop hover:text-pop-ink">
-        <MapPin aria-hidden className="size-5" />
-      </a>
+      <MapLink href={href} label={t("mapOf", { name })} />
     </li>
   );
 
@@ -78,6 +92,44 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
         </button>
       </div>
       <div className="grid auto-rows-min gap-3 overflow-y-auto px-2 pb-1" tabIndex={0} role="region" aria-label={t("open", { name: item.text })}>
+        {item.link && product}
+        {need && (
+          <div data-need>
+            <h3 className="text-[13px] font-bold text-mute">{t("for")}</h3>
+            <p className="font-semibold">
+              {need.stop} <span className="ml-1 text-[13px] text-mute">{t("needDay", { n: need.day, more: need.days - 1 })}</span>
+            </p>
+          </div>
+        )}
+        {need?.hire && (
+          <div data-hire>
+            <h3 className="text-[13px] font-bold text-mute">{t("hire")}</h3>
+            {hire?.price && (
+              <p>
+                <Money amount={hire.price.amount} currency={hire.price.currency} className="text-[19px] font-extrabold" /> {hire.price.per}
+              </p>
+            )}
+            {hire ? <ul className="grid list-disc gap-1 pl-4">{hire.notes.map((n) => <li key={n}>{n}</li>)}</ul> : <p>{t("hireThere")}</p>}
+          </div>
+        )}
+        {way.length > 0 && (
+          <div>
+            <h3 className="text-[13px] font-bold text-mute">{t("onTheWay")}</h3>
+            <ul data-on-the-way>
+              {way.map((w) => {
+                const near = t("nearStop", { km: fmtKm(w.km * 1000), stop: w.stop.name, n: w.stop.day });
+                return (
+                  <li key={w.shop.name} className="flex min-h-11 items-center gap-1.5">
+                    <span className="min-w-0 flex-1 font-semibold">
+                      {w.shop.name} <span className="ml-1 text-[13px] text-mute">{near}</span>
+                    </span>
+                    <MapLink href={maps.placeUrl({ name: w.shop.local ?? w.shop.name, lat: w.lat, lng: w.lng })} label={t("mapOf", { name: `${w.shop.name}, ${near}` })} />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         {tip?.price && (
           <p data-price>
             <span className="block text-[13px] font-bold text-mute">{t("price")}</span>
@@ -88,6 +140,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
           </p>
         )}
         {shop.editable && <OwnPrice key={item.id} item={item} fallback={trip.currency} onSave={(amount, currency) => shop.save(item, { amount, currency })} />}
+        {!item.link && product}
         {stops.length > 0 && (
           <div>
             <h3 className="text-[13px] font-bold text-mute">{t("onPlan")}</h3>

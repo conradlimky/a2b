@@ -470,6 +470,10 @@ Every screen walked at the trip's real date, phone and desktop, on the graphics 
 - **Pasted map links**: Naver links that name the place are looked up; sharing from a phone's map app (name, address, short link) looks up the name; a link that says neither where nor what says so, instead of being searched as if it were a name.
 - **Fixed**: when the place search couldn't be reached it said "Nothing found"; it now says it isn't answering, with Try again.
 - Shopping guide: Nonfiction (perfume) has its own shop and price, so "Santal Cream" isn't taken for skincare.
+- **Product links on the shopping list**: paste a link (in the add box or on a thing's card) and the card shows the product's photo, name and shop, and opens its page. A shop that shares no preview keeps the link, with your own photo.
+- **What a thing is for**: "Ski helmet" says it's for the ski day, what hiring costs there, and which shop is near a stop before then.
+- **Shopping and packing lists are dragged into your own order** (grip, long press on a phone, or keyboard).
+- Not run yet: the migration `20261228000000_product_links.sql` needs Docker (`npx supabase db reset`, `npm run db:types`); the types were edited by hand.
 
 ## Known issues
 - npm 11 blocks install scripts; @parcel/watcher, @swc/core and esbuild are left blocked and nothing needs them so far.

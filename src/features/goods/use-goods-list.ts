@@ -9,7 +9,7 @@ import { headOf, type ChecklistHead } from "@/domain/checklist-ops";
 import { qtyOf } from "@/domain/packing";
 import type { Checklist, ChecklistItem, TripBundle } from "@/domain/types";
 import { canEdit, useRole } from "@/features/planner/role";
-import { bySortKey, keyBetween } from "@/lib/order";
+import { bySortKey, keyBetween, keyForIndex } from "@/lib/order";
 
 /** lists being made, by trip and kind, so a second quick thing joins the first one's list */
 const starting = new Map<string, Promise<string>>();
@@ -43,6 +43,15 @@ export function useGoodsList(bundle: TripBundle, pick: (b: TripBundle) => Checkl
       const had = qtyOf(latest(item));
       const qty = Math.min(99, Math.max(1, had + by));
       if (qty !== had) save(item, { qty });
+    },
+    /** between its new neighbours on screen, which may have hidden ones (bought, packed elsewhere) between them */
+    move(id: string, before: string | null, after: string | null) {
+      const all = bySortKey(shown(pick(now()))?.items ?? []);
+      const item = all.find((i) => i.id === id);
+      const rest = all.filter((i) => i.id !== id);
+      const at = (x: string | null) => rest.findIndex((i) => i.id === x);
+      const to = at(before) >= 0 ? at(before) + 1 : at(after);
+      if (item && to >= 0) save(item, { sortKey: keyForIndex(rest, to) });
     },
     remove: (item: ChecklistItem) => del.mutate(item.id, { onError }),
     async addItem(fields: Partial<ChecklistItem> & { text: string }) {

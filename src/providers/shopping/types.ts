@@ -1,3 +1,5 @@
+import type { LatLng } from "@/lib/geo";
+
 /** Where to buy a thing in a country, what it costs there, deals, and the tourist tax refund. */
 export interface Shop {
   name: string;
@@ -19,8 +21,18 @@ export interface TaxRefund {
   how: string[];
 }
 
+export interface Hire {
+  notes: string[];
+  /** what a day costs, with what's in it */
+  price: { amount: number; currency: string; per: string } | null;
+}
+
 export interface ShoppingProvider {
   readonly id: string;
   tip(q: { text: string; country: string | null }): Promise<ShoppingTip>;
   refund(country: string | null): TaxRefund | null;
+  /** known branches of a shop, by the name `tip` gives it; not all there are */
+  branches(shop: string): LatLng[];
+  /** what's known about hiring kit at a place */
+  hire(place: string): Hire | null;
 }
