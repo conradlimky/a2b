@@ -101,7 +101,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Finished days (D121): `usePastDays` in `Itinerary.tsx` doesn't draw their cards until something leads there: set `focusDayId` or `selectedId` before looking for a `#day-…` or `[data-item]` element. In e2e during a trip, day cards start at today. A `#…` link followed twice fires `popstate` and leaves for the case: on the second click use `goToDay` (see `DayChip`).
 - Repack (D120): `packedInto(null)` leaves `slot` as it was: whether a thing is packed is `done`, so read its place with `slotOf()` (null = out) or `homeOf()` (where a tick puts it), never `item.slot`.
 - Notes (D103): `src/lib/rich.ts` (`parseRich`, `plainText`, `toggleBold`, `toggleList`), shown with `<RichText>`; use `plainText()` in anything exported.
-- Mini city (D100): pure `src/features/city/{layout,models}.ts` (`cityPlan`, `modelFor`), scene `cityScene.ts`, panel `CityMap.tsx`; `src/features/map/MapPane.tsx` picks city or street map (`mapView` in the UI store).
+- Mini city (D100): pure `src/features/city/{layout,models}.ts` (`cityPlan`, `modelFor`), scene `cityScene.ts`, panel `CityMap.tsx`; `src/features/map/MapPane.tsx` picks city or street map (`mapView` in the UI store). The legend alone decides whose pins and routes show; the open day only stands out (bigger pins and buildings).
 
 ## Key decisions (details in PLAN.md §2)
 - Name A2B. Open map stack (MapLibre + OpenFreeMap / "snowfield" fallback) by default; Google is opt-in. Directions links: Kakao in South Korea, Google elsewhere.

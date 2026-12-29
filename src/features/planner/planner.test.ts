@@ -101,7 +101,7 @@ describe("map content", () => {
     expect(all.filter((id) => !usePlannerUi.getState().hiddenDays[id])).toEqual([all[3]]);
     // days hidden by hand stay hidden
     showOnly(null, all);
-    usePlannerUi.getState().toggleDay(all[0]);
+    usePlannerUi.getState().toggleDay(all[0], true);
     usePlannerUi.getState().focusDay(all[0]);
     expect(usePlannerUi.getState().hiddenDays[all[0]]).toBe(true);
     showOnly(null, all);

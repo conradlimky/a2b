@@ -59,7 +59,7 @@ interface PlannerUi {
   showPlan(dayId: string, planId: string): void;
   /** legend toggles (personal view, not saved to the trip) */
   hiddenDays: Record<string, boolean>;
-  toggleDay(dayId: string): void;
+  toggleDay(dayId: string, hidden: boolean): void;
   /** Focus: only this day on the map, and the map goes there; null brings every day back */
   showOnly(dayId: string | null, allDayIds: string[]): void;
   /** Focus is on: opening something on another day moves it there. Picking days by hand ends it. */
@@ -144,7 +144,7 @@ export const usePlannerUi = create<PlannerUi>((set) => ({
   activePlan: {},
   showPlan: (dayId, planId) => set((s) => ({ activePlan: { ...s.activePlan, [dayId]: planId } })),
   hiddenDays: {},
-  toggleDay: (dayId) => set((s) => ({ oneDay: false, hiddenDays: { ...s.hiddenDays, [dayId]: !s.hiddenDays[dayId] } })),
+  toggleDay: (dayId, hidden) => set((s) => ({ oneDay: false, hiddenDays: { ...s.hiddenDays, [dayId]: hidden } })),
   showOnly: (dayId, allDayIds) =>
     set((s) => ({
       oneDay: dayId !== null,

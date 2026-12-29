@@ -29,7 +29,7 @@ export function Legend({ view }: { view: TripView }) {
             aria-pressed={shown}
             aria-label={t("toggleDay", { n: d.n })}
             title={d.date ?? undefined}
-            onClick={() => toggleDay(d.day.id)}
+            onClick={() => toggleDay(d.day.id, shown)}
             className={cn(chip, "num", !shown && "opacity-30 line-through")}
             style={{ background: d.colour, color: textOn(d.colour) }}
           >

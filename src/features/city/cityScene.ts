@@ -203,22 +203,24 @@ export function buildCity(plan: CityPlan, opts: { snowy: boolean; blossom: boole
     const dress = () => {
       // how big each building stands, and which pins and routes show
       const dayPlots = new Set(content.stops.filter((s) => s.dayId === day).map((s) => plan.plotOf.get(s.id)));
+      const shown = new Set(pins.children.map((o) => plan.plotOf.get(o.userData.id as string)));
       const lit = plotAt(hot) ?? null, sel = plotAt(chosen) ?? null;
       built.forEach((b, i) => {
-        const near = day ? (dayPlots.has(i) ? 1.18 : 0.62) : 1;
+        const near = day ? (dayPlots.has(i) ? 1.18 : shown.has(i) ? 1 : 0.62) : 1;
         b.goal = near * (b === lit ? 1.16 : b === sel ? 1.08 : 1);
       });
       const px = (2 * Math.tan((cam.fov * Math.PI) / 360)) / stage.height;
-      for (const o of routes.children) o.visible = !day || o.userData.dayId === day;
       for (const o of pins.children) {
         const s = o as Sprite;
         const { dayId, id, row } = s.userData as { dayId?: string; id: string; row: number };
-        // the overview keeps to one pin a place; a focused day shows all of its own
-        s.visible = day ? dayId === day : row < 1 || id === hot || id === chosen;
+        const own = day != null && dayId === day;
+        // one pin a place, except that the focused day shows all of its own
+        s.visible = own || id === hot || id === chosen || (row < 1 && !(day && dayPlots.has(plan.plotOf.get(id))));
         const big = id === hot || id === chosen ? 1.35 : 1;
-        s.scale.setScalar((day ? 34 : 23) * big * px);
-        s.renderOrder = big > 1 ? 9 : 5;
+        s.scale.setScalar((own ? 34 : 23) * big * px);
+        s.renderOrder = big > 1 ? 9 : own ? 7 : 5;
       }
+      stage.renderer.domElement.dataset.cityPins = String(pins.children.filter((o) => o.visible).length);
       stage.wake();
     };
 
@@ -343,7 +345,6 @@ export function buildCity(plan: CityPlan, opts: { snowy: boolean; blossom: boole
           if (!r.dashed && r.dayId) paths.set(r.dayId, path);
           const edge = new Mesh(strip(path, 0.42, 0.03 + k * 0.0012), new MeshBasicMaterial({ color: "#ffffff" }));
           const line = new Mesh(strip(path, 0.27, 0.0306 + k * 0.0012, r.dashed), new MeshBasicMaterial({ color: new Color(r.colour) }));
-          edge.userData.dayId = line.userData.dayId = r.dayId;
           routes.add(edge, line);
         });
         const rows = new Map<number, number>();

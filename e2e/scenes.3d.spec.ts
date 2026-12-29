@@ -148,3 +148,22 @@ test("the street map opens on the day you're looking at, and stays where you mov
   await page.waitForTimeout(1500);
   expect(await drawn()).toBe(wide);
 });
+
+test("with a day open, the city still shows the other days that are switched on", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await signIn(page, "Maya", JAPAN);
+  await expect(page.locator("[data-city=ready]")).toBeVisible({ timeout: 15_000 });
+  const pins = page.locator("[data-city-pins]");
+  const drawn = async () => Number(await pins.getAttribute("data-city-pins"));
+  const chip = (n: number) => page.getByRole("group", { name: "Map legend" }).getByRole("button", { name: `Day ${n}`, exact: true });
+  await page.locator('[data-day-chip="4"]').click();
+  await expect(page.locator("[data-city]")).toHaveAttribute("data-day", "4");
+  const all = await drawn();
+  await page.getByRole("button", { name: "Plans for day 4" }).click();
+  await page.getByRole("menuitem", { name: "Focus on day 4" }).click();
+  await expect(chip(5)).toHaveAttribute("aria-pressed", "false");
+  const alone = await drawn();
+  expect(alone).toBeLessThan(all);
+  await chip(5).click();
+  await expect.poll(drawn).toBeGreaterThan(alone);
+});
