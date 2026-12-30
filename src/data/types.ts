@@ -98,6 +98,8 @@ export interface TripRepository {
   removeMember(tripId: string, memberId: string): Promise<void>;
   /** items are built client-side (`src/domain/item-ops.ts`) so both backends store the same thing */
   addItem(item: Item): Promise<void>;
+  /** several new items on one trip at once, all or none (a guide's stops) */
+  addItems(items: Item[]): Promise<void>;
   updateItem(tripId: string, itemId: string, patch: ItemPatch): Promise<void>;
   deleteItem(tripId: string, itemId: string): Promise<void>;
   /** several item patches at once (drag and drop of a selection, "Move to") */

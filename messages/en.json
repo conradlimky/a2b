@@ -237,7 +237,10 @@
     "removeDest": "Remove {name}",
     "endBeforeStart": "The end date is before the start.",
     "tooLong": "A trip can be up to {count} days.",
-    "pickDates": "Pick dates"
+    "pickDates": "Pick dates",
+    "startWith": "Start with",
+    "startEmpty": "Empty",
+    "startPlan": "{days}-day plan"
   },
   "overview": {
     "tab": "Overview",
@@ -329,6 +332,9 @@
     "hours": "Opening hours",
     "closed": "Closed",
     "rating": "{rating} ({count} reviews)",
+    "visit": "Usual visit",
+    "adult": "Adult",
+    "free": "Free",
     "website": "Website",
     "links": "Links",
     "linkAdd": "Add a link",
@@ -878,6 +884,7 @@
     "pastDays": "{count, plural, one {# earlier day} other {# earlier days}}",
     "chanceForecast": "{pct} chance of rain or snow",
     "chancePast": "{kind, select, rain {Rain} other {Rain or snow}} on {pct} of days in past years",
+    "chanceTypicalWet": "{kind, select, rain {Rain} other {Rain or snow}} on {pct} of days in a typical year",
     "chanceTypical": "Snow on {pct} of days in a typical year",
     "snowCm": "{cm} cm of snow",
     "sun": "Sunrise {rise}, sunset {set} ({length} of daylight)",
@@ -927,30 +934,38 @@
   },
   "route": {
     "leaves": "Leaves {time}",
-    "knownTitle": "Fastest route on Kakao Map",
+    "knownTitle": "Fastest route on {app}",
+    "knownTitleAny": "Fastest route",
     "knownMeta": "{changes, plural, =0 {no changes} one {# change} other {# changes}} · read {date}",
     "walkStep": "Walk {distance}",
     "walkChip": "Walk",
     "hikeChip": "Hike",
     "busChip": "Bus",
+    "trainChip": "Train",
     "lineStep": "{from} → {to}",
     "stops": "{count, plural, one {# stop} other {# stops}}",
     "bus": "Bus {line}",
     "line": "Line {line}",
-    "transitTable": "Not looked up on Kakao Map yet: time from the distance, as on the routes that are; fare from the Seoul Metro distance table: <fare></fare> for {distance}.",
-    "transitGeneric": "Time from the distance at an average 20 km/h.",
-    "taxi": "Seoul taxi meter, {band} rate: <base></base> for the first 1.6 km, then <step></step> every 131 m (Seoul City). Kakao T shows the live fare.",
-    "bands": {
-      "day": "day",
-      "night": "night (22:00–23:00 and 02:00–04:00)",
-      "late": "late-night (23:00–02:00)"
+    "time": {
+      "looked": "Not looked up on {app} yet: time from the distance, as on the routes that are.",
+      "transit": "Time from the distance, with a quarter of an hour for walking and waiting.",
+      "speed": "Time from the distance at an average {speed} km/h."
     },
-    "bike": "Ttareungyi, Seoul’s public bike: <fee></fee> for each hour started (Seoul TOPIS).",
+    "fare": {
+      "flat": "{operator}: <fare></fare> a ride, whatever the distance.",
+      "transit": "Fare from the {operator} table: <fare></fare> for {distance}.",
+      "bands": "<fare></fare> up to {first}.",
+      "steps": "<base></base> for the first {first}, then <add></add> every {every}.",
+      "taxi": "{operator}: <base></base> for the first {first}, then <step></step> every {every}.",
+      "taxiBand": "{operator}, {band} rate ({hours}): <base></base> for the first {first}, then <step></step> every {every}.",
+      "cycle": "{name}: <first></first> for the first {firstTime}, then <fee></fee> every {every}.",
+      "cycleEven": "{name}: <fee></fee> for each {every} started.",
+      "source": "Source",
+      "sourceRead": "Source, read {date}"
+    },
     "streets": "Street by street, © <osm>OpenStreetMap contributors</osm> (<fix>fix the map</fix>).",
     "streetsDrive": "Street by street without traffic, © <osm>OpenStreetMap contributors</osm> (<fix>fix the map</fix>).",
     "walk": "Walking is free.",
-    "genericTransit": "Time from the distance, with a quarter of an hour for walking and waiting; no fare table for this city.",
-    "generic": "Time from the distance at an average {speed} km/h; no fare table for this city.",
     "event": "{title}: {detail}",
     "open": "Open in {app}"
   },
@@ -996,6 +1011,7 @@
       "fSun": "sun up {rise}–{set}, golden light from {golden}",
       "fLive": "live forecast",
       "fWet": "{kind, select, rain {rain} other {rain or snow}} on {pct}% of days in past years",
+      "fWetTypical": "{kind, select, rain {rain} other {rain or snow}} on {pct}% of days in a typical year",
       "fSnow": "snow on about 1 day in {n}",
       "fTemp": "{lo} around {loAt}, {hi} by {hiAt}",
       "fNoRush": "no commuter rush",
@@ -1206,7 +1222,8 @@
       "copied": "Copied into a new trip",
       "signInToUse": "Sign in to use this guide",
       "missing": "This guide isn't published any more.",
-      "explore": "Explore other guides"
+      "explore": "Explore other guides",
+      "avoidStart": "Can't start on {days}"
     },
     "explore": {
       "title": "Explore guides",
@@ -1214,7 +1231,8 @@
       "empty": "No guides yet.",
       "noMatch": "No guides match that search.",
       "someone": "a traveller",
-      "meta": "{days, plural, one {# day} other {# days}} · {stops, plural, one {# stop} other {# stops}} · by {author}"
+      "meta": "{days, plural, one {# day} other {# days}} · {stops, plural, one {# stop} other {# stops}} · by {author}",
+      "cityDays": "{days, plural, one {# day} other {# days}}"
     },
     "ideas": {
       "title": "Ideas for this trip",
@@ -1543,5 +1561,46 @@
     "hoursUnknown": "Opening hours unknown",
     "addAt": "Add at {time}",
     "added": "Added {name} at {time}."
+  },
+  "countryGuide": {
+    "title": "Travel guide",
+    "country": "Country",
+    "emergency": "Emergency",
+    "essentials": "Essentials",
+    "apps": "Apps",
+    "plugs": "Type {types} · {volts} V · {hz} Hz",
+    "rows": {
+      "entry": "Entry (Singapore passport)",
+      "payment": "Paying",
+      "tipping": "Tipping",
+      "water": "Water",
+      "sim": "SIM",
+      "plugs": "Plugs",
+      "driving": "Driving side",
+      "transitCard": "Transit card",
+      "taxFree": "Tax refund"
+    },
+    "groups": {
+      "maps": "Maps",
+      "transit": "Transit",
+      "taxi": "Taxi",
+      "food": "Food",
+      "pay": "Paying",
+      "chat": "Chat",
+      "translate": "Translate",
+      "stay": "Stays",
+      "tickets": "Tickets",
+      "shop": "Shopping",
+      "safety": "Weather and safety",
+      "sim": "SIM",
+      "other": "Other"
+    },
+    "marks": {
+      "english": "English",
+      "foreignCard": "Foreign card",
+      "foreignNumber": "Foreign number"
+    },
+    "yes": "yes",
+    "no": "no"
   }
 }

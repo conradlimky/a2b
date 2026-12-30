@@ -3,6 +3,8 @@
 import { Maximize, Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { cityPackAt } from "@/city-packs";
+import { countryOfTrip } from "@/country-guides";
 import { groundStyle, SECTION } from "@/design/places";
 import { AddressList } from "@/features/map/AddressList";
 import { mapContent } from "@/features/map/features";
@@ -14,6 +16,7 @@ import { usePlannerUi } from "@/features/planner/ui-store";
 import { useStage } from "@/three/useStage";
 import { buildCity, type CityScene } from "./cityScene";
 import { cityPlan, type CityStop } from "./layout";
+import { inBlossom } from "./models";
 
 export function CityMap({ view, onFail }: { view: TripView; onFail: () => void }) {
   const t = useTranslations("map");
@@ -41,12 +44,15 @@ export function CityMap({ view, onFail }: { view: TripView; onFail: () => void }
     return out;
   }, [view]);
   const shape = stops.map((s) => `${s.id}:${s.name}:${s.kind}:${s.lat.toFixed(4)},${s.lng.toFixed(4)}`).sort().join("|");
+  // the view is made once its stops' packs are here (useTripView); one that comes later makes a new view, and so a new plan
+  const packs = useMemo(() => [...new Set(stops.flatMap((s) => cityPackAt(s)?.id ?? []))].sort().join(), [stops]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const plan = useMemo(() => cityPlan(stops, view.bundle.trip.id), [shape]);
-  const month = view.days[0]?.date ? Number(view.days[0].date.slice(5, 7)) : null;
+  const plan = useMemo(() => cityPlan(stops, view.bundle.trip.id, cityPackAt), [shape, packs]);
+  const day = view.days[0];
   const snowy = view.coldestNight != null && view.coldestNight < 0;
-  const build = buildCity(plan, { snowy, blossom: !snowy && (month === 3 || month === 4) });
-  const { stage, scene, failed } = useStage<CityScene>(box, build, shape);
+  const blossom = !snowy && inBlossom(day?.date ? Number(day.date.slice(5, 7)) : null, day?.city?.blossomMonths, day?.city?.country ?? countryOfTrip(view.bundle.trip));
+  const build = buildCity(plan, { snowy, blossom });
+  const { stage, scene, failed } = useStage<CityScene>(box, build, [shape, snowy, blossom, plan.plots.map((p) => p.model).join()].join("|"));
   useEffect(() => {
     if (failed) onFail();
   }, [failed, onFail]);

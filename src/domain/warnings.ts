@@ -16,17 +16,42 @@ export interface Hours {
 }
 
 /** "08:00–22:00", "16:00-01:00", "Entry until 12:00", "Entry 04:00–12:00"; anything else → null. */
-export function parseHours(text: string): Hours | null {
+function span(text: string): Hours | null {
   const t = text.trim();
   const until = /^entry\s+(?:until|by|closes(?:\s+at)?)\s+(\d{1,2}:\d{2})/i.exec(t);
   if (until) return { open: 0, close: parseHM(until[1])!, entryOnly: true };
-  const span = /^(entry\s+)?(\d{1,2}:\d{2})\s*[–—~-]\s*(\d{1,2}:\d{2})/i.exec(t);
-  if (!span) return null;
-  const open = parseHM(span[2])!;
-  let close = parseHM(span[3])!;
+  const m = /^(entry\s+)?(\d{1,2}:\d{2})\s*[–—~-]\s*(\d{1,2}:\d{2})/i.exec(t);
+  if (!m) return null;
+  const open = parseHM(m[2])!;
+  let close = parseHM(m[3])!;
   if (close <= open) close += 1440;
-  return { open, close, entryOnly: !!span[1] };
+  return { open, close, entryOnly: !!m[1] };
 }
+
+const DAY = "(sun|mon|tue|wed|thu|fri|sat)";
+const dayIndex = (s: string) => ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].indexOf(s.toLowerCase());
+
+/**
+ * The opening periods that count on `weekday` (0 = Sunday): the one span of plain hours text, or
+ * that day's part of hours by weekday ("Mon–Thu 09:00–17:00; Sat 11:00–14:00, 17:00–22:00", as
+ * `hoursText` writes them). [] = not known (no weekday to look up, or text nobody can read).
+ */
+export function hoursOn(text: string, weekday?: number | null): Hours[] {
+  const t = text.trim();
+  if (!new RegExp(`^${DAY}\\b`, "i").test(t)) return [span(t)].flatMap((h) => h ?? []);
+  if (weekday == null) return [];
+  for (const part of t.split(";")) {
+    const m = new RegExp(`^\\s*${DAY}(?:\\s*[–—-]\\s*${DAY})?\\s+(.*)$`, "i").exec(part);
+    if (!m) continue;
+    const from = dayIndex(m[1]);
+    const to = m[2] ? dayIndex(m[2]) : from;
+    if ((weekday - from + 7) % 7 <= (to - from + 7) % 7) return m[3].split(",").flatMap((x) => span(x) ?? []);
+  }
+  return [];
+}
+
+/** The first of them, for text with one span a day. */
+export const parseHours = (text: string, weekday?: number | null): Hours | null => hoursOn(text, weekday)[0] ?? null;
 
 export interface Slot {
   start: number;
@@ -123,14 +148,15 @@ export function warningsFor(input: WarningInput): { byItem: Map<string, Warning[
     if (wd != null && it.closedWeekdays.includes(wd)) add(it.id, { kind: "closed" });
     const slot = slots.get(it.id);
     if (!slot) return;
-    const hours = parseHours(it.openingHoursText);
-    if (hours) {
+    const outside = (hours: Hours) => {
       // a start just after midnight belongs to a late-closing place's evening
       const s = slot.start < hours.open && slot.start + 1440 < hours.close ? slot.start + 1440 : slot.start;
       const e = s + (slot.end - slot.start);
-      const outside = hours.entryOnly ? s > hours.close : s < hours.open || s >= hours.close || e > hours.close;
-      if (outside) add(it.id, { kind: "hours", hours });
-    }
+      return hours.entryOnly ? s > hours.close : s < hours.open || s >= hours.close || e > hours.close;
+    };
+    // open for lunch and again for dinner: outside only when outside both
+    const periods = hoursOn(it.openingHoursText, wd);
+    if (periods.length && periods.every(outside)) add(it.id, { kind: "hours", hours: periods.find((h) => slot.start < h.close) ?? periods.at(-1)! });
     const prev = items[k - 1];
     const prevSlot = prev && slots.get(prev.id);
     if (prev && prevSlot && !slot.estimated) {

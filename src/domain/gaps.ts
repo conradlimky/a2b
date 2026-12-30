@@ -9,7 +9,7 @@ import { parseHM } from "@/lib/time";
 import type { Candidate } from "./recommend";
 import type { Item, ItemKind } from "./types";
 import { usualMinutes } from "@/providers/routing/usual";
-import { parseHours } from "./warnings";
+import { hoursOn } from "./warnings";
 
 export interface FreeWindow {
   /** the stop before the gap */
@@ -74,14 +74,14 @@ export function openFor(c: Candidate, weekday: number | null, start: number, fin
   if (c.hours?.periods.length && weekday != null) {
     return c.hours.periods.some((p) => p.day === weekday && p.open <= start && finish <= p.close);
   }
-  const h = parseHours(c.hoursText ?? "");
-  if (!h) return null;
-  return h.entryOnly ? start >= h.open && start <= h.close : start >= h.open && finish <= h.close;
+  const periods = hoursOn(c.hoursText ?? "", weekday);
+  if (!periods.length) return null;
+  return periods.some((h) => (h.entryOnly ? start >= h.open && start <= h.close : start >= h.open && finish <= h.close));
 }
 
 /** Where `c` would go in the window, or null when it doesn't fit (time or opening hours). */
 export function fitInto(w: FreeWindow, c: Candidate, weekday: number | null): Fit | null {
-  const minutes = USUAL_MINUTES[c.kind] ?? 45;
+  const minutes = c.minutes ?? USUAL_MINUTES[c.kind] ?? 45;
   const travelIn = travel(located(w.after), c);
   const out = located(w.before);
   const travelOut = out ? travel(c, out) : 0;

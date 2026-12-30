@@ -14,6 +14,19 @@ export interface OpeningHours {
   periods: { day: number; open: number; close: number }[];
 }
 
+/** What a city pack knows about a visit (D126); other providers leave it out. */
+export interface PlaceVisit {
+  /** the usual length of a visit */
+  minutes: number;
+  /** one adult, in `currency`; 0 = free; null = not confirmed */
+  cost: { amount: number; note?: string } | null;
+  currency: string;
+  indoor: boolean;
+  /** "Last entry 16:30"; "" when there is none */
+  hoursNote: string;
+  sources: { url: string; checked: string | null; for: string[] }[];
+}
+
 export interface PlaceDetails {
   provider: string;
   providerPlaceId: string;
@@ -31,6 +44,7 @@ export interface PlaceDetails {
   website: string | null;
   photoRefs: string[];
   mapsUrl: string | null;
+  visit?: PlaceVisit;
 }
 
 /** where a point is: "Kyoto Prefecture" in Japan (JP) */

@@ -71,7 +71,7 @@ function DayRow({ c, scale }: { c: DayConditions; scale: { min: number; max: num
           {chance != null && (
             <span className="inline-flex items-center gap-1">
               <CloudSnow className="size-3.5 text-mute" aria-hidden />
-              {w?.basis === "past" ? t("chancePast", { pct: pct(chance), kind: fallKind(w.lo) }) : t(w?.basis === "forecast" ? "chanceForecast" : "chanceTypical", { pct: pct(chance) })}
+              {w?.basis === "past" || w?.wet ? t(w.wet ? "chanceTypicalWet" : "chancePast", { pct: pct(chance), kind: fallKind(w.lo) }) : t(w?.basis === "forecast" ? "chanceForecast" : "chanceTypical", { pct: pct(chance) })}
               {w?.snowCm ? ` · ${t("snowCm", { cm: w.snowCm.toFixed(1) })}` : ""}
             </span>
           )}

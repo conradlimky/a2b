@@ -5,6 +5,7 @@ import { Check, MapPin, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { TextInput } from "@/components/form";
+import { countryOfTrip } from "@/country-guides";
 import { NameInput, RenameButton } from "@/components/Rename";
 import { Button } from "@/components/ui/button";
 import { parseAmount } from "@/domain/budget";
@@ -13,9 +14,9 @@ import type { ChecklistItem } from "@/domain/types";
 import { Money } from "@/features/budget/MoneyText";
 import { Stepper } from "@/features/goods/Stepper";
 import type { TripView } from "@/features/planner/derive";
-import { countryOf } from "@/lib/cities";
 import { fmtKm } from "@/lib/display";
 import { cn } from "@/lib/utils";
+import { mapAppFor } from "@/providers/directions";
 import { providers } from "@/providers/registry";
 import { neededFor, onTheWay } from "./advice";
 import { ProductCard } from "./ProductCard";
@@ -32,10 +33,10 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
   const { trip } = view.bundle;
-  const country = countryOf(trip.timezone);
+  const country = countryOfTrip(trip);
   const { data: tip } = useQuery({ queryKey: ["shopping", country, item.text], queryFn: () => providers().shopping.tip({ text: item.text, country }), staleTime: Infinity });
   const refund = providers().shopping.refund(country);
-  const maps = providers().directions(country === "KR" ? "kakao" : "google");
+  const maps = providers().directions(mapAppFor(country));
   const from = useFromDay(view);
   const need = item.done ? null : neededFor(view.bundle, item.text, from);
   // to have it in time: a day before, or on the day itself if that's today
@@ -157,7 +158,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
         {goods ? (
           <div>
             <h3 className="text-[13px] font-bold text-mute">{t("where")}</h3>
-            <ul data-shops>{tip.shops.map((s) => row(s.name, maps.searchUrl(country === "KR" ? (s.local ?? s.name) : s.name)))}</ul>
+            <ul data-shops>{tip.shops.map((s) => row(s.name, maps.searchUrl(maps.id === "google" ? s.name : (s.local ?? s.name))))}</ul>
           </div>
         ) : (
           tip && (
@@ -176,7 +177,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
           <div data-refund>
             <h3 className="text-[13px] font-bold text-mute">{t("refund")}</h3>
             <ul className="grid list-disc gap-1 pl-4">
-              <li className="font-semibold">{t.rich("refundFrom", { amount: () => <Money amount={refund.min} currency={refund.currency} /> })}</li>
+              {refund.min != null && refund.currency && <li className="font-semibold">{t.rich("refundFrom", { amount: () => <Money amount={refund.min!} currency={refund.currency!} /> })}</li>}
               {refund.how.map((h) => <li key={h}>{h}</li>)}
             </ul>
           </div>

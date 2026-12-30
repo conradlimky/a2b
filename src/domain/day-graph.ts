@@ -4,6 +4,7 @@
  * Drawing lives in src/features/graph/.
  */
 import type { CityPack, CrowdEvent } from "@/city-packs/types";
+import type { LatLng } from "@/lib/geo";
 import { clock } from "@/lib/display";
 import { fmtDeg } from "@/lib/format";
 import { altitudeAt, goldenEvening, type SunDay } from "@/lib/sun";
@@ -50,14 +51,16 @@ export interface GraphInput {
   city: CityPack | null;
   normal: { hi: number; lo: number } | null;
   snowChance: number | null;
-  /** `snowChance` counts any rain or snow (from past records), not only snow */
-  anyFall?: boolean;
+  /** `snowChance` counts any rain or snow, not only snow: from past records, or "typical" from long-run averages */
+  anyFall?: boolean | "typical";
   /** 24 hourly values from a live forecast, or null */
   hours: HourWeather[] | null;
   /** typical wind for the wind chill when there is no live data, km/h */
   windKmh?: number;
   stops: GraphStop[];
   legs: GraphLeg[];
+  /** where the day's stops are: only crowd events around them show (none: all of the city's) */
+  near?: LatLng[];
 }
 
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -141,7 +144,7 @@ export function dayModel(input: GraphInput): DayModel {
     cloud: (m) => hv("cloud", m),
     rush: city && kind.commute ? rushWindows(city) : [],
     quiet: city && !kind.commute ? (kind as Quiet) : null,
-    events: eventsOn(city, date).filter((e) => e.to > GRAPH_FROM && e.from < GRAPH_TO),
+    events: eventsOn(city, date, input.near).filter((e) => e.to > GRAPH_FROM && e.from < GRAPH_TO),
   };
 }
 
@@ -206,7 +209,8 @@ export function readout(M: DayModel, mode: GraphMode, m: number): Part[] {
     if (ev) out.push(["event", { title: ev.title, detail: ev.detail }]);
     if (!M.city) out.push(["away"]);
     else if (M.quiet) out.push([M.quiet.why === "holiday" ? "holidayQuiet" : "weekendQuiet", { name: M.quiet.why === "holiday" ? (M.quiet.holiday ?? "") : "" }]);
-    else {
+    else if (M.city.rush.length) {
+      // a pack with no rush sources says nothing here: "0 of 0 sources" is not a rush, nor proof of quiet trains
       const c = rushCount(M.city, m);
       const n = M.city.rush.length;
       out.push(c >= rushQuorum(M.city) ? ["rush", { c, n }] : c ? ["busy", { c, n }] : ["quietTrains"]);
@@ -225,7 +229,7 @@ export function finding(M: DayModel, mode: GraphMode): Part[] {
   if (mode === "weather") {
     if (M.sun) out.push(["fSun", { rise: clock(M.sun.rise), set: clock(M.sun.set), golden: clock(goldenEvening(M.sun)[0] ?? M.sun.set) }]);
     if (M.live) out.push(["fLive"]);
-    else if (M.anyFall && M.snowChance != null) out.push(["fWet", wetValues(M)]);
+    else if (M.anyFall && M.snowChance != null) out.push([M.anyFall === "typical" ? "fWetTypical" : "fWet", wetValues(M)]);
     else if (M.snowChance) out.push(["fSnow", { n: Math.max(1, Math.round(1 / M.snowChance)) }]);
   } else if (mode === "temp") {
     const x = tempExtremes(M);
@@ -234,7 +238,7 @@ export function finding(M: DayModel, mode: GraphMode): Part[] {
   } else {
     if (!M.city) out.push(["away"]);
     else if (M.quiet) out.push(["fNoRush"]);
-    else out.push(["fRush", { windows: M.rush.map(([a, b]) => `${clock(a)}–${clock(b)}`).join("|") }]);
+    else if (M.city.rush.length) out.push(["fRush", { windows: M.rush.map(([a, b]) => `${clock(a)}–${clock(b)}`).join("|") }]);
     for (const e of M.events) out.push(["fEvent", { title: e.title, from: clock(e.from), to: clock(e.to) }]);
   }
   return out;

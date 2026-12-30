@@ -4,8 +4,8 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "scripts": {
-    "predev": "node scripts/copy-maplibre-worker.mjs",
-    "prebuild": "node scripts/copy-maplibre-worker.mjs",
+    "predev": "node scripts/copy-maplibre-worker.mjs && node scripts/citypack/index.mjs",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs && node scripts/citypack/index.mjs",
     "dev": "NEXT_PUBLIC_PROVIDER_SET=${NEXT_PUBLIC_PROVIDER_SET:-open} next dev -H localhost",
     "build": "next build",
     "start": "next start",
@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "seed:sql": "tsx scripts/gen-seed-sql.ts",
+    "citypacks:index": "node scripts/citypack/index.mjs",
     "db:reset": "supabase db reset",
     "check": "npm run lint && npm run typecheck && npm test",
     "db:types": "supabase gen types typescript > src/data/supabase/database.types.ts",

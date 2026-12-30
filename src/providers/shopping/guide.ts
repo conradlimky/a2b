@@ -2,7 +2,8 @@
  * The built-in shopping guide: no key, no network. Prices are what to expect, not live ones.
  * `src` marks figures that come from a page (checked 27 Dec 2026); the rest are our own ranges.
  */
-import { SEOUL_SHOPS } from "@/city-packs/seoul-shops";
+import { shopBranches } from "@/city-packs/shops";
+import { countryGuide, loadCountryGuide } from "@/country-guides/load";
 import type { Hire, Shop, ShoppingProvider, ShoppingTip, TaxRefund } from "./types";
 
 interface Entry {
@@ -120,6 +121,8 @@ const NOT_GOODS = /tickets?\b|\bpass\b|flight|hotel|resort|booking|insurance|e-?
 export const guideShopping: ShoppingProvider = {
   id: "guide",
   async tip({ text, country }): Promise<ShoppingTip> {
+    // so `refund` can read the country's guide by the time the tip is shown
+    await loadCountryGuide(country);
     const c = country ? COUNTRIES[country] : undefined;
     const e = NOT_GOODS.test(text) ? undefined : c?.entries.find((x) => matches(x, text));
     return {
@@ -128,7 +131,11 @@ export const guideShopping: ShoppingProvider = {
       deals: e?.deals ?? [],
     };
   },
-  branches: (shop) => (SEOUL_SHOPS[shop] ?? []).map(([lat, lng]) => ({ lat, lng })),
+  branches: shopBranches,
   hire: (place) => HIRE.find((h) => h.at.test(place))?.hire ?? null,
-  refund: (country) => (country ? (COUNTRIES[country]?.refund ?? null) : null),
+  refund(country) {
+    if (!country) return null;
+    const rule = countryGuide(country)?.essentials.taxFree?.value;
+    return COUNTRIES[country]?.refund ?? (rule ? { min: null, currency: null, how: [rule] } : null);
+  },
 };

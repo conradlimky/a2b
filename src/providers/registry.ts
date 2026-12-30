@@ -7,7 +7,7 @@
  */
 import { mockAi, type AiProvider } from "./ai";
 import { builtInCities, openMeteoCities, type CitySearch } from "./cities";
-import { directionsFor, type DirectionsLinkProvider } from "./directions";
+import { directionsFor, type DirectionsId, type DirectionsLinkProvider } from "./directions";
 import { mockEmailParser, mockEmailSender, mockMailbox, type EmailParser, type EmailSender, type MailboxSource } from "./email";
 import { frankfurterFx, mockFx, type FxProvider } from "./fx";
 import { mockFlights, type FlightStatusProvider } from "./flights";
@@ -47,8 +47,8 @@ export interface Providers {
   shopping: ShoppingProvider;
   /** a pasted product link's name and picture */
   preview: PreviewProvider;
-  /** deep-link directions; Kakao in South Korea, Google elsewhere (no key either way) */
-  directions(kind: "google" | "kakao"): DirectionsLinkProvider;
+  /** deep-link directions; which app for a country is `mapAppFor` (no key either way) */
+  directions(kind: DirectionsId): DirectionsLinkProvider;
 }
 
 export function providerSet(): ProviderSet {

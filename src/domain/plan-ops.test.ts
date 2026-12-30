@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seoulTransitFare } from "@/city-packs/seoul";
+import { seoulTransitFare } from "@/city-packs/seoul.fixture";
 import { dayTotals } from "@/features/planner/totals";
 import { contrastRatio, GLYPH_DARK, GLYPH_LIGHT, textOn } from "@/lib/colour";
 import { bySortKey } from "@/lib/order";
@@ -128,6 +128,9 @@ describe("times and totals", () => {
     const t = dayTotals(items, [route(600, 3000, 1550), route(300, 400, null)], seoul.trip.currency);
     expect(t).toMatchObject({ travelSeconds: 900, meters: 3400, fares: 1550, faresPartial: true, estimate: true });
     expect(t.costs).toBe(items.reduce((s, i) => s + (i.cost ?? 0), 0));
+    // a leg priced in another city's money counts for time and distance, not for the fares
+    const legs = [route(600, 3000, 1550), route(300, 400, 209)];
+    expect(dayTotals(items, legs, seoul.trip.currency, (l) => l !== legs[1])).toMatchObject({ travelSeconds: 900, meters: 3400, fares: 1550, faresPartial: true });
   });
 
   it("prices a 12 km Seoul subway ride at ₩1,650", () => {

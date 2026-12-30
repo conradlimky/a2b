@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { seoul as seoulPack } from "@/city-packs/seoul";
+import { seoul as seoulPack } from "@/city-packs/seoul.fixture";
 import { SKY, skyColour } from "@/lib/sky";
 import { sunTimes } from "@/lib/sun";
 import { dayModel, diurnal, finding, flakeDensity, GRAPH_FROM, precipLevel, readout, seeded, tempExtremes, windChill } from "./day-graph";
-import { eventAt, eventsOn, rushCount, rushWindows } from "./traffic";
+import { eventAt, eventsOn, legTraffic, rushCount, rushWindows, spots } from "./traffic";
 
 const sun = (date: string) => sunTimes(date, 37.5665, 126.978, "Asia/Seoul")!;
 const day = (date: string, extra = {}) =>
@@ -35,6 +35,29 @@ describe("day graph (D66)", () => {
     expect(jan1.map((e) => [e.title, e.from, e.to])).toEqual([["Bosingak bell-ringing", 0, 20], ["New Year sunrise crowds", 360, 510]]);
     // the graph keeps only what falls on its axis
     expect(day("2027-01-01").events.map((e) => e.title)).toEqual(["New Year sunrise crowds"]);
+  });
+  it("a crowd event reaches only the days and legs near it", () => {
+    const bosingak = { lat: 37.5703, lng: 126.9835 };
+    const jamsil = { lat: 37.5133, lng: 127.1001 }; // 12 km away; the bell-ringing reaches 4 km
+    expect(eventsOn(seoulPack, "2026-12-31", [jamsil])).toEqual([]);
+    expect(eventsOn(seoulPack, "2026-12-31", [jamsil, bosingak]).map((e) => e.short)).toEqual(["Bell-ringing crowds"]);
+    // the tail past midnight is as local as the event
+    expect(eventsOn(seoulPack, "2027-01-01", [jamsil]).map((e) => e.title)).toEqual(["New Year sunrise crowds"]);
+    expect(eventAt(seoulPack, "2026-12-31", 1380, [jamsil])).toBeNull();
+    expect(legTraffic(seoulPack, "2026-12-31", 1380, bosingak).event?.title).toBe("Bosingak bell-ringing");
+    expect(legTraffic(seoulPack, "2026-12-31", 1380, jamsil).event).toBeNull();
+    // a day with nothing on the map keeps the whole city's events
+    expect(spots([{ lat: null, lng: null }])).toEqual([]);
+    expect(legTraffic(seoulPack, "2026-12-31", 1380).event?.title).toBe("Bosingak bell-ringing");
+    expect(day("2026-12-31", { near: [jamsil] }).events).toEqual([]);
+    expect(day("2026-12-31", { near: [bosingak] }).events).toHaveLength(1);
+  });
+  it("a pack with no rush sources never says rush hour", () => {
+    const M = day("2026-12-31", { city: { ...seoulPack, rush: [] } });
+    expect(M.rush).toEqual([]);
+    expect(readout(M, "traffic", 490)).toEqual([]);
+    expect(finding(M, "traffic")).toEqual([["fEvent", { title: "Bosingak bell-ringing", from: "22:50", to: "00:20" }]]);
+    expect(legTraffic({ ...seoulPack, rush: [] }, "2026-12-31", 490).rush).toBe(false);
   });
   it("precipitation sets the flake density and level", () => {
     expect(flakeDensity(0)).toBe(0);

@@ -148,7 +148,7 @@ export function Itinerary({ view }: { view: TripView }) {
           <DayCard
             key={d.day.id}
             view={d}
-            city={view.city}
+            city={d.city}
             currency={view.bundle.trip.currency}
             tripId={view.bundle.trip.id}
             editable={editable}

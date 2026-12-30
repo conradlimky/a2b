@@ -31,8 +31,8 @@ export function guessKind(name: string): ItemKind {
   return "activity";
 }
 
-/** Normalised name: lower case, letters/digits/Hangul only, single spaces. */
-export const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9가-힣]+/g, " ").trim();
+/** Normalised name: lower case, letters (with their marks) and digits of any script, single spaces. */
+export const nameKey = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
 export interface LogVisit {
   itemId: string;

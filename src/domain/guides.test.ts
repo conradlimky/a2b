@@ -4,7 +4,7 @@ import { DEMO_GUIDES } from "@/seed/guides";
 import { deriveTrip } from "@/features/planner/derive";
 import { buildNewTrip } from "./trip-ops";
 import { buildGuideContent, copyGuideInto, GUIDE_STOP_KEYS, guideBundle, guideSlug, guideStopCount, type Guide } from "./guides";
-import { guideCandidates, recommend } from "./recommend";
+import { candidateToPlace, guideCandidates, recommend, type Candidate } from "./recommend";
 
 const seoul = () => buildSeeds()[0];
 
@@ -68,5 +68,23 @@ describe("recommendations", () => {
     expect(recs[0].guides).toEqual(["Seoul in two winter days"]);
     const kms = recs.map((r) => r.km!);
     expect([...kms].sort((x, y) => x - y)).toEqual(kms);
+  });
+  it("a guide's stop takes the hours, visit time and place link the provider has for it; a neighbour's stay its own", () => {
+    const hours = { timezone: "Asia/Seoul", periods: [2, 3, 4, 5, 6, 0].map((day) => ({ day, open: 600, close: 1080 })) };
+    const guide: Candidate = { name: "Harbour Hall", kind: "sight", lat: 1, lng: 1, address: "", source: "A guide", hoursText: "", closedWeekdays: [], placeRef: null };
+    const same: Candidate = { ...guide, source: "", hours, hoursText: "10:00–18:00", closedWeekdays: [1], placeRef: "pack:harbour/hall", minutes: 80 };
+    const next: Candidate = { ...same, name: "Hall Cafe", lat: 1.0002, placeRef: "pack:harbour/hall-cafe" };
+    const [r, ...rest] = recommend(seoul(), [guide, next, same]);
+    expect(rest).toEqual([]);
+    expect(r).toMatchObject({ name: "Harbour Hall", guides: ["A guide"], hoursText: "10:00–18:00", closedWeekdays: [1], placeRef: "pack:harbour/hall", minutes: 80 });
+    expect(candidateToPlace(r)).toEqual({ name: "Harbour Hall", lat: 1, lng: 1, address: "", kind: "sight", placeRef: "pack:harbour/hall", openingHoursText: "10:00–18:00", closedWeekdays: [1] });
+    // straight from the provider: hours text and closed days are worked out
+    expect(candidateToPlace({ ...guide, hours })).toMatchObject({ openingHoursText: "10:00–18:00", closedWeekdays: [1], placeRef: null });
+  });
+  it("guide stops keep their place link", () => {
+    const c = DEMO_GUIDES[0].content;
+    const stop = { ...c.days[0].plans[0].stops[0], name: "Harbour Hall", lat: 1, lng: 1, placeRef: "pack:harbour/hall" };
+    const [got] = guideCandidates([{ ...c, days: [{ ...c.days[0], plans: [{ ...c.days[0].plans[0], stops: [stop] }] }] }]);
+    expect(got).toMatchObject({ name: "Harbour Hall", placeRef: "pack:harbour/hall" });
   });
 });

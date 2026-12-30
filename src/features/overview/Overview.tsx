@@ -15,9 +15,9 @@ import { Activity } from "./Activity";
 import { Section } from "./Section";
 import { ExportPanel } from "@/features/export/ExportPanel";
 import { GuidePublish } from "@/features/guides/GuidePublish";
-import { deriveTrip } from "@/features/planner/derive";
+import type { TripView } from "@/features/planner/derive";
 import { ReadyCheck } from "./ReadyCheck";
-import { useMemo } from "react";
+import { TravelGuide } from "./TravelGuide";
 
 function AboutForm({
   bundle,
@@ -148,12 +148,12 @@ function AboutForm({
   );
 }
 
-export function Overview({ bundle }: { bundle: TripBundle }) {
+export function Overview({ view }: { view: TripView }) {
+  const { bundle } = view;
   const t = useTranslations("overview");
   const user = useUser();
   const me = bundle.members.find((m) => m.userId === user.id);
   const canEdit = me?.role === "owner" || me?.role === "editor";
-  const view = useMemo(() => deriveTrip(bundle), [bundle]);
   return (
     <div className="grid gap-5 px-[max(3vw,14px)] pt-5 pb-16">
       {!canEdit && (
@@ -162,6 +162,7 @@ export function Overview({ bundle }: { bundle: TripBundle }) {
       <Section title={t("ready")}>
         <ReadyCheck view={view} />
       </Section>
+      <TravelGuide view={view} />
       {/* key: reset the form when the saved trip changes */}
       <AboutForm
         key={[bundle.trip.title, bundle.trip.description, bundle.trip.currency, bundle.trip.homeCurrency, bundle.trip.budgetAmount].join("|")}

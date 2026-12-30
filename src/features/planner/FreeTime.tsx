@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAddPlace, useProfile } from "@/data/hooks";
 import { freeWindows, gapIdeas, type FreeWindow } from "@/domain/gaps";
 import { buildPlaceItem } from "@/domain/item-ops";
-import { recommend, type Candidate } from "@/domain/recommend";
+import { candidateToPlace, recommend, type Candidate } from "@/domain/recommend";
 import { candidates, nearbyPoint } from "@/features/guides/Ideas";
 import { clock } from "@/lib/display";
 import { hasLatLng } from "@/lib/geo";
@@ -86,7 +86,7 @@ function WindowIdeas({ w, day, plan, trip: view }: IdeasProps & { trip: TripView
     const k = plan.items.indexOf(w.after);
     const sortKey = keyBetween(w.after.sortKey, plan.items[k + 1]?.sortKey ?? null);
     const item = {
-      ...buildPlaceItem(view.bundle, { dayPlanId: plan.plan.id }, { name: c.name, lat: c.lat, lng: c.lng, address: c.address, kind: c.kind }, crypto.randomUUID(), usual),
+      ...buildPlaceItem(view.bundle, { dayPlanId: plan.plan.id }, candidateToPlace(c), crypto.randomUUID(), usual),
       sortKey,
       startTime: fmtHM(start),
       durationMinutes: minutes,

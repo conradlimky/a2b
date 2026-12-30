@@ -1,7 +1,10 @@
 "use client";
 /** Guides: the public list, one guide, the trip's own guide, publish and unpublish. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { builtInGuide } from "@/city-packs/itineraries";
 import { copyGuideInto, type Guide } from "@/domain/guides";
+import type { NewTripInput } from "@/domain/trip-ops";
+import { bySortKey } from "@/lib/order";
 import { CITIES } from "@/lib/cities";
 import { auth, repository } from "./index";
 
@@ -12,7 +15,9 @@ export const guideKeys = {
 };
 
 export const useGuides = () => useQuery({ queryKey: guideKeys.all, queryFn: () => repository().listGuides() });
-export const useGuide = (slug: string) => useQuery({ queryKey: guideKeys.one(slug), queryFn: () => repository().getGuide(slug), retry: false });
+/** A city pack's own plan (D126) or, for any other slug, a published guide. */
+export const useGuide = (slug: string) =>
+  useQuery({ queryKey: guideKeys.one(slug), queryFn: async () => (await builtInGuide(slug)) ?? repository().getGuide(slug), retry: false });
 export const useTripGuide = (tripId: string) => useQuery({ queryKey: guideKeys.trip(tripId), queryFn: () => repository().guideForTrip(tripId) });
 
 export function usePublishGuide(tripId: string) {
@@ -28,6 +33,41 @@ export function useUnpublishGuide(tripId: string) {
   return useMutation({
     mutationFn: () => repository().unpublishGuide(tripId),
     onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: guideKeys.trip(tripId) }), qc.invalidateQueries({ queryKey: guideKeys.all })]),
+  });
+}
+
+/** A guide's plans, stops and day titles put onto a trip from its first day; the stops go in one request. */
+export async function addGuideTo(tripId: string, g: Guide) {
+  const repo = repository();
+  const b = await repo.getTrip(tripId);
+  if (!b) throw new Error("The new trip didn't open.");
+  const ops = copyGuideInto(b, g, () => crypto.randomUUID());
+  for (const p of ops.plans) await repo.addPlan(p);
+  await repo.addItems(ops.items);
+  const days = bySortKey(b.days);
+  for (const [k, d] of g.content.days.entries()) if (d.title && days[k] && !days[k].title) await repo.updateDay(tripId, days[k].id, { title: d.title });
+}
+
+/**
+ * A new trip, started from one of its city's own plans when `plan` names one (a built-in slug).
+ * The trip is kept when the plan couldn't be put in: `failed` says why.
+ */
+export function useCreateTripWith() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ input, plan }: { input: NewTripInput; plan: string | null }): Promise<{ id: string; failed: string | null }> => {
+      const id = await repository().createTrip(input);
+      if (!plan) return { id, failed: null };
+      try {
+        const g = await builtInGuide(plan);
+        if (!g) throw new Error("That plan couldn't be loaded.");
+        await addGuideTo(id, g);
+        return { id, failed: null };
+      } catch (e) {
+        return { id, failed: e instanceof Error ? e.message : String(e) };
+      }
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["trips"] }),
   });
 }
 
@@ -51,11 +91,7 @@ export function useCopyGuide() {
         owner: { userId: u.id, displayName: u.name },
         invites: [],
       });
-      const b = await repo.getTrip(id);
-      if (!b) throw new Error("The new trip didn't open.");
-      const ops = copyGuideInto(b, g, () => crypto.randomUUID());
-      for (const p of ops.plans) await repo.addPlan(p);
-      for (const i of ops.items) await repo.addItem(i);
+      await addGuideTo(id, g);
       return id;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["trips"] }),

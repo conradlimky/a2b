@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { NativeSelect } from "@/components/form";
 import { dayModel, finding, GRAPH_FROM, GRAPH_TO, type DayModel, type GraphMode } from "@/domain/day-graph";
-import { rushCount, rushQuorum } from "@/domain/traffic";
+import { rushCount, rushQuorum, spots } from "@/domain/traffic";
 import { DayGraph, ModeSwitch } from "@/features/graph/DayGraph";
 import { useGraphStore } from "@/features/graph/graph-store";
 import { useGraphText } from "@/features/graph/text";
@@ -19,6 +19,7 @@ import { skyColour, tempColour } from "@/lib/sky";
 import { altitudeAt } from "@/lib/sun";
 import { parseHM } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { anyFall } from "@/providers/weather";
 import { useTripWeather } from "./trip-weather";
 
 const X = (m: number) => ((m - GRAPH_FROM) / (GRAPH_TO - GRAPH_FROM)) * 100;
@@ -60,17 +61,18 @@ export function ConditionsGraph({ view }: { view: TripView }) {
           M: dayModel({
             date: d.date,
             sun: w?.sun ?? d.sun,
-            city: w ? w.city : view.city,
+            city: w ? w.city : d.city,
             normal: w?.daily ? { hi: w.daily.hi, lo: w.daily.lo } : d.normal,
             snowChance: w?.daily?.precipChance ?? d.snowChance,
-            anyFall: w?.daily?.basis === "past",
+            anyFall: w?.daily ? anyFall(w.daily) : d.anyFall && "typical",
             hours: w?.hours ?? null,
             stops: [],
             legs: [],
+            near: spots(d.plans[0]?.items ?? []),
           }),
         };
       }),
-    [dated, byDay, view.city],
+    [dated, byDay],
   );
   if (!day) return null;
   const M = models.find((x) => x.d === day)!.M;
@@ -92,7 +94,7 @@ export function ConditionsGraph({ view }: { view: TripView }) {
           <ModeSwitch place="conditions" />
         </span>
       </div>
-      <DayGraph key={day.day.id} day={day} plan={day.plans[0]} city={view.city} place="conditions" big />
+      <DayGraph key={day.day.id} day={day} plan={day.plans[0]} city={day.city} place="conditions" big />
       <p data-finding className="text-[15px] font-semibold">
         {fmtDay(day.date!)}: {parts.join("; ")}
       </p>

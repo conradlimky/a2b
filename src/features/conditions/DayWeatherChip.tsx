@@ -3,14 +3,14 @@
  * The weather in a day card's header: the live forecast when there is one for the date, else the
  * typical weather (the only figures with mock providers, or beyond the 16-day forecast).
  */
-import { CloudSnow } from "lucide-react";
+import { CloudRain, CloudSnow } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Thermo } from "@/design/Thermo";
 import type { DayView } from "@/features/planner/derive";
 import { fmtDeg } from "@/lib/format";
 import { useDayWeather } from "./trip-weather";
 
-export function DayWeatherChip({ view }: { view: Pick<DayView, "day" | "normal" | "snowChance"> }) {
+export function DayWeatherChip({ view }: { view: Pick<DayView, "day" | "normal" | "snowChance"> & Partial<Pick<DayView, "anyFall">> }) {
   const t = useTranslations("planner");
   const daily = useDayWeather(view.day.id)?.daily;
   // the city's own typical figures come with the trip; anything fetched beats them
@@ -31,7 +31,15 @@ export function DayWeatherChip({ view }: { view: Pick<DayView, "day" | "normal" 
               <span className="sr-only">{t("wetChance")}</span> {Math.round(live.precipChance * 100)}%
             </span>
           )
-        : view.snowChance != null && <span>❄ {Math.round(view.snowChance * 100)}%</span>}
+        : view.snowChance != null &&
+          (view.anyFall ? (
+            <span className="inline-flex items-center gap-1">
+              <CloudRain className="size-3.5" aria-hidden />
+              <span className="sr-only">{t("wetChance")}</span> {Math.round(view.snowChance * 100)}%
+            </span>
+          ) : (
+            <span>❄ {Math.round(view.snowChance * 100)}%</span>
+          ))}
       <span>{t(forecast ? "forecast" : "typical")}</span>
     </span>
   );

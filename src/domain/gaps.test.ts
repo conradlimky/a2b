@@ -63,6 +63,16 @@ describe("what fits", () => {
     expect(fitInto(w, { ...c, hours: { timezone: "Asia/Seoul", periods: [{ day: 1, open: 600, close: 1200 }] } }, 1)?.hoursKnown).toBe(true);
     expect(openFor(c, 1, 600, 660)).toBeNull();
   });
+  it("hours by weekday and the place's own visit time count too", () => {
+    const c = at(forest.lat! + 0.002, forest.lng!, { hoursText: "Mon 12:00–22:00; Tue–Sun 09:00–22:00" });
+    expect(fitInto(w, c, 1)).toBeNull();
+    expect(fitInto(w, c, 2)?.hoursKnown).toBe(true);
+    expect(fitInto(w, c, null)?.hoursKnown).toBe(false);
+    expect(openFor({ ...c, hoursText: "Mon–Sun 11:00–14:00, 17:00–22:00" }, 3, 1020, 1080)).toBe(true);
+    expect(openFor({ ...c, hoursText: "Mon–Sun 11:00–14:00, 17:00–22:00" }, 3, 840, 900)).toBe(false);
+    expect(fitInto(w, { ...c, minutes: 20 }, 2)?.minutes).toBe(20);
+    expect(fitInto(w, { ...c, minutes: 600 }, 2)).toBeNull();
+  });
   it("ranks by time on the move and keeps the best few", () => {
     const cs = [at(forest.lat! + 0.01, forest.lng!, { name: "far" }), at(forest.lat! + 0.001, forest.lng!, { name: "near" }), at(37.2, 127.6, { name: "too far" })];
     expect(gapIdeas(w, cs, 1).map((x) => x.c.name)).toEqual(["near", "far"]);

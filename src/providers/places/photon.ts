@@ -151,7 +151,8 @@ export const photonPlaces: PlacesProvider = {
   },
   resolveText(text, near) {
     const run = queue.then(async () => {
-      const [known] = await builtIn(text, near);
+      // as when typing: a built-in place that only matches by its address isn't the one meant
+      const [known] = (await builtIn(text, near)).filter((s) => rank(s.name, text) < 3);
       if (known) return mockPlaces.details(known.providerPlaceId);
       return ((await search(text, near, quiet)) ?? []).find((d) => !near || haversineKm(near, d.location) <= REACH_KM) ?? null;
     });

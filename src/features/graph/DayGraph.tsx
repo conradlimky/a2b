@@ -9,7 +9,9 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CityPack } from "@/city-packs/types";
 import { clamp, dayModel, GRAPH_FROM, GRAPH_MODES, GRAPH_TO, readout, type GraphLeg } from "@/domain/day-graph";
+import { spots } from "@/domain/traffic";
 import { useDayWeather } from "@/features/conditions/trip-weather";
+import { anyFall } from "@/providers/weather";
 import type { DayView, PlanView } from "@/features/planner/derive";
 import type { Leg } from "@/features/planner/legs";
 import { useSun } from "@/design/sun-store";
@@ -79,10 +81,11 @@ export function DayGraph({ day, plan, legs, city, place, big = false }: Props) {
       city: w ? w.city : city,
       normal: w?.daily ? { hi: w.daily.hi, lo: w.daily.lo } : day.normal,
       snowChance: w?.daily?.precipChance ?? day.snowChance,
-      anyFall: w?.daily?.basis === "past",
+      anyFall: w?.daily ? anyFall(w.daily) : day.anyFall && "typical",
       hours: w?.hours ?? null,
       stops,
       legs: graphLegs,
+      near: spots(plan.items),
     });
   }, [day, plan, legs, city, w]);
 

@@ -1,5 +1,6 @@
 /** Pure view-model for the planner: everything a day card, the hero and the map need, computed once per trip. */
-import { cityPackById, type CityPack } from "@/city-packs";
+import { cityPackAt, cityPackById, tripPackId, type CityPack } from "@/city-packs";
+import { dayLocation, normalChance } from "@/domain/conditions";
 import type {
   Day,
   DayPlan,
@@ -28,16 +29,23 @@ export interface DayView {
   tz: string;
   sun: SunDay | null;
   plans: PlanView[];
+  /** the pack where the day is, else the trip's (D127): its holidays, rush hours, events and last trains */
+  city: CityPack | null;
   holiday: string | null;
   normal: { hi: number; lo: number; source: string } | null;
   snowChance: number | null;
+  /** `snowChance` counts days with any rain or snow, not only snow (the month has no snowy days to speak of) */
+  anyFall: boolean;
   /** stays that night (with night n of m) and stays checking out that morning */
   stays: ReturnType<typeof staysOn>;
 }
 
 export interface TripView {
   bundle: TripBundle;
+  /** the trip's own city pack; each day has its own `city` */
   city: CityPack | null;
+  /** every pack a day of the trip uses, the trip's own first */
+  cities: CityPack[];
   days: DayView[];
   reservations: Reservation[];
   stopCount: number;
@@ -50,9 +58,10 @@ const daysInMonth = (date: string) =>
     Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)), 0),
   ).getUTCDate();
 
+/** Reads only packs that have been loaded: wait for them first (`useTripView`). */
 export function deriveTrip(bundle: TripBundle): TripView {
   const { trip } = bundle;
-  const city = cityPackById(trip.cityPack);
+  const city = cityPackById(tripPackId(trip));
   const center = trip.center ?? city?.center ?? null;
   const days = bySortKey(bundle.days).map((day, k): DayView => {
     const date =
@@ -67,9 +76,11 @@ export function deriveTrip(bundle: TripBundle): TripView {
     );
     // primary first, then B, C…
     plans.sort((a, b) => Number(b.plan.isPrimary) - Number(a.plan.isPrimary));
-    const month = date ? Number(date.slice(5, 7)) : null;
-    const n = month != null ? city?.normals[month]?.[0] : undefined;
-    const snow = month != null ? city?.snowDays[month] : undefined;
+    const stays = date ? staysOn(bundle.reservations, date) : { sleeping: [], checkOut: [] };
+    const at = dayLocation(plans[0]?.items ?? [], stays.sleeping.map((s) => s.reservation), null);
+    const here = (at && cityPackAt(at)) ?? city;
+    const n = date ? here?.normals[Number(date.slice(5, 7))]?.[0] : undefined;
+    const fall = date && n ? normalChance(n, daysInMonth(date)) : null;
     return {
       day,
       n: k + 1,
@@ -78,10 +89,12 @@ export function deriveTrip(bundle: TripBundle): TripView {
       tz,
       sun: date && center ? sunTimes(date, center.lat, center.lng, tz) : null,
       plans,
-      holiday: (date && city?.holidays[date]) || null,
+      city: here,
+      holiday: (date && here?.holidays[date]) || null,
       normal: n ? { hi: n.hi, lo: n.lo, source: n.source } : null,
-      snowChance: date && snow != null ? snow / daysInMonth(date) : null,
-      stays: date ? staysOn(bundle.reservations, date) : { sleeping: [], checkOut: [] },
+      snowChance: fall?.chance ?? null,
+      anyFall: fall?.anyFall ?? false,
+      stays,
     };
   });
   const primaryItems = days.flatMap((d) => d.plans[0]?.items ?? []);
@@ -92,6 +105,7 @@ export function deriveTrip(bundle: TripBundle): TripView {
   return {
     bundle,
     city,
+    cities: [...new Set([city, ...days.map((d) => d.city)])].filter((c): c is CityPack => !!c),
     days,
     reservations: [...bundle.reservations].sort((a, b) =>
       (a.startAt ?? "").localeCompare(b.startAt ?? ""),

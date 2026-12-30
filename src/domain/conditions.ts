@@ -1,4 +1,5 @@
 /** Conditions per day: where the day happens, what to wear, and the trip's extremes. Pure. */
+import type { ClimateNormal } from "@/city-packs/types";
 import type { LatLng } from "@/lib/geo";
 import type { Item, Reservation } from "@/domain/types";
 
@@ -13,6 +14,16 @@ export function dayLocation(items: Item[], sleeping: Reservation[], fallback: La
   }
   const stay = sleeping.find((r) => r.lat != null && r.lng != null);
   return stay ? { lat: stay.lat!, lng: stay.lng! } : fallback;
+}
+
+/**
+ * The share of a month's days with snow, or with any rain or snow where snow is rare or not
+ * counted (under one snowy day a month).
+ */
+export function normalChance(n: Pick<ClimateNormal, "wetDays" | "snowDays">, days: number): { chance: number; anyFall: boolean } | null {
+  const snowy = n.snowDays != null && (n.snowDays >= 1 || n.wetDays == null);
+  const count = snowy ? n.snowDays : n.wetDays;
+  return count == null ? null : { chance: count / days, anyFall: !snowy };
 }
 
 /** Days within ~25 km share one weather request (0.25° grid). */

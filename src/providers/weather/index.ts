@@ -1,4 +1,5 @@
-import { cityPackAt } from "@/city-packs";
+import { loadPackAt } from "@/city-packs";
+import { normalChance } from "@/domain/conditions";
 import type { HourWeather } from "@/domain/day-graph";
 import type { LatLng } from "@/lib/geo";
 
@@ -11,6 +12,8 @@ export interface DailyWeather {
   snowCm: number | null;
   /** "forecast" from a live model, "normal" from climate averages (chance = snow), "past" from recent years' records (chance = any rain or snow) */
   basis: "forecast" | "normal" | "past";
+  /** a "normal" whose chance counts days with any rain or snow: the month has no snowy days to speak of */
+  wet?: true;
   source: string;
 }
 
@@ -27,18 +30,20 @@ export interface WeatherProvider {
   hourly(at: LatLng, dates: string[]): Promise<HourlyWeather[]>;
 }
 
-/** Climate normals from the city pack (KMA first), with a snowy-day share as the chance. */
+/** Whose chance counts any rain or snow, not only snow: past records, or long-run averages ("typical") of wet days. */
+export const anyFall = (w: DailyWeather | null | undefined): boolean | "typical" => w?.basis === "past" || (w?.basis === "normal" && !!w.wet && "typical");
+
+/** Climate normals from the city pack (the national weather service first), with the share of snowy or wet days as the chance. */
 export const mockWeather: WeatherProvider = {
   id: "mock",
   async daily(at, dates) {
-    const city = cityPackAt(at);
+    const city = await loadPackAt(at);
     return dates.flatMap((date) => {
       const month = Number(date.slice(5, 7));
       const n = city?.normals[month]?.[0];
       if (!n) return [];
-      const days = new Date(Date.UTC(Number(date.slice(0, 4)), month, 0)).getUTCDate();
-      const snow = city?.snowDays[month];
-      return [{ date, hi: n.hi, lo: n.lo, precipChance: snow != null ? snow / days : null, snowCm: null, basis: "normal" as const, source: `${n.source} 1991–2020 normals` }];
+      const fall = normalChance(n, new Date(Date.UTC(Number(date.slice(0, 4)), month, 0)).getUTCDate());
+      return [{ date, hi: n.hi, lo: n.lo, precipChance: fall?.chance ?? null, snowCm: null, basis: "normal" as const, source: n.label, ...(fall?.anyFall && { wet: true as const }) }];
     });
   },
   async hourly() {

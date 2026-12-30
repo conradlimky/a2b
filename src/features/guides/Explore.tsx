@@ -1,9 +1,10 @@
 "use client";
-/** /explore: published guides, searchable by title or place. */
+/** /explore: published guides and each city's own 1, 3 and 5-day plans (D126), searchable by title or place. */
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { cityGuides } from "@/city-packs/itineraries";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGuides } from "@/data/guide-hooks";
 import { PageHead } from "@/design/PageHead";
@@ -24,6 +25,7 @@ export function Explore() {
   const [q, setQ] = useState("");
   const needle = q.trim().toLowerCase();
   const shown = (data ?? []).filter((g) => !needle || `${g.title} ${g.destinationLabel} ${g.summary}`.toLowerCase().includes(needle));
+  const cities = cityGuides().filter(({ city, plans }) => !needle || `${city.name} ${plans.map((p) => `${p.title} ${p.summary}`).join(" ")}`.toLowerCase().includes(needle));
   return (
     <>
       <PageHead place={PAGE.explore} title={t("title")} toys={TOYS} actions={<><NotificationBell /><UserMenu /></>} />
@@ -36,7 +38,7 @@ export function Explore() {
           </label>
         {isPending ? (
           <Skeleton className="h-40" />
-        ) : shown.length === 0 ? (
+        ) : shown.length === 0 ? cities.length > 0 ? null : (
           <p className="rounded-2xl border-2 border-dashed border-line p-6 text-center text-mute">{needle ? t("noMatch") : t("empty")}</p>
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2">
@@ -49,6 +51,23 @@ export function Explore() {
                 <p className="mt-1 text-[14px] font-bold">{g.destinationLabel}</p>
                 {g.summary && <p className="mt-2 text-[14px]">{g.summary}</p>}
                 <p className="num mt-2 text-[13px] font-semibold">{t("meta", { days: g.dayCount, stops: g.stopCount, author: g.authorName || t("someone") })}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {cities.length > 0 && (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {cities.map(({ city, plans }) => (
+              <li key={city.id} className="ground grid content-end gap-2 overflow-hidden rounded-[20px] border-[2.5px] border-edge p-4 shadow-[0_4px_0_var(--edge)]" style={groundStyle(caseGround(city.id))} data-city-guide={city.id}>
+                <h2 className="a2b-title text-[22px]">{city.name}</h2>
+                <p className="flex flex-wrap gap-2">
+                  {plans.map((p) => (
+                    <Link key={p.slug} href={`/guides/${p.slug}`} className="panel-flat num inline-flex min-h-11 items-center rounded-full px-3.5 text-[14px] font-bold hover:underline">
+                      {t("cityDays", { days: p.dayCount })}
+                      <span className="sr-only"> · {city.name}</span>
+                    </Link>
+                  ))}
+                </p>
               </li>
             ))}
           </ul>

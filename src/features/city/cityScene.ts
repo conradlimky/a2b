@@ -1,6 +1,6 @@
 /** The mini city: toy buildings on a board, streets between them, each day's route and numbered pins on top. */
 import {
-  BoxGeometry, BufferGeometry, Color, Euler, ExtrudeGeometry, Float32BufferAttribute, Group, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  Box3, BoxGeometry, BufferGeometry, Color, Euler, ExtrudeGeometry, Float32BufferAttribute, Group, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   MOUSE, Quaternion, Shape, Sprite, SpriteMaterial, TOUCH, Vector3, type Material, type Object3D,
 } from "three";
 import { MapControls } from "three/examples/jsm/controls/MapControls.js";
@@ -124,7 +124,11 @@ function pinMaterial(glyph: string, colour: string): SpriteMaterial {
 
 export function buildCity(plan: CityPlan, opts: { snowy: boolean; blossom: boolean }) {
   return async (stage: Stage): Promise<{ scene: CityScene; dispose: () => void }> => {
-    const [parts] = await Promise.all([loadModels("city"), fontReady()]);
+    // a landmark's file is fetched only when the plan has one of that city's; without it the shared building stands in
+    const ids = [...new Set(plan.plots.flatMap((p) => (p.model.includes("/") ? [p.model.split("/")[0]] : [])))];
+    const [shared, own] = await Promise.all([loadModels("city"), Promise.all(ids.map((id) => loadModels(`cities/${id}`).catch(() => null))), fontReady()]);
+    const parts = new Map(shared);
+    ids.forEach((id, i) => own[i]?.forEach((o, name) => parts.set(`${id}/${name}`, o)));
     const cam = stage.camera;
     cam.fov = 28;
     const floor = board(plan, opts.snowy);
@@ -147,11 +151,16 @@ export function buildCity(plan: CityPlan, opts: { snowy: boolean; blossom: boole
       }
 
     // the trip's own places: also in batches, but each can grow, shrink and hop
-    interface Built { plot: Plot; batch: { im: InstancedMesh; local: Matrix4 }[]; slot: number; size: number; goal: number; tall: number; top: Group; grow: number }
+    interface Built { plot: Plot; batch: { im: InstancedMesh; local: Matrix4 }[]; slot: number; size: number; goal: number; tall: number; wide: number; top: Group; grow: number }
     const built: Built[] = new Array(plan.plots.length);
-    for (const [name, idx] of Map.groupBy([...plan.plots.keys()], (i) => plan.plots[i].model)) {
+    const drawn = (p: Plot) => (parts.has(p.model) ? p.model : p.plain);
+    for (const [name, idx] of Map.groupBy([...plan.plots.keys()], (i) => drawn(plan.plots[i]))) {
       const ps = pieces(make(parts, name));
-      const tall = Math.max(...ps.map(({ mesh, local }) => (mesh.geometry.boundingBox ?? (mesh.geometry.computeBoundingBox(), mesh.geometry.boundingBox!)).clone().applyMatrix4(local).max.y));
+      const box = new Box3();
+      for (const { mesh, local } of ps) box.union((mesh.geometry.boundingBox ?? (mesh.geometry.computeBoundingBox(), mesh.geometry.boundingBox!)).clone().applyMatrix4(local));
+      const tall = box.max.y;
+      // a landmark is pointed at over all of its ground; the shared buildings keep their one size
+      const wide = name.includes("/") ? Math.max(2.1, 2 * Math.max(-box.min.x, box.max.x, -box.min.z, box.max.z)) : 2.1;
       const batch = ps.map(({ mesh, local }) => {
         const im = new InstancedMesh(mesh.geometry, mesh.material as Material, idx.length);
         im.castShadow = im.receiveShadow = true;
@@ -164,14 +173,15 @@ export function buildCity(plan: CityPlan, opts: { snowy: boolean; blossom: boole
         const top = new Group();
         top.position.set(plot.x, tall + 0.2, plot.z);
         stage.world.add(top);
-        built[i] = { plot, batch, slot, size: 1, goal: 1, tall, top, grow: stage.reduced ? 1 : -0.012 * i };
+        built[i] = { plot, batch, slot, size: 1, goal: 1, tall, wide, top, grow: stage.reduced ? 1 : -0.012 * i };
       });
     }
     const batches = new Set(built.flatMap((b) => b.batch.map((x) => x.im)));
     // simple blocks to point at instead of thousands of triangles
     const targets = new InstancedMesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial(), Math.max(1, built.length));
-    built.forEach((b, i) => targets.setMatrixAt(i, m4.makeScale(2.1, b.tall, 2.1).setPosition(b.plot.x, b.tall / 2, b.plot.z)));
+    built.forEach((b, i) => targets.setMatrixAt(i, m4.makeScale(b.wide, b.tall, b.wide).setPosition(b.plot.x, b.tall / 2, b.plot.z)));
     targets.visible = false;
+    stage.renderer.domElement.dataset.cityLandmarks = [...new Set(plan.plots.map(drawn).filter((m) => m.includes("/")))].sort().join(" ");
     targets.updateMatrixWorld(true);
     stage.scene.add(targets);
 

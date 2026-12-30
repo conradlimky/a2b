@@ -1,14 +1,15 @@
 "use client";
-/** "Whole day in Google Maps / Kakao Map": the plan's stops as one route (or parts, for long days). */
+/** "Whole day in Kakao Map / Google Maps": the plan's stops as one route (or parts, for long days), in the country's app and Google. */
 import { ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PlanView } from "@/features/planner/derive";
+import type { DirectionsId } from "@/providers/directions";
 import { providers } from "@/providers/registry";
 import { dayRouteLinks } from "./route-links";
 
-export function DayRouteLinks({ plan, kakao }: { plan: PlanView; kakao: boolean }) {
+export function DayRouteLinks({ plan, app }: { plan: PlanView; app: DirectionsId }) {
   const t = useTranslations("export.route");
-  const sets = (kakao ? (["kakao", "google"] as const) : (["google"] as const)).map((k) => ({
+  const sets = [...new Set<DirectionsId>([app, "google"])].map((k) => ({
     k,
     urls: dayRouteLinks(plan, providers().directions(k)),
   }));

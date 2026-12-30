@@ -3,6 +3,7 @@
  * windows from the city pack's multi-source consensus, and crowd events.
  */
 import type { CityPack, CrowdEvent } from "@/city-packs/types";
+import { haversineKm, type LatLng } from "@/lib/geo";
 
 const weekday = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay();
 
@@ -44,8 +45,18 @@ export function commuterDay(city: CityPack | null, date: string | null): DayKind
 export const rushOn = (city: CityPack | null, date: string | null) =>
   commuterDay(city, date).commute ? rushWindows(city) : [];
 
-/** Crowd events on `date`, plus the tail of yesterday's events that run past midnight (shifted to today's clock). */
-export function eventsOn(city: CityPack | null, date: string | null): CrowdEvent[] {
+type Spot = { lat: number | null; lng: number | null };
+/** Where a day or a leg is, for `eventsOn`: the stops that have a place on the map. */
+export const spots = (items: Spot[]): LatLng[] => items.flatMap((i) => (i.lat != null && i.lng != null ? [{ lat: i.lat, lng: i.lng }] : []));
+
+/** An event reaches whoever has a spot inside its area; with no spots at all, the whole city counts. */
+export const eventNear = (e: CrowdEvent, near: LatLng[]) => !near.length || near.some((p) => haversineKm(p, e.center) <= e.radiusKm);
+
+/**
+ * Crowd events on `date`, plus the tail of yesterday's events that run past midnight (shifted to
+ * today's clock). `near`: only those whose area holds one of these spots.
+ */
+export function eventsOn(city: CityPack | null, date: string | null, near: LatLng[] = []): CrowdEvent[] {
   if (!city || !date) return [];
   const prev = new Date(`${date}T12:00:00Z`);
   prev.setUTCDate(prev.getUTCDate() - 1);
@@ -53,18 +64,18 @@ export function eventsOn(city: CityPack | null, date: string | null): CrowdEvent
   return [
     ...city.events.filter((e) => e.date === y && e.to > 1440).map((e) => ({ ...e, from: 0, to: e.to - 1440 })),
     ...city.events.filter((e) => e.date === date),
-  ];
+  ].filter((e) => eventNear(e, near));
 }
 
 /** The event (if any) whose window holds `minute` on `date`. */
-export const eventAt = (city: CityPack | null, date: string | null, minute: number) =>
-  eventsOn(city, date).find((e) => e.from <= minute && minute < e.to) ?? null;
+export const eventAt = (city: CityPack | null, date: string | null, minute: number, near: LatLng[] = []) =>
+  eventsOn(city, date, near).find((e) => e.from <= minute && minute < e.to) ?? null;
 
-/** What a leg leaving at `depart` runs into: the weekday rush and/or a crowd event. */
-export function legTraffic(city: CityPack | null, date: string | null, depart: number | null) {
+/** What a leg leaving `from` at `depart` runs into: the weekday rush and/or a crowd event around it. */
+export function legTraffic(city: CityPack | null, date: string | null, depart: number | null, from?: LatLng) {
   if (depart == null) return { rush: false, event: null };
   return {
     rush: rushOn(city, date).some(([a, b]) => a <= depart && depart < b),
-    event: eventAt(city, date, depart),
+    event: eventAt(city, date, depart, from ? [from] : []),
   };
 }

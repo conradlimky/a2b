@@ -97,11 +97,24 @@ export function moveTo(b: TripBundle, itemId: string, t: Target): ItemPatch {
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
-/** "08:00–22:00" when every open day has the same hours, else "" (the drawer shows the full table). */
+export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/**
+ * "08:00–22:00" when every open day has the same hours, else by weekday from Monday:
+ * "Mon–Thu 09:00–17:00; Fri 09:00–21:00; Sat 11:00–14:00, 17:00–22:00" (`hoursOn` in warnings.ts reads both).
+ */
 export function hoursText(h: OpeningHours | null): string {
   if (!h?.periods.length) return "";
-  const spans = new Set(h.periods.map((p) => `${hhmm(p.open)}–${hhmm(p.close)}`));
-  return spans.size === 1 ? [...spans][0] : "";
+  const on = (day: number) => h.periods.filter((p) => p.day === day).sort((a, b) => a.open - b.open).map((p) => `${hhmm(p.open)}–${hhmm(p.close)}`).join(", ");
+  const days = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day, spans: on(day) })).filter((d) => d.spans);
+  if (days.every((d) => d.spans === days[0].spans) && !days[0].spans.includes(",")) return days[0].spans;
+  const runs: { from: number; to: number; spans: string }[] = [];
+  for (const d of days) {
+    const last = runs.at(-1);
+    if (last && last.spans === d.spans && (last.to + 1) % 7 === d.day) last.to = d.day;
+    else runs.push({ from: d.day, to: d.day, spans: d.spans });
+  }
+  return runs.map((r) => `${WEEKDAYS[r.from]}${r.to === r.from ? "" : `–${WEEKDAYS[r.to]}`} ${r.spans}`).join("; ");
 }
 
 /** Weekdays (0 = Sunday) with no opening period. */

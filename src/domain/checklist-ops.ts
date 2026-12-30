@@ -34,7 +34,10 @@ export function stillToBuy(c: Checklist): Map<string, number> {
   return out;
 }
 
-const SYMBOL: Record<string, string> = { "₩": "KRW", "¥": "JPY", $: "USD", "€": "EUR", "£": "GBP" };
+const SYMBOL: Record<string, string> = { "₩": "KRW", "¥": "JPY", $: "USD", "€": "EUR", "£": "GBP", "฿": "THB", "₫": "VND", "₱": "PHP", "₹": "INR" };
+const DOLLARS = ["USD", "SGD", "AUD", "NZD", "CAD", "HKD", "TWD"];
+/** "$" on a dollar trip is that trip's dollar, and "¥" on a yuan trip is yuan */
+const ofSymbol = (sym: string, trip: string) => ((sym === "$" && DOLLARS.includes(trip)) || (sym === "¥" && trip === "CNY") ? trip : SYMBOL[sym]);
 
 /**
  * "Crampons, ₩20,000" / "Ticket, $495" / "Pocket wifi, 4200 JPY" → text + amount; anything else is
@@ -42,8 +45,8 @@ const SYMBOL: Record<string, string> = { "₩": "KRW", "¥": "JPY", $: "USD", "�
  */
 export function parsePriced(text: string, fallback: string): { text: string; amount: number | null; currency: string | null } {
   const t = text.trim();
-  const sym = /^(.*?),\s*([₩¥$€£])\s?([\d,]+(?:\.\d+)?)$/.exec(t);
-  if (sym) return { text: sym[1].trim(), amount: Number(sym[3].replace(/,/g, "")), currency: SYMBOL[sym[2]] };
+  const sym = /^(.*?),\s*([₩¥$€£฿₫₱₹])\s?([\d,]+(?:\.\d+)?)$/.exec(t);
+  if (sym) return { text: sym[1].trim(), amount: Number(sym[3].replace(/,/g, "")), currency: ofSymbol(sym[2], fallback) };
   const code = /^(.*?),\s*([\d,]+(?:\.\d+)?)\s*([A-Z]{3})?$/.exec(t);
   if (code) return { text: code[1].trim(), amount: Number(code[2].replace(/,/g, "")), currency: code[3] ?? fallback };
   return { text: t, amount: null, currency: null };

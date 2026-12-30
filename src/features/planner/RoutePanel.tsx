@@ -2,25 +2,21 @@
 /** A leg's route panel (D62): the steps of a looked-up route, and where each figure comes from. */
 import { ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { seoulTaxiBand } from "@/city-packs/seoul";
 import type { CityPack, CrowdEvent, RouteStep } from "@/city-packs/types";
-import { Money } from "@/features/budget/MoneyText";
 import { clock, fmtKm } from "@/lib/display";
 import { textOn } from "@/lib/colour";
 import { fmtDuration } from "@/lib/time";
-import type { NamedPoint } from "@/providers/directions";
+import type { DirectionsId, NamedPoint } from "@/providers/directions";
 import { providers } from "@/providers/registry";
 import { SPEED_KMH } from "@/providers/routing/usual";
+import { FareBasis } from "./FareBasis";
 import type { Leg } from "./legs";
 
-/** Seoul subway line colours (official), for the step chips. */
-const LINE: Record<string, string> = {
-  "1": "#0052A4", "2": "#00A84D", "3": "#EF7C1C", "4": "#00A5DE", "5": "#996CAC", "6": "#CD7C2F",
-  "7": "#747F00", "8": "#E6186C", "9": "#BDB092", S: "#D4003B", K: "#0054A6", U: "#B0CE18",
-};
-const LINE_NAME: Record<string, string> = { S: "Sinbundang", K: "Gyeonggang", U: "Ui-Sinseol" };
+/** A line nobody gave a colour, and buses (their numbers aren't the metro's line codes). */
+const PLAIN = "#666666";
+const BUS = "#0068B7";
 
-function Step({ s }: { s: RouteStep }) {
+function Step({ s, lines }: { s: RouteStep; lines: CityPack["lines"] }) {
   const t = useTranslations("route");
   const chip = (label: string, bg: string) => (
     <span className="min-w-14 rounded px-1.5 py-0.5 text-center text-[11.5px] font-bold" style={{ background: bg, color: textOn(bg) }}>
@@ -36,9 +32,10 @@ function Step({ s }: { s: RouteStep }) {
   );
   if (s.kind === "walk") return row(chip(t("walkChip"), "#8A94A3"), t("walkStep", { distance: fmtKm(s.metres) }), s.minutes);
   if (s.kind === "hike") return row(chip(t("hikeChip"), "#4d7c0f"), s.text, s.minutes);
-  if (s.kind === "intercity") return row(chip(t("busChip"), "#5b4bb7"), `${s.label}: ${t("lineStep", { from: s.from, to: s.to })}`, s.minutes);
-  const label = s.kind === "subway" ? LINE_NAME[s.line] ?? t("line", { line: s.line }) : t("bus", { line: s.line });
-  const bg = s.kind === "subway" ? LINE[s.line] ?? "#666666" : "#0068B7";
+  if (s.kind === "intercity") return row(chip(t(s.mode === "train" ? "trainChip" : "busChip"), "#5b4bb7"), `${s.label}: ${t("lineStep", { from: s.from, to: s.to })}`, s.minutes);
+  const line = s.kind === "subway" && Object.hasOwn(lines, s.line) ? lines[s.line] : null;
+  const label = s.kind === "bus" ? t("bus", { line: s.line }) : line?.name ?? t("line", { line: s.line });
+  const bg = s.kind === "bus" ? BUS : line?.colour ?? PLAIN;
   return row(chip(label, bg), <>{t("lineStep", { from: s.from, to: s.to })}<span className="text-mute"> · {t("stops", { count: s.stops })}</span></>, s.minutes);
 }
 
@@ -47,38 +44,38 @@ interface Props {
   leg: Leg;
   from: NamedPoint;
   to: NamedPoint;
+  /** the pack where the leg starts, else the day's: its fare tables, line colours and stored routes */
   city: CityPack | null;
+  /** the map app of the country the leg starts in */
+  app: DirectionsId;
   event: CrowdEvent | null;
   currency: string;
 }
 
-export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) {
+export function RoutePanel({ id, leg, from, to, city, app, event, currency }: Props) {
   const t = useTranslations("route");
+  const apps = useTranslations("export.route");
   const { route, mode } = leg;
-  const seoul = city?.id === "seoul";
   const routed = route.quality === "routed";
-  const m = (n: number) => <Money amount={n} currency={currency} />;
-  const directions = city?.directions ?? "google";
-  const url = providers().directions(directions).url(from, to, mode);
+  const url = providers().directions(app).url(from, to, mode);
   const changes = route.steps.filter((s) => s.kind === "subway" || s.kind === "bus").length - 1;
-  let basis: React.ReactNode;
+  // how the time was reached when nobody looked the journey up; a fare only where the pack has a table for it
+  let basis: string | null = null;
   if (mode === "walk") basis = t("walk");
-  else if (!seoul) basis = routed ? null : mode === "transit" ? t("genericTransit") : t("generic", { speed: SPEED_KMH[mode] });
-  else if (mode === "transit")
-    basis = route.quality === "known" ? null : t.rich("transitTable", { fare: () => m(route.fare ?? 0), distance: fmtKm(route.meters) });
-  else if (mode === "drive") {
-    const b = seoulTaxiBand(leg.depart);
-    basis = t.rich("taxi", { band: t(`bands.${b.band}`), base: () => m(b.base), step: () => m(b.step) });
-  } else basis = t.rich("bike", { fee: () => m(1000) });
+  else if (route.quality === "estimate")
+    basis =
+      mode !== "transit" ? t("time.speed", { speed: SPEED_KMH[mode] })
+      : route.fare != null && city?.routesFrom ? t("time.looked", { app: city.routesFrom })
+      : t("time.transit");
   return (
     <div id={id} data-route-panel className="mb-1 ml-6 grid gap-2 rounded-lg border-2 border-line bg-sunk/50 p-3 text-[13px] text-mute">
       {leg.depart != null && <p className="num font-semibold text-ink">{t("leaves", { time: clock(leg.depart) })}</p>}
       {route.quality === "known" && route.steps.length > 0 && (
         <>
           <p>
-            <b className="text-ink">{t("knownTitle")}</b> · {t("knownMeta", { changes: Math.max(0, changes), date: city?.routesCheckedOn ?? "" })}
+            <b className="text-ink">{city?.routesFrom ? t("knownTitle", { app: city.routesFrom }) : t("knownTitleAny")}</b> · {t("knownMeta", { changes: Math.max(0, changes), date: city?.routesCheckedOn ?? "" })}
           </p>
-          <ol className="grid">{route.steps.map((s, k) => <Step key={k} s={s} />)}</ol>
+          <ol className="grid">{route.steps.map((s, k) => <Step key={k} s={s} lines={city?.lines ?? {}} />)}</ol>
         </>
       )}
       {routed && (
@@ -90,10 +87,11 @@ export function RoutePanel({ id, leg, from, to, city, event, currency }: Props) 
         </p>
       )}
       {basis && <p>{basis}</p>}
+      <FareBasis leg={leg} city={city} currency={currency} />
       {event && <p className="text-ink">{t("event", { title: event.title, detail: event.detail })}</p>}
       <a href={url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1 font-semibold text-action hover:underline">
         <ExternalLink aria-hidden className="size-3.5" />
-        {t("open", { app: directions === "kakao" ? "Kakao Map" : "Google Maps" })}
+        {t("open", { app: apps(app) })}
       </a>
     </div>
   );

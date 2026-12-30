@@ -3,7 +3,7 @@ import { tripContext, systemPrompt } from "@/domain/ai/context";
 import { AI_TOOLS } from "@/domain/ai/tools";
 /** Contract tests: every mock provider honours its interface with no network and no keys. */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { seoulTaxiFare, seoulTransitFare } from "@/city-packs/seoul";
+import { seoulTaxiFare, seoulTransitFare } from "@/city-packs/seoul.fixture";
 import { hourlyFrom } from "./weather";
 import { createProviders } from "./registry";
 import { googleDirections, kakaoDirections } from "./directions";
@@ -115,6 +115,9 @@ describe("directions links", () => {
   });
 });
 
+/** no city pack reaches Iceland */
+const REYKJAVIK = { lat: 64.1466, lng: -21.9426 };
+
 describe("fx, weather, flights, ai, email (mocks)", () => {
   it("converts with a fixed table", async () => {
     const r = await P.fx.rate("KRW", "SGD", "2026-12-26");
@@ -174,7 +177,7 @@ describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
     expect(r[1].lo).toBeLessThan(0);
   });
 
-  it("typical weather away from Seoul: the last five years' records around the date", async () => {
+  it("typical weather where there is no city pack: the last five years' records around the date", async () => {
     vi.setSystemTime(new Date("2026-12-27T03:00:00Z"));
     const asked: string[] = [];
     vi.stubGlobal("fetch", async (u: URL) => {
@@ -184,11 +187,11 @@ describe("live providers (NEXT_PUBLIC_PROVIDER_SET=open)", () => {
       const time = Array.from({ length: 7 }, (_, k) => new Date(Date.UTC(y, 3, 1 + k)).toISOString().slice(0, 10));
       return Response.json({ daily: { time, temperature_2m_max: time.map(() => y - 2010), temperature_2m_min: time.map((_, k) => (k ? 5 : null)), precipitation_sum: time.map((_, k) => (k === 1 ? 4 : 0.2)) } });
     });
-    const r = await createProviders("open").weather.daily({ lat: 35.6948, lng: 139.7016 }, ["2027-04-04"]);
+    const r = await createProviders("open").weather.daily(REYKJAVIK, ["2027-04-04"]);
     expect(asked).toEqual([2026, 2025, 2024, 2023, 2022].map((y) => `archive-api.open-meteo.com ${y}-04-01 ${y}-04-07`));
     expect(r).toEqual([{ date: "2027-04-04", hi: 14.5, lo: 5, precipChance: 1 / 6, snowCm: null, basis: "past", source: "Open-Meteo records, 5 years" }]);
     vi.stubGlobal("fetch", async () => { throw new Error("offline"); });
-    expect(await createProviders("open").weather.daily({ lat: 35.6948, lng: 139.7016 }, ["2027-04-04"])).toEqual([]);
+    expect(await createProviders("open").weather.daily(REYKJAVIK, ["2027-04-04"])).toEqual([]);
   });
 
   it("finds cities worldwide, with their time zone and currency, after the ones built in", async () => {

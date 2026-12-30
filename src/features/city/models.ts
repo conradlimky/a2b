@@ -1,9 +1,12 @@
 /** Which toy building stands for a place, from its name first and its kind second. Pure. */
+import type { Landmark } from "@/city-packs/types";
 import type { ItemKind } from "@/domain/types";
 
 export type CityModel =
   | "palace" | "hanok" | "tower" | "skyscraper" | "torii" | "latticeTower" | "wheel" | "campus" | "slope" | "cafe" | "eatery" | "shop" | "club" | "hall"
   | "hotel" | "airport" | "station" | "museum" | "bath" | "temple" | "arena" | "beach" | "park" | "mountain" | "hill" | "bridge" | "spot" | "market";
+/** a toy building everyone shares, or one city's own landmark: "tokyo/skytree" is part `skytree` of public/models/cities/tokyo.glb (D129) */
+export type PlotModel = CityModel | `${string}/${string}`;
 
 const BY_NAME: [RegExp, CityModel][] = [
   [/airport|terminal \d|공항/i, "airport"],
@@ -17,13 +20,13 @@ const BY_NAME: [RegExp, CityModel][] = [
   [/palace|gung\b|castle|궁/i, "palace"],
   [/hanok|old town|folk village|insadong|ikseon/i, "hanok"],
   [/shrine|jingu|jinja|inari|taisha|torii/i, "torii"],
-  [/temple|pagoda|\w-ji\b|senso|jogyesa|bongeunsa|wat /i, "temple"],
+  [/temple|pagoda|[\p{L}\p{M}]-ji(?!\p{L})|-dera(?!\p{L})|sens[oō]|jogyesa|bongeunsa|wat /iu, "temple"],
   [/museum|gallery|\bart\b|design plaza/i, "museum"],
   [/jjimjilbang|\bspa\b|sauna|onsen|bathhouse/i, "bath"],
-  [/stadium|arena|dome|concert/i, "arena"],
+  [/stadium|arena|\bdome\b|concert/i, "arena"],
   [/beach|seaside|해수욕장/i, "beach"],
   [/\bstation\b|bus terminal|metro|subway/i, "station"],
-  [/mountain|\bpeak\b|ridge|summit|trail|bukhansan|seoraksan|bawi|hike|\bmt\.? /i, "mountain"],
+  [/mountain|\bpeak\b|\bridge\b|summit|trail|bukhansan|seoraksan|bawi|hike|\bmt\.? /i, "mountain"],
   [/bridge/i, "bridge"],
   [/park|garden|forest|\blake\b|river/i, "park"],
 ];
@@ -43,4 +46,31 @@ export function modelFor(name: string, kind: ItemKind): CityModel {
 
 /** half the ground a model needs, in city units */
 const WIDE: Partial<Record<CityModel, number>> = { airport: 2, mountain: 2.2, hill: 2.2, slope: 2, tower: 2, wheel: 1.6, palace: 1.6, market: 1.5, arena: 1.5, station: 1.4, bridge: 1.8 };
-export const roomFor = (m: CityModel) => WIDE[m] ?? 1.15;
+export const roomFor = (m: PlotModel) => WIDE[m as CityModel] ?? 1.15;
+
+const tests = new Map<string, { part: RegExp; whole: RegExp } | null>();
+function testFor(match: string) {
+  let t = tests.get(match);
+  if (t === undefined) {
+    try {
+      t = { part: new RegExp(match, "iu"), whole: new RegExp(`^(?:${match})$`, "iu") };
+    } catch {
+      t = null;
+    }
+    tests.set(match, t);
+  }
+  return t;
+}
+
+/** The city's landmark a stop is, if it is one: the first whose `match` fits what the stop is called. */
+export function landmarkFor(name: string, kind: ItemKind, landmarks: Landmark[]): Landmark | null {
+  if (kind === "food" || kind === "cafe" || kind === "night") return null;
+  const head = name.split(/,| near | at /i)[0].trim();
+  // "Tokyo Tower Station" or a hotel called "Hilton Tokyo Tower" isn't the tower itself
+  const whole = kind === "shop" || kind === "lodging" || kind === "transit";
+  return landmarks.find((l) => testFor(l.match)?.[whole ? "whole" : "part"].test(head)) ?? null;
+}
+
+/** Cherry trees: in the months the city's pack names; where no pack says, March and April in Korea and Japan. */
+export const inBlossom = (month: number | null, months: number[] | undefined, country: string | null) =>
+  month != null && (months?.length ? months : country === "KR" || country === "JP" ? [3, 4] : []).includes(month);

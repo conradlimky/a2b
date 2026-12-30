@@ -10,6 +10,7 @@ Branch `city-packs`, never pushed. How to resume: read `docs/city-packs/SPEC.md`
 - **Open**: Tokyo Metro's fare table is blank: its site refuses automated requests; confirm the five IC fare bands on tokyometro.jp/ticket/types/regular in a browser.
 
 ## Status
+- **City packs (D123–D131)**: under way on branch `city-packs`, 30 Dec 2026, not yet committed. See "City packs" below; order and what's left in `PLAN.md` §9.
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
 - **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).
@@ -46,6 +47,21 @@ Branch `city-packs`, never pushed. How to resume: read `docs/city-packs/SPEC.md`
 - **M28 On the road (D118–D120)**: done 29 Dec 2026. Every section fits the bar; the budget and Today say what's left a day; Conditions starts at today and names the days rain or snow is likely; Find (⌘/Ctrl+K) goes to anything in the trip; Repack takes everything out and a tick puts each thing back in its own compartment; helper sentences are gone. Undoing an edit to things on a list keeps what was changed since.
 - **M29 Finished days fold away, the Journal opens on writing (D121)**: done 29 Dec 2026.
 - **M30 Shops on your way, in Today (D122)**: done 29 Dec 2026. Shopping rows on a phone: one line of buttons, price and day under the name.
+
+## City packs: what works
+- Packs are data (`src/city-packs/data/<city>/`), fetched the first time a trip, stop or search is in that city; home and a Seoul trip download no other city (`e2e/citypack.spec.ts`).
+- One fare calculator for every city, from the pack's tables; a mode with no confirmed table shows no fare. The route panel cites the table.
+- The city is the day's: holidays, rush, events, last trains, blossom, fares' money and the map app follow where the day is.
+- A pack's places are in search, Ideas and free time; its 1, 3 and 5-day plans are in Explore and become a trip with "Use this guide", naming the weekdays a plan can't start on.
+- Overview's travel guide for the trip's countries: emergency numbers, essentials, the apps people there use.
+- A city's own landmarks in the mini city, fetched only for trips with a stop there.
+- Cities: Seoul (pack, shops and 64 looked-up routes; no pack places or plans yet, its guide is still the seeded one) and Tokyo (pack, 76 places, three plans, 8 landmarks, checked). Country guides: all 20 of `PLAN.md` §9 are in `src/country-guides/data/` (not all re-checked yet: those with a file in `src/country-guides/checks/` are).
+- Checked 30 Dec 2026: `npm run check` (617 unit tests); e2e `citypack` 3, conditions/graph/itinerary/m10/m11/smoke/today 39, shopping/places/gaps/a11y/layout/midtrip/offline 58, `3d` 11, `perf` 1, all passing. `node scripts/citypack/shots.mjs <city>` saves screenshots to `tmp/citypacks/shots/`.
+
+## City packs: stubbed or not yet built
+- 48 of the 50 cities, and Seoul's `places.json` and `itineraries.json`.
+- Tokyo's transit fare was blanked by the checker (the operator's fare page couldn't be opened, see its `check.json`): its transit legs show no fare; taxi and bike do.
+- `e2e/citypack.spec.ts` reads the data files as they are when it runs: build again after a data file changes, or the two disagree.
 
 ## Review of M22–M27: what changed
 - Going Back to Home shows the cases again; a day chip jumps to its day instead of opening the suitcase; the open thing in the cart is always drawn, however long the list.

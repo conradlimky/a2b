@@ -45,6 +45,17 @@ describe("item ops", () => {
     const h = { timezone: "Asia/Seoul", periods: [1, 2, 3, 4, 5].map((day) => ({ day, open: 540, close: 1080 })) };
     expect(hoursText(h)).toBe("09:00–18:00");
     expect(closedDays(h)).toEqual([0, 6]);
-    expect(hoursText({ timezone: "x", periods: [{ day: 1, open: 540, close: 600 }, { day: 2, open: 600, close: 700 }] })).toBe("");
+    expect(hoursText({ timezone: "x", periods: [{ day: 1, open: 540, close: 600 }, { day: 2, open: 600, close: 700 }] })).toBe("Mon 09:00–10:00; Tue 10:00–11:40");
+  });
+  it("hours that change by weekday are written by weekday, from Monday", () => {
+    const on = (days: number[], open: number, close: number) => days.map((day) => ({ day, open, close }));
+    // late on Fridays, shut on Mondays
+    expect(hoursText({ timezone: "x", periods: [...on([0, 2, 3, 4, 6], 540, 1020), ...on([5], 540, 1260)] })).toBe("Tue–Thu 09:00–17:00; Fri 09:00–21:00; Sat–Sun 09:00–17:00");
+    // lunch and dinner, the same every day
+    expect(hoursText({ timezone: "x", periods: [...on([1, 2], 1020, 1320), ...on([1, 2], 660, 840)] })).toBe("Mon–Tue 11:00–14:00, 17:00–22:00");
+    // open all day, and past midnight
+    expect(hoursText({ timezone: "x", periods: on([0, 1, 2, 3, 4, 5, 6], 0, 1440) })).toBe("00:00–00:00");
+    expect(hoursText({ timezone: "x", periods: [...on([4], 1080, 1440), ...on([5, 6], 1080, 1560)] })).toBe("Thu 18:00–00:00; Fri–Sat 18:00–02:00");
+    expect(hoursText(null)).toBe("");
   });
 });

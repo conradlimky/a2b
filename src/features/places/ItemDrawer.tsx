@@ -10,15 +10,18 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { useDeleteItem, useMoveItem, useUpdateItem } from "@/data/hooks";
 import type { Item, ItemKind } from "@/domain/types";
 import type { TripView } from "@/features/planner/derive";
+import { mapAppAt } from "@/features/planner/map-app";
 import { canEdit, useReadOnly, useRole } from "@/features/planner/role";
 import { Comments } from "@/features/collab/Comments";
 import { StopNotes } from "@/features/collab/StopNotes";
 import { ExpenseLink } from "@/features/budget/ExpenseLink";
+import { Money } from "@/features/budget/MoneyText";
 import { moveTargets } from "@/features/planner/targets";
 import { usePlannerUi, takeDetailsOpener } from "@/features/planner/ui-store";
 import { StopLinks } from "./StopLinks";
 import { TimeFields } from "./TimeFields";
 import { KIND_COLOUR } from "@/lib/kinds";
+import { fmtDuration } from "@/lib/time";
 import { providers } from "@/providers/registry";
 
 const KINDS: ItemKind[] = ["food", "cafe", "sight", "outdoor", "activity", "event", "shop", "night", "lodging", "transit", "other"];
@@ -48,7 +51,8 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
   const opts = moveTargets(view, (n, plan) => (plan ? t("dayPlanTarget", { n, label: plan }) : t("dayTarget", { n })));
   const current = `p:${item.dayPlanId}`;
   const located = item.lat != null && item.lng != null;
-  const dir = providers().directions(view.city?.directions ?? "google");
+  const day = view.days.find((d) => d.plans.some((p) => p.plan.id === item.dayPlanId));
+  const dir = providers().directions(mapAppAt(view.bundle.trip, item, day));
   const weekdays = t.raw("weekdays") as string[];
 
   return (
@@ -111,7 +115,24 @@ function Body({ item, view, editable }: { item: Item; view: TripView; editable: 
           ) : (
             <p className="num text-[14px]">{item.openingHoursText}</p>
           )}
+          {details?.visit?.hoursNote && <p className="text-[13.5px]">{details.visit.hoursNote}</p>}
         </div>
+      )}
+
+      {details?.visit && (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-[14px]" data-visit>
+          <dt className="font-semibold">{t("visit")}</dt>
+          <dd className="num">{fmtDuration(details.visit.minutes)}</dd>
+          {details.visit.cost && (
+            <>
+              <dt className="font-semibold">{t("adult")}</dt>
+              <dd>
+                {details.visit.cost.amount === 0 ? t("free") : <Money amount={details.visit.cost.amount} currency={details.visit.currency} />}
+                {details.visit.cost.note && ` · ${details.visit.cost.note}`}
+              </dd>
+            </>
+          )}
+        </dl>
       )}
 
       <div className="flex flex-wrap gap-2">

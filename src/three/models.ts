@@ -9,9 +9,13 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { NIGHT } from "./night";
 
 export type Parts = Map<string, Object3D>;
-export type ModelFile = "case" | "goods" | "city";
-/** bump when a model file changes: the service worker keeps old addresses for good */
+/** "cities/<id>" holds one city's landmarks (D129) */
+export type ModelFile = "case" | "goods" | "city" | `cities/${string}`;
+/** bump when case, goods or city changes: the service worker keeps old addresses for good */
 const VERSION = 3;
+/** a city's file rebuilt since it first shipped gets its own number here, so nobody downloads the rest again */
+const REBUILT: Record<string, number> = {};
+const modelUrl = (file: ModelFile) => `/models/${file}.glb?v=${REBUILT[file] ?? VERSION}`;
 
 const plain = {
   matte: new MeshStandardMaterial({ vertexColors: true, roughness: 0.78 }),
@@ -37,7 +41,7 @@ export function loadModels(file: ModelFile): Promise<Map<string, Object3D>> {
       const draco = new DRACOLoader().setDecoderPath("/draco/");
       loader = new GLTFLoader().setDRACOLoader(draco);
     }
-    p = loader.loadAsync(`/models/${file}.glb?v=${VERSION}`).then((g) => {
+    p = loader.loadAsync(modelUrl(file)).then((g) => {
       const parts = new Map<string, Object3D>();
       for (const o of [...g.scene.children]) parts.set(o.name, o);
       return parts;

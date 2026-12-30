@@ -18,6 +18,7 @@ src/city-packs/data/<city>/pack.json          facts about the city
 src/city-packs/data/<city>/places.json        60+ places
 src/city-packs/data/<city>/itineraries.json   1, 3 and 5 days
 src/city-packs/data/<city>/check.json         what the checker changed (see below)
+src/city-packs/data/<city>/shops.json         optional: { source, branches: { "<shop name>": [[lat, lng], …] } }, the chains named in src/providers/shopping/guide.ts
 src/country-guides/data/<CC>.json             holidays, local apps, essentials (CC = ISO code, upper case)
 art/cities/<city>.py → public/models/cities/<city>.glb   5–8 landmarks
 ```
@@ -74,7 +75,14 @@ Check a city's files with `node scripts/citypack/check.mjs <city>` and a country
 
   "lastTransit": { "minutes": 1440, "note": "…", "source": {…} },   // when the last trains start leaving the centre; may pass 1440; or null
   "lines": { "G": { "name": "Ginza Line", "colour": "#FF9500" } },  // metro lines by the code people see; {} if not looked up
-  "landmarks": []                                                    // filled in by the 3D stage: { "match": "regex, case-insensitive", "part": "skytree", "room": 1.3, "name": "Tokyo Skytree" }
+  "landmarks": [],                                                   // filled in by the 3D stage: { "match": "regex, case-insensitive", "part": "skytree", "room": 1.3, "name": "Tokyo Skytree" }
+
+  // optional, only where someone looked up real door-to-door transit routes (Seoul has 64); leave all three out otherwise
+  "routesFrom": "Kakao Map",                                         // the app they were read from
+  "routesChecked": "6 Dec 2026",                                     // when, as shown next to a route
+  "routes": { "37.449,126.451>37.535,127.067": [103, 17000, 71.5, 0, [["w", 4, 233], ["b", "6013", "from stop", "to stop", 90, 4]]] }
+  // key = routeKey(from, to) (3 decimals); value = [minutes, fare, km, changes, steps]; a step is
+  // ["w", minutes, metres] walk · ["s" | "b", line, from, to, minutes, stops] subway | bus · ["x", label, from, to, minutes] intercity coach, ["x", label, from, to, minutes, "train"] intercity train · ["h", minutes, text] hike
 }
 ```
 

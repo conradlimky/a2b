@@ -53,6 +53,15 @@ describe("priced text", () => {
     expect(parsePriced("Crampons (aijen), ₩20,000", "KRW")).toEqual({ text: "Crampons (aijen)", amount: 20000, currency: "KRW" });
     expect(parsePriced("Pocket wifi, 4200 JPY", "SGD")).toEqual({ text: "Pocket wifi", amount: 4200, currency: "JPY" });
     expect(parsePriced("Sunscreen, 12.5", "SGD")).toEqual({ text: "Sunscreen", amount: 12.5, currency: "SGD" });
+    // "$" is the trip's own dollar and "¥" a yuan trip's yuan; elsewhere they stay US dollars and yen
+    expect(parsePriced("Ticket, $495", "KRW").currency).toBe("USD");
+    expect(parsePriced("Octopus card, $150", "HKD").currency).toBe("HKD");
+    expect(parsePriced("EasyCard, $100", "TWD").currency).toBe("TWD");
+    expect(parsePriced("Metro card, ¥20", "CNY").currency).toBe("CNY");
+    expect(parsePriced("Suica, ¥2,000", "SGD").currency).toBe("JPY");
+    expect(parsePriced("Sim card, ฿299", "SGD")).toEqual({ text: "Sim card", amount: 299, currency: "THB" });
+    expect(parsePriced("Grab, ₫35,000", "VND")).toEqual({ text: "Grab", amount: 35000, currency: "VND" });
+    expect(parsePriced("Jeepney, ₱13", "PHP").currency).toBe("PHP");
     expect(parsePriced("Check knps.or.kr the night before Seoraksan (5 Jan, if you skip class)", "KRW").amount).toBeNull();
   });
 });

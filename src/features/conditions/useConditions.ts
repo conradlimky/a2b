@@ -1,6 +1,7 @@
 "use client";
 import type { CrowdEvent } from "@/city-packs/types";
 import { summarise, tempScale } from "@/domain/conditions";
+import { eventsOn, spots } from "@/domain/traffic";
 import type { DayView, TripView } from "@/features/planner/derive";
 import type { LatLng } from "@/lib/geo";
 import type { SunDay } from "@/lib/sun";
@@ -25,7 +26,7 @@ export function useConditions(view: TripView) {
       at: w?.at ?? null,
       sun: w?.sun ?? null,
       weather: w?.daily ?? null,
-      events: d.date ? (view.city?.events ?? []).filter((e) => e.date === d.date) : [],
+      events: eventsOn(d.city, d.date, spots(d.plans[0]?.items ?? [])).filter((e) => e.date === d.date),
     };
   });
   return {
@@ -35,7 +36,7 @@ export function useConditions(view: TripView) {
     scale: tempScale(days.map((c) => c.weather)),
     sources: [...new Set(days.flatMap((c) => (c.weather ? [c.weather.source] : [])))],
     /** chances count any rain or snow, not only snow */
-    anyFall: days.some((c) => c.weather && c.weather.basis !== "normal"),
+    anyFall: days.some((c) => c.weather && (c.weather.basis !== "normal" || c.weather.wet)),
     hasForecast: days.some((c) => c.weather?.basis === "forecast"),
   };
 }

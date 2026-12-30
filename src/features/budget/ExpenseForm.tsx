@@ -10,11 +10,12 @@ import { useDeleteExpense, useSaveExpense } from "@/data/budget-hooks";
 import { useSession } from "@/data/hooks";
 import { CATEGORIES, fromMinor, isCurrency } from "@/domain/budget";
 import type { SplitType, TripBundle } from "@/domain/types";
+import { CURRENCIES } from "@/lib/cities";
 import { fmtShortDate } from "@/lib/format";
 import { providers } from "@/providers/registry";
 import { checkDraft, draftToExpense, expenseToDraft, newExpenseDraft, resetValues, type ExpenseDraft } from "./expense-draft";
 import { useExpenseSheet } from "./expense-sheet";
-import { CURRENCIES, fmt } from "./money";
+import { fmt } from "./money";
 
 const SPLITS: SplitType[] = ["equal", "exact", "percent", "shares"];
 

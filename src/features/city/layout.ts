@@ -4,7 +4,8 @@
  */
 import type { ItemKind } from "@/domain/types";
 import { seeded } from "@/lib/seeded";
-import { modelFor, roomFor, type CityModel } from "./models";
+import type { Landmark } from "@/city-packs/types";
+import { landmarkFor, modelFor, roomFor, type CityModel, type PlotModel } from "./models";
 
 export interface CityStop {
   id: string;
@@ -17,7 +18,9 @@ export interface Plot {
   /** the stops at this place, in trip order */
   stops: string[];
   name: string;
-  model: CityModel;
+  model: PlotModel;
+  /** the shared building to draw when a landmark's own file isn't there */
+  plain: CityModel;
   x: number;
   z: number;
   /** turn, in radians */
@@ -44,7 +47,8 @@ export interface CityPlan {
 const nameKey = (s: string) => s.toLowerCase().replace(/^(check in at|back at|leave|return to)\s+/, "").replace(/\(.*?\)/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const mid = (xs: number[], q: number) => [...xs].sort((a, b) => a - b)[Math.floor((xs.length - 1) * q)] ?? 0;
 
-export function cityPlan(stops: CityStop[], seed: string): CityPlan {
+/** `marksAt` gives the landmarks of the city a stop is in, so a trip through several cities gets each one's own. */
+export function cityPlan(stops: CityStop[], seed: string, marksAt: (stop: CityStop) => { id: string; landmarks: Landmark[] } | null = () => null): CityPlan {
   const rnd = seeded(seed);
   const lat0 = mid(stops.map((s) => s.lat), 0.5);
   const lng0 = mid(stops.map((s) => s.lng), 0.5);
@@ -61,8 +65,11 @@ export function cityPlan(stops: CityStop[], seed: string): CityPlan {
       return d < 12 || (d < 400 && nameKey(p.name) === key);
     });
     if (i < 0) {
-      const model = modelFor(s.name, s.kind);
-      i = plots.push({ stops: [], name: s.name, model, x: 0, z: 0, turn: (Math.floor(rnd() * 5) - 2) * 0.14, mx, mz, room: roomFor(model) }) - 1;
+      const plain = modelFor(s.name, s.kind);
+      const city = marksAt(s);
+      const mark = city && landmarkFor(s.name, s.kind, city.landmarks);
+      const model: PlotModel = mark ? `${city.id}/${mark.part}` : plain;
+      i = plots.push({ stops: [], name: s.name, model, plain, x: 0, z: 0, turn: (Math.floor(rnd() * 5) - 2) * 0.14, mx, mz, room: mark?.room ?? roomFor(plain) }) - 1;
     }
     plots[i].stops.push(s.id);
     plotOf.set(s.id, i);
@@ -117,7 +124,7 @@ export function cityPlan(stops: CityStop[], seed: string): CityPlan {
   const half = { x: Math.max(7, Math.max(...plots.map((p) => Math.abs(p.x))) + 2.6), z: Math.max(6, Math.max(...plots.map((p) => Math.abs(p.z))) + 2.6) };
   const streets = joinUp(plots);
   return {
-    plots: plots.map(({ stops: s, name, model, x, z, turn }) => ({ stops: s, name, model, x, z, turn })),
+    plots: plots.map(({ stops: s, name, model, plain, x, z, turn }) => ({ stops: s, name, model, plain, x, z, turn })),
     plotOf,
     streets,
     fillers: fill(plots, streets, half, rnd),

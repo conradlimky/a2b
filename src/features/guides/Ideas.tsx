@@ -13,13 +13,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { repository } from "@/data";
 import { useAddPlace } from "@/data/hooks";
 import type { GuideContent } from "@/domain/guides";
-import { guideCandidates, recommend, type Candidate, type Recommendation } from "@/domain/recommend";
+import { placeFromDetails } from "@/domain/item-ops";
+import { candidateToPlace, guideCandidates, recommend, type Candidate, type Recommendation } from "@/domain/recommend";
 import type { ItemKind, TripBundle } from "@/domain/types";
 import { boundsOf, type Bounds, type LatLng } from "@/lib/geo";
 import { providers } from "@/providers/registry";
 import type { TripView } from "@/features/planner/derive";
 
-const KINDS: ItemKind[] = ["sight", "food", "cafe", "outdoor"];
+const KINDS: ItemKind[] = ["sight", "food", "cafe", "outdoor", "activity", "shop", "night"];
 const MAX_GUIDES = 4;
 
 export async function candidates(b: TripBundle): Promise<Candidate[]> {
@@ -39,7 +40,10 @@ export async function candidates(b: TripBundle): Promise<Candidate[]> {
 
 async function nearby(area: Bounds): Promise<Candidate[]> {
   const found = await Promise.all(KINDS.map((k) => providers().places.nearby(k, area, 8)));
-  return found.flat().map((p) => ({ name: p.name, kind: p.kind, lat: p.location.lat, lng: p.location.lng, address: p.address, source: "", hours: p.openingHours }));
+  return found.flat().map((p) => {
+    const { placeRef, openingHoursText, closedWeekdays } = placeFromDetails(p);
+    return { name: p.name, kind: p.kind, lat: p.location.lat, lng: p.location.lng, address: p.address, source: "", hours: p.openingHours, hoursText: openingHoursText, closedWeekdays, placeRef, minutes: p.visit?.minutes };
+  });
 }
 
 /** within a short walk of a point */
@@ -64,7 +68,7 @@ function Idea({ r, view }: { r: Recommendation; view: TripView }) {
           {view.days.map((d) => <option key={d.day.id} value={d.plans[0].plan.id}>{t("dayN", { n: d.n })}</option>)}
         </NativeSelect>
         <button type="button" disabled={!day} aria-label={t("add", { name: r.name })}
-          onClick={() => add.add({ dayPlanId: day }, { name: r.name, lat: r.lat, lng: r.lng, address: r.address, kind: r.kind }, {
+          onClick={() => add.add({ dayPlanId: day }, candidateToPlace(r), {
             onSuccess: () => toast.success(t("added", { name: r.name, n: view.days.find((d) => d.plans[0].plan.id === day)?.n ?? 1 })),
             onError: (e) => toast.error(e.message),
           })}

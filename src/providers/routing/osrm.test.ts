@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { seoulTaxiFare } from "@/city-packs/seoul";
+import { seoulTaxiFare } from "@/city-packs/seoul.fixture";
 import { decodePolyline } from "@/lib/polyline";
 
 const A = { lat: 37.5665, lng: 126.978 };

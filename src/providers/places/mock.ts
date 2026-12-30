@@ -1,3 +1,5 @@
+import { packOfRef, packPlace, packPlacesNear } from "@/city-packs/places";
+import { nameKey } from "@/domain/trip-log";
 import { buildSeeds } from "@/seed";
 import { CITIES, type City } from "@/lib/cities";
 import { haversineKm, type Bounds, type LatLng } from "@/lib/geo";
@@ -5,8 +7,9 @@ import type { ItemKind } from "@/domain/types";
 import type { AutocompleteRequest, PlaceDetails, PlaceSuggestion, PlacesProvider } from "./types";
 
 /**
- * Offline gazetteer: every located place in the seed trips plus a few extras, searched by
- * token match and ranked by closeness to the bias point. No network, no key.
+ * Offline gazetteer: the places of the city packs nearby (D126), every located place in the seed
+ * trips and a few extras, searched by token match and ranked by closeness to the bias point.
+ * No network, no key.
  */
 const EXTRAS: [string, number, number, ItemKind, string][] = [
   ["Gyeongbokgung Palace", 37.5796, 126.977, "sight", "Jongno-gu, Seoul"],
@@ -92,10 +95,22 @@ function buildGazetteer(): PlaceDetails[] {
 let GAZ: PlaceDetails[] | null = null;
 const gazetteer = () => (GAZ ??= buildGazetteer());
 
-function score(p: PlaceDetails, q: string, bias: LatLng | null | undefined): number {
+/** The packs' places around a point, then the old built-in ones they don't already name. */
+async function known(near: LatLng | null | undefined): Promise<PlaceDetails[]> {
+  const pack = near ? await packPlacesNear(near) : [];
+  // "Gyeongbokgung Palace" is the pack's "Gyeongbokgung"
+  const taken = (g: PlaceDetails) =>
+    pack.some((p) => {
+      const [a, b] = [nameKey(p.name), nameKey(g.name)];
+      return a === b || (haversineKm(p.location, g.location) < 0.15 && (a.includes(b) || b.includes(a)));
+    });
+  return [...pack, ...gazetteer().filter((g) => !taken(g))];
+}
+
+function score(p: PlaceDetails, q: string, bias: LatLng | null | undefined, nameOnly = false): number {
   const name = norm(p.name);
   const tokens = norm(q).split(/\s+/).filter(Boolean);
-  if (!tokens.length || !tokens.every((t) => name.includes(t) || norm(p.address).includes(t))) return -1;
+  if (!tokens.length || !tokens.every((t) => name.includes(t) || (!nameOnly && norm(p.address).includes(t)))) return -1;
   let s = name.startsWith(tokens[0]) ? 3 : 1;
   s += tokens.filter((t) => name.includes(t)).length;
   if (bias) s -= Math.min(2, haversineKm(bias, p.location) / 500);
@@ -107,12 +122,25 @@ function cityNear(p: LatLng): City | null {
   const [best] = CITIES.map((c) => ({ c, km: haversineKm(p, c) })).sort((a, b) => a.km - b.km);
   return best.km < 300 ? best.c : null;
 }
-const inside = (p: LatLng, within: AutocompleteRequest["within"]) => {
+const inside = (p: PlaceDetails, within: AutocompleteRequest["within"]) => {
   if (!within) return true;
-  const c = cityNear(p);
+  // a pack says where it is, in the map's own words: "New South Wales" holds Sydney
+  const pack = p.provider === "pack" ? packOfRef(p.providerPlaceId) : null;
+  if (pack) return pack.countryCode === within.countryCode && (!within.area || pack.areas.includes(within.area) || within.area.startsWith(pack.name));
+  const c = cityNear(p.location);
   // "Kyoto Prefecture" holds Kyoto
   return c?.countryCode === within.countryCode && (!within.area || within.area.startsWith(c.name));
 };
+
+async function find({ query, bias, within, limit = 6 }: Omit<AutocompleteRequest, "sessionToken">, nameOnly = false): Promise<PlaceSuggestion[]> {
+  return (await known(bias))
+    .filter((p) => inside(p, within))
+    .map((p) => ({ p, s: score(p, query, bias, nameOnly) }))
+    .filter((x) => x.s >= 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, limit)
+    .map(({ p }) => ({ providerPlaceId: p.providerPlaceId, name: p.name, secondary: p.address, location: p.location }));
+}
 
 export const mockPlaces: PlacesProvider = {
   id: "mock",
@@ -120,30 +148,30 @@ export const mockPlaces: PlacesProvider = {
     const c = cityNear(at);
     return c && { countryCode: c.countryCode, country: c.country, area: c.name === c.country ? null : c.name };
   },
-  async autocomplete({ query, bias, within, limit = 6 }): Promise<PlaceSuggestion[]> {
-    return gazetteer()
-      .filter((p) => inside(p.location, within))
-      .map((p) => ({ p, s: score(p, query, bias) }))
-      .filter((x) => x.s >= 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, limit)
-      .map(({ p }) => ({ providerPlaceId: p.providerPlaceId, name: p.name, secondary: p.address, location: p.location }));
-  },
+  autocomplete: (req) => find(req),
   async details(id) {
+    if (id.startsWith("pack:")) return packPlace(id);
+    // saved trips hold "mock:" ids, also for places a pack has since taken over
     const full = id.startsWith("mock:") ? id : `mock:${id}`;
     return gazetteer().find((p) => p.providerPlaceId === full) ?? null;
   },
   photoUrl() {
     return null;
   },
+  /** the nearest of a kind to the middle of an area */
   async nearby(kind, area: Bounds, limit = 20) {
-    return gazetteer()
+    const middle = { lat: (area.north + area.south) / 2, lng: (area.east + area.west) / 2 };
+    return (await known(middle))
       .filter((p) => p.kind === kind)
       .filter((p) => p.location.lat >= area.south && p.location.lat <= area.north && p.location.lng >= area.west && p.location.lng <= area.east)
-      .slice(0, limit);
+      .map((p) => ({ p, km: haversineKm(middle, p.location) }))
+      .sort((a, b) => a.km - b.km)
+      .slice(0, limit)
+      .map(({ p }) => p);
   },
   async resolveText(text, near) {
-    const [first] = await this.autocomplete({ query: text, bias: near, sessionToken: "resolve", limit: 1 });
+    // a place that only has the words in its address isn't the one meant
+    const [first] = await find({ query: text, bias: near, limit: 1 }, true);
     return first ? this.details(first.providerPlaceId) : null;
   },
 };

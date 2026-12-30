@@ -14,7 +14,7 @@ import type { TravelMode } from "@/domain/types";
 import { clock, fmtKm } from "@/lib/display";
 import { fmtDuration } from "@/lib/time";
 import { cn } from "@/lib/utils";
-import type { NamedPoint } from "@/providers/directions";
+import type { DirectionsId, NamedPoint } from "@/providers/directions";
 import { Money } from "@/features/budget/MoneyText";
 import type { Leg } from "./legs";
 import { RoutePanel } from "./RoutePanel";
@@ -37,14 +37,16 @@ interface Props {
   leg: Leg | undefined;
   from: NamedPoint;
   to: NamedPoint;
+  /** the pack where the leg starts, else the day's: fare tables, rush hours and crowd events */
   city: CityPack | null;
+  app: DirectionsId;
   date: string | null;
   /** what the fare is in: the city's money, not the trip's */
   currency: string;
   editable: boolean;
 }
 
-export function LegRow({ tripId, fromId, mode, leg, from, to, city, date, currency, editable }: Props) {
+export function LegRow({ tripId, fromId, mode, leg, from, to, city, app, date, currency, editable }: Props) {
   const t = useTranslations("planner");
   const tm = useTranslations("modes");
   const update = useUpdateItem(tripId);
@@ -52,7 +54,7 @@ export function LegRow({ tripId, fromId, mode, leg, from, to, city, date, curren
   const shown = leg?.mode ?? mode;
   const Icon = MODE_ICON[shown];
   const minutes = leg ? fmtDuration(Math.max(1, Math.round(leg.route.seconds / 60))) : "";
-  const traffic = leg ? legTraffic(city, date, leg.depart) : { rush: false, event: null };
+  const traffic = leg ? legTraffic(city, date, leg.depart, from) : { rush: false, event: null };
   const panelId = `route-${fromId}`;
   return (
     <li className="pl-[19px] text-[12.5px] text-mute" data-leg={fromId}>
@@ -125,7 +127,7 @@ export function LegRow({ tripId, fromId, mode, leg, from, to, city, date, curren
           </button>
         )}
       </div>
-      {leg && open && <RoutePanel id={panelId} leg={leg} from={from} to={to} city={city} event={traffic.event} currency={currency} />}
+      {leg && open && <RoutePanel id={panelId} leg={leg} from={from} to={to} city={city} app={app} event={traffic.event} currency={currency} />}
     </li>
   );
 }

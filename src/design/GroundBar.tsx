@@ -20,7 +20,8 @@ export function GroundBar({ home = false, label, children, size = 44 }: { home?:
           {word}
         </div>
       )}
-      {children && <div className="flex shrink-0 items-center gap-2">{children}</div>}
+      {/* gives way only when the row is too narrow: a guide's badges then wrap instead of pushing the page wide */}
+      {children && <div className="flex min-w-0 items-center gap-2">{children}</div>}
     </div>
   );
 }

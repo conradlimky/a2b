@@ -15,9 +15,9 @@ export interface ShoppingTip {
 }
 
 export interface TaxRefund {
-  /** least to spend in one shop */
-  min: number;
-  currency: string;
+  /** least to spend in one shop; null when the rule is only known in words */
+  min: number | null;
+  currency: string | null;
   how: string[];
 }
 
@@ -31,7 +31,7 @@ export interface ShoppingProvider {
   readonly id: string;
   tip(q: { text: string; country: string | null }): Promise<ShoppingTip>;
   refund(country: string | null): TaxRefund | null;
-  /** known branches of a shop, by the name `tip` gives it; not all there are */
+  /** known branches of a shop in the cities loaded so far, by the name `tip` gives it; not all there are */
   branches(shop: string): LatLng[];
   /** what's known about hiring kit at a place */
   hire(place: string): Hire | null;

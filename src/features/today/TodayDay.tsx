@@ -13,6 +13,7 @@ import type { DayView, TripView } from "@/features/planner/derive";
 import { FreeTime } from "@/features/planner/FreeTime";
 import { StopBadge } from "@/features/planner/ItemRow";
 import { departOf, useLegs, useRoute } from "@/features/planner/legs";
+import { dayMapApp } from "@/features/planner/map-app";
 import { WarningChips } from "@/features/planner/Warnings";
 import { canEdit, useRole } from "@/features/planner/role";
 import { usePlannerUi } from "@/features/planner/ui-store";
@@ -50,7 +51,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
   const update = useUpdateItem(view.bundle.trip.id);
   const next = view.days[view.days.indexOf(d) + 1];
   const { openDetails, showPlan } = usePlannerUi.getState();
-  const dir = providers().directions(view.city?.directions ?? "google");
+  const dir = providers().directions(dayMapApp(view.bundle.trip, d, current.items));
   const stay = d.stays.sleeping[0];
   const { start: bed, end: home, startName, endName } = dayEnds(d.stays);
   const last = items.filter((i): i is Item & LatLng => hasLatLng(i)).at(-1);
@@ -169,7 +170,7 @@ export function TodayDay({ view, d, nowMin }: Props) {
           {back && last && (
             <p className="text-[14px]" data-way-back>
               {t("wayBack", { name: last.name, time: fmtDuration(Math.max(1, Math.round(back.route.seconds / 60))), mode: back.mode })}{" "}
-              {back.mode === "transit" && view.city?.lastTransit != null && <>{t("lastTrains", { time: clock(view.city.lastTransit) })} </>}
+              {back.mode === "transit" && d.city?.lastTransit != null && <>{t("lastTrains", { time: clock(d.city.lastTransit) })} </>}
               <a className="font-semibold text-action hover:underline" href={dir.url(last, { ...home!, name: endName! }, back.mode)} target="_blank" rel="noreferrer">
                 {t("directions")}
                 <span className="sr-only"> ({endName})</span>

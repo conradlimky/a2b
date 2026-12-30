@@ -198,6 +198,15 @@ const repo: TripRepository = {
     if (b.items.some((x) => x.id === item.id)) throw new RepoError("invalid", "That item already exists.");
     write(s, i, { ...b, items: [...b.items, item] });
   },
+  async addItems(items) {
+    if (!items.length) return;
+    const s = load();
+    const { b, i } = tripFor(s, items[0].tripId, "editor");
+    if (items.some((x) => x.tripId !== b.trip.id || !x.dayPlanId || !targetExists(b, { dayPlanId: x.dayPlanId }))) throw new RepoError("invalid", "That day isn't on this trip.");
+    const ids = new Set([...b.items, ...items].map((x) => x.id));
+    if (ids.size !== b.items.length + items.length) throw new RepoError("invalid", "That item already exists.");
+    write(s, i, { ...b, items: [...b.items, ...items] });
+  },
   async updateItem(tripId, itemId, patch) {
     const s = load();
     const { b, i } = tripFor(s, tripId, "editor");

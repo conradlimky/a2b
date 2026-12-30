@@ -1,5 +1,5 @@
 /** The 3D scenes on a real graphics chip: they load, answer to clicks, and don't report errors. */
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { JAPAN, SEOUL, signIn, test } from "./helpers";
 
 test("belt to case to section, clicking the things themselves", async ({ page }) => {
@@ -166,4 +166,48 @@ test("with a day open, the city still shows the other days that are switched on"
   expect(alone).toBeLessThan(all);
   await chip(5).click();
   await expect.poll(drawn).toBeGreaterThan(alone);
+});
+
+const TOKYO = ["tokyo/meijiJingu", "tokyo/sensoji", "tokyo/shibuyaCrossing", "tokyo/shibuyaSky", "tokyo/skytree", "tokyo/tokyoStation"];
+const landmarks = async (page: Page) => ((await page.locator("[data-city-landmarks]").getAttribute("data-city-landmarks")) ?? "").split(" ").filter(Boolean);
+const cityFiles = (page: Page) => {
+  const asked: string[] = [];
+  page.on("request", (r) => r.url().includes("/models/cities/") && asked.push(new URL(r.url()).pathname));
+  return asked;
+};
+
+test("Tokyo's own landmarks stand where the trip stops at them", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const asked = cityFiles(page);
+  await signIn(page, "Maya", JAPAN);
+  await expect(page.locator("[data-city=ready]")).toBeVisible({ timeout: 15_000 });
+  expect(await landmarks(page)).toEqual(expect.arrayContaining(TOKYO));
+  expect(asked).toContain("/models/cities/tokyo.glb");
+  expect(errors).toEqual([]);
+});
+
+test("a trip without landmarks asks for no city's file", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  const asked = cityFiles(page);
+  await signIn(page, "You", SEOUL);
+  await expect(page.locator("[data-city=ready]")).toBeVisible({ timeout: 15_000 });
+  expect(await landmarks(page)).toEqual([]);
+  expect(asked).toEqual([]);
+});
+
+test("the city is still built when a landmark file can't be fetched", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/models/cities/*", (r) => r.abort());
+  const asked = cityFiles(page);
+  await signIn(page, "Maya", JAPAN);
+  await expect(page.locator("[data-city=ready]")).toBeVisible({ timeout: 15_000 });
+  expect(asked).toContain("/models/cities/tokyo.glb");
+  expect(await landmarks(page)).toEqual([]);
+  await expect(page.locator("[data-map-pin]").first()).toBeAttached();
+  await expect(page.locator(".maplibregl-canvas")).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

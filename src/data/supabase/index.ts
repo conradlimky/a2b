@@ -257,6 +257,9 @@ const repo: TripRepository = {
   async addItem(item) {
     fail((await db().from("items").insert(M.itemRow(item))).error);
   },
+  async addItems(items) {
+    if (items.length) fail((await db().from("items").insert(items.map(M.itemRow))).error);
+  },
   async updateItem(tripId, itemId, patch) {
     const done = rows(await db().from("items").update(M.itemPatchRow(patch)).eq("trip_id", tripId).eq("id", itemId).select("id"));
     if (!done.length) throw new RepoError("forbidden", "Only editors can change this trip.");

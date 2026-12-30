@@ -27,6 +27,3 @@ export function moneyFor(trip: Trip, home: boolean) {
         : { amount: fromMinor(minor, trip.currency), currency: trip.currency }),
   };
 }
-
-/** Common codes offered first; any 3-letter code can be typed. */
-export const CURRENCIES = ["SGD", "KRW", "JPY", "USD", "EUR", "GBP", "AUD", "MYR", "CNY", "HKD", "TWD", "THB"];

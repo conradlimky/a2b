@@ -129,7 +129,8 @@ describe("map content", () => {
 describe("fares", () => {
   it("are in the city's own money, whatever the trip is kept in", () => {
     expect(fareCurrency([{ lat: null, lng: null }, { lat: 37.5796, lng: 126.977 }])).toBe("KRW");
-    expect(fareCurrency([{ lat: 35.68, lng: 139.76 }])).toBeNull();
+    // Reykjavik: no city pack reaches it
+    expect(fareCurrency([{ lat: 64.1466, lng: -21.9426 }])).toBeNull();
   });
 });
 

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import raw from "@/city-packs/seoul.json";
+import pack from "@/city-packs/data/seoul/pack.json";
 import { haversineKm } from "@/lib/geo";
 import { usualMinutes } from "./usual";
 
 describe("usual public transport times", () => {
-  const real = Object.entries(raw.CITY.routes as unknown as Record<string, [number]>).map(([key, [minutes]]) => {
+  const real = Object.entries(pack.routes as unknown as Record<string, [number]>).map(([key, [minutes]]) => {
     const [lat, lng, lat2, lng2] = key.split(/[>,]/).map(Number);
     return { km: haversineKm({ lat, lng }, { lat: lat2, lng: lng2 }), minutes };
   });

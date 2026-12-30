@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { loadCountryGuide } from "@/country-guides/load";
 import { guideShopping as G } from "./guide";
 
 describe("built-in shopping guide", () => {
@@ -27,5 +28,11 @@ describe("built-in shopping guide", () => {
     expect(G.refund("FR")).toBeNull();
     expect(await G.tip({ text: "Sheet masks", country: "FR" })).toEqual({ shops: [], price: null, deals: [] });
     expect((await G.tip({ text: "Flight ticket (ZZ-560)", country: "KR" })).shops).toEqual([]);
+  });
+  it("reads the refund rule from the country's guide where it has no figures of its own", async () => {
+    const rule = (await loadCountryGuide("HK"))?.essentials.taxFree?.value;
+    await G.tip({ text: "Sheet masks", country: "HK" });
+    expect(G.refund("HK")).toEqual(rule ? { min: null, currency: null, how: [rule] } : null);
+    expect(G.refund("KR")).toMatchObject({ min: 15000 });
   });
 });

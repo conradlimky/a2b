@@ -2,13 +2,12 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, type ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useProfile, useTrip } from "@/data/hooks";
 import { cn } from "@/lib/utils";
 import { DEFAULT_DISPLAY, setDisplay } from "@/lib/display";
 import { fmtDateRange } from "@/lib/format";
-import { deriveTrip } from "./derive";
 import { Overview } from "@/features/overview/Overview";
 import { ItemDrawer } from "@/features/places/ItemDrawer";
 import { Budget } from "@/features/budget/Budget";
@@ -37,6 +36,7 @@ import { groundStyle, PAGE, SECTION } from "@/design/places";
 import { TripLive } from "@/features/live/TripLive";
 import { ReadOnly } from "./role";
 import type { TripView } from "./derive";
+import { useTripView } from "./use-trip-view";
 
 // WebGL: client only
 const MapPane = dynamic(
@@ -61,11 +61,11 @@ export function PlannerSkeleton() {
 export function Planner({ tripId }: { tripId: string }) {
   const t = useTranslations("planner");
   const { data, isPending } = useTrip(tripId);
-  const view = useMemo(() => (data ? deriveTrip(data) : null), [data]);
+  const { view, loading } = useTripView(data);
   const profile = useProfile().data;
   const { units, timeFormat } = profile ?? DEFAULT_DISPLAY;
   setDisplay({ units, timeFormat });
-  if (isPending) return <PlannerSkeleton />;
+  if (isPending || loading) return <PlannerSkeleton />;
   if (!view)
     return (
       <PageCard place={PAGE.lost}>
@@ -184,7 +184,7 @@ export function PlannerBody({ view, shared = false, badge }: { view: TripView; s
               ) : tab === "today" ? (
                 <Today view={view} />
               ) : tab === "overview" ? (
-                <Overview bundle={view.bundle} />
+                <Overview view={view} />
               ) : tab === "log" ? (
                 <TripLog view={view} />
               ) : tab === "budget" ? (

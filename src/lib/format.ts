@@ -23,9 +23,9 @@ export function fmtMoney(amount: number, currency: string): string {
   if (!f) {
     // Intl throws on anything else, which would take the whole page down with it
     if (!/^[A-Za-z]{3}$/.test(currency)) return `${currency} ${amount}`.trim();
-    const whole = ["KRW", "JPY"].includes(currency);
-    // ₩ and ¥ are unambiguous; "$" alone is not, so other currencies keep their full symbol (S$, US$…)
-    f = new Intl.NumberFormat(LOCALE, { style: "currency", currency, currencyDisplay: whole ? "narrowSymbol" : "symbol", maximumFractionDigits: whole ? 0 : 2 });
+    // ₩ and ¥ are unambiguous; "$" alone is not, so other currencies keep their full symbol (S$, US$…).
+    // Digits are the currency's own (none for ₩, ¥, ₫), the same as decimals() in the budget.
+    f = new Intl.NumberFormat(LOCALE, { style: "currency", currency, currencyDisplay: ["KRW", "JPY"].includes(currency) ? "narrowSymbol" : "symbol" });
     money.set(currency, f);
   }
   return f.format(amount);

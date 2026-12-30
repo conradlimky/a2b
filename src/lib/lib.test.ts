@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { AIRPORTS, airport } from "./airports";
+import { CITIES, CURRENCIES, countryOf, searchCities } from "./cities";
 import { PALETTE, contrastRatio, dayColour, luminance, ramp, textOn } from "./colour";
+import { currencyOf } from "./currency-of";
 import { fmtMoney } from "./format";
 import { haversineKm, routeKey } from "./geo";
 import { bySortKey, deduplicateKey, initialKeys, keyBetween, keyForIndex } from "./order";
 import { SKY, skyColour } from "./sky";
 import { altitudeAt, goldenEvening, sunTimes } from "./sun";
+import { decimals } from "@/domain/budget";
+import { mockFx } from "@/providers/fx";
 import { addDays, daysBetween, fmtDuration, fmtHM, parseHM, tzOffsetMinutes, weekday, zonedToUtc } from "./time";
 
 const SEOUL = { lat: 37.5665, lng: 126.978 };
@@ -117,5 +122,90 @@ describe("money", () => {
     expect(fmtMoney(100, "US")).toBe("US 100");
     expect(fmtMoney(100, "")).toBe("100");
     expect(fmtMoney(100, "SGD")).toMatch(/100\.00$/);
+  });
+  it("prints no decimals for money that has none, converted or not", () => {
+    expect(fmtMoney(12345.678, "VND")).toBe("₫12,346");
+    expect(fmtMoney(1234.56, "KRW")).toBe("₩1,235");
+    expect(fmtMoney(1234.56, "JPY")).toBe("¥1,235");
+    expect(fmtMoney(12.345, "HKD")).toMatch(/12\.35$/);
+    for (const c of CURRENCIES) expect(fmtMoney(1234.567, c).match(/\.(\d+)$/)?.[1].length ?? 0).toBe(decimals(c));
+  });
+  it("has a mock rate for every currency offered", async () => {
+    for (const c of CURRENCIES) expect((await mockFx.rate(c, "SGD", "2026-12-30")).rate).toBeGreaterThan(0);
+    expect((await mockFx.rate("SGD", "KHR", "2026-12-30")).source).toMatch(/^mock/);
+  });
+});
+
+const PACKS = "seoul tokyo osaka kyoto sapporo fukuoka naha busan jeju taipei kaohsiung hongkong macau shanghai beijing shenzhen guangzhou chengdu chongqing hangzhou bangkok chiangmai phuket kualalumpur penang johorbahru malacca kotakinabalu bali jakarta yogyakarta hcmc hanoi danang manila cebu siemreap sydney melbourne perth goldcoast london paris rome barcelona amsterdam dubai newyork losangeles sanfrancisco".split(" ");
+const validZone = (zone: string) => {
+  try {
+    return new Intl.DateTimeFormat("en", { timeZone: zone }).resolvedOptions().timeZone.length > 0;
+  } catch {
+    return false;
+  }
+};
+const offset = (zone: string) => new Intl.DateTimeFormat("en", { timeZone: zone, timeZoneName: "longOffset" }).formatToParts(new Date("2027-01-15T00:00:00Z")).find((p) => p.type === "timeZoneName")!.value;
+
+describe("cities", () => {
+  it("lists each of the fifty pack cities once, under its pack id", () => {
+    expect(PACKS).toHaveLength(50);
+    expect(CITIES.filter((c) => c.cityPack).map((c) => c.cityPack).sort()).toEqual([...PACKS].sort());
+    for (const c of CITIES) if (c.cityPack) expect(c.cityPack).toBe(c.id);
+    expect(new Set(CITIES.map((c) => c.id)).size).toBe(CITIES.length);
+  });
+  it("gives every city a real time zone and the money of its country", () => {
+    for (const c of CITIES) {
+      expect(validZone(c.timezone), c.id).toBe(true);
+      expect(currencyOf(c.countryCode), c.id).toBe(c.currency);
+      expect(CURRENCIES, c.id).toContain(c.currency);
+      expect(Math.abs(c.lat) <= 90 && Math.abs(c.lng) <= 180, c.id).toBe(true);
+    }
+  });
+  it("names Hong Kong, Macau and Okinawa as people look for them", () => {
+    expect(CITIES.find((c) => c.id === "hongkong")).toMatchObject({ country: "Hong Kong", countryCode: "HK" });
+    expect(CITIES.find((c) => c.id === "macau")).toMatchObject({ country: "Macau", countryCode: "MO", currency: "MOP" });
+    expect(CITIES.find((c) => c.id === "siemreap")).toMatchObject({ countryCode: "KH", currency: "KHR" });
+    expect(searchCities("okinawa")[0].id).toBe("naha");
+    expect(searchCities("naha")[0].id).toBe("naha");
+  });
+  it("tells the country from a time zone only one country here uses", () => {
+    expect(countryOf("Asia/Seoul")).toBe("KR");
+    expect(countryOf("Asia/Ho_Chi_Minh")).toBe("VN");
+    expect(countryOf("Asia/Macau")).toBe("MO");
+    expect(countryOf("Asia/Phnom_Penh")).toBe("KH");
+    expect(countryOf("Asia/Kuching")).toBe("MY");
+    expect(countryOf("Antarctica/Troll")).toBeNull();
+    // one zone, one country: nothing added for the packs shares a zone across a border
+    const byZone = new Map<string, Set<string>>();
+    for (const c of CITIES) byZone.set(c.timezone, (byZone.get(c.timezone) ?? new Set()).add(c.countryCode));
+    expect([...byZone].filter(([, cc]) => cc.size > 1)).toEqual([]);
+  });
+});
+
+describe("airports", () => {
+  it("knows an airport for every pack city, in that city's time", () => {
+    const main: Record<string, string> = {
+      seoul: "ICN", tokyo: "NRT", osaka: "KIX", kyoto: "KIX", sapporo: "CTS", fukuoka: "FUK", naha: "OKA", busan: "PUS", jeju: "CJU", taipei: "TPE",
+      kaohsiung: "KHH", hongkong: "HKG", macau: "MFM", shanghai: "PVG", beijing: "PEK", shenzhen: "SZX", guangzhou: "CAN", chengdu: "TFU",
+      chongqing: "CKG", hangzhou: "HGH", bangkok: "BKK", chiangmai: "CNX", phuket: "HKT", kualalumpur: "KUL", penang: "PEN", johorbahru: "JHB",
+      malacca: "MKZ", kotakinabalu: "BKI", bali: "DPS", jakarta: "CGK", yogyakarta: "YIA", hcmc: "SGN", hanoi: "HAN", danang: "DAD", manila: "MNL",
+      cebu: "CEB", siemreap: "SAI", sydney: "SYD", melbourne: "MEL", perth: "PER", goldcoast: "OOL", london: "LHR", paris: "CDG", rome: "FCO",
+      barcelona: "BCN", amsterdam: "AMS", dubai: "DXB", newyork: "JFK", losangeles: "LAX", sanfrancisco: "SFO",
+    };
+    expect(Object.keys(main).sort()).toEqual([...PACKS].sort());
+    for (const [id, code] of Object.entries(main)) {
+      const city = CITIES.find((c) => c.id === id)!;
+      expect(airport(code), code).not.toBeNull();
+      expect(offset(airport(code)!.zone), code).toBe(offset(city.timezone));
+    }
+  });
+  it("gives every airport a real time zone and reads codes in any case", () => {
+    for (const [code, a] of Object.entries(AIRPORTS)) {
+      expect(code).toMatch(/^[A-Z]{3}$/);
+      expect(validZone(a.zone), code).toBe(true);
+    }
+    expect(airport("dmk")?.city).toBe("Bangkok");
+    expect(airport("XXX")).toBeNull();
+    expect(airport(null)).toBeNull();
   });
 });

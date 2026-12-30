@@ -6,7 +6,7 @@ export interface DayTotals {
   stops: number;
   travelSeconds: number;
   meters: number;
-  /** sum of known fares, local currency */
+  /** sum of known fares, in the day's fare currency */
   fares: number;
   /** some legs had no fare estimate */
   faresPartial: boolean;
@@ -16,10 +16,12 @@ export interface DayTotals {
   estimate: boolean;
 }
 
-export function dayTotals(
+export function dayTotals<L extends { route: RouteResult }>(
   items: Item[],
-  legs: Iterable<{ route: RouteResult }>,
+  legs: Iterable<L>,
   currency: string,
+  /** false for a leg whose fare is in another city's money: it stays out of the sum */
+  inFares: (leg: L) => boolean = () => true,
 ): DayTotals {
   const t: DayTotals = {
     stops: items.filter((i) => i.type === "place").length,
@@ -30,10 +32,11 @@ export function dayTotals(
     costs: 0,
     estimate: false,
   };
-  for (const { route } of legs) {
+  for (const leg of legs) {
+    const { route } = leg;
     t.travelSeconds += route.seconds;
     t.meters += route.meters;
-    if (route.fare == null) t.faresPartial = true;
+    if (route.fare == null || !inFares(leg)) t.faresPartial = true;
     else t.fares += route.fare;
     if (route.quality === "estimate") t.estimate = true;
   }

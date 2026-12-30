@@ -47,6 +47,26 @@ describe("fixture auth", () => {
   });
 });
 
+describe("several items at once", () => {
+  it("adds them all or none, for editors only", async () => {
+    await as("you@a2b.test");
+    const before = (await repo.getTrip(SEOUL_TRIP_ID))!;
+    const like = { ...before.items[0], reservationId: null, reservationRole: null };
+    const fresh = (id: string, over: Partial<typeof like> = {}) => ({ ...like, id, name: id, ...over });
+    await repo.addItems([fresh("new-1"), fresh("new-2")]);
+    await repo.addItems([]);
+    expect((await repo.getTrip(SEOUL_TRIP_ID))!.items.map((i) => i.id)).toEqual([...before.items.map((i) => i.id), "new-1", "new-2"]);
+    // one bad item (a day of another trip, an id already used, twice the same) stops the lot
+    expect(await code(repo.addItems([fresh("new-3"), fresh("new-4", { dayPlanId: "nowhere" })]))).toBe("invalid");
+    expect(await code(repo.addItems([fresh("new-3"), fresh("new-1")]))).toBe("invalid");
+    expect(await code(repo.addItems([fresh("new-3"), fresh("new-3")]))).toBe("invalid");
+    expect(await code(repo.addItems([fresh("new-3"), fresh("new-4", { tripId: JAPAN_TRIP_ID })]))).toBe("invalid");
+    expect((await repo.getTrip(SEOUL_TRIP_ID))!.items).toHaveLength(before.items.length + 2);
+    await as("ken@a2b.test");
+    expect(await code(repo.addItems([fresh("new-5")]))).not.toBe("ok");
+  });
+});
+
 describe("fixture membership rules (mirror RLS)", () => {
   it("each user sees only their trips", async () => {
     await as("you@a2b.test");

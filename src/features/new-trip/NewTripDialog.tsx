@@ -15,7 +15,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useCreateTrip, useProfile } from "@/data/hooks";
+import { builtInSlug } from "@/city-packs/itineraries";
+import { packMeta } from "@/city-packs/meta";
+import { useCreateTripWith } from "@/data/guide-hooks";
+import { useProfile } from "@/data/hooks";
 import {
   defaultTitle,
   MAX_DAYS,
@@ -35,7 +38,7 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
   const router = useRouter();
   const user = useUser();
   const profile = useProfile().data;
-  const create = useCreateTrip();
+  const create = useCreateTripWith();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [dests, setDests] = useState<Destination[]>([]);
@@ -47,13 +50,20 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Invite["role"]>("editor");
   const [title, setTitle] = useState("");
+  /** days of the city's own plan to start from; "0" = an empty trip */
+  const [plan, setPlan] = useState("0");
 
   const n =
     dated === "dates" && start && end ? tripLength(start, end, 1) : days;
   const datesBad =
     dated === "dates" && (!start || !end || end < start || n > MAX_DAYS);
+  // the first place's own plans that fit in the trip (D126): a plan always starts on day 1
+  const city = packMeta(dests[0]?.cityPack);
+  const plans = (city?.itineraries ?? []).map((i) => i.days).filter((d) => d <= n).sort((a, b) => a - b);
+  const startWith = plans.includes(Number(plan)) ? Number(plan) : 0;
   const reset = () => {
     setStep(1);
+    setPlan("0");
     setDests([]);
     setStart("");
     setEnd("");
@@ -70,18 +80,22 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
   const submit = () =>
     create.mutate(
       {
-        title: title.trim() || undefined,
-        destinations: dests,
-        startDate: dated === "dates" ? start : null,
-        endDate: dated === "dates" ? end : null,
-        numDays: n,
-        homeCurrency: profile?.homeCurrency ?? null,
-        owner: { userId: user.id, displayName: profile?.name ?? user.name },
-        invites,
+        plan: city && startWith ? builtInSlug(city.id, startWith) : null,
+        input: {
+          title: title.trim() || undefined,
+          destinations: dests,
+          startDate: dated === "dates" ? start : null,
+          endDate: dated === "dates" ? end : null,
+          numDays: n,
+          homeCurrency: profile?.homeCurrency ?? null,
+          owner: { userId: user.id, displayName: profile?.name ?? user.name },
+          invites,
+        },
       },
       {
-        onSuccess: (id) => {
-          toast.success(t("created"));
+        onSuccess: ({ id, failed }) => {
+          if (failed) toast.error(tc("error", { message: failed }));
+          else toast.success(t("created"));
           setOpen(false);
           reset();
           router.push(`/trips/${id}`);
@@ -187,6 +201,17 @@ export function NewTripDialog({ trigger }: { trigger: ReactNode }) {
                     <Plus />
                   </Button>
                 </div>
+              </div>
+            )}
+            {plans.length > 0 && (
+              <div className="grid gap-1.5">
+                <span className="text-[13.5px] font-semibold">{t("startWith")}</span>
+                <Segmented
+                  label={t("startWith")}
+                  value={String(startWith)}
+                  onChange={setPlan}
+                  options={[{ value: "0", label: t("startEmpty") }, ...plans.map((d) => ({ value: String(d), label: t("startPlan", { days: d }) }))]}
+                />
               </div>
             )}
           </div>

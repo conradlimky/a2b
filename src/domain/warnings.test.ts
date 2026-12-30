@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildSeeds } from "@/seed";
 import type { Item } from "./types";
-import { firstWet, parseHours, schedule, warningsFor } from "./warnings";
+import { firstWet, hoursOn, parseHours, schedule, warningsFor } from "./warnings";
 
 const [seoul] = buildSeeds();
 const base = seoul.items[0];
@@ -14,6 +14,32 @@ describe("opening hours", () => {
     expect(parseHours("16:00-01:00")).toEqual({ open: 960, close: 1500, entryOnly: false });
     expect(parseHours("Entry until 12:00 (winter)")).toEqual({ open: 0, close: 720, entryOnly: true });
     expect(parseHours("by appointment")).toBeNull();
+    expect(parseHours("00:00–00:00")).toEqual({ open: 0, close: 1440, entryOnly: false });
+  });
+  it("reads hours by weekday: the day's own, none on a day left out, unknown without a date", () => {
+    const text = "Tue–Thu 09:00–17:00; Fri 09:00–21:00; Sat–Sun 11:00–14:00, 17:00–22:00";
+    expect(parseHours(text, 3)).toEqual({ open: 540, close: 1020, entryOnly: false });
+    expect(parseHours(text, 5)?.close).toBe(1260);
+    expect(hoursOn(text, 0).map((h) => [h.open, h.close])).toEqual([[660, 840], [1020, 1320]]);
+    expect(hoursOn(text, 1)).toEqual([]);
+    expect(hoursOn(text, null)).toEqual([]);
+    expect(hoursOn(text)).toEqual([]);
+    // a range that wraps the week, and plain text that only looks like a weekday
+    expect(parseHours("Sat–Mon 10:00–18:00", 0)?.open).toBe(600);
+    expect(parseHours("Sat–Mon 10:00–18:00", 2)).toBeNull();
+    expect(hoursOn("Sunrise to sunset", 0)).toEqual([]);
+    expect(parseHours("09:00–17:00", 4)).toEqual({ open: 540, close: 1020, entryOnly: false });
+  });
+  it("warns by that day's hours, and not between lunch and dinner sittings alone", () => {
+    const text = "Tue–Thu 09:00–17:00; Fri 09:00–21:00; Sat–Sun 11:00–14:00, 17:00–22:00";
+    const on = (date: string | null, startTime: string) =>
+      (warningsFor({ items: [it_("x", { startTime, openingHoursText: text })], date, travel: new Map(), ...none }).byItem.get("x") ?? []).map((w) => (w.kind === "hours" ? `hours ${w.hours.open}` : w.kind));
+    expect(on("2027-01-08", "18:00")).toEqual([]); // Friday, open late
+    expect(on("2027-01-07", "18:00")).toEqual(["hours 540"]); // Thursday
+    expect(on("2027-01-09", "12:30")).toEqual([]); // Saturday lunch
+    expect(on("2027-01-09", "18:00")).toEqual([]); // and dinner
+    expect(on("2027-01-09", "15:00")).toEqual(["hours 1020"]); // between the two
+    expect(on(null, "23:00")).toEqual([]); // no date, no weekday
   });
 });
 

@@ -6,11 +6,11 @@ import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { NameInput, RenameButton } from "@/components/Rename";
 import { useUpdateDay } from "@/data/planner-hooks";
-import { fareCurrency, type CityPack } from "@/city-packs";
+import { cityPackAt, fareCurrency, type CityPack } from "@/city-packs";
 import { DayWeatherChip } from "@/features/conditions/DayWeatherChip";
 import { AddPlace } from "@/features/places/AddPlace";
 import { DayGraph } from "@/features/graph/DayGraph";
-import { eventsOn } from "@/domain/traffic";
+import { eventsOn, spots } from "@/domain/traffic";
 import { clock, clockText, fmtKm } from "@/lib/display";
 import { fmtDay } from "@/lib/format";
 import { Money } from "@/features/budget/MoneyText";
@@ -20,10 +20,11 @@ import { BedDouble } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DayColour } from "./DayColour";
 import type { DayView } from "./derive";
-import { useDropTarget } from "./dnd";
+import { useDropTarget, usePlannerView } from "./dnd";
 import { ItemRow } from "./ItemRow";
 import { LegRow } from "./Leg";
 import { useLegs } from "./legs";
+import { dayMapApp, mapAppAt } from "./map-app";
 import { PlanBar, PlanMenu } from "./PlanBar";
 import { DayRouteLinks } from "@/features/export/DayRouteLinks";
 import { dayTotals } from "./totals";
@@ -47,17 +48,24 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
   const { day, n, date, colour, plans } = view;
   const update = useUpdateDay(tripId);
   const [naming, setNaming] = useState(false);
-  const crowds = eventsOn(city, date).filter((e) => e.date === date);
   const activeId = usePlannerUi((s) => s.activePlan[day.id]);
   const current = plans.find((p) => p.plan.id === activeId) ?? plans[0];
   const { focusDay } = usePlannerUi.getState();
   const target = { dayPlanId: current.plan.id };
   const legs = useLegs(current.plan.id, current.items).data;
   const stops = current.items.filter(located);
+  const crowds = eventsOn(city, date, spots(stops)).filter((e) => e.date === date);
+  const { trip } = usePlannerView().view.bundle;
+  // each leg is in the city it starts from (D127): its fare table, rush hours, events and map app
+  const legCity = (from: LatLng) => cityPackAt(from) ?? city;
   const nextStop = new Map(stops.slice(0, -1).map((s, k) => [s.id, stops[k + 1]]));
   const warnings = useWarnings(view, current.items, legs, city);
   const fares = fareCurrency(current.items) ?? currency;
-  const totals = dayTotals(current.items, legs?.values() ?? [], currency);
+  // fares in another city's money (a day that crosses a border) are left out of the day's sum
+  const totals = dayTotals(current.items, legs?.values() ?? [], currency, (l) => {
+    const from = stops.find((s) => s.id === l.fromId);
+    return !from || (legCity({ lat: from.lat!, lng: from.lng! })?.currency ?? fares) === fares;
+  });
   const planLabel = plans.length > 1 ? `${t("day", { n })}, ${t("plan", { label: current.plan.label })}` : t("day", { n });
   const first = stops[0];
   const firstPoint = first ? { lat: first.lat!, lng: first.lng! } : null;
@@ -118,6 +126,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
           <ol className="mt-2 grid">
             {current.items.map((it, k) => {
               const next = nextStop.get(it.id);
+              const here = next ? legCity({ lat: it.lat!, lng: it.lng! }) : null;
               return [
                 <ItemRow
                   key={it.id}
@@ -140,9 +149,10 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
                     leg={legs?.get(it.id)}
                     from={{ name: it.name, lat: it.lat!, lng: it.lng! }}
                     to={{ name: next.name, lat: next.lat!, lng: next.lng! }}
-                    city={city}
+                    city={here}
+                    app={mapAppAt(trip, it, view)}
                     date={date}
-                    currency={fares}
+                    currency={here?.currency ?? fares}
                     editable={editable}
                   />
                 ) : null,
@@ -152,7 +162,7 @@ export function DayCard({ view, city, currency, tripId, editable, bias }: Props)
         )}
       </SortableContext>
       {editable && <FreeTime day={view} plan={current} />}
-      <DayRouteLinks plan={current} kakao={city?.directions === "kakao"} />
+      <DayRouteLinks plan={current} app={dayMapApp(trip, view, current.items)} />
 
       {editable && (
         <div className="mt-2 flex justify-end print:hidden">

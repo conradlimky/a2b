@@ -7,7 +7,7 @@
 import { decodePolyline } from "@/lib/polyline";
 import { haversineKm, type LatLng } from "@/lib/geo";
 import { gentleSource } from "../gentle";
-import { estimate, fareFor, mockRouting } from "./mock";
+import { estimate, fareFor, mockRouting, packReady } from "./mock";
 import type { RoutableMode, RouteRequest, RouteResult, RoutingProvider } from "./types";
 
 const PROFILE: Partial<Record<RoutableMode, string>> = { walk: "foot", cycle: "bike", drive: "car" };
@@ -46,8 +46,9 @@ export const osrmRouting: RoutingProvider = {
   now: (r) => toResult(r, source.peek<Answer>(routeUrl(r))) ?? mockRouting.now(r),
   async route(r) {
     if (!reachable(r.from, r.to, r.mode)) return mockRouting.route(r);
-    const a = await source.ask<Answer>(routeUrl(r));
-    return toResult(r, a) ?? { ...mockRouting.now(r), ...(!a && { retry: true as const }) };
+    // the fare needs the city's pack: fetched alongside the route, not before it
+    const [a, pack] = await Promise.all([source.ask<Answer>(routeUrl(r)), packReady(r)]);
+    return { ...(toResult(r, a) ?? mockRouting.now(r)), ...((!a || !pack) && { retry: true as const }) };
   },
   async matrix(points, mode) {
     const near = points.length <= 40 && points.every((a) => points.every((b) => reachable(a, b, mode)));

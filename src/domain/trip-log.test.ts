@@ -18,6 +18,11 @@ describe("trip log index (D64)", () => {
   it("normalises names", () => {
     expect(nameKey("  Konjiam Resort, 6 h ")).toBe("konjiam resort 6 h");
     expect(nameKey("명동 Street-Food!")).toBe("명동 street food");
+    // names in any script stay apart (they all used to come out empty, so they counted as one place)
+    expect(nameKey("浅草寺")).toBe("浅草寺");
+    expect(nameKey("浅草寺")).not.toBe(nameKey("明治神宮"));
+    expect(nameKey("วัดโพธิ์ (Wat Pho)")).toBe("วัดโพธิ์ wat pho");
+    expect(nameKey("Café de Flore")).toBe("café de flore");
   });
   it("lists Konjiam once with both days, and Everland, each not booked yet", () => {
     const { places } = logEntries(seoul);
