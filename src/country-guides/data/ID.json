@@ -1,0 +1,414 @@
+{
+  "code": "ID",
+  "name": "Indonesia",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-05": "Isra Mikraj (Ascension of the Prophet Muhammad)",
+      "2027-02-05": "Joint leave (Chinese New Year)",
+      "2027-02-06": "Chinese New Year (Imlek)",
+      "2027-03-08": "Nyepi (Balinese Day of Silence, Saka New Year)",
+      "2027-03-09": "Joint leave (Eid al-Fitr)",
+      "2027-03-10": "Eid al-Fitr (Idul Fitri)",
+      "2027-03-11": "Eid al-Fitr (Idul Fitri), second day",
+      "2027-03-12": "Joint leave (Eid al-Fitr)",
+      "2027-03-15": "Joint leave (Eid al-Fitr)",
+      "2027-03-25": "Joint leave (Good Friday)",
+      "2027-03-26": "Good Friday",
+      "2027-03-28": "Easter Sunday",
+      "2027-05-01": "Labour Day",
+      "2027-05-06": "Ascension Day of Jesus Christ",
+      "2027-05-17": "Eid al-Adha (Idul Adha)",
+      "2027-05-18": "Joint leave (Eid al-Adha)",
+      "2027-05-19": "Joint leave (Vesak)",
+      "2027-05-20": "Vesak (Waisak)",
+      "2027-06-01": "Pancasila Day",
+      "2027-06-06": "Islamic New Year (1 Muharram)",
+      "2027-08-15": "Prophet Muhammad's Birthday (Maulid Nabi)",
+      "2027-08-17": "Independence Day",
+      "2027-12-24": "Joint leave (Christmas)",
+      "2027-12-25": "Christmas Day",
+      "2027-12-26": "Isra Mikraj (Ascension of the Prophet Muhammad)"
+    },
+    "source": {
+      "url": "https://kemenkopmk.go.id/node/6444",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Gojek",
+      "for": "taxi",
+      "does": "Motorbike and car rides, food delivery",
+      "url": "https://www.gojek.com/en-id/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/gojek/id944875099?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Grab",
+      "for": "taxi",
+      "does": "Rides, food delivery and payments",
+      "url": "https://www.grab.com/id/en/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.grab.com/id/en/terms-policies/transport-delivery-logistics/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MyBluebird",
+      "for": "taxi",
+      "does": "Book and pay Bluebird taxis",
+      "url": "https://www.bluebirdgroup.com/mybluebird",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/my-blue-bird-taxi/id476533261?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Maxim",
+      "for": "taxi",
+      "does": "Low-cost rides and deliveries",
+      "url": "https://id.taximaxim.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://id.taximaxim.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, directions and place reviews",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live traffic",
+      "url": "https://www.waze.com/about",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/about",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Access by KAI",
+      "for": "transit",
+      "does": "Book intercity and local trains",
+      "url": "https://www.kai.id/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/access-by-kai/id901804734?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Whoosh",
+      "for": "transit",
+      "does": "Jakarta–Bandung high-speed rail tickets",
+      "url": "https://kcic.co.id/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/id6447550411?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MyMRTJ",
+      "for": "transit",
+      "does": "Jakarta MRT tickets and timetables",
+      "url": "https://jakartamrt.co.id/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/mymrtj/id1421783536?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TJ: Transjakarta",
+      "for": "transit",
+      "does": "Jakarta's bus network app",
+      "url": "https://transjakarta.co.id/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://transjakarta.co.id/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "GoPay",
+      "for": "pay",
+      "does": "E-wallet that pays QRIS codes",
+      "url": "https://gopay.co.id/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://gopay.co.id/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "QRIS",
+      "for": "pay",
+      "does": "Scan-to-pay code at most shops",
+      "url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-cross-border-qr-payments-linkage-between-indonesia-and-singapore",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.mas.gov.sg/news/media-releases/2023/launch-of-cross-border-qr-payments-linkage-between-indonesia-and-singapore",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messaging; drivers and shops use it",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.whatsapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate Indonesian text, speech, signs",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Traveloka",
+      "for": "tickets",
+      "does": "Flights, hotels, trains and attractions",
+      "url": "https://www.traveloka.com/en-id/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.traveloka.com/en-id/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Tokopedia",
+      "for": "shop",
+      "does": "Online marketplace with home delivery",
+      "url": "https://www.tokopedia.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/tokopedia/id1001394201?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Info BMKG",
+      "for": "weather",
+      "does": "Forecasts, earthquake and tsunami alerts",
+      "url": "https://www.bmkg.go.id/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/id/app/info-bmkg/id1114372539?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Telkomsel Tourist Prepaid Card",
+      "for": "sim",
+      "does": "Tourist SIM ordered before arrival",
+      "url": "https://www.telkomsel.com/en/support/faq/what-tourist-prepaid-card",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.telkomsel.com/en/support/faq/what-tourist-prepaid-card",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "All Indonesia",
+      "for": "other",
+      "does": "Arrival declaration before landing",
+      "url": "https://allindonesia.imigrasi.go.id/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.indonesia.travel/in-en/general-information/all-indonesia-app/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "110",
+        "source": {
+          "url": "https://www.indonesia.travel/gb-en/general-information/staying-safe-in-indonesia/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Emergency",
+        "number": "112",
+        "source": {
+          "url": "https://www.indonesia.travel/gb-en/general-information/staying-safe-in-indonesia/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "118",
+        "source": {
+          "url": "https://www.indonesia.travel/gb-en/general-information/staying-safe-in-indonesia/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance (second number)",
+        "number": "119",
+        "source": {
+          "url": "https://www.indonesia.travel/gb-en/general-information/staying-safe-in-indonesia/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "113",
+        "source": {
+          "url": "https://www.indonesia.travel/gb-en/general-information/staying-safe-in-indonesia/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Search and rescue",
+        "number": "115",
+        "source": {
+          "url": "https://www.indonesia.travel/gb-en/general-information/staying-safe-in-indonesia/",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "C",
+        "F"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.indonesia.travel/gb-en/general-information/plugs-electricity/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; fill All Indonesia online before arrival",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/i/indonesia/travel-page/",
+        "checked": "2026-12-30"
+      },
+      "sources": [
+        {
+          "url": "https://www.mfa.gov.sg/countries-regions/i/indonesia/travel-page/",
+          "checked": "2026-12-30",
+          "says": "Singaporean tourists enter visa-free for up to 30 days; cannot be extended"
+        },
+        {
+          "url": "https://www.indonesia.travel/in-en/general-information/all-indonesia-app/",
+          "checked": "2026-12-30",
+          "says": "All Indonesia can be filled up to 3 days before arrival at allindonesia.imigrasi.go.id"
+        },
+        {
+          "url": "https://travel.gc.ca/destinations/indonesia",
+          "checked": "2026-12-30",
+          "says": "The All Indonesia declaration form is mandatory"
+        }
+      ]
+    },
+    "payment": {
+      "value": "Visa/Mastercard in cities; carry rupiah cash elsewhere",
+      "source": {
+        "url": "https://www.indonesia.travel/gb-en/general-information/payment-system/",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": null,
+    "water": {
+      "value": "Tap water is not safe to drink",
+      "source": {
+        "url": "https://www.gov.uk/foreign-travel-advice/indonesia/health",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Operator booths at airports; passport needed to register",
+      "source": {
+        "url": "https://www.indonesia.travel/gb-en/general-information/wifi-connectivity/",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://travel.gc.ca/destinations/indonesia",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Jakarta: bank e-money card or JakLingko card",
+      "source": {
+        "url": "https://www.jakarta.go.id/metode-pembayaran-transportasi-publik-jakarta",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "country": "MY",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[KLIA Ekspres].foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://www.kliaekspres.com/"
+    },
+    {
+      "field": "apps[Google Translate].does",
+      "was": "Translate Malay text, signs and speech",
+      "now": "Translates to and from Malay",
+      "source": "https://translate.google.com/about/languages/"
+    },
+    {
+      "field": "apps[myCuaca].url",
+      "was": "https://www.met.gov.my/en/",
+      "now": "https://apps.apple.com/my/app/mycuaca/id955289490",
+      "source": "https://apps.apple.com/my/app/mycuaca/id955289490"
+    },
+    {
+      "field": "apps[KITS Style].source.url",
+      "was": "https://www.ktmb.com.my/",
+      "now": "https://www.ktmb.com.my/about-kits-style/",
+      "source": "https://www.ktmb.com.my/about-kits-style/"
+    },
+    {
+      "field": "apps[WhatsApp].source.url",
+      "was": "https://www.whatsapp.com/",
+      "now": "https://faq.whatsapp.com/684051319521343/?cms_platform=iphone",
+      "source": "https://faq.whatsapp.com/684051319521343/?cms_platform=iphone"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "essentials.taxFree",
+      "why": "Already null and kept so: no Royal Malaysian Customs or other government page found that states a visitor tax refund scheme under the current sales and service tax; only travel-guide pages describe one."
+    }
+  ],
+  "confirmed": 75
+}

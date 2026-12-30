@@ -1,0 +1,392 @@
+{
+  "code": "MY",
+  "name": "Malaysia",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-02-06": "Chinese New Year",
+      "2027-02-07": "Chinese New Year (second day)",
+      "2027-02-08": "Chinese New Year (substitute day where Sunday is the rest day)",
+      "2027-03-10": "Hari Raya Puasa (Aidilfitri)",
+      "2027-03-11": "Hari Raya Puasa (second day)",
+      "2027-05-01": "Workers' Day",
+      "2027-05-17": "Hari Raya Qurban (Aidiladha)",
+      "2027-05-20": "Wesak Day",
+      "2027-06-06": "Awal Muharam (Maal Hijrah)",
+      "2027-06-07": "Yang di-Pertuan Agong's Birthday",
+      "2027-06-08": "Awal Muharam (substitute day where Sunday is the rest day)",
+      "2027-08-15": "Prophet Muhammad's Birthday (Maulidur Rasul)",
+      "2027-08-16": "Prophet Muhammad's Birthday (substitute day where Sunday is the rest day)",
+      "2027-08-31": "National Day",
+      "2027-09-16": "Malaysia Day",
+      "2027-10-28": "Deepavali (not Sarawak)",
+      "2027-12-25": "Christmas Day"
+    },
+    "source": {
+      "url": "https://www.fmm.org.my/uploads/files/fmm/20260828_144306_GI15%20-%202027%20Public%20Holiday%20National%20&%20State%20-%2027%20Aug.pdf",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Grab",
+      "for": "taxi",
+      "does": "Book rides, food delivery, restaurant tables",
+      "url": "https://www.grab.com/my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://www.grab.com/kh/en/blog/kh-tourist-pack/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Touch 'n Go eWallet",
+      "for": "pay",
+      "does": "Pay by QR, transit, tolls",
+      "url": "https://www.tngdigital.com.my/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://www.tngdigital.com.my/?p=100134",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "DuitNow QR",
+      "for": "pay",
+      "does": "National QR code shops accept",
+      "url": "https://www.paynet.my/personal-solutions/duitnow-crossborder-qr-payments.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.paynet.my/personal-solutions/duitnow-crossborder-qr-payments.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live road alerts",
+      "url": "https://www.waze.com/apps/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/apps/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Driving, transit and walking directions",
+      "url": "https://www.google.com/maps",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://support.google.com/maps/answer/144349?hl=en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MyRapid PULSE",
+      "for": "transit",
+      "does": "Plan Rapid KL trips, track buses",
+      "url": "https://myrapid.com.my/pulse/mobile-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/my/app/myrapid-pulse/id6736607730",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KITS Style",
+      "for": "transit",
+      "does": "Book KTM ETS and Intercity trains",
+      "url": "https://www.ktmb.com.my/about-kits-style/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ktmb.com.my/about-kits-style/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KLIA Ekspres",
+      "for": "transit",
+      "does": "Airport train tickets to KL",
+      "url": "https://www.kliaekspres.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.kliaekspres.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "redBus",
+      "for": "transit",
+      "does": "Book intercity bus and ferry tickets",
+      "url": "https://www.redbus.my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.redbus.my/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "BusOnlineTicket",
+      "for": "transit",
+      "does": "Book bus, train and ferry tickets",
+      "url": "https://www.busonlineticket.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.busonlineticket.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bolt",
+      "for": "taxi",
+      "does": "Ride-hailing in the Klang Valley",
+      "url": "https://bolt.eu/en-my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bolt.eu/en-my/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Maxim",
+      "for": "taxi",
+      "does": "Ride-hailing in many smaller towns",
+      "url": "https://taximaxim.com/my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://taximaxim.com/my/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AirAsia MOVE",
+      "for": "tickets",
+      "does": "Flights, hotels, airport rides, eSIM",
+      "url": "https://www.airasia.com/move/en/gb",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.airasia.com/move/en/gb",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "foodpanda",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://www.foodpanda.my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/my/app/foodpanda-food-groceries/id758103884",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Shopee",
+      "for": "shop",
+      "does": "Online marketplace with its own wallet",
+      "url": "https://shopee.com.my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/my/app/shopee-my-no-1-belanja-online/id959841113",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Lazada",
+      "for": "shop",
+      "does": "Online shopping mall",
+      "url": "https://www.lazada.com.my/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.lazada.com.my/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messaging and calls; shops use it",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://faq.whatsapp.com/684051319521343/?cms_platform=iphone",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translates to and from Malay",
+      "url": "https://translate.google.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/languages/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "myCuaca",
+      "for": "weather",
+      "does": "Official forecasts, weather warnings, radar",
+      "url": "https://apps.apple.com/my/app/mycuaca/id955289490",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/my/app/mycuaca/id955289490",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Public Infobanjir",
+      "for": "safety",
+      "does": "Flood warnings, river levels, rainfall",
+      "url": "https://publicinfobanjir.water.gov.my/?lang=en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://publicinfobanjir.water.gov.my/?lang=en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MyNIISe",
+      "for": "other",
+      "does": "Immigration arrival card and gate QR",
+      "url": "https://www.imi.gov.my/index.php/en/main-services/mdac/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/my/app/myniise/id6744350770",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "CelcomDigi Tourist SIM",
+      "for": "sim",
+      "does": "Visitor prepaid SIM, sold at KLIA",
+      "url": "https://www.celcomdigi.com/roaming/tourist-sim",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.celcomdigi.com/roaming/tourist-sim",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "999",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/m/malaysia/travel-page/",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "G"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://ecos.gov.my/sites/default/files/uploads/para/attachments/2024-03/Regulatory%20Requirements%20related%20to%20National%20Differences.pdf",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; MDAC online within 3 days before arrival",
+      "source": {
+        "url": "https://www.imi.gov.my/index.php/en/pengumuman/whats-new-in-mdac/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "QR payments and cards widely taken; carry some ringgit",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Malaysia",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not customary; service charge is usually included",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Malaysia",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Treated, but boil or filter it; bottled water is cheap",
+      "source": {
+        "url": "https://en.wikivoyage.org/wiki/Malaysia",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Original passport to register; tourist SIM lasts 3 months",
+      "source": {
+        "url": "https://www.malaymail.com/news/malaysia/2026/02/26/tourists-beware-prepaid-sim-cards-now-valid-for-only-three-months-in-malaysia/210543",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://travel.gc.ca/destinations/malaysia",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Touch 'n Go card: public transport, tolls, parking",
+      "source": {
+        "url": "https://www.touchngo.com.my/",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": null
+  }
+}

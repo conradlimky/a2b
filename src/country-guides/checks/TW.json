@@ -1,0 +1,25 @@
+{
+  "country": "TW",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "essentials.transitCard",
+      "was": {
+        "value": "iPASS or EasyCard, for transit and shops",
+        "source": "https://www.i-pass.com.tw/en"
+      },
+      "now": {
+        "value": "EasyCard or iPASS, for transit and shops",
+        "source": "https://www.easycard.com.tw/en/use-range"
+      },
+      "source": "https://www.easycard.com.tw/en/use-range"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps.LINE Pay.english",
+      "why": "LINE Pay Taiwan portal is in Traditional Chinese; its EN link leads to a company page, not an English version of the service"
+    }
+  ],
+  "confirmed": 75
+}

@@ -1,0 +1,461 @@
+{
+  "code": "KR",
+  "name": "South Korea",
+  "checked": "2026-12-30",
+  "mapApp": "kakao",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-02-06": "Seollal holiday",
+      "2027-02-07": "Seollal (Lunar New Year)",
+      "2027-02-08": "Seollal holiday",
+      "2027-02-09": "Substitute holiday for Seollal",
+      "2027-03-01": "Independence Movement Day",
+      "2027-05-01": "Labour Day",
+      "2027-05-03": "Substitute holiday for Labour Day",
+      "2027-05-05": "Children's Day",
+      "2027-05-13": "Buddha's Birthday",
+      "2027-06-06": "Memorial Day",
+      "2027-07-17": "Constitution Day",
+      "2027-07-19": "Substitute holiday for Constitution Day",
+      "2027-08-15": "Liberation Day",
+      "2027-08-16": "Substitute holiday for Liberation Day",
+      "2027-09-14": "Chuseok holiday",
+      "2027-09-15": "Chuseok",
+      "2027-09-16": "Chuseok holiday",
+      "2027-10-03": "National Foundation Day",
+      "2027-10-04": "Substitute holiday for National Foundation Day",
+      "2027-10-09": "Hangeul Day",
+      "2027-10-11": "Substitute holiday for Hangeul Day",
+      "2027-12-25": "Christmas Day",
+      "2027-12-27": "Substitute holiday for Christmas Day"
+    },
+    "source": {
+      "url": "https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Naver Map",
+      "local": "네이버 지도",
+      "for": "maps",
+      "does": "Maps, transit routes and navigation",
+      "url": "https://www.navercorp.com/service/map",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/naver-map-navigation/id311867728",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KakaoMap",
+      "local": "카카오맵",
+      "for": "maps",
+      "does": "Maps, directions and place search",
+      "url": "https://www.kakaocorp.com/page/service/service/KakaoMap",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/kakaomap-korea-no-1-map/id304608425",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Kakao T",
+      "local": "카카오 T",
+      "for": "taxi",
+      "does": "Hail and pay for taxis",
+      "url": "https://www.kakaomobility.com/service",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/kakao-t-taxi-driver-bike/id981110422",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "k.ride",
+      "for": "taxi",
+      "does": "Kakao taxis for overseas visitors",
+      "url": "https://kride.kakaomobility.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://www.kakaomobility.com/k-ride",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Request local taxis in Seoul",
+      "url": "https://www.uber.com/global/en/cities/seoul/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/global/en/cities/seoul/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KORAIL+",
+      "local": "코레일",
+      "for": "transit",
+      "does": "Book KTX and other trains",
+      "url": "https://www.korail.com/global/eng/main",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/search?term=korail&country=us&entity=software&limit=5",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KakaoMetro",
+      "local": "카카오지하철",
+      "for": "transit",
+      "does": "Subway maps, routes, arrival alarms",
+      "url": "https://apps.apple.com/us/app/kakaometro/id1095533900",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/kakaometro/id1095533900",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KakaoBus",
+      "local": "카카오버스",
+      "for": "transit",
+      "does": "Live bus and subway arrivals",
+      "url": "https://apps.apple.com/us/app/kakaobus-bus-subway-info/id1095206186",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/kakaobus-bus-subway-info/id1095206186",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KOBUS",
+      "local": "고속버스 통합예매",
+      "for": "transit",
+      "does": "Express bus timetables and booking",
+      "url": "https://www.kobus.co.kr/main.do",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.kobus.co.kr/main.do",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MobileTmoney",
+      "local": "모바일티머니",
+      "for": "pay",
+      "does": "Transit card on your iPhone",
+      "url": "https://apps.apple.com/us/app/id1470361790",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id1470361790",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WOWPASS",
+      "local": "와우패스",
+      "for": "pay",
+      "does": "Prepaid card with currency exchange",
+      "url": "https://www.wowpass.io/?lang=en_US",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.wowpass.io/?lang=en_US",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KakaoTalk",
+      "local": "카카오톡",
+      "for": "chat",
+      "does": "Messaging, voice and video calls",
+      "url": "https://www.kakaocorp.com/page/service/service/KakaoTalk",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/kakaotalk-messenger/id362057947",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Papago",
+      "local": "파파고",
+      "for": "translate",
+      "does": "Translate text, speech and photos",
+      "url": "https://apps.apple.com/us/app/naver-papago-ai-translator/id1147874819",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/naver-papago-ai-translator/id1147874819",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Baemin",
+      "local": "배달의민족",
+      "for": "food",
+      "does": "Order restaurant food and groceries",
+      "url": "https://www.baemin.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/baemin-food-delivery/id378084485",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Coupang Eats",
+      "local": "쿠팡이츠",
+      "for": "food",
+      "does": "Order restaurant food delivery",
+      "url": "https://apps.apple.com/us/app/coupang-eats-food-delivery/id1445504255",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/coupang-eats-food-delivery/id1445504255",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "CatchTable",
+      "local": "캐치테이블",
+      "for": "food",
+      "does": "Book restaurants, join waitlists remotely",
+      "url": "https://www.catchtable.net/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/catch-table/id1639046576",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Coupang",
+      "local": "쿠팡",
+      "for": "shop",
+      "does": "Online shopping with next-day delivery",
+      "url": "https://apps.apple.com/us/app/coupang/id454434967",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/coupang/id454434967",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "NOL World",
+      "for": "tickets",
+      "does": "Concert tickets, tours, hotels, passes",
+      "url": "https://world.nol.com/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://world.nol.com/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KMA Weather",
+      "local": "기상청",
+      "for": "weather",
+      "does": "Official forecasts, typhoon and warnings",
+      "url": "https://www.kma.go.kr/neng/index.do",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.kma.go.kr/neng/index.do",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AirKorea",
+      "local": "에어코리아",
+      "for": "weather",
+      "does": "Real-time air quality readings",
+      "url": "https://www.airkorea.or.kr/eng",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.airkorea.or.kr/eng",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Emergency Ready App",
+      "local": "안전디딤돌",
+      "for": "safety",
+      "does": "Find shelters and emergency services",
+      "url": "https://apps.apple.com/us/app/id6748374479",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id6748374479",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "LG U+ Korea SIM",
+      "for": "sim",
+      "does": "Visitor SIM and eSIM, airport pickup",
+      "url": "https://www.lguplus.com/korea-sim/eng/pc/support/faq",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.lguplus.com/korea-sim/eng/pc/support/faq",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "1330 Korea Travel Helpline",
+      "for": "other",
+      "does": "Tourist help by phone or chat",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140632",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140632",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "112",
+        "source": {
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140042",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire and ambulance",
+        "number": "119",
+        "source": {
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140042",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Infectious disease hotline",
+        "number": "1339",
+        "source": {
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140042",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Korea Travel Helpline",
+        "number": "1330",
+        "source": {
+          "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140632",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "C",
+        "F"
+      ],
+      "volts": 220,
+      "hz": 60,
+      "source": {
+        "url": "https://english.visitseoul.net/Before-You-Go",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free under 90 days; e-Arrival card 3 days before",
+      "source": {
+        "url": "https://overseas.mofa.go.kr/sg-en/brd/m_2435/view.do?seq=761395",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Cards taken almost everywhere, even for small buys",
+      "source": {
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140630",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not customary; menu prices already include service",
+      "source": {
+        "url": "https://www.koreatimes.co.kr/amp/southkorea/society/20250807/explainer-why-tipping-culture-remains-controversial-in-korea",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Seoul tap water (Arisu) is tested safe to drink",
+      "source": {
+        "url": "https://chinese.seoul.go.kr/?p=242239",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "eSIM online, or SIM at airports and convenience stores",
+      "source": {
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=251489",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Tmoney card, or MobileTmoney on iPhone with Apple Pay",
+      "source": {
+        "url": "https://apps.apple.com/us/app/id1470361790",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Refund on buys of KRW 15,000+; take goods out in 3 months",
+      "source": {
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248768",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

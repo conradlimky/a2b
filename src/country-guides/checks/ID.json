@@ -1,0 +1,63 @@
+{
+  "country": "ID",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[Grab].foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://www.grab.com/id/en/terms-policies/transport-delivery-logistics/"
+    },
+    {
+      "field": "apps[Grab].source.url",
+      "was": "https://www.grab.com/id/en/",
+      "now": "https://www.grab.com/id/en/terms-policies/transport-delivery-logistics/",
+      "source": "https://www.grab.com/id/en/terms-policies/transport-delivery-logistics/"
+    },
+    {
+      "field": "apps[All Indonesia].english",
+      "was": null,
+      "now": true,
+      "source": "https://www.indonesia.travel/in-en/general-information/all-indonesia-app/"
+    },
+    {
+      "field": "apps[All Indonesia].does",
+      "was": "Free arrival declaration before landing",
+      "now": "Arrival declaration before landing",
+      "source": "https://www.indonesia.travel/in-en/general-information/all-indonesia-app/"
+    },
+    {
+      "field": "apps[All Indonesia].source.url",
+      "was": "https://batam.imigrasi.go.id/berita/2025/09/arrival-passengers-at-three-international-airports-and-ports-in-batam-are-required-to-declare-their-arrival-through-the-all-indonesia-application",
+      "now": "https://www.indonesia.travel/in-en/general-information/all-indonesia-app/",
+      "source": "https://www.indonesia.travel/in-en/general-information/all-indonesia-app/"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "essentials.taxFree",
+      "why": "left null: the tax office pages (pajak.go.id VAT refund page and its 2026 PDF) did not answer on four tries, so no official page was read"
+    },
+    {
+      "field": "essentials.tipping",
+      "why": "left null: the tourism ministry payment page says nothing on tipping"
+    },
+    {
+      "field": "apps[QRIS].url",
+      "why": "not blanked, flagged: Bank Indonesia (the maker) refuses automated readers (access denied twice), so the url stays the MAS release on the Indonesia-Singapore link, which was read"
+    },
+    {
+      "field": "apps[*].foreignNumber",
+      "why": "left null for all 19 apps: no maker page read says a foreign number works (Gojek help only rules out virtual/VoIP numbers; Grab help pages would not load)"
+    },
+    {
+      "field": "apps[*].foreignCard",
+      "why": "left null except Grab: MyBluebird and Traveloka pages mention cards but not cards issued abroad"
+    },
+    {
+      "field": "apps[Access by KAI|Tokopedia|TJ: Transjakarta|GoPay|QRIS].english",
+      "why": "left null: maker pages are in Indonesian only, or the App Store lists English as its only language for an app whose listing is in Indonesian, which proves nothing"
+    }
+  ],
+  "confirmed": 73
+}

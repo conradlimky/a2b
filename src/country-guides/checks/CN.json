@@ -1,0 +1,91 @@
+{
+  "country": "CN",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[Alipay].foreignNumber",
+      "was": null,
+      "now": true,
+      "source": "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    },
+    {
+      "field": "apps[WeChat].foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    },
+    {
+      "field": "apps[WeChat].foreignNumber",
+      "was": null,
+      "now": true,
+      "source": "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    },
+    {
+      "field": "apps[UnionPay App].foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    },
+    {
+      "field": "apps[UnionPay App].foreignNumber",
+      "was": null,
+      "now": true,
+      "source": "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    },
+    {
+      "field": "apps[Nihao China].url",
+      "was": "https://www.unionpayintl.com/en/",
+      "now": "https://m.unionpayintl.com/ZT/en/NHCAPP/",
+      "source": "https://m.unionpayintl.com/ZT/en/NHCAPP/"
+    },
+    {
+      "field": "apps[Nihao China].foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://english.shanghai.gov.cn/en-EditorsPick-ShopinShanghai/20260819/05e547ffeabe4e1c8f5c927ba6e8f762.html"
+    },
+    {
+      "field": "apps[Nihao China].foreignNumber",
+      "was": null,
+      "now": true,
+      "source": "https://english.shanghai.gov.cn/en-EditorsPick-ShopinShanghai/20260819/05e547ffeabe4e1c8f5c927ba6e8f762.html"
+    },
+    {
+      "field": "apps[Trip.com].foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://sg.trip.com/ask/questions/trip.com-payment-methods.html"
+    },
+    {
+      "field": "apps[China Weather].english",
+      "was": null,
+      "now": true,
+      "source": "https://www.weather.com.cn/"
+    },
+    {
+      "field": "apps[NIA 12367].local",
+      "was": null,
+      "now": "移民局12367",
+      "source": "https://apps.apple.com/us/app/id1495740008"
+    },
+    {
+      "field": "essentials.plugs",
+      "was": null,
+      "now": "types A, C, I; 220 V; hz null",
+      "source": "https://english.beijing.gov.cn/contactus/faqs/list/202006/t20200627_1932965.html"
+    },
+    {
+      "field": "essentials.transitCard.value",
+      "was": "No national card; Alipay ride code or city metro pass",
+      "now": "Alipay metro QR code; Beijing gates take Visa, Mastercard",
+      "source": "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "essentials.plugs.hz",
+      "why": "Beijing government page gives 220 V and the plug shapes but no frequency; IEC page refused the request and no other official page could be read"
+    }
+  ],
+  "confirmed": 72
+}

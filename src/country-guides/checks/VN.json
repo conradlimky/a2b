@@ -1,0 +1,39 @@
+{
+  "country": "VN",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "essentials.plugs.types",
+      "was": [
+        "A",
+        "C",
+        "F"
+      ],
+      "now": [
+        "A",
+        "C"
+      ],
+      "source": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/vietnam/ (lists A, B, C; no F) against https://vinwonders.com/en/wonderpedia/news/power-plugs-in-vietnam/ (A, C, F): only A and C are on both pages; IEC world-plugs page refused the request"
+    },
+    {
+      "field": "apps.Grab.foreignNumber",
+      "was": null,
+      "now": true,
+      "source": "https://www.grab.com/vn/en/blog/vn-tourist-pack/"
+    },
+    {
+      "field": "apps.Grab.foreignCard",
+      "was": null,
+      "now": true,
+      "source": "https://www.grab.com/vn/en/terms-policies/transport-delivery-logistics/"
+    },
+    {
+      "field": "apps.Grab.source.url",
+      "was": "https://www.grab.com/vn/en/",
+      "now": "https://www.grab.com/vn/en/blog/vn-tourist-pack/",
+      "source": "https://www.grab.com/vn/en/blog/vn-tourist-pack/"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 56
+}

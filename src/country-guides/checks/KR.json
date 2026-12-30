@@ -1,0 +1,90 @@
+{
+  "country": "KR",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps.Naver Map.url",
+      "was": "https://apps.apple.com/us/app/naver-map-navigation/id311867728",
+      "now": "https://www.navercorp.com/service/map",
+      "source": "https://www.navercorp.com/service/map"
+    },
+    {
+      "field": "apps.KakaoMap.url",
+      "was": "https://apps.apple.com/us/app/kakaomap-korea-no-1-map/id304608425",
+      "now": "https://www.kakaocorp.com/page/service/service/KakaoMap",
+      "source": "https://www.kakaocorp.com/page/service/service/KakaoMap"
+    },
+    {
+      "field": "apps.Kakao T.url",
+      "was": "https://apps.apple.com/us/app/kakao-t-taxi-driver-bike/id981110422",
+      "now": "https://www.kakaomobility.com/service",
+      "source": "https://www.kakaomobility.com/service"
+    },
+    {
+      "field": "apps.k.ride.url",
+      "was": "https://apps.apple.com/us/app/k-ride-taxi-cab-travel/id6474654222",
+      "now": "https://kride.kakaomobility.com/",
+      "source": "https://kride.kakaomobility.com/"
+    },
+    {
+      "field": "apps.k.ride.source",
+      "was": "https://apps.apple.com/us/app/k-ride-taxi-cab-travel/id6474654222",
+      "now": "https://www.kakaomobility.com/k-ride",
+      "source": "https://www.kakaomobility.com/k-ride"
+    },
+    {
+      "field": "apps.KakaoTalk.url",
+      "was": "https://apps.apple.com/us/app/kakaotalk-messenger/id362057947",
+      "now": "https://www.kakaocorp.com/page/service/service/KakaoTalk",
+      "source": "https://www.kakaocorp.com/page/service/service/KakaoTalk"
+    },
+    {
+      "field": "apps.Baemin.url",
+      "was": "https://apps.apple.com/us/app/baemin-food-delivery/id378084485",
+      "now": "https://www.baemin.com/",
+      "source": "https://www.baemin.com/"
+    },
+    {
+      "field": "apps.CatchTable.url",
+      "was": "https://apps.apple.com/us/app/catch-table/id1639046576",
+      "now": "https://www.catchtable.net/",
+      "source": "https://www.catchtable.net/"
+    },
+    {
+      "field": "apps.Emergency Ready App.url",
+      "was": "https://apps.apple.com/us/app/id826120919",
+      "now": "https://apps.apple.com/us/app/id6748374479",
+      "source": "https://apps.apple.com/us/app/id6748374479"
+    },
+    {
+      "field": "apps.Emergency Ready App.source",
+      "was": "https://apps.apple.com/us/app/id826120919",
+      "now": "https://apps.apple.com/us/app/id6748374479",
+      "source": "https://apps.apple.com/us/app/id6748374479"
+    },
+    {
+      "field": "essentials.plugs.source",
+      "was": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041",
+      "now": "https://english.visitseoul.net/Before-You-Go",
+      "source": "https://english.visitseoul.net/Before-You-Go"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps.CatchTable.foreignCard",
+      "why": "was true; the maker's listing only says \"existing email and credit card\", cards issued abroad are named only in a user review; catchtable.net could not be read (app shell)"
+    }
+  ],
+  "confirmed": 90,
+  "notes": [
+    "Holidays: all 24 dates seen on the KASI 2027 calendar; long weekends cross-checked against the Korea AeroSpace Administration release of 2026-06-29 (https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474), which confirms Labour Day and Constitution Day are public holidays with substitutes.",
+    "Entry: the Korean embassy page (updated 2026-11-25) confirms Singapore is exempt from visa and K-ETA until 2027-12-31 and the e-Arrival card within 3 days; the 90-day figure for Singapore passports was seen on https://www.mfa.gov.sg/Countries-Regions/K/Korea-Republic-of/Travel-Page (updated 2026-12-29).",
+    "Plugs: visitkorea gives 220 V, 60 Hz and two round holes but no type letters; Visit Seoul names Type C or F, so the source was moved there.",
+    "Emergency Ready App: the old App Store id 826120919 is now titled (Old); the ministry's current listing is id 6748374479.",
+    "k.ride: overseas-issued cards and sign-up by Google, Apple or email are stated on kakaomobility.com/k-ride.",
+    "MobileTmoney: maker's listing says no sign-up, made for international visitors, top up with Mastercard, UnionPay, American Express or JCB in Apple Pay (Visa not listed).",
+    "KakaoMetro, KakaoBus, Papago, Coupang, Coupang Eats, MobileTmoney keep App Store links: no maker product page could be opened (kakaocorp pages 404, papago.naver.com and coupangeats.com refused the fetch). Sellers on those listings are the makers.",
+    "KORAIL+: korail.com/global/eng/main answers but shows only a script shell; English confirmed from the App Store listing by Korea Railroad Corporation.",
+    "No app removed or added."
+  ]
+}

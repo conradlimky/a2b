@@ -1,0 +1,347 @@
+{
+  "code": "VN",
+  "name": "Vietnam",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-02-04": "Lunar New Year (Tet) holiday",
+      "2027-02-05": "Lunar New Year (Tet) holiday",
+      "2027-02-06": "Lunar New Year's Day (Tet)",
+      "2027-02-07": "Lunar New Year (Tet) holiday",
+      "2027-02-08": "Lunar New Year (Tet) holiday",
+      "2027-02-09": "Lunar New Year (Tet) holiday",
+      "2027-02-10": "Lunar New Year (Tet) holiday",
+      "2027-04-16": "Hung Kings' Commemoration Day",
+      "2027-04-30": "Reunification Day",
+      "2027-05-01": "Labour Day",
+      "2027-05-03": "Labour Day (day in lieu)",
+      "2027-07-27": "War Invalids and Martyrs' Day",
+      "2027-09-02": "National Day",
+      "2027-09-03": "National Day holiday",
+      "2027-11-24": "Vietnam Culture Day"
+    },
+    "source": {
+      "url": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Grab",
+      "for": "taxi",
+      "does": "Car and motorbike rides, food delivery",
+      "url": "https://www.grab.com/vn/en/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://www.grab.com/vn/en/blog/vn-tourist-pack/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Be",
+      "for": "taxi",
+      "does": "Motorbike, car and taxi rides",
+      "url": "https://be.com.vn/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://be.com.vn/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Xanh SM",
+      "local": "Green SM",
+      "for": "taxi",
+      "does": "Electric taxis and motorbike rides",
+      "url": "https://www.greensm.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.greensm.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, directions and place search",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "BusMap",
+      "for": "transit",
+      "does": "City bus routes and live arrivals",
+      "url": "https://busmap.vn/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://busmap.vn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Vietnam Railways",
+      "local": "Đường sắt Việt Nam",
+      "for": "transit",
+      "does": "Official train ticket booking",
+      "url": "https://dsvn.vn/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://dsvn.vn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Vexere",
+      "for": "transit",
+      "does": "Intercity bus, train, flight tickets",
+      "url": "https://vexere.com/en-US",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://vexere.com/en-US",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "ShopeeFood",
+      "for": "food",
+      "does": "Restaurant food delivery",
+      "url": "https://shopeefood.vn/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/vn/app/shopee-mua-s%E1%BA%AFm-online/id959841449",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Traveloka",
+      "for": "stay",
+      "does": "Hotels, flights, buses and attractions",
+      "url": "https://www.traveloka.com/en-vn",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.traveloka.com/en-vn",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MoMo",
+      "for": "pay",
+      "does": "E-wallet for QR and bills",
+      "url": "https://www.momo.vn/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.momo.vn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Zalopay",
+      "for": "pay",
+      "does": "E-wallet and in-store QR payments",
+      "url": "https://zalopay.vn/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://zalopay.vn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Zalo",
+      "for": "chat",
+      "does": "Vietnam's main messaging app",
+      "url": "https://zalo.me/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://zalo.me/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Camera, speech and offline translation",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Shopee",
+      "for": "shop",
+      "does": "Online shopping marketplace",
+      "url": "https://shopee.vn/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/vn/app/shopee-mua-s%E1%BA%AFm-online/id959841449",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Lazada",
+      "for": "shop",
+      "does": "Online department store",
+      "url": "https://www.lazada.vn/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.lazada.vn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "NCHMF",
+      "local": "Trung tâm Dự báo Khí tượng Thủy văn Quốc gia",
+      "for": "weather",
+      "does": "Official forecasts and storm warnings",
+      "url": "https://nchmf.gov.vn/kttv/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://nchmf.gov.vn/kttv/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "113",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/v/viet-nam/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "114",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/v/viet-nam/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "115",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/v/viet-nam/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Search and rescue",
+        "number": "112",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/v/viet-nam/travel-page",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "C"
+      ],
+      "volts": 220,
+      "hz": "50",
+      "source": {
+        "url": "https://vinwonders.com/en/wonderpedia/news/power-plugs-in-vietnam/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; online arrival form at Tan Son Nhat",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/v/viet-nam/travel-page",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Cards widely taken; cash for small buys and street stalls",
+      "source": {
+        "url": "https://vietnam.travel/things-to-do/currency-and-payments-vietnam/",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not expected; welcome for guides and salons",
+      "source": {
+        "url": "https://vietnam.travel/things-to-do/currency-and-payments-vietnam/",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water isn't safe; drink bottled or purified",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/v/viet-nam/travel-page",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIMs sold at airports and carrier shops",
+      "source": {
+        "url": "https://e.vnexpress.net/news/travel/where-to-buy-sim-cards-in-vietnam-4558025.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "No national card; HCMC Metro takes contactless Visa",
+      "source": {
+        "url": "https://www.visa.com.vn/en_VN/about-visa/newsroom/press-releases/visa-offers-seamless-tap-to-ride-experiences-for-visa-cardholders-on-ho-chi-minh-city-metro-line-1.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "85% of VAT back at airport; 2m+ VND at one shop in a day",
+      "source": {
+        "url": "https://luatvietnam.vn/thue-phi-le-phi/dieu-kien-hoan-thue-gtgt-cho-nguoi-nuoc-ngoai-khi-xuat-canh-565-110422-article.html",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

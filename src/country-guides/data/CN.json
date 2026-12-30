@@ -1,0 +1,429 @@
+{
+  "code": "CN",
+  "name": "China",
+  "checked": "2026-12-30",
+  "mapApp": "amap",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-02": "New Year's Day holiday",
+      "2027-01-03": "New Year's Day holiday",
+      "2027-02-05": "Spring Festival holiday",
+      "2027-02-06": "Spring Festival holiday",
+      "2027-02-07": "Spring Festival holiday",
+      "2027-02-08": "Spring Festival holiday",
+      "2027-02-09": "Spring Festival holiday",
+      "2027-02-10": "Spring Festival holiday",
+      "2027-02-11": "Spring Festival holiday",
+      "2027-02-12": "Spring Festival holiday",
+      "2027-02-13": "Spring Festival holiday",
+      "2027-04-03": "Qingming Festival holiday",
+      "2027-04-04": "Qingming Festival holiday",
+      "2027-04-05": "Qingming Festival holiday",
+      "2027-05-01": "Labour Day holiday",
+      "2027-05-02": "Labour Day holiday",
+      "2027-05-03": "Labour Day holiday",
+      "2027-05-04": "Labour Day holiday",
+      "2027-05-05": "Labour Day holiday",
+      "2027-06-09": "Dragon Boat Festival",
+      "2027-09-15": "Mid-Autumn Festival",
+      "2027-10-01": "National Day holiday",
+      "2027-10-02": "National Day holiday",
+      "2027-10-03": "National Day holiday",
+      "2027-10-04": "National Day holiday",
+      "2027-10-05": "National Day holiday",
+      "2027-10-06": "National Day holiday",
+      "2027-10-07": "National Day holiday"
+    },
+    "source": {
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Amap",
+      "local": "高德地图",
+      "for": "maps",
+      "does": "Maps, navigation and live transit",
+      "url": "https://www.amap.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id461703208",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Baidu Maps",
+      "local": "百度地图",
+      "for": "maps",
+      "does": "Maps, routes and voice navigation",
+      "url": "https://map.baidu.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/id452186370",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Railway 12306",
+      "local": "铁路12306",
+      "for": "transit",
+      "does": "Book and change train tickets",
+      "url": "https://www.12306.cn/en/index.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.12306.cn/en/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "DiDi",
+      "local": "滴滴出行",
+      "for": "taxi",
+      "does": "Hail taxis and private cars",
+      "url": "https://www.didiglobal.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id554499054",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Hello",
+      "local": "哈啰",
+      "for": "transit",
+      "does": "Rent shared bikes and e-bikes",
+      "url": "https://www.hello-inc.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.hello-inc.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Meituan",
+      "local": "美团",
+      "for": "food",
+      "does": "Food delivery, tables and deals",
+      "url": "https://www.meituan.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id423084029",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Dianping",
+      "local": "大众点评",
+      "for": "food",
+      "does": "Restaurant reviews and local listings",
+      "url": "https://www.dianping.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id351091731",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Alipay",
+      "local": "支付宝",
+      "for": "pay",
+      "does": "Pay by QR code everywhere",
+      "url": "https://www.alipay.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id333206289",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WeChat",
+      "local": "微信",
+      "for": "chat",
+      "does": "Messaging, mini programs and payments",
+      "url": "https://www.wechat.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id414478124",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "UnionPay App",
+      "local": "云闪付",
+      "for": "pay",
+      "does": "QR payments and transit codes",
+      "url": "https://www.unionpayintl.com/en/servicesProducts/MobilePayment/UnionPayAPP/",
+      "english": null,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://www.unionpayintl.com/en/servicesProducts/MobilePayment/UnionPayAPP/",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Nihao China",
+      "for": "pay",
+      "does": "UnionPay's visitor payments and transit",
+      "url": "https://m.unionpayintl.com/ZT/en/NHCAPP/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/app/id1187814659",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://english.shanghai.gov.cn/en-EditorsPick-ShopinShanghai/20260819/05e547ffeabe4e1c8f5c927ba6e8f762.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Trip.com",
+      "local": "携程",
+      "for": "stay",
+      "does": "Hotels, flights, trains and attractions",
+      "url": "https://www.trip.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://sg.trip.com/",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://sg.trip.com/ask/questions/trip.com-payment-methods.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Taobao",
+      "local": "淘宝",
+      "for": "shop",
+      "does": "Shop online for almost anything",
+      "url": "https://www.taobao.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/cn/app/taobao/id387682726?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Baidu Translate",
+      "local": "百度翻译",
+      "for": "translate",
+      "does": "Translate text, photos and documents",
+      "url": "https://fanyi.baidu.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://fanyi.baidu.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "rednote",
+      "local": "小红书",
+      "for": "other",
+      "does": "Local tips for food and places",
+      "url": "https://www.xiaohongshu.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/cn/app/id741292507?l=en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Damai",
+      "local": "大麦",
+      "for": "tickets",
+      "does": "Concert, theatre and sports tickets",
+      "url": "https://www.damai.cn/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.damai.cn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "China Weather",
+      "local": "中国天气",
+      "for": "weather",
+      "does": "Official forecasts and weather warnings",
+      "url": "https://www.weather.com.cn/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.weather.com.cn/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "NIA 12367",
+      "local": "移民局12367",
+      "for": "other",
+      "does": "File the arrival card online",
+      "url": "https://en.nia.gov.cn/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://apps.apple.com/us/app/id1495740008",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "110",
+        "source": {
+          "url": "https://www.nia.gov.cn/2022en/files/basic-html/page47.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "120",
+        "source": {
+          "url": "https://www.nia.gov.cn/2022en/files/basic-html/page47.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "119",
+        "source": {
+          "url": "https://www.nia.gov.cn/2022en/files/basic-html/page47.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Traffic accident",
+        "number": "122",
+        "source": {
+          "url": "https://www.nia.gov.cn/2022en/files/basic-html/page47.html",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "C",
+        "I"
+      ],
+      "volts": 220,
+      "hz": null,
+      "source": {
+        "url": "https://english.beijing.gov.cn/contactus/faqs/list/202006/t20200627_1932965.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; arrival card online or at border",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/c/china/travel-page",
+        "checked": "2026-12-30"
+      },
+      "source2": {
+        "url": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Alipay or WeChat Pay QR; foreign cards can be linked",
+      "source": {
+        "url": "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not expected; some places add 10–15% service",
+      "source": {
+        "url": "https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20231214/6e73c9e64a174827beeb9b588af1255d.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Not safe from the tap; drink bottled water",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/c/china/travel-page",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Operator shops, passport needed; real-name check",
+      "source": {
+        "url": "https://www.nia.gov.cn/2022en/files/basic-html/page47.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://www.gov.cn/gongbao/content/2004/content_62789.htm",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Alipay metro QR code; Beijing gates take Visa, Mastercard",
+      "source": {
+        "url": "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Spend ¥200+ in one shop a day; leave within 90 days",
+      "source": {
+        "url": "https://english.shanghai.gov.cn/en-Individuals-ShoppingandTaxRefund-Departuretaxrefund/20260813/469b30ac4ff348b8ac3a1259f0e12d23.html",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

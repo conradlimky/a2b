@@ -1,0 +1,421 @@
+{
+  "code": "TW",
+  "name": "Taiwan",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "Founding Day (New Year's Day)",
+      "2027-02-04": "Lunar New Year holiday (day before New Year's Eve)",
+      "2027-02-05": "Lunar New Year's Eve",
+      "2027-02-06": "Lunar New Year",
+      "2027-02-07": "Lunar New Year (second day)",
+      "2027-02-08": "Lunar New Year (third day)",
+      "2027-02-09": "Lunar New Year (day off in lieu)",
+      "2027-02-10": "Lunar New Year (day off in lieu)",
+      "2027-02-28": "Peace Memorial Day",
+      "2027-03-01": "Peace Memorial Day (day off in lieu)",
+      "2027-04-04": "Children's Day",
+      "2027-04-05": "Tomb Sweeping Day",
+      "2027-04-06": "Children's Day (day off in lieu)",
+      "2027-04-30": "Labour Day (day off in lieu)",
+      "2027-05-01": "Labour Day",
+      "2027-06-09": "Dragon Boat Festival",
+      "2027-09-15": "Mid-Autumn Festival",
+      "2027-09-28": "Confucius' Birthday and Teachers' Day",
+      "2027-10-10": "National Day",
+      "2027-10-11": "National Day (day off in lieu)",
+      "2027-10-25": "Taiwan Retrocession Day",
+      "2027-12-24": "Constitution Day (day off in lieu)",
+      "2027-12-25": "Constitution Day",
+      "2027-12-31": "Day off in lieu of 1 January 2028"
+    },
+    "source": {
+      "url": "https://www.dgpa.gov.tw/information?uid=30&pid=12982",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Directions, places and navigation",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bus+",
+      "local": "Bus+ 公車動態",
+      "for": "transit",
+      "does": "Live bus arrivals across Taiwan",
+      "url": "https://apps.apple.com/us/app/id967861325",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id967861325",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Taipei Metro Go",
+      "local": "台北捷運Go",
+      "for": "transit",
+      "does": "Taipei metro routes, fares, times",
+      "url": "https://apps.apple.com/us/app/id997212021",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id997212021",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "T Express",
+      "local": "台灣高鐵 T Express",
+      "for": "transit",
+      "does": "Book and ride high-speed rail",
+      "url": "https://apps.apple.com/us/app/id468963664",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id468963664",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Taiwan Railway e-booking",
+      "local": "台鐵e訂通",
+      "for": "transit",
+      "does": "Book Taiwan Railway train tickets",
+      "url": "https://www.railway.gov.tw/tra-tip-web/tip?lang=EN_US",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.railway.gov.tw/tra-tip-web/tip?lang=EN_US",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "YouBike",
+      "local": "YouBike 微笑單車",
+      "for": "transit",
+      "does": "Unlock shared city bikes",
+      "url": "https://en.youbike.com.tw/region/i/rent-way/single",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://en.youbike.com.tw/region/i/rent-way/single",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Hail rides in big cities",
+      "url": "https://www.uber.com/tw/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/tw/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "55688",
+      "local": "55688 台灣大車隊",
+      "for": "taxi",
+      "does": "Call a Taiwan Taxi cab",
+      "url": "https://www.55688.com.tw/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.55688.com.tw/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "LINE",
+      "for": "chat",
+      "does": "Messages and free calls",
+      "url": "https://line.me/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://line.me/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "LINE Pay",
+      "for": "pay",
+      "does": "Pay in shops by phone",
+      "url": "https://pay.line.me/portal/tw/main",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://pay.line.me/portal/tw/main",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "EasyCard",
+      "local": "悠遊卡",
+      "for": "pay",
+      "does": "Transit card with Easy Wallet app",
+      "url": "https://www.easycard.com.tw/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.easycard.com.tw/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "iPASS",
+      "local": "一卡通",
+      "for": "pay",
+      "does": "Stored-value card for transit, shops",
+      "url": "https://www.i-pass.com.tw/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.i-pass.com.tw/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "foodpanda",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://apps.apple.com/tw/app/foodpanda-food-groceries/id758103884?l=en-GB",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/tw/app/foodpanda-food-groceries/id758103884?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber Eats",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://apps.apple.com/tw/app/id1058959277?l=en-GB",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/tw/app/id1058959277?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "inline",
+      "for": "food",
+      "does": "Book restaurant tables",
+      "url": "https://dining.inline.app/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://dining.inline.app/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "iFoodie",
+      "local": "愛食記",
+      "for": "food",
+      "does": "Restaurant reviews and rankings",
+      "url": "https://ifoodie.tw/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://ifoodie.tw/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KKday",
+      "for": "tickets",
+      "does": "Tours, attraction tickets, transfers",
+      "url": "https://apps.apple.com/tw/app/id1248267356?l=en-GB",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/tw/app/id1248267356?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "momo",
+      "local": "momo購物網",
+      "for": "shop",
+      "does": "Online shopping",
+      "url": "https://www.momoshop.com.tw/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.momoshop.com.tw/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Central Weather Administration",
+      "local": "中央氣象署",
+      "for": "weather",
+      "does": "Official forecasts, radar and rain",
+      "url": "https://www.cwa.gov.tw/V8/E/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.cwa.gov.tw/V8/E/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate text, camera and speech",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Chunghwa Telecom prepaid",
+      "local": "中華電信預付卡",
+      "for": "sim",
+      "does": "Visitor prepaid SIM and eSIM",
+      "url": "https://www.cht.com.tw/home/campaign/prepaidtour/index_tw.html",
+      "english": true,
+      "foreignCard": false,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.cht.com.tw/home/campaign/prepaidtour/index_tw.html",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "110",
+        "source": {
+          "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire and ambulance",
+        "number": "119",
+        "source": {
+          "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Emergency with weak mobile signal",
+        "number": "112",
+        "source": {
+          "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "B"
+      ],
+      "volts": 110,
+      "hz": "60",
+      "source": {
+        "url": "https://tour.taitung.gov.tw/en/discover/electricity",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; file online arrival card (TWAC) first",
+      "source": {
+        "url": "https://www.boca.gov.tw/cp-149-4486-7785a-2.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Major credit cards accepted; money is NT$",
+      "source": {
+        "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "10% service charge is usual at hotels and restaurants",
+      "source": {
+        "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0002064",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Taipei's public drinking fountains meet the standard",
+      "source": {
+        "url": "https://english.water.gov.taipei/cp.aspx?n=29283BA2F01F1A8E",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIM or eSIM at 4 airports and shops; NT$ cash",
+      "source": {
+        "url": "https://www.cht.com.tw/home/campaign/prepaidtour/index_tw.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=95",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "EasyCard or iPASS, for transit and shops",
+      "source": {
+        "url": "https://www.easycard.com.tw/en/use-range",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Spend NT$2,000+ in one shop in a day; claim in 90 days",
+      "source": {
+        "url": "https://eng.taiwan.net.tw/m1.aspx?sNo=0024567",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}
