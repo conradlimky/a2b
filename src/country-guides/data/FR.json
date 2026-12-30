@@ -1,0 +1,404 @@
+{
+  "code": "FR",
+  "name": "France",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-03-29": "Easter Monday",
+      "2027-05-01": "Labour Day",
+      "2027-05-06": "Ascension Day",
+      "2027-05-08": "Victory in Europe Day (1945)",
+      "2027-05-17": "Whit Monday",
+      "2027-07-14": "National Day (Bastille Day)",
+      "2027-08-15": "Assumption",
+      "2027-11-01": "All Saints' Day",
+      "2027-11-11": "Armistice Day (1918)",
+      "2027-12-25": "Christmas Day"
+    },
+    "source": {
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2405",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "SNCF Connect",
+      "for": "transit",
+      "does": "Book trains across France",
+      "url": "https://www.sncf-connect.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id343889987",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Île-de-France Mobilités",
+      "for": "transit",
+      "does": "Paris tickets on your phone",
+      "url": "https://www.iledefrance-mobilites.fr/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id484527651",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bonjour RATP",
+      "for": "transit",
+      "does": "Paris routes, live times, tickets",
+      "url": "https://www.ratp.fr/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id507107090",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "BlaBlaCar",
+      "for": "transit",
+      "does": "Shared car rides and coaches",
+      "url": "https://www.blablacar.fr/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id341329033",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "G7 Taxi",
+      "for": "taxi",
+      "does": "Book licensed Paris taxis",
+      "url": "https://www.g7.fr/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id402196027",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Heetch",
+      "for": "taxi",
+      "does": "Ride-hailing in French cities",
+      "url": "https://www.heetch.com/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id693137280",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Ride-hailing in French cities",
+      "url": "https://www.uber.com/fr/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/fr/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bolt",
+      "for": "taxi",
+      "does": "Ride-hailing in 60+ French cities",
+      "url": "https://bolt.eu/en-fr/cities/paris/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bolt.eu/en-fr/cities/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Mappy",
+      "for": "maps",
+      "does": "French maps and route planner",
+      "url": "https://fr.mappy.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://fr.mappy.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live traffic",
+      "url": "https://www.waze.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Directions, places and navigation",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TheFork",
+      "for": "food",
+      "does": "Book restaurant tables, read reviews",
+      "url": "https://www.thefork.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id424850908",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Deliveroo",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://deliveroo.fr/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/fr/app/id1001501844",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Too Good To Go",
+      "for": "food",
+      "does": "Cheap unsold food to collect",
+      "url": "https://www.toogoodtogo.com/fr",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/fr/app/id1060683933",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Fnac Spectacles",
+      "for": "tickets",
+      "does": "Concert, theatre and exhibition tickets",
+      "url": "https://www.fnacspectacles.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id1643523286",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Yuka",
+      "for": "shop",
+      "does": "Scan food and cosmetics labels",
+      "url": "https://yuka.io/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://yuka.io/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messages and calls",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.whatsapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "DeepL",
+      "for": "translate",
+      "does": "Translate text and documents",
+      "url": "https://www.deepl.com/en/translator",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.deepl.com/en/translator",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Météo-France",
+      "for": "weather",
+      "does": "Official forecasts and weather warnings",
+      "url": "https://meteofrance.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id376197239",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FR-Alert",
+      "for": "safety",
+      "does": "Government danger alerts to phones",
+      "url": "https://www.fr-alert.gouv.fr/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.fr-alert.gouv.fr/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Orange Travel",
+      "for": "sim",
+      "does": "Prepaid eSIM for visitors",
+      "url": "https://travel.orange.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://travel.orange.com/en/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Any emergency (EU-wide)",
+        "number": "112",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/f/france/travel-page/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "15",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/f/france/travel-page/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Police",
+        "number": "17",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/f/france/travel-page/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "18",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/f/france/travel-page/",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "C",
+        "E"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/france/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free, up to 90 days in any 180-day period",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/f/france/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Contactless cards up to €50 a tap; more by phone",
+      "source": {
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2910",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Service is included; leave small change if pleased",
+      "source": {
+        "url": "https://www.connexionfrance.com/practical/make-sense-of-leaving-a-tip-in-france/479792",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water is drinkable and constantly monitored",
+      "source": {
+        "url": "https://sante.gouv.fr/qualite-de-leau-potable",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Orange Travel sells visitor eSIMs online",
+      "source": {
+        "url": "https://travel.orange.com/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://www.onisr.securite-routiere.gouv.fr/en/node/497",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Paris: Navigo Easy, the IDF Mobilités app or phone wallet",
+      "source": {
+        "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18938?lang=en",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "VAT refund: over €100 in one shop in a day; aged 16+",
+      "source": {
+        "url": "https://www.douane.gouv.fr/en/fiche/tax-exemption-france-tourists-pablo",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

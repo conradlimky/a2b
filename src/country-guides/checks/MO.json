@@ -1,0 +1,38 @@
+{
+  "country": "MO",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[Macao Light Rapid Transit]",
+      "was": "listed as an app, url https://www.mlm.com.mo/en/",
+      "now": "removed: the operator names no app of its own; the App Store ones are by other people, and Macao Smart Go covers the light rail",
+      "source": "https://www.mlm.com.mo/en/"
+    },
+    {
+      "field": "apps[Alipay]",
+      "was": "listed, url https://global.alipay.com/platform/site/ihome",
+      "now": "removed: that address is the sign-up page for shops, and no Alipay page for travellers could be opened; acceptance stays in essentials.payment",
+      "source": "https://global.alipay.com/platform/site/ihome"
+    },
+    {
+      "field": "apps[mFood].url",
+      "was": "https://apps.apple.com/app/id1532413955",
+      "now": "https://www.mfoodapp.com",
+      "source": "https://www.mfoodapp.com"
+    },
+    {
+      "field": "apps[WeChat].does",
+      "was": "Chats, calls and mini programs",
+      "now": "Chats, calls and life services",
+      "source": "https://www.wechat.com/en/"
+    },
+    {
+      "field": "essentials.entry.source",
+      "was": "https://www.mfa.gov.sg/Countries-Regions/M/Macao/Travel-Page",
+      "now": "https://www.gov.mo/en/services/ps-1474/ps-1474b/",
+      "source": "https://www.gov.mo/en/services/ps-1474/ps-1474b/"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 78
+}

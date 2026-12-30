@@ -1,0 +1,50 @@
+{
+  "country": "AU",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "holidays.dates.2027-03-27",
+      "was": "Easter Saturday",
+      "now": "Easter Saturday (not Western Australia)",
+      "source": "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia"
+    },
+    {
+      "field": "holidays.dates.2027-04-26",
+      "was": "Anzac Day observed (not Victoria)",
+      "now": "Anzac Day extra day (NSW, Qld, WA; not Vic or SA)",
+      "source": "https://www.safework.sa.gov.au/resources/public-holidays"
+    },
+    {
+      "field": "essentials.entry",
+      "was": "ETA in app before travel; 90 days a visit; arrival card (source: mfa.gov.sg)",
+      "now": "ETA via Australian ETA app before travel; 3 months a visit (source: Home Affairs, which lists Singapore as an eligible passport)",
+      "source": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601"
+    },
+    {
+      "field": "essentials.taxFree.value",
+      "was": "GST back on A$300+ from one shop, 60 days before leaving",
+      "now": "GST back on A$300+ from one seller, bought in last 60 days",
+      "source": "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme"
+    },
+    {
+      "field": "apps.13cabs.does",
+      "was": "Book metered or fixed-price taxis",
+      "now": "Book taxis; fixed price in places",
+      "source": "https://apps.apple.com/au/app/13cabs-ride-with-no-surge/id358640110"
+    },
+    {
+      "field": "apps.BOM Weather.url",
+      "was": "https://www.bom.gov.au/app/",
+      "now": "https://www.bom.gov.au/bom-weather-app",
+      "source": "https://apps.apple.com/au/app/bom-weather/id1100096880"
+    },
+    {
+      "field": "apps.Hazards Near Me NSW.url",
+      "was": "https://apps.apple.com/au/app/hazards-near-me-nsw/id370891827",
+      "now": "https://www.nsw.gov.au/emergency/hazards-near-me-app",
+      "source": "https://www.nsw.gov.au/emergency/hazards-near-me-app"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 37
+}

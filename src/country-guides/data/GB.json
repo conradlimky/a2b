@@ -1,0 +1,348 @@
+{
+  "code": "GB",
+  "name": "United Kingdom",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-03-26": "Good Friday",
+      "2027-03-29": "Easter Monday",
+      "2027-05-03": "Early May bank holiday",
+      "2027-05-31": "Spring bank holiday",
+      "2027-08-30": "Summer bank holiday",
+      "2027-12-27": "Christmas Day (substitute day)",
+      "2027-12-28": "Boxing Day (substitute day)"
+    },
+    "source": {
+      "url": "https://www.gov.uk/bank-holidays",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Citymapper",
+      "for": "transit",
+      "does": "Compares live routes across transport",
+      "url": "https://citymapper.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/citymapper-all-live-transit/id469463298",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TfL Go",
+      "for": "transit",
+      "does": "Plan London journeys, track fares",
+      "url": "https://tfl.gov.uk/maps_/tfl-go",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://tfl.gov.uk/maps_/tfl-go",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "National Rail",
+      "for": "transit",
+      "does": "Train times, live departures, disruptions",
+      "url": "https://www.nationalrail.co.uk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.nationalrail.co.uk/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Trainline",
+      "for": "transit",
+      "does": "Buy train and coach tickets",
+      "url": "https://www.thetrainline.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/trainline-train-bus-tickets/id334235181",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, places and turn-by-turn directions",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Request rides, taxis and minicabs",
+      "url": "https://www.uber.com/gb/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/uber-request-a-ride/id368677368",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bolt",
+      "for": "taxi",
+      "does": "Request rides from your phone",
+      "url": "https://bolt.eu/en-gb/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bolt.eu/en-gb/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FREENOW",
+      "for": "taxi",
+      "does": "Book taxis, pay without cash",
+      "url": "https://www.free-now.com/uk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.free-now.com/uk/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Santander Cycles",
+      "for": "transit",
+      "does": "Hire London's public bikes",
+      "url": "https://tfl.gov.uk/modes/cycling/santander-cycles",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://tfl.gov.uk/modes/cycling/santander-cycles",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Deliveroo",
+      "for": "food",
+      "does": "Takeaway and grocery delivery",
+      "url": "https://deliveroo.co.uk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/deliveroo-food-shopping/id1001501844",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Just Eat",
+      "for": "food",
+      "does": "Order takeaway for delivery or collection",
+      "url": "https://www.just-eat.co.uk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/just-eat-food-delivery/id566347057",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "OpenTable",
+      "for": "food",
+      "does": "Find and book restaurant tables",
+      "url": "https://www.opentable.co.uk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/opentable/id296581815",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messages and calls",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://faq.whatsapp.com/1294841057948784",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TodayTix",
+      "for": "tickets",
+      "does": "West End tickets, same-day rush",
+      "url": "https://www.todaytix.com/london",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.todaytix.com/london",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Met Office",
+      "for": "weather",
+      "does": "Hourly forecasts and severe-weather warnings",
+      "url": "https://weather.metoffice.gov.uk/weather-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://weather.metoffice.gov.uk/weather-app",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Emergency Alerts",
+      "for": "safety",
+      "does": "Government danger warnings to phones",
+      "url": "https://www.gov.uk/alerts",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.gov.uk/alerts",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "what3words",
+      "for": "safety",
+      "does": "Three-word address for any spot",
+      "url": "https://what3words.com/products/what3words-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://what3words.com/products/what3words-app",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance, coastguard",
+        "number": "999",
+        "source": {
+          "url": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Same service as 999",
+        "number": "112",
+        "source": {
+          "url": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Police, not urgent",
+        "number": "101",
+        "source": {
+          "url": "https://www.visitbritain.com/en/plan-your-trip/useful-information-travel-britain",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Medical help, not life-threatening (NHS)",
+        "number": "111",
+        "source": {
+          "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "G"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.visitbritain.com/en/plan-your-trip/useful-information-travel-britain",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "ETA needed before travel (£20 online); stay up to 6 months",
+      "source": {
+        "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Cards and contactless widely used; Amex only sometimes",
+      "source": {
+        "url": "https://www.visitbritain.com/en/plan-your-trip/useful-information-travel-britain",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not expected; 10–15% for good restaurant service",
+      "source": {
+        "url": "https://www.visitbritain.com/en/plan-your-trip/useful-information-travel-britain",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water is safe to drink",
+      "source": {
+        "url": "https://www.visitbritain.com/en/plan-your-trip/useful-information-travel-britain",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Roam, or buy a UK SIM or eSIM; check 4G/5G bands",
+      "source": {
+        "url": "https://www.visitbritain.com/en/plan-your-trip/useful-information-travel-britain",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "London: tap a contactless card or Oyster, pay as you go",
+      "source": {
+        "url": "https://tfl.gov.uk/fares/how-to-pay-and-where-to-buy-tickets-and-oyster/pay-as-you-go/contactless-and-mobile-pay-as-you-go",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "No VAT refund in Great Britain; Northern Ireland only",
+      "source": {
+        "url": "https://www.gov.uk/tax-on-shopping/taxfree-shopping",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

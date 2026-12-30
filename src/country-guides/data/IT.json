@@ -1,0 +1,461 @@
+{
+  "code": "IT",
+  "name": "Italy",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-06": "Epiphany",
+      "2027-03-28": "Easter Sunday",
+      "2027-03-29": "Easter Monday",
+      "2027-04-25": "Liberation Day",
+      "2027-05-01": "Labour Day",
+      "2027-06-02": "Republic Day",
+      "2027-08-15": "Assumption Day (Ferragosto)",
+      "2027-10-04": "St Francis of Assisi Day",
+      "2027-11-01": "All Saints' Day",
+      "2027-12-08": "Immaculate Conception",
+      "2027-12-25": "Christmas Day",
+      "2027-12-26": "St Stephen's Day"
+    },
+    "source": {
+      "url": "https://www.italia.it/en/italy/practical-information/time-zones-and-public-holidays-italy",
+      "checked": "2026-12-30"
+    },
+    "extraSources": [
+      {
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260~art2!vig=",
+        "checked": "2026-12-30",
+        "says": "Law 260/1949 art. 2 as in force from 1 January 2026 lists 4 October, the national feast of St Francis of Assisi, among the public holidays"
+      },
+      {
+        "url": "https://www.normattiva.it/eli/id/2025/10/10/25G00153/CONSOLIDATED/20260730",
+        "checked": "2026-12-30",
+        "says": "Law 151/2025 adds 4 October to the public holidays of law 260/1949, in force from 1 January 2026"
+      },
+      {
+        "url": "https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html",
+        "checked": "2026-12-30",
+        "says": "Easter Monday 2027 is 29 March (so Easter Sunday is 28 March)"
+      }
+    ]
+  },
+  "apps": [
+    {
+      "name": "Trenitalia",
+      "for": "transit",
+      "does": "State trains: times and tickets",
+      "url": "https://www.trenitalia.com/en.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.trenitalia.com/en.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Italo",
+      "for": "transit",
+      "does": "Private high-speed train tickets",
+      "url": "https://www.italotreno.com/en/app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.italotreno.com/en/app",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "itTaxi",
+      "for": "taxi",
+      "does": "Book licensed taxis across Italy",
+      "url": "https://www.ittaxi.it/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ittaxi.it/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FREENOW",
+      "for": "taxi",
+      "does": "Hail and pay for taxis",
+      "url": "https://www.free-now.com/it/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.free-now.com/it/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Taxis and rides in big cities",
+      "url": "https://www.uber.com/it/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/it/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Satispay",
+      "for": "pay",
+      "does": "Phone payments from a bank account",
+      "url": "https://www.satispay.com/en-it/",
+      "english": true,
+      "foreignCard": false,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://support.satispay.com/en/articles/information-required-during-signup",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Just Eat",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://www.justeat.it/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/it/app/just-eat-food-and-shops/id566347057?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Glovo",
+      "for": "food",
+      "does": "Food, grocery and pharmacy delivery",
+      "url": "https://glovoapp.com/it/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://glovoapp.com/it/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TheFork",
+      "for": "food",
+      "does": "Book restaurant tables, read reviews",
+      "url": "https://www.thefork.it/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/thefork-restaurant-bookings/id424850908",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Musei Italiani",
+      "for": "tickets",
+      "does": "State museum hours and tickets",
+      "url": "https://www.museiitaliani.it/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/musei-italiani/id6450997120",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Itabus",
+      "for": "transit",
+      "does": "Cheap intercity coaches",
+      "url": "https://www.itabus.it/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.itabus.it/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FlixBus",
+      "for": "transit",
+      "does": "Intercity and airport coaches",
+      "url": "https://www.flixbus.it/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.flixbus.it/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Moovit",
+      "for": "transit",
+      "does": "Bus, tram and metro routes",
+      "url": "https://moovitapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/moovit-bus-transit-tracker/id498477945",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "iLMeteo",
+      "for": "weather",
+      "does": "Italian forecasts and live radar",
+      "url": "https://www.ilmeteo.it/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ilmeteo.it/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "3B Meteo",
+      "for": "weather",
+      "does": "Forecasts and weather warnings",
+      "url": "https://www.3bmeteo.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.3bmeteo.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "IT-alert",
+      "for": "safety",
+      "does": "Emergency warnings sent to phones",
+      "url": "https://www.it-alert.gov.it/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.protezionecivile.gov.it/en/approfondimento/it-alert-national-public-warning-system/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "112 Where ARE U",
+      "for": "safety",
+      "does": "Calls 112 and sends location",
+      "url": "https://where.areu.lombardia.it/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/112-where-are-u/id888964800",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TIM",
+      "for": "sim",
+      "does": "Tourist SIM with data",
+      "url": "https://www.tim.it/en/landline-mobile/international-calling/from-italy/tim-tourist",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.tim.it/en/landline-mobile/international-calling/from-italy/tim-tourist",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messages and calls; shops use it",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.whatsapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, navigation and place lists",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live traffic",
+      "url": "https://www.waze.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Camera, speech and offline translation",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "All emergencies",
+        "number": "112",
+        "source": {
+          "url": "https://www.italia.it/en/italy/practical-information",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "State police",
+        "number": "113",
+        "source": {
+          "url": "https://www.italia.it/en/italy/practical-information",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire brigade",
+        "number": "115",
+        "source": {
+          "url": "https://www.italia.it/en/italy/practical-information",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "118",
+        "source": {
+          "url": "https://www.italia.it/en/italy/practical-information",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "C",
+        "F",
+        "L"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/italy/",
+        "checked": "2026-12-30"
+      },
+      "extraSources": [
+        {
+          "url": "https://www.e-distribuzione.it/supporto/guide-casa-aziende/differenze-impianti-bassa-media-tensione.html",
+          "checked": "2026-12-30",
+          "says": "The grid operator says home installations typically run at 230 V single-phase"
+        },
+        {
+          "url": "https://www.italia.it/en/italy/practical-information",
+          "checked": "2026-12-30",
+          "says": "Sockets take type C and type L plugs, multi-standard ones also the German Schuko; 50 Hz (the page still gives the older 220 V figure)"
+        }
+      ]
+    },
+    "entry": {
+      "value": "Visa-free, 90 days in any 180; registered in EES on entry",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/i/italy/travel-page",
+        "checked": "2026-12-30"
+      },
+      "extraSources": [
+        {
+          "url": "https://ambsingapore.esteri.it/en/?p=237",
+          "checked": "2026-12-30",
+          "says": "The Italian embassy in Singapore says Singaporean citizens are exempt from Schengen visas; short stays are at most 90 days in every 180"
+        },
+        {
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders_en",
+          "checked": "2026-12-30",
+          "says": "The Entry/Exit System registers non-EU short-stay travellers and has been fully operational since 10 April 2026; ETIAS is not in operation and takes no applications yet"
+        }
+      ]
+    },
+    "payment": {
+      "value": "Euro; cash or the main credit cards; ATMs at banks",
+      "source": {
+        "url": "https://www.italia.it/en/italy/practical-information/money-payments-and-tipping-in-italy",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not compulsory; about 10% if the service pleased you",
+      "source": {
+        "url": "https://www.italia.it/en/italy/practical-information/money-payments-and-tipping-in-italy",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water is safe to drink",
+      "source": {
+        "url": "https://www.iss.it/en/-/l-acqua-del-rubinetto-non-e-sicura",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "TIM Tourist at TIM stores: 30 days, €14.99 plus €10 SIM",
+      "source": {
+        "url": "https://www.tim.it/en/landline-mobile/international-calling/from-italy/tim-tourist",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://www.italia.it/en/italy/things-to-do/tutto-quello-che-ce-da-sapere-per-guidare-in-italia-regole-stradali-consigli-e-informazioni-utili",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Rome: tap a contactless bank card or phone, no ticket",
+      "source": {
+        "url": "https://www.atac.roma.it/en/tickets-and-passes/tap-go",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Non-EU residents: VAT back on invoices over €70",
+      "source": {
+        "url": "https://www.adm.gov.it/portale/en/rimborso-iva",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

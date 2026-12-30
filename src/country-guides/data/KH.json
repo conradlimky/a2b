@@ -1,0 +1,357 @@
+{
+  "code": "KH",
+  "name": "Cambodia",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "International New Year's Day",
+      "2027-01-07": "Victory over Genocide Day",
+      "2027-03-08": "International Women's Day",
+      "2027-04-14": "Khmer New Year",
+      "2027-04-15": "Khmer New Year",
+      "2027-04-16": "Khmer New Year",
+      "2027-05-01": "International Labour Day",
+      "2027-05-14": "King Norodom Sihamoni's Birthday",
+      "2027-05-20": "Visak Bochea",
+      "2027-05-24": "Royal Ploughing Ceremony",
+      "2027-06-18": "Queen Mother's Birthday",
+      "2027-09-24": "Constitution Day",
+      "2027-09-29": "Pchum Ben",
+      "2027-09-30": "Pchum Ben",
+      "2027-10-01": "Pchum Ben",
+      "2027-10-15": "Commemoration of King Father Norodom Sihanouk",
+      "2027-10-29": "King's Coronation Day",
+      "2027-11-09": "Independence Day",
+      "2027-11-12": "Water Festival",
+      "2027-11-13": "Water Festival",
+      "2027-11-14": "Water Festival",
+      "2027-12-29": "Peace Day"
+    },
+    "source": {
+      "url": "https://commerce-cambodia.com/2026/10/06/sub-decree-on-public-holiday-for-civil-servants-workers-and-employees-for-2027-kh-en/",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "PassApp",
+      "for": "taxi",
+      "does": "Tuk-tuk, rickshaw and car rides",
+      "url": "https://www.passapptaxis.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.passapptaxis.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Grab",
+      "for": "taxi",
+      "does": "Tuk-tuk and car rides, food",
+      "url": "https://www.grab.com/kh/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.grab.com/kh/en/transport/tuktuk/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TADA",
+      "for": "taxi",
+      "does": "Ride-hailing app, Khmer and English",
+      "url": "https://tada.global/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/app/id1412329684",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, directions and place search",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "City Bus Official App",
+      "for": "transit",
+      "does": "Phnom Penh bus routes, live positions",
+      "url": "https://apps.apple.com/us/app/id1608841286",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id1608841286",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "BookMeBus",
+      "for": "transit",
+      "does": "Intercity bus, ferry, train tickets",
+      "url": "https://www.bookmebus.com/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.bookmebus.com/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Giant Ibis",
+      "for": "transit",
+      "does": "Intercity bus tickets, own fleet",
+      "url": "https://giantibis.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://giantibis.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "foodpanda",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://www.foodpanda.com.kh/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/foodpanda-food-groceries/id758103884",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bakong Tourists",
+      "for": "pay",
+      "does": "Visitor wallet for KHQR payments",
+      "url": "https://bakong.nbc.gov.kh/en/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id6471774666",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Telegram",
+      "for": "chat",
+      "does": "Messaging, calls and group chats",
+      "url": "https://telegram.org/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://telegram.org/faq",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translates to and from Khmer",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/languages/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Angkor Pass",
+      "for": "tickets",
+      "does": "Official Angkor park entry tickets",
+      "url": "https://www.angkorenterprise.gov.kh/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/kh/app/angkor-pass/id6698859997",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Cambodia e-Arrival",
+      "for": "other",
+      "does": "Online arrival, health, customs form",
+      "url": "https://www.arrival.gov.kh/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/app/id1492455515",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Smart",
+      "for": "sim",
+      "does": "Traveller SIM, eSIM, SmartNas app",
+      "url": "https://www.smart.com.kh/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.smart.com.kh/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Cellcard",
+      "for": "sim",
+      "does": "Traveller SIM and eSIM",
+      "url": "https://www.cellcard.com.kh/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.cellcard.com.kh/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MOWRAM Weather",
+      "for": "weather",
+      "does": "Official forecasts and weather warnings",
+      "url": "https://www.cambodiameteo.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "http://www.cambodiameteo.com/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "117",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "118",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire (second number)",
+        "number": "666",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "119",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Tourist police, Phnom Penh",
+        "number": "097 778 0002",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Tourist police, Siem Reap",
+        "number": "012 402 424",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "G"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/cambodia/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; e-Arrival form ≤7 days before flying in",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "US dollars (clean notes) and riel; cards mainly in cities",
+      "source": {
+        "url": "https://travel.gc.ca/destinations/cambodia",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not customary; none needed where 10% service is charged",
+      "source": {
+        "url": "https://www.tourismcambodia.com/faqs/",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Drink boiled, filtered or bottled water",
+      "source": {
+        "url": "https://travelhealthpro.org.uk/countries/cambodia",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Traveller SIM at Smart's booths in international airports",
+      "source": {
+        "url": "https://www.smart.com.kh/plans/traveller-sim",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://lib.ncdd.gov.kh/storage/app/public/library_backend/CAT_20689_1/2006-Law%20on%20Land%20Traffic-En.pdf",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": null,
+    "taxFree": null
+  }
+}

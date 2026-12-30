@@ -1,0 +1,32 @@
+{
+  "country": "IT",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps.iLMeteo.does",
+      "was": "Italian forecasts, radar and alerts",
+      "now": "Italian forecasts and live radar",
+      "source": "https://www.ilmeteo.it/"
+    },
+    {
+      "field": "apps.Google Maps.does",
+      "was": "Maps, directions and place reviews",
+      "now": "Maps, navigation and place lists",
+      "source": "https://www.google.com/maps/about/"
+    },
+    {
+      "field": "essentials.entry.extraSources",
+      "was": "Singapore MFA and EU pages only",
+      "now": "added the Italian embassy in Singapore page stating the Schengen visa exemption for Singaporeans",
+      "source": "https://ambsingapore.esteri.it/en/?p=237"
+    },
+    {
+      "field": "essentials.plugs.extraSources",
+      "was": null,
+      "now": "added the grid operator page for 230 V and the tourism board page for socket types, because italia.it still prints 220 V",
+      "source": "https://www.e-distribuzione.it/supporto/guide-casa-aziende/differenze-impianti-bassa-media-tensione.html"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 70
+}

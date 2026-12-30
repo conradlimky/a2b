@@ -1,0 +1,388 @@
+{
+  "code": "NL",
+  "name": "Netherlands",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-03-26": "Good Friday",
+      "2027-03-28": "Easter Sunday",
+      "2027-03-29": "Easter Monday",
+      "2027-04-27": "King's Day",
+      "2027-05-05": "Liberation Day",
+      "2027-05-06": "Ascension Day",
+      "2027-05-16": "Whit Sunday",
+      "2027-05-17": "Whit Monday",
+      "2027-12-25": "Christmas Day",
+      "2027-12-26": "Second Day of Christmas"
+    },
+    "source": {
+      "url": "https://www.government.nl/topics/working-hours/question-and-answer/public-holidays-in-the-netherlands",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "9292",
+      "for": "transit",
+      "does": "Door-to-door public transport planner",
+      "url": "https://9292.nl/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://9292.nl/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "NS",
+      "for": "transit",
+      "does": "Train times, tickets, delay alerts",
+      "url": "https://www.ns.nl/en/travel-information/ns-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ns.nl/en/travel-information/ns-app",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "OVpay",
+      "for": "pay",
+      "does": "Track trips paid by tapping",
+      "url": "https://www.ovpay.nl/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/ovpay/id1542164084",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "GVB",
+      "for": "transit",
+      "does": "Amsterdam tram, metro, ferry planner",
+      "url": "https://www.gvb.nl/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/gb/app/gvb-travel-app/id1544439867",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, places and turn-by-turn directions",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Request rides and taxis",
+      "url": "https://www.uber.com/nl/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/nl/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bolt",
+      "for": "taxi",
+      "does": "Request rides from your phone",
+      "url": "https://bolt.eu/en-nl/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bolt.eu/en-nl/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Donkey Republic",
+      "for": "other",
+      "does": "Unlock shared bikes by app",
+      "url": "https://www.donkey.bike/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.donkey.bike/cities/bike-rental-amsterdam/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Thuisbezorgd.nl",
+      "for": "food",
+      "does": "Order meals for delivery or pickup",
+      "url": "https://www.thuisbezorgd.nl/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/nl/app/thuisbezorgd-nl/id329472759?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TheFork",
+      "for": "food",
+      "does": "Book restaurant tables, read reviews",
+      "url": "https://www.thefork.nl/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/nl/app/thefork-restaurant-bookings/id424850908?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Albert Heijn",
+      "for": "shop",
+      "does": "Supermarket offers, self-scan, grocery orders",
+      "url": "https://www.ah.nl/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/nl/app/albert-heijn-supermarkt/id327535329?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "bol",
+      "for": "shop",
+      "does": "Online store for almost everything",
+      "url": "https://www.bol.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/nl/app/bol/id904894760?l=en&mt=8",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Tikkie",
+      "for": "pay",
+      "does": "Send payment requests, split bills",
+      "url": "https://www.tikkie.me/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.tikkie.me/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Free messages and calls",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.whatsapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate text, camera and speech",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Tiqets",
+      "for": "tickets",
+      "does": "Mobile tickets for museums, attractions",
+      "url": "https://www.tiqets.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.tiqets.com/en/about-tiqets/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Booking.com",
+      "for": "stay",
+      "does": "Book hotels and other stays",
+      "url": "https://www.booking.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.booking.com/content/about.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Buienradar",
+      "for": "weather",
+      "does": "Rain radar and local forecasts",
+      "url": "https://www.buienradar.nl/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.buienradar.nl/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "KNMI Weer",
+      "for": "weather",
+      "does": "Official forecasts and weather warnings",
+      "url": "https://www.knmi.nl/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/nl/app/knmi-weer/id1225568094?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "NL-Alert",
+      "for": "safety",
+      "does": "Government emergency alerts by phone",
+      "url": "https://www.nl-alert.nl/english",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.nl-alert.nl/english",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Vodafone Prepaid",
+      "for": "sim",
+      "does": "Prepaid SIM or eSIM with data",
+      "url": "https://www.vodafone.nl/prepaid",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.vodafone.nl/abonnement/prepaid/en",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "112",
+        "source": {
+          "url": "https://www.government.nl/topics/emergency-number-112",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Police, not urgent",
+        "number": "0900 8844",
+        "source": {
+          "url": "https://www.politie.nl/en/contact",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "C",
+        "F"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free, up to 90 days in any 180 days",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/n/netherlands/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Cards and phones widely taken; some small places card-only",
+      "source": {
+        "url": "https://www.holland.com/global/tourism/getting-around/information/tipping-and-cash",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not fixed; about 10% is fine for good service",
+      "source": {
+        "url": "https://www.holland.com/global/tourism/getting-around/information/tipping-and-cash",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water is safe to drink",
+      "source": {
+        "url": "https://www.rivm.nl/en/soil-and-water/drinking-water",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIM or eSIM from Vodafone shops or online",
+      "source": {
+        "url": "https://www.vodafone.nl/prepaid",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://www.government.nl/site/binaries/site-content/collections/documents/2024/02/09/participating-in-dutch-traffic/participating-in-dutch-traffic.pdf",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "OVpay: tap a contactless credit card or phone in and out",
+      "source": {
+        "url": "https://www.holland.com/global/tourism/getting-around/information/getting-around-in-the-netherlands/pay-in-public-transport",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Non-EU residents: VAT back on €50+, leave EU in 3 months",
+      "source": {
+        "url": "https://www.douane.nl/en/themes/travel-and-holiday/reclaiming-vat-on-export/",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "country": "FR",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "essentials.entry.value",
+      "was": "Visa-free 90 days in any 180; no online form needed yet",
+      "now": "Visa-free, up to 90 days in any 180-day period",
+      "source": "https://www.mfa.gov.sg/countries-regions/f/france/travel-page/"
+    },
+    {
+      "field": "essentials.sim.value",
+      "was": "Orange Travel eSIM; install before you leave",
+      "now": "Orange Travel sells visitor eSIMs online",
+      "source": "https://travel.orange.com/en/"
+    },
+    {
+      "field": "apps.Bolt.does",
+      "was": "Ride-hailing, often cheaper",
+      "now": "Ride-hailing in 60+ French cities",
+      "source": "https://bolt.eu/en-fr/cities/"
+    },
+    {
+      "field": "apps.DeepL.does",
+      "was": "Translate text, documents and speech",
+      "now": "Translate text and documents",
+      "source": "https://www.deepl.com/en/translator"
+    },
+    {
+      "field": "apps.Heetch.source.url",
+      "was": "https://www.heetch.com/en",
+      "now": "https://apps.apple.com/us/app/id693137280",
+      "source": "https://apps.apple.com/us/app/id693137280"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 64
+}

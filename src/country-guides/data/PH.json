@@ -1,0 +1,453 @@
+{
+  "code": "PH",
+  "name": "Philippines",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2026-12-30": "Rizal Day",
+      "2026-12-31": "Last Day of the Year",
+      "2027-01-01": "New Year's Day",
+      "2027-02-06": "Chinese New Year",
+      "2027-03-25": "Maundy Thursday",
+      "2027-03-26": "Good Friday",
+      "2027-03-27": "Black Saturday",
+      "2027-04-09": "Araw ng Kagitingan (Day of Valor)",
+      "2027-05-01": "Labor Day",
+      "2027-06-12": "Independence Day",
+      "2027-08-21": "Ninoy Aquino Day",
+      "2027-08-30": "National Heroes Day",
+      "2027-11-01": "All Saints' Day",
+      "2027-11-02": "All Souls' Day",
+      "2027-11-30": "Bonifacio Day",
+      "2027-12-08": "Feast of the Immaculate Conception of Mary",
+      "2027-12-24": "Christmas Eve",
+      "2027-12-25": "Christmas Day",
+      "2027-12-30": "Rizal Day",
+      "2027-12-31": "Last Day of the Year"
+    },
+    "source": {
+      "url": "https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html",
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      {
+        "url": "https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html",
+        "checked": "2026-12-30",
+        "says": "Text of Proclamation No. 1427 (8 Sept 2026): the 2027 regular holidays and special non-working days; Eid dates to come in later proclamations"
+      },
+      {
+        "url": "https://lawphil.net/executive/proc/proc2025/proc_1006_2025.html",
+        "checked": "2026-12-30",
+        "says": "Text of Proclamation No. 1006: 30 Dec 2026 Rizal Day (regular), 31 Dec 2026 Last Day of the Year (special non-working)"
+      },
+      {
+        "url": "https://www.gmanetwork.com/news/topstories/nation/1001999/malaca-ang-bares-holidays-for-2027/story",
+        "checked": "2026-12-30",
+        "says": "Chinese New Year, Black Saturday, All Souls' Day and Christmas Eve are additional special non-working days; 25 Feb is a working day"
+      }
+    ]
+  },
+  "apps": [
+    {
+      "name": "Grab",
+      "for": "taxi",
+      "does": "Book cars, food and grocery delivery",
+      "url": "https://www.grab.com/ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.grab.com/ph/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Angkas",
+      "for": "taxi",
+      "does": "Motorcycle taxis in Manila and Cebu",
+      "url": "https://www.angkas.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.angkas.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "JoyRide",
+      "for": "taxi",
+      "does": "Motorcycle taxis, cars and metered taxis",
+      "url": "https://www.joyride.com.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://joyride.com.ph/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Move It",
+      "for": "taxi",
+      "does": "Motorcycle taxi rides with card payment",
+      "url": "https://moveitphilippines.com.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/search?term=move+it+motorcycle+taxi&country=ph&entity=software&limit=3",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Sakay.ph",
+      "for": "transit",
+      "does": "Jeepney, bus and train routes, Manila",
+      "url": "https://sakay.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/search?term=sakay.ph&country=ph&entity=software&limit=3",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "beep",
+      "for": "transit",
+      "does": "Check transit card balance and trips",
+      "url": "https://beep.com.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/search?term=beep+AF+Payments&country=ph&entity=software&limit=5",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "2GO",
+      "for": "transit",
+      "does": "Book inter-island ferry tickets",
+      "url": "https://apps.apple.com/ph/app/2go-app-philippines/id6443864501",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "GCash",
+      "for": "pay",
+      "does": "Pay by QR Ph at shops",
+      "url": "https://www.gcash.com/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://kyodonewsprwire.jp/release/202612021489",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Maya",
+      "for": "pay",
+      "does": "Wallet and bank with QR payments",
+      "url": "https://www.maya.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.maya.ph/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "foodpanda",
+      "for": "food",
+      "does": "Restaurant meals and groceries delivered",
+      "url": "https://www.foodpanda.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Booky",
+      "for": "food",
+      "does": "Nearby restaurant deals and discounts",
+      "url": "https://booky.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Messenger",
+      "for": "chat",
+      "does": "Chat, calls and business chat",
+      "url": "https://www.messenger.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.messenger.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Viber",
+      "for": "chat",
+      "does": "Free messages and calls",
+      "url": "https://www.viber.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live traffic",
+      "url": "https://www.waze.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, directions and place reviews",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "inDrive",
+      "for": "taxi",
+      "does": "Agree the fare with the driver",
+      "url": "https://indrive.com/en-ph",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://indrive.com/en-ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Klook",
+      "for": "tickets",
+      "does": "Book tours, activities and transport",
+      "url": "https://www.klook.com/en-PH/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Shopee",
+      "for": "shop",
+      "does": "Online marketplace with vouchers",
+      "url": "https://shopee.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/search?term=shopee+ph&country=ph&entity=software&limit=2",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Lazada",
+      "for": "shop",
+      "does": "Online shopping; cash on delivery too",
+      "url": "https://www.lazada.com.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.lazada.com.ph/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "PANaHON",
+      "for": "weather",
+      "does": "Official forecasts and warning alerts",
+      "url": "https://apps.apple.com/ph/app/panahon-weather-app/id6761808753",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://pagasa.dost.gov.ph/press-release/219",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "HazardHunterPH",
+      "for": "safety",
+      "does": "Check quake, volcano and flood risk",
+      "url": "https://hazardhunter.georisk.gov.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://hazardhunter.georisk.gov.ph/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "eTravel",
+      "for": "other",
+      "does": "Free arrival declaration, gives QR code",
+      "url": "https://etravel.gov.ph/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://etravel.gov.ph/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "GlobeOne",
+      "for": "sim",
+      "does": "Manage Globe prepaid, buy data promos",
+      "url": "https://apps.apple.com/ph/app/globeone-get-more-from-globe/id1555659963",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Smart App",
+      "for": "sim",
+      "does": "Manage Smart prepaid, buy promos",
+      "url": "https://apps.apple.com/ph/app/smart-app-ph/id1492443773",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate Filipino text, speech and signs",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Emergency (police, fire, ambulance)",
+        "number": "911",
+        "source": {
+          "url": "https://lawphil.net/executive/execord/eo2018/eo_56_2018.html",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "B",
+        "C"
+      ],
+      "volts": 220,
+      "hz": "60",
+      "source": {
+        "url": "https://philippines.travel/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; eTravel within 72 hours before arrival",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/p/philippines/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "ATMs common in cities; carry cash for the islands",
+      "source": {
+        "url": "https://philippines.travel/",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not required; about 10% if no service charge on the bill",
+      "source": {
+        "url": "https://newportworldresorts.com/blog-articles/tipping-philippines-guide-travelers",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water isn't recommended; buy bottled water",
+      "source": {
+        "url": "https://primer.com.ph/tips-guides/?p=10546",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Tourist SIM: passport and return ticket; lasts 30 days",
+      "source": {
+        "url": "https://blog.smart.com.ph/?p=6887",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://lawphil.net/statutes/repacts/ra1964/ra_4136_1964.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "beep card: LRT-1, LRT-2, MRT-3 and some Manila buses",
+      "source": {
+        "url": "https://beep.com.ph/where-to-use/",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": null
+  }
+}

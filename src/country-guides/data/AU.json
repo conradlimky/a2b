@@ -1,0 +1,388 @@
+{
+  "code": "AU",
+  "name": "Australia",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-26": "Australia Day",
+      "2027-03-26": "Good Friday",
+      "2027-03-27": "Easter Saturday (not Western Australia)",
+      "2027-03-28": "Easter Sunday",
+      "2027-03-29": "Easter Monday",
+      "2027-04-25": "Anzac Day",
+      "2027-04-26": "Anzac Day extra day (NSW, Qld, WA; not Vic or SA)",
+      "2027-12-25": "Christmas Day",
+      "2027-12-26": "Boxing Day (Proclamation Day in South Australia)",
+      "2027-12-27": "Christmas Day observed",
+      "2027-12-28": "Boxing Day observed"
+    },
+    "source": {
+      "url": "https://www.australia.com/en/facts-and-planning/when-to-go/australian-public-holidays.html",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Directions, transit times, places, reviews",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/google-maps/id585027354",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Opal Travel",
+      "for": "transit",
+      "does": "Sydney trip planner, Opal top-ups",
+      "url": "https://transportnsw.info/apps/opal-travel",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://transportnsw.info/apps/opal-travel",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Public Transport Victoria",
+      "for": "transit",
+      "does": "Melbourne journey planner, myki top-ups",
+      "url": "https://transport.vic.gov.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/public-transport-victoria-app/id318696180",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Translink",
+      "for": "transit",
+      "does": "Queensland public transport journey planner",
+      "url": "https://translink.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/translink/id6504676908",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TripView",
+      "for": "transit",
+      "does": "Timetables for Sydney, Melbourne, Brisbane",
+      "url": "https://www.tripview.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.tripview.com.au/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Book rides and airport pickups",
+      "url": "https://www.uber.com/au/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/au/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "DiDi",
+      "for": "taxi",
+      "does": "Lower-fare rides in 28 cities",
+      "url": "https://web.didiglobal.com/au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://web.didiglobal.com/au/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "13cabs",
+      "for": "taxi",
+      "does": "Book taxis; fixed price in places",
+      "url": "https://www.13cabs.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/13cabs-ride-with-no-surge/id358640110",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Linkt",
+      "for": "other",
+      "does": "Pay city motorway tolls",
+      "url": "https://www.linkt.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.linkt.com.au/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber Eats",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://www.ubereats.com/au",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/uber-eats-food-delivery/id1058959277",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "DoorDash",
+      "for": "food",
+      "does": "Restaurant, grocery and alcohol delivery",
+      "url": "https://www.doordash.com/en-AU/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/doordash-food-delivery/id719972451",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Woolworths",
+      "for": "shop",
+      "does": "Supermarket specials, delivery and pickup",
+      "url": "https://www.woolworths.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/woolworths/id975089690",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Ticketek",
+      "for": "tickets",
+      "does": "Tickets for concerts, sport, theatre",
+      "url": "https://premier.ticketek.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/ticketek-au/id454379421",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "BOM Weather",
+      "for": "weather",
+      "does": "Official forecasts, rain radar, warnings",
+      "url": "https://www.bom.gov.au/bom-weather-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/bom-weather/id1100096880",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "SunSmart Global UV",
+      "for": "weather",
+      "does": "Live UV and sun-protection times",
+      "url": "https://www.sunsmart.com.au/resources/sunsmart-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.sunsmart.com.au/resources/sunsmart-app",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Emergency Plus",
+      "for": "safety",
+      "does": "Shows your location for 000 calls",
+      "url": "https://www.emergencyplus.com.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.emergencyplus.com.au/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Beachsafe",
+      "for": "safety",
+      "does": "Patrolled beaches, surf conditions, hazards",
+      "url": "https://beachsafe.org.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/beachsafe/id397699623",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Hazards Near Me NSW",
+      "for": "safety",
+      "does": "NSW fire, flood, tsunami warnings",
+      "url": "https://www.nsw.gov.au/emergency/hazards-near-me-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.nsw.gov.au/emergency/hazards-near-me-app",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "VicEmergency",
+      "for": "safety",
+      "does": "Victoria's emergency warnings and fire bans",
+      "url": "https://www.emergency.vic.gov.au/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/vicemergency/id356559665",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "My Telstra",
+      "for": "sim",
+      "does": "Buy and recharge prepaid eSIM",
+      "url": "https://www.telstra.com.au/prepaid/mobile-plans/traveller-sim",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.telstra.com.au/prepaid/mobile-plans/traveller-sim",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AustralianETA",
+      "for": "other",
+      "does": "Apply for the ETA entry permit",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/au/app/australianeta/id1527982364",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "000",
+        "source": {
+          "url": "https://www.australia.com/en/facts-and-planning/health-and-safety/faq.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Same service, from a mobile",
+        "number": "112",
+        "source": {
+          "url": "https://www.australia.com/en/facts-and-planning/health-and-safety/faq.html",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "I"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.australia.com/en/facts-and-planning/about-australia/key-facts-about-australia.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "ETA via Australian ETA app before travel; 3 months a visit",
+      "source": {
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Mostly card or phone tap; about 15% of payments are cash",
+      "source": {
+        "url": "https://rba.gov.au/publications/bulletin/2026/may/consumer-payment-behaviour-in-australia.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Optional; about 10% for good service at smart restaurants",
+      "source": {
+        "url": "https://www.australia.com/en/facts-and-planning/about-australia/key-facts-about-australia.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Town tap water is safe; follow any boil-water notice",
+      "source": {
+        "url": "https://health.vic.gov.au/water/drinking-water-and-public-health",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIM or eSIM; passport accepted as ID",
+      "source": {
+        "url": "https://www.telstra.com.au/prepaid/mobile-plans/traveller-sim",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://www.australia.com/en/facts-and-planning/getting-around/driving-in-australia.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Each city has its own; Sydney takes bank cards or Opal",
+      "source": {
+        "url": "https://transportnsw.info/tickets-opal/opal/about-opal/visitor-tickets",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "GST back on A$300+ from one seller, bought in last 60 days",
+      "source": {
+        "url": "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

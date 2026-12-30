@@ -1,0 +1,32 @@
+{
+  "country": "US",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[The Official MTA App].url",
+      "was": "https://www.mta.info/",
+      "now": "https://www.mta.info/guides/apps",
+      "source": "https://www.mta.info/guides/apps"
+    },
+    {
+      "field": "essentials.entry.source.url",
+      "was": "https://www.cbp.gov/travel/international-visitors/visa-waiver-program",
+      "now": "https://www.dhs.gov/visa-waiver-program",
+      "source": "https://www.dhs.gov/visa-waiver-program"
+    },
+    {
+      "field": "essentials.tipping.value",
+      "was": "Expected: 15–20% at restaurants and in taxis",
+      "now": "Expected: about 20% at restaurants, 15–20% in taxis",
+      "source": "https://www.nyctourism.com/plan-your-trip/basic-information/tipping-sales-tax"
+    },
+    {
+      "field": "essentials.taxFree.value",
+      "was": "Sales tax is by state; Texas refunds it with proof of export",
+      "now": "Texas: sellers may refund sales tax with proof of export",
+      "source": "https://comptroller.texas.gov/taxes/sales/faq/oos-exports.php"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 47
+}

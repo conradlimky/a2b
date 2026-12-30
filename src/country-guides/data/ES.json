@@ -1,0 +1,400 @@
+{
+  "code": "ES",
+  "name": "Spain",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-06": "Epiphany",
+      "2027-03-26": "Good Friday",
+      "2027-05-01": "Labour Day",
+      "2027-10-12": "National Day of Spain",
+      "2027-11-01": "All Saints' Day",
+      "2027-12-06": "Constitution Day",
+      "2027-12-08": "Immaculate Conception",
+      "2027-12-25": "Christmas Day"
+    },
+    "source": {
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps and navigation",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Renfe",
+      "for": "transit",
+      "does": "National rail tickets and timetables",
+      "url": "https://www.renfe.com/es/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.renfe.com/es/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "iryo",
+      "for": "transit",
+      "does": "High-speed train tickets",
+      "url": "https://iryo.eu/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://play.google.com/store/search?q=iryo&c=apps&hl=en&gl=ES",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "OUIGO",
+      "for": "transit",
+      "does": "Low-fare high-speed train tickets",
+      "url": "https://www.ouigo.com/es/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ouigo.com/es/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "ALSA",
+      "for": "transit",
+      "does": "Long-distance coach tickets",
+      "url": "https://www.alsa.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://play.google.com/store/search?q=alsa%20autobus&c=apps&hl=en&gl=ES",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Cabify",
+      "for": "taxi",
+      "does": "Ride-hailing with upfront prices",
+      "url": "https://cabify.com/es",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://cabify.com/es",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FREENOW",
+      "for": "taxi",
+      "does": "Hail taxis",
+      "url": "https://www.free-now.com/es-en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.free-now.com/es-en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "PideTaxi",
+      "for": "taxi",
+      "does": "Book taxis in 100+ cities",
+      "url": "https://www.pidetaxi.es/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.pidetaxi.es/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Ride-hailing in big cities",
+      "url": "https://www.uber.com/es/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/es/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bolt",
+      "for": "taxi",
+      "does": "Ride-hailing",
+      "url": "https://bolt.eu/en-es/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bolt.eu/en-es/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Glovo",
+      "for": "food",
+      "does": "Food and shop delivery",
+      "url": "https://about.glovoapp.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://about.glovoapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Just Eat",
+      "for": "food",
+      "does": "Restaurant food delivery",
+      "url": "https://www.just-eat.es/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://play.google.com/store/search?q=just%20eat%20espa%C3%B1a&c=apps&hl=en&gl=ES",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TheFork",
+      "for": "food",
+      "does": "Restaurant table bookings",
+      "url": "https://www.thefork.es/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://play.google.com/store/search?q=thefork&c=apps&hl=en&gl=ES",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bizum",
+      "for": "pay",
+      "does": "Bank-to-bank payments by phone number",
+      "url": "https://bizum.com/es/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bizum.com/es/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messages and calls",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.whatsapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate text, camera and speech",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Civitatis",
+      "for": "tickets",
+      "does": "Guided tours and attraction tickets",
+      "url": "https://www.civitatis.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.civitatis.com/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "El Corte Inglés",
+      "for": "shop",
+      "does": "Department store shopping",
+      "url": "https://www.elcorteingles.es/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://play.google.com/store/search?q=el%20corte%20ingles&c=apps&hl=en&gl=ES",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AEMET",
+      "local": "El Tiempo de AEMET",
+      "for": "weather",
+      "does": "State forecasts and weather warnings",
+      "url": "https://www.aemet.es/en/portada",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.aemet.es/en/portada",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AlertCops",
+      "for": "safety",
+      "does": "Contact police, SOS button",
+      "url": "https://alertcops.ses.mir.es/publico/alertcops/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://alertcops.ses.mir.es/publico/alertcops/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Aena",
+      "for": "other",
+      "does": "Airport and flight information",
+      "url": "https://www.aena.es/en/passengers/passengers.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.aena.es/en/passengers/passengers.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Holafly",
+      "for": "sim",
+      "does": "Unlimited-data travel eSIM",
+      "url": "https://esim.holafly.com/esim-spain/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://esim.holafly.com/esim-spain/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "All emergencies",
+        "number": "112",
+        "source": {
+          "url": "https://www.spain.info/en/travel-tips/safety/",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "C",
+        "F"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/spain/",
+        "checked": "2026-12-30"
+      },
+      "extraSources": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099",
+          "checked": "2026-12-30",
+          "says": "Low-voltage regulation, article 4: 230 V between phase and neutral, network frequency 50 Hz"
+        }
+      ]
+    },
+    "entry": {
+      "value": "Visa-free, 90 days in any 180; EES biometric check",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/s/spain/travel-page/",
+        "checked": "2026-12-30"
+      },
+      "extraSources": [
+        {
+          "url": "https://www.spain.info/en/travel-tips/visa-passport/",
+          "checked": "2026-12-30",
+          "says": "Non-EU travellers are registered in the Entry/Exit System, with biometric data, when entering and leaving"
+        }
+      ]
+    },
+    "payment": {
+      "value": "Visa and Mastercard widely taken; cash for small buys",
+      "source": {
+        "url": "https://www.spain.info/en/travel-tips/coins-banknotes/",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not required; 5–10% is common in bars and restaurants",
+      "source": {
+        "url": "https://www.spain.info/en/travel-tips/coins-banknotes/",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water is treated and safe to drink",
+      "source": {
+        "url": "https://www.sanidad.gob.es/areas/sanidadAmbiental/calidadAguas/aguasConsumoHumano/home.htm",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIM for non-EU phones; EU plans roam at home rate",
+      "source": {
+        "url": "https://www.spain.info/en/travel-tips/connections/",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://www.spain.info/en/travel-tips/driving-regulations/",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": null,
+    "taxFree": {
+      "value": "No minimum spend; validate DIVA form when leaving the EU",
+      "source": {
+        "url": "https://www.spain.info/en/tax-free/",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

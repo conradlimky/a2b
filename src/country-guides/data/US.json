@@ -1,0 +1,423 @@
+{
+  "code": "US",
+  "name": "United States",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-18": "Birthday of Martin Luther King, Jr.",
+      "2027-02-15": "Washington's Birthday",
+      "2027-05-31": "Memorial Day",
+      "2027-06-18": "Juneteenth observed",
+      "2027-06-19": "Juneteenth National Independence Day",
+      "2027-07-04": "Independence Day",
+      "2027-07-05": "Independence Day observed",
+      "2027-09-06": "Labor Day",
+      "2027-10-11": "Columbus Day",
+      "2027-11-11": "Veterans Day",
+      "2027-11-25": "Thanksgiving Day",
+      "2027-12-24": "Christmas Day observed",
+      "2027-12-25": "Christmas Day",
+      "2027-12-31": "New Year's Day 2028 observed"
+    },
+    "source": {
+      "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Directions, navigation and place search",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Apple Maps",
+      "for": "maps",
+      "does": "Driving, walking, cycling, transit directions",
+      "url": "https://www.apple.com/maps/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.apple.com/maps/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live traffic",
+      "url": "https://www.waze.com/apps/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/apps/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Transit",
+      "for": "transit",
+      "does": "Live bus and train times",
+      "url": "https://transitapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://transitapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "The Official MTA App",
+      "for": "transit",
+      "does": "New York subway and bus arrivals",
+      "url": "https://www.mta.info/guides/apps",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/the-official-mta-app/id1297605670",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Amtrak",
+      "for": "transit",
+      "does": "Book intercity trains, check status",
+      "url": "https://www.amtrak.com/mobile",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.amtrak.com/mobile",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Request rides, taxis and delivery",
+      "url": "https://www.uber.com/us/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/us/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Lyft",
+      "for": "taxi",
+      "does": "Book rides across US cities",
+      "url": "https://www.lyft.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/lyft/id529379082",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waymo",
+      "for": "taxi",
+      "does": "Driverless rides in 15 cities",
+      "url": "https://waymo.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://waymo.com/waymo-one/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "DoorDash",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://www.doordash.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/doordash-food-grocery-more/id719972451",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "OpenTable",
+      "for": "food",
+      "does": "Find and book restaurant tables",
+      "url": "https://www.opentable.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/opentable/id296581815",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Resy",
+      "for": "food",
+      "does": "Book tables at popular restaurants",
+      "url": "https://resy.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/resy/id866163372",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Yelp",
+      "for": "food",
+      "does": "Reviews of restaurants and businesses",
+      "url": "https://www.yelp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/yelp-food-services-reviews/id284910350",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Venmo",
+      "for": "pay",
+      "does": "Send money between friends",
+      "url": "https://venmo.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": false,
+      "source": {
+        "url": "https://help.venmo.com/cs/articles/requirements-vhel170",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate text, photos and speech",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/google-translate/id414706506",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Ticketmaster",
+      "for": "tickets",
+      "does": "Concert, sports and theatre tickets",
+      "url": "https://www.ticketmaster.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/ticketmaster-buy-sell-tickets/id500003565",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TodayTix",
+      "for": "tickets",
+      "does": "Discounted and last-minute theatre tickets",
+      "url": "https://www.todaytix.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/todaytix-broadway-tickets/id648450205",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Recreation.gov",
+      "for": "tickets",
+      "does": "Book federal campsites, permits, tours",
+      "url": "https://www.recreation.gov/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/recreation-gov/id1440487780",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "National Park Service",
+      "for": "other",
+      "does": "Park maps and info, offline",
+      "url": "https://www.nps.gov/subjects/digital/nps-apps.htm",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/national-park-service/id1549226484",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Amazon Shopping",
+      "for": "shop",
+      "does": "Order goods for delivery",
+      "url": "https://www.amazon.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/amazon-shopping/id297606951",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "National Weather Service",
+      "for": "weather",
+      "does": "Official forecasts, radar and alerts",
+      "url": "https://www.weather.gov/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.weather.gov/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FEMA",
+      "for": "safety",
+      "does": "Weather and emergency alerts, shelters",
+      "url": "https://www.fema.gov/about/news-multimedia/mobile-products",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/fema/id474807486",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "T-Mobile Prepaid eSIM",
+      "for": "sim",
+      "does": "Buy prepaid plan, activate eSIM",
+      "url": "https://www.t-mobile.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/t-mobile-prepaid-esim/id1437014693",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Mobile Passport Control",
+      "for": "other",
+      "does": "Faster customs on return visits",
+      "url": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.cbp.gov/travel/us-citizens/mobile-passport-control",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "911",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/u/united-states/travel-page",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "B"
+      ],
+      "volts": 120,
+      "hz": "60",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free up to 90 days with ESTA approved before travel",
+      "source": {
+        "url": "https://www.dhs.gov/visa-waiver-program",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Credit and debit cards are widely accepted",
+      "source": {
+        "url": "https://santabarbaraca.com/plan-your-trip/know-before-you-go/information-for-international-travelers/",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Expected: about 20% at restaurants, 15–20% in taxis",
+      "source": {
+        "url": "https://www.nyctourism.com/plan-your-trip/basic-information/tipping-sales-tax",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Public tap water is treated to federal EPA standards",
+      "source": {
+        "url": "https://www.cdc.gov/drinking-water/about/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid eSIM from US carriers; no contract or credit check",
+      "source": {
+        "url": "https://www.att.com/prepaid/",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://santabarbaraca.com/plan-your-trip/know-before-you-go/information-for-international-travelers/",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Varies by city; New York: tap a bank card, phone or OMNY",
+      "source": {
+        "url": "https://www.mta.info/fares-tolls/subway-bus/tap-and-ride",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Texas: sellers may refund sales tax with proof of export",
+      "source": {
+        "url": "https://comptroller.texas.gov/taxes/sales/faq/oos-exports.php",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

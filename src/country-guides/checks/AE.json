@@ -1,0 +1,49 @@
+{
+  "country": "AE",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps.Google Maps.url",
+      "was": "https://apps.apple.com/ae/app/id585027354",
+      "now": "https://www.google.com/maps/about/",
+      "source": "https://www.google.com/maps/about/"
+    },
+    {
+      "field": "apps.Waze.url",
+      "was": "https://apps.apple.com/ae/app/id323229106",
+      "now": "https://www.waze.com/apps/",
+      "source": "https://www.waze.com/apps/"
+    },
+    {
+      "field": "apps.WhatsApp.url",
+      "was": "https://apps.apple.com/ae/app/id310633997",
+      "now": "https://www.whatsapp.com/",
+      "source": "https://www.whatsapp.com/"
+    },
+    {
+      "field": "apps.WhatsApp.source",
+      "was": "https://apps.apple.com/ae/app/id310633997",
+      "now": "https://faq.whatsapp.com/684051319521343/",
+      "source": "https://faq.whatsapp.com/684051319521343/"
+    },
+    {
+      "field": "apps.Dubai Police.url",
+      "was": "https://apps.apple.com/ae/app/dubai-police-%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AF%D8%A8%D9%8A/id384374316",
+      "now": "https://www.dubaipolice.gov.ae/",
+      "source": "https://www.dubaipolice.gov.ae/"
+    },
+    {
+      "field": "essentials.emergency[*].source",
+      "was": "https://www.mfa.gov.sg/countries-regions/u/united-arab-emirates/travel-page/",
+      "now": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies",
+      "source": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps.Etihad Rail.local",
+      "why": "Arabic name not shown on etihadrail.ae or the app's store page as fetched; removed rather than guessed"
+    }
+  ],
+  "confirmed": 34
+}

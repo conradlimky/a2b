@@ -1,0 +1,176 @@
+{
+  "country": "PH",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps.JoyRide.source",
+      "was": "https://itunes.apple.com/search?term=joyride+superapp&country=ph&entity=software&limit=3",
+      "now": "https://joyride.com.ph/",
+      "source": "https://joyride.com.ph/"
+    },
+    {
+      "field": "apps.Move It.url",
+      "was": "https://moveit.com.ph/",
+      "now": "https://moveitphilippines.com.ph/",
+      "source": "https://itunes.apple.com/search?term=move+it+motorcycle+taxi&country=ph&entity=software&limit=3"
+    },
+    {
+      "field": "apps.2GO.source",
+      "was": "https://itunes.apple.com/search?term=2GO+travel&country=ph&entity=software&limit=3",
+      "now": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.foodpanda.source",
+      "was": "https://itunes.apple.com/search?term=foodpanda&country=ph&entity=software&limit=2",
+      "now": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph"
+    },
+    {
+      "field": "apps.Booky.url",
+      "was": "https://apps.apple.com/ph/app/booky-food-and-lifestyle/id875812559",
+      "now": "https://booky.ph/",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.Booky.source",
+      "was": "https://itunes.apple.com/search?term=booky+restaurants&country=ph&entity=software&limit=3",
+      "now": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.Messenger.source",
+      "was": "https://itunes.apple.com/search?term=beep+rewards+card&country=ph&entity=software&limit=5",
+      "now": "https://www.messenger.com/",
+      "source": "https://www.messenger.com/"
+    },
+    {
+      "field": "apps.Viber.source",
+      "was": "https://itunes.apple.com/search?term=viber&country=ph&entity=software&limit=1",
+      "now": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph"
+    },
+    {
+      "field": "apps.Waze.url",
+      "was": "https://apps.apple.com/ph/app/waze-navigation-live-traffic/id323229106",
+      "now": "https://www.waze.com/",
+      "source": "https://www.waze.com/"
+    },
+    {
+      "field": "apps.Waze.source",
+      "was": "https://itunes.apple.com/search?term=waze&country=ph&entity=software&limit=1",
+      "now": "https://www.waze.com/",
+      "source": "https://www.waze.com/"
+    },
+    {
+      "field": "apps.Google Maps.url",
+      "was": "https://apps.apple.com/ph/app/google-maps/id585027354",
+      "now": "https://www.google.com/maps/about/",
+      "source": "https://www.google.com/maps/about/"
+    },
+    {
+      "field": "apps.Google Maps.source",
+      "was": "https://itunes.apple.com/search?term=booky+restaurants&country=ph&entity=software&limit=3",
+      "now": "https://www.google.com/maps/about/",
+      "source": "https://www.google.com/maps/about/"
+    },
+    {
+      "field": "apps.inDrive.url",
+      "was": "https://apps.apple.com/ph/app/indrive-rides-at-your-price/id780125801",
+      "now": "https://indrive.com/en-ph",
+      "source": "https://indrive.com/en-ph"
+    },
+    {
+      "field": "apps.inDrive.source",
+      "was": "https://itunes.apple.com/search?term=joyride+superapp&country=ph&entity=software&limit=3",
+      "now": "https://indrive.com/en-ph",
+      "source": "https://indrive.com/en-ph"
+    },
+    {
+      "field": "apps.Klook.source",
+      "was": "https://itunes.apple.com/search?term=klook&country=ph&entity=software&limit=1",
+      "now": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=382617920,454638411,647268330,959841443,785385147,961850126,758103884,520020791,494141378&country=ph"
+    },
+    {
+      "field": "apps.PANaHON.does",
+      "was": "Official forecasts, radar and hazard alerts",
+      "now": "Official forecasts and warning alerts",
+      "source": "https://pagasa.dost.gov.ph/press-release/219"
+    },
+    {
+      "field": "apps.PANaHON.source",
+      "was": "https://itunes.apple.com/search?term=pagasa+weather&country=ph&entity=software&limit=5",
+      "now": "https://pagasa.dost.gov.ph/press-release/219",
+      "source": "https://pagasa.dost.gov.ph/press-release/219"
+    },
+    {
+      "field": "apps.GlobeOne.does",
+      "was": "Buy Globe prepaid eSIMs and data",
+      "now": "Manage Globe prepaid, buy data promos",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.GlobeOne.source",
+      "was": "https://itunes.apple.com/search?term=globeone&country=ph&entity=software&limit=2",
+      "now": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.Smart App.does",
+      "was": "Top up Smart prepaid, buy data",
+      "now": "Manage Smart prepaid, buy promos",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.Smart App.source",
+      "was": "https://itunes.apple.com/search?term=smart+app+prepaid+postpaid&country=ph&entity=software&limit=3",
+      "now": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph",
+      "source": "https://itunes.apple.com/lookup?id=6443864501,875812559,323229106,585027354,780125801,6761808753,1555659963,1492443773,414706506&country=ph"
+    },
+    {
+      "field": "apps.Google Translate.url",
+      "was": "https://apps.apple.com/ph/app/google-translate/id414706506",
+      "now": "https://translate.google.com/about/",
+      "source": "https://translate.google.com/about/"
+    },
+    {
+      "field": "apps.Google Translate.source",
+      "was": "https://itunes.apple.com/search?term=google+translate&country=ph&entity=software&limit=1",
+      "now": "https://translate.google.com/about/",
+      "source": "https://translate.google.com/about/"
+    },
+    {
+      "field": "essentials.emergency.911.source",
+      "was": "https://travel.gc.ca/destinations/philippines",
+      "now": "https://lawphil.net/executive/execord/eo2018/eo_56_2018.html",
+      "source": "https://lawphil.net/executive/execord/eo2018/eo_56_2018.html"
+    },
+    {
+      "field": "essentials.emergency.117",
+      "was": {
+        "label": "Police hotline",
+        "number": "117"
+      },
+      "now": null,
+      "source": "https://lawphil.net/executive/execord/eo2018/eo_56_2018.html"
+    },
+    {
+      "field": "essentials.driving.source",
+      "was": "https://www.europcar.com/en-ph/p/driving-in-the-philippines",
+      "now": "https://lawphil.net/statutes/repacts/ra1964/ra_4136_1964.html",
+      "source": "https://lawphil.net/statutes/repacts/ra1964/ra_4136_1964.html"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "essentials.emergency.117",
+      "why": "Executive Order 56 (2018) made 911 the nationwide emergency number in place of Patrol 117; no Philippine government page read today lists 117 as current, so the entry was removed"
+    },
+    {
+      "field": "essentials.taxFree",
+      "why": "Left null as found: the finance department page (March 2025) gives the rule (accredited shops, PHP 3,000 minimum, goods out within 60 days) but no page read today confirms a refund operator or airport counters are running; a May 2026 report says the operator was still being chosen"
+    }
+  ],
+  "confirmed": 56
+}

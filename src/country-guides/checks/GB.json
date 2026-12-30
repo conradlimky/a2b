@@ -1,0 +1,19 @@
+{
+  "country": "GB",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "essentials.emergency[112].label",
+      "was": "Same emergency service (European number)",
+      "now": "Same service as 999",
+      "source": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps[Emergency Alerts].foreignNumber",
+      "why": "gov.uk/alerts says no phone number is needed but does not say a visiting phone on roaming receives alerts"
+    }
+  ],
+  "confirmed": 41
+}

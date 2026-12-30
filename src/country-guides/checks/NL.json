@@ -1,0 +1,31 @@
+{
+  "country": "NL",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[Vodafone Prepaid].english",
+      "was": null,
+      "now": true,
+      "source": "https://www.vodafone.nl/abonnement/prepaid/en"
+    },
+    {
+      "field": "apps[Vodafone Prepaid].source.url",
+      "was": "https://www.vodafone.nl/prepaid",
+      "now": "https://www.vodafone.nl/abonnement/prepaid/en",
+      "source": "https://www.vodafone.nl/abonnement/prepaid/en"
+    },
+    {
+      "field": "essentials.taxFree.source.url",
+      "was": "https://www.douane.nl/en/?p=117",
+      "now": "https://www.douane.nl/en/themes/travel-and-holiday/reclaiming-vat-on-export/",
+      "source": "https://www.douane.nl/en/themes/travel-and-holiday/reclaiming-vat-on-export/"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps[NL-Alert].english",
+      "why": "nl-alert.nl/english explains the system in English but does not say the alert itself is sent in English; it is a cell broadcast, not an app with a language setting"
+    }
+  ],
+  "confirmed": 61
+}

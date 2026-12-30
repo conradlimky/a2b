@@ -1,0 +1,35 @@
+{
+  "country": "KH",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[TADA].does",
+      "was": "Ride-hailing with electric tuk-tuks",
+      "now": "Ride-hailing app, Khmer and English",
+      "source": "https://apps.apple.com/app/id1412329684"
+    },
+    {
+      "field": "essentials.tipping.value",
+      "was": "Not customary; hotels and restaurants add 10% service",
+      "now": "Not customary; none needed where 10% service is charged",
+      "source": "https://www.tourismcambodia.com/faqs/"
+    },
+    {
+      "field": "apps[Cambodia e-Arrival].source.url",
+      "was": "https://www.mfa.gov.sg/countries-regions/c/cambodia/travel-page",
+      "now": "https://apps.apple.com/app/id1492455515",
+      "source": "https://apps.apple.com/app/id1492455515"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "essentials.taxFree",
+      "why": "left null: no General Department of Taxation page found stating a visitor VAT refund rule; only travel blogs, which disagree"
+    },
+    {
+      "field": "essentials.transitCard",
+      "why": "left null: no operator page confirming a stored-value transit card a visitor can buy"
+    }
+  ],
+  "confirmed": 52
+}

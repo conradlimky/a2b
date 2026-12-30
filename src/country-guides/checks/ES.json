@@ -1,0 +1,32 @@
+{
+  "country": "ES",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[Google Maps].does",
+      "was": "Maps, directions and place reviews",
+      "now": "Maps and navigation",
+      "source": "https://www.google.com/maps/about/"
+    },
+    {
+      "field": "apps[Bolt].does",
+      "was": "Ride-hailing and scooters",
+      "now": "Ride-hailing",
+      "source": "https://bolt.eu/en-es/"
+    },
+    {
+      "field": "apps[FREENOW].does",
+      "was": "Hail licensed taxis",
+      "now": "Hail taxis",
+      "source": "https://www.free-now.com/es-en/"
+    },
+    {
+      "field": "essentials.plugs.extraSources",
+      "was": null,
+      "now": "added the low-voltage regulation for 230 V / 50 Hz (the tourist board page still says 220 V)",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099"
+    }
+  ],
+  "blanked": [],
+  "confirmed": 59
+}

@@ -1,0 +1,339 @@
+{
+  "code": "AE",
+  "name": "United Arab Emirates",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-12-02": "National Day (Eid Al Etihad)",
+      "2027-12-03": "National Day (Eid Al Etihad), second day"
+    },
+    "source": {
+      "url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Careem",
+      "local": "كريم",
+      "for": "taxi",
+      "does": "Rides, Hala taxis, food, groceries",
+      "url": "https://www.careem.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://www.halaride.com/faq/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Dubai Transport (S'hail)",
+      "for": "transit",
+      "does": "Plan Dubai metro, bus, tram trips",
+      "url": "https://www.rta.ae/wps/portal/rta/ae/home/smart-apps",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/shail/id1214681230",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "nol Pay",
+      "for": "pay",
+      "does": "Top up and check nol cards",
+      "url": "https://www.rta.ae/wps/portal/rta/ae/home/smart-apps",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/nol-pay/id1541976471",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Etihad Rail",
+      "for": "transit",
+      "does": "Book trains between the emirates",
+      "url": "https://www.etihadrail.ae/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/etihad-rail-buy-train-tickets/id6751881671",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Abu Dhabi Taxi",
+      "for": "taxi",
+      "does": "Book taxis: Abu Dhabi, Al Ain",
+      "url": "https://apps.apple.com/ae/app/abu-dhabi-taxi/id613114167",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/abu-dhabi-taxi/id613114167",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Rides in Dubai and Abu Dhabi",
+      "url": "https://www.uber.com/ae/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/ae/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, directions, places and reviews",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Waze",
+      "for": "maps",
+      "does": "Driving directions with live traffic",
+      "url": "https://www.waze.com/apps/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.waze.com/apps/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "talabat",
+      "local": "طلبات",
+      "for": "food",
+      "does": "Restaurant food and grocery delivery",
+      "url": "https://www.talabat.com/uae",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/id451001072",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Deliveroo",
+      "for": "food",
+      "does": "Restaurant and grocery delivery",
+      "url": "https://deliveroo.ae/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/id1001501844",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "noon",
+      "local": "نون",
+      "for": "shop",
+      "does": "Online shopping, food, fast groceries",
+      "url": "https://www.noon.com/uae-en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/id1269038866",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Message people, shops and drivers",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://faq.whatsapp.com/684051319521343/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "botim",
+      "for": "chat",
+      "does": "Voice and video calls, chat",
+      "url": "https://botim.me/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/id1263036818",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Platinumlist",
+      "for": "tickets",
+      "does": "Tickets for events, attractions, nightlife",
+      "url": "https://platinumlist.net/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://platinumlist.net/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "UAE Wx",
+      "for": "weather",
+      "does": "National weather service forecasts, radar",
+      "url": "https://www.ncm.gov.ae/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/uae-wx/id6448694529",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Dubai Police",
+      "local": "شرطة دبي",
+      "for": "safety",
+      "does": "Report incidents, lost and found",
+      "url": "https://www.dubaipolice.gov.ae/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/ae/app/dubai-police-%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AF%D8%A8%D9%8A/id384374316",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "e& Visitor Line",
+      "for": "sim",
+      "does": "Prepaid visitor SIM, data packs",
+      "url": "https://www.eand.ae/en/c/mobile/plans/visitor-line.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.eand.ae/en/c/mobile/plans/visitor-line.html",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "999",
+        "source": {
+          "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "998",
+        "source": {
+          "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire (Civil Defence)",
+        "number": "997",
+        "source": {
+          "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "G"
+      ],
+      "volts": 220,
+      "hz": "50",
+      "source": {
+        "url": "https://visitabudhabi.ae/en/faqs",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free, up to 90 days in any 180-day period",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/u/united-arab-emirates/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Dirham; most shops, hotels and restaurants take cards",
+      "source": {
+        "url": "https://visitabudhabi.ae/en/faqs",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not expected; 10-15% is usual if no service charge",
+      "source": {
+        "url": "https://visitabudhabi.ae/en/plan-your-trip/essential-info/taxes-service-charges-and-tipping",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Dubai mains water meets WHO standards, says DEWA",
+      "source": {
+        "url": "https://mediaoffice.ae/en/news/2023/August/17-08/DEWA--Central-Lab-conducts-thousands-of-water-quality-tests-in-2022",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Etisalat or du visitor SIM at airports; passport and visa",
+      "source": {
+        "url": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/arrival-and-accommodation/mobile-and-internet-services",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Right",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/u/united-arab-emirates/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Dubai: nol Silver card, AED 25; RTA takes no cash",
+      "source": {
+        "url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/choosenolcard",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Spend AED 250+: 85% of VAT back, less AED 4.80 a tag",
+      "source": {
+        "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/tax-refund-for-tourists",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

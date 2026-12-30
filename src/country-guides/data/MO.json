@@ -1,0 +1,399 @@
+{
+  "code": "MO",
+  "name": "Macau",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-02-06": "Lunar New Year's Day",
+      "2027-02-07": "The second day of the Lunar New Year",
+      "2027-02-08": "The third day of the Lunar New Year",
+      "2027-02-09": "Compensatory rest day for Lunar New Year's Day (public employees)",
+      "2027-02-10": "Compensatory rest day for the second day of the Lunar New Year (public employees)",
+      "2027-03-26": "Good Friday",
+      "2027-03-27": "The Day before Easter",
+      "2027-03-29": "Compensatory rest day for the Day before Easter (public employees)",
+      "2027-04-05": "Cheng Ming Festival",
+      "2027-05-01": "Labour Day",
+      "2027-05-03": "Compensatory rest day for Labour Day (public employees)",
+      "2027-05-13": "The Buddha's Birthday",
+      "2027-06-09": "Tung Ng Festival (Dragon Boat Festival)",
+      "2027-09-16": "The Day following Chong Chao (Mid-Autumn) Festival",
+      "2027-10-01": "National Day of the People's Republic of China",
+      "2027-10-02": "The Day following National Day",
+      "2027-10-04": "Compensatory rest day for the Day following National Day (public employees)",
+      "2027-10-08": "Chong Yeung Festival",
+      "2027-11-02": "All Souls' Day",
+      "2027-12-08": "Feast of the Immaculate Conception",
+      "2027-12-20": "Macao S.A.R. Establishment Day",
+      "2027-12-22": "Winter Solstice",
+      "2027-12-24": "Christmas Eve",
+      "2027-12-25": "Christmas Day",
+      "2027-12-27": "Compensatory rest day for Christmas Day (public employees)"
+    },
+    "source": {
+      "url": "https://www.gov.mo/en/public-holidays/year-2027/",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Bus Traveling System",
+      "local": "巴士報站",
+      "for": "transit",
+      "does": "Bus routes and live arrivals",
+      "url": "https://www.dsat.gov.mo/dsat/subpage.aspx?a_id=1640852702",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/-/id1122920020",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Macao Smart Go",
+      "local": "澳門出行",
+      "for": "transit",
+      "does": "Buses, taxis, light rail, sights",
+      "url": "https://apps.apple.com/mo/app/macao-smart-go/id1599029366?l=en-GB",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/mo/app/macao-smart-go/id1599029366?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Macau GeoGuide",
+      "local": "澳門地圖通",
+      "for": "maps",
+      "does": "Government map with route planning",
+      "url": "https://apps.apple.com/app/id503492897",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/app/id503492897",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, places and directions",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MAAS PLUS",
+      "local": "澳門電召",
+      "for": "taxi",
+      "does": "Books Macao radio taxis",
+      "url": "https://www.macaotaxi.com/en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/maas-plus/id1210229701",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Books metered taxis, cashless",
+      "url": "https://www.uber.com/mo/en/blog/uber-meter-taxi-in-macau-faqs",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/mo/en/blog/uber-meter-taxi-in-macau-faqs",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MPay",
+      "local": "澳門錢包",
+      "for": "pay",
+      "does": "Macau Pass wallet, QR payments",
+      "url": "https://www.macaupass.com/MPay",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": false,
+      "source": {
+        "url": "https://www.macaupass.com/MPayfaqs",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "mFood",
+      "for": "food",
+      "does": "Food and supermarket delivery",
+      "url": "https://www.mfoodapp.com",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.mfoodapp.com",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Aomi",
+      "local": "澳覓",
+      "for": "food",
+      "does": "Food delivery and local deals",
+      "url": "https://apps.apple.com/app/id1104177940",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/app/id1104177940",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "OpenRice",
+      "for": "food",
+      "does": "Books restaurant tables",
+      "url": "https://apps.apple.com/us/app/openrice/id310663323",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/openrice/id310663323",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WeChat",
+      "for": "chat",
+      "does": "Chats, calls and life services",
+      "url": "https://www.wechat.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.wechat.com/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translates text, camera and speech",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Experience Macao",
+      "for": "other",
+      "does": "Tourist office guide to Macao",
+      "url": "https://www.macaotourism.gov.mo/en/article/useful-info/mobile-apps",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.macaotourism.gov.mo/en/article/useful-info/mobile-apps",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Macao Weather",
+      "for": "weather",
+      "does": "Official forecasts and weather warnings",
+      "url": "https://apps.apple.com/us/app/id6752240865",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id6752240865",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "TurboJET",
+      "for": "tickets",
+      "does": "Ferry times and tickets",
+      "url": "https://apps.apple.com/us/app/turbojet/id503092277",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/us/app/turbojet/id503092277",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Cotai Water Jet",
+      "for": "tickets",
+      "does": "Hong Kong–Taipa ferry tickets",
+      "url": "https://www.cotaiwaterjet.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.cotaiwaterjet.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "HZMB Shuttle Bus",
+      "local": "港珠澳大桥穿梭巴士",
+      "for": "transit",
+      "does": "Bridge bus tickets to Hong Kong",
+      "url": "https://www.hzmbus.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.hzmbus.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "CTM",
+      "for": "sim",
+      "does": "Prepaid SIM cards for visitors",
+      "url": "https://www.ctm.net/en-US/person/T3-010010270/20242/50869304f93c4892aa63866ea857049c.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ctm.net/en-US/person/T3-010010270/20242/50869304f93c4892aa63866ea857049c.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "FreeWiFi.MO",
+      "for": "other",
+      "does": "Finds free public Wi-Fi",
+      "url": "https://www.freewifi.mo/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.freewifi.mo/en/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "999",
+        "source": {
+          "url": "https://www.macaotourism.gov.mo/en/article/useful-info/emergency-numbers",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Emergency, second number",
+        "number": "110",
+        "source": {
+          "url": "https://www.macaotourism.gov.mo/en/article/useful-info/emergency-numbers",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Emergency, third number",
+        "number": "112",
+        "source": {
+          "url": "https://www.macaotourism.gov.mo/en/article/useful-info/emergency-numbers",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Tourism hotline",
+        "number": "2833 3000",
+        "source": {
+          "url": "https://www.macaotourism.gov.mo/en/article/useful-info/emergency-numbers",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "G"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.macaotourism.gov.mo/en/article/before-you-travel/practical-info",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free for up to 30 days",
+      "source": {
+        "url": "https://www.gov.mo/en/services/ps-1474/ps-1474b/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Cards, Alipay and WeChat Pay widely accepted; pataca cash",
+      "source": {
+        "url": "https://www.macaotourism.gov.mo/en/article/before-you-travel/practical-info",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "10% service charge usually added to restaurant bills",
+      "source": {
+        "url": "https://macaudailytimes.com.mo/tax-matters-the-service-charge-is-it-mandatory.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Treated and chlorinated; hotels supply drinking water",
+      "source": {
+        "url": "https://www.macaotourism.gov.mo/en/article/before-you-travel/practical-info",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIM from CTM shops; passport registration needed",
+      "source": {
+        "url": "https://www.ctm.net/en-US/biz/T31-010010010200020/20258/f0abc237e357423ea389858ae7c5b0e1.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://www.dsat.gov.mo/hzmb/safety.aspx?lang=en",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Macau Pass: MOP130 with MOP100 value, at 7-Eleven",
+      "source": {
+        "url": "https://www.macaupass.com/cardfaqs",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "No VAT in Macao, so there is no refund to claim",
+      "source": {
+        "url": "https://taxsummaries.pwc.com/macau-sar/corporate/other-taxes",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}
