@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D122) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D131) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |

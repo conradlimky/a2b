@@ -162,6 +162,15 @@ The owner's own itinerary is not in this repository. The tests use a made-up tri
 | D120 | **Repack**: takes everything out in one step to undo. A thing that's out remembers its compartment (`slot` stays, `done` is false), so a tick puts it back. Undoing an edit to things on a list puts back only what that edit changed. |
 | D121 | **Finished days fold away** in the Itinerary during the trip ("3 earlier days"); a day chip, a map pin, Find and printing open them. The Journal starts with writing and photos; sharing comes last. |
 | D122 | **Today names the shops on the way**: as few as cover the shopping list, within 1.5 km of a stop still to come, at most three, what is needed soonest first; ticking there marks it bought. |
+| D123 | **Fifty city packs** (Seoul + 49, Asia first, for a Singapore-based student; list and order in §9). A pack is data, not code: `src/city-packs/data/<city>/{pack,places,itineraries,check}.json`, shaped by `docs/city-packs/SPEC.md` and checked by `node scripts/citypack/check.mjs <city>`. Every fact carries its source link and the day it was checked; **what can't be confirmed is `null`, never guessed**. |
+| D124 | **Packs load only when needed.** A small index of every city is always there; a pack is fetched the first time a trip, a stop or a search is in that city (`loadCityPack`, answers kept, a failed load is "no pack"). The planner waits for its trip's packs before it derives the view. No static import of a city's data outside its own file. |
+| D125 | **Fares are tables, not functions**: transit (flat, bands or steps), taxi (meter per time band), public bike, each with operator, a one-line note, source and date; one calculator for every city. A mode with no confirmed table shows no fare. |
+| D126 | **Places and itineraries come from the pack**: 60+ places per city reach search, Ideas and free-time through the places provider (`pack:<city>/<slug>`); the 1, 3 and 5-day plans are built-in guides made in the browser (no database rows, no migration). An itinerary must pass the checker for opening hours and travel time on every weekday it allows. |
+| D127 | **The city is the day's, not the trip's**: holidays, rush, events, last trains and the map app follow where that day is; the nearest pack wins where two overlap. A trip made before its city had a pack gets it from its centre. |
+| D128 | **A travel guide per country** (`src/country-guides/data/<CC>.json`, loaded on demand): national holidays, the apps and sites people there use (what each is for, English, foreign card, foreign number), emergency numbers, plugs, entry for a Singapore passport, paying, SIM, tipping, water. Shown in Overview. It also names the map app directions open in. |
+| D129 | **Landmarks per city**: 5–8 original models in `public/models/cities/<city>.glb` from `art/cities/<city>.py`, at most 200 KB and 20,000 triangles a file, fetched only when a stop in that city is one of them. Replaces D99's "under 2 MB in all" with "a trip downloads the shared set plus its own cities". Seoul's stay in `city.glb`. One Blender job at a time (`sh art/build-city.sh <city>`). |
+| D130 | **Research rules**: built-in web search and fetch only (no pay-per-call search tools), official sites first, one page at a time, coordinates through `scripts/citypack/geocode.mjs` (Wikidata, then OpenStreetMap, a second apart, answers kept). A second agent re-checks every fare, holiday, opening time and coordinate and that each itinerary is possible; what it changed is in `check.json`. Nothing is read from `private/`. |
+| D131 | **Public holidays belong to the country**, listed once in its guide for 30 Dec 2026 – 31 Dec 2027; a pack adds only its own (state or city). |
 | D116 | **Product links** *(owner's request)*: a pasted link is read once by our own server for the title and picture the page publishes for link previews, nothing else. Shops that refuse keep a plain link with your own photo. | Not scraping: one page, asked for by a person, only its preview tags. The server opens public https pages only, checked at the connection and at every redirect. |
 
 ---
@@ -398,3 +407,26 @@ The owner chose, from three clickable mockups: the suitcase for the whole app, w
 
 1. Create `CLAUDE.md` (conventions, commands, decisions) and `PROGRESS.md`.
 2. Start **M0** and stop at its acceptance checks with a report.
+
+---
+
+## 9. City packs (D123–D131): where it stands
+
+Branch `city-packs` (never pushed or deployed by the agent). To resume: read `docs/city-packs/SPEC.md`, run `node scripts/citypack/check.mjs --table`, and carry on from the first city below without a tick. A city is finished when its three data files and `check.json` exist, `check.mjs <city>` prints OK, its landmarks file is built, `npm run check` and `e2e/citypack*.spec.ts` pass, and it has its own commit.
+
+Order (batches of five after Tokyo):
+0. Seoul ✔ (moved to the new shape) · Tokyo (template)
+1. Osaka, Kyoto, Bangkok, Hong Kong, Taipei
+2. Kuala Lumpur, Bali, Ho Chi Minh City, Busan, Sapporo
+3. Fukuoka, Okinawa (Naha), Jeju, Chiang Mai, Phuket
+4. Hanoi, Da Nang, Penang, Johor Bahru, Malacca
+5. Macau, Shanghai, Beijing, Shenzhen, Guangzhou
+6. Kaohsiung, Chengdu, Chongqing, Hangzhou, Kota Kinabalu
+7. Jakarta, Yogyakarta, Manila, Cebu, Siem Reap
+8. Sydney, Melbourne, Perth, Gold Coast, London
+9. Paris, Rome, Barcelona, Amsterdam, Dubai
+10. New York, Los Angeles, San Francisco
+
+Country guides, same order: JP, HK, TH, KR, TW, MY, ID, VN, CN, PH, MO, KH, AU, GB, FR, IT, ES, NL, AE, US.
+
+Finished cities and guides are listed in `PROGRESS.md` under "City packs".
