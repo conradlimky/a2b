@@ -1,5 +1,14 @@
 # Progress
 
+## City packs (D123–D131): status, 30 Dec 2026 16:35
+
+Branch `city-packs`, never pushed. How to resume: read `docs/city-packs/SPEC.md` and `PLAN.md` §9, then `node scripts/citypack/check.mjs --table`.
+
+- **Done and committed**: the data contract, `scripts/citypack/{check,geocode}.mjs`, `art/build-city.sh` (one Blender at a time, `--preview` for a picture); country guides CN, HK, ID, JP, KR, MY, TH, TW, VN (each re-checked, `src/country-guides/checks/`); Tokyo's data and landmarks (`src/city-packs/data/tokyo/`, `public/models/cities/tokyo.glb`).
+- **Half-done, not committed** (agents were writing it): the code that loads packs lazily and uses them (everything modified under `src/`, `e2e/`, `messages/`, `scripts/citypack/index.mjs`): core landed, features and integration in progress; `npm run check` not yet green. Country guides AE, AU, ES, FR, GB, IT, KH, MO, NL, PH, US: a guide is finished only when `src/country-guides/checks/<CC>.json` exists and `check.mjs --country <CC>` prints OK.
+- **Next**: finish and commit the code; look at Tokyo in a hidden browser at 1440 and 390 px; then cities in batches of five in the order of `PLAN.md` §9 (Seoul included: its facts need sources, places and itineraries). Per city: facts + places (two halves) + landmarks → merge and itineraries → three checkers → apply corrections (`check.json`).
+- **Open**: Tokyo Metro's fare table is blank: its site refuses automated requests; confirm the five IC fare bands on tokyometro.jp/ticket/types/regular in a browser.
+
 ## Status
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
