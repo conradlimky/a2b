@@ -1,0 +1,195 @@
+{
+  "city": "tokyo",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "file": "pack.json",
+      "id": "events[3].lat,lng",
+      "field": "place",
+      "was": [
+        35.6705,
+        139.70241
+      ],
+      "now": [
+        35.67611,
+        139.69917
+      ],
+      "source": "https://www.wikidata.org/wiki/Q287165"
+    },
+    {
+      "file": "pack.json",
+      "id": "events[4].lat,lng",
+      "field": "place",
+      "was": [
+        35.6705,
+        139.70241
+      ],
+      "now": [
+        35.67611,
+        139.69917
+      ],
+      "source": "https://www.wikidata.org/wiki/Q287165"
+    },
+    {
+      "file": "pack.json",
+      "id": "events[5].lat,lng",
+      "field": "place",
+      "was": [
+        35.6705,
+        139.70241
+      ],
+      "now": [
+        35.67611,
+        139.69917
+      ],
+      "source": "https://www.wikidata.org/wiki/Q287165"
+    },
+    {
+      "file": "pack.json",
+      "id": "events[6].lat,lng",
+      "field": "place",
+      "was": [
+        35.6705,
+        139.70241
+      ],
+      "now": [
+        35.67611,
+        139.69917
+      ],
+      "source": "https://www.wikidata.org/wiki/Q287165"
+    },
+    {
+      "file": "pack.json",
+      "id": "events[0].sources[1].url",
+      "field": "source for hours",
+      "was": "https://kyodonewsprwire.jp/corp/shioj/13733/",
+      "now": "https://www.comiket.co.jp/info-a/C109/C109Info.html",
+      "source": "https://www.comiket.co.jp/info-a/C109/C109Info.html"
+    },
+    {
+      "file": "pack.json",
+      "id": "events[1].sources[1].url",
+      "field": "source for hours",
+      "was": "https://kyodonewsprwire.jp/corp/shioj/13733/",
+      "now": "https://www.comiket.co.jp/info-a/C109/C109Info.html",
+      "source": "https://www.comiket.co.jp/info-a/C109/C109Info.html"
+    },
+    {
+      "file": "places.json",
+      "id": "teamlab-borderless",
+      "field": "hoursNote",
+      "was": "Last entry 20:00; a few dates close earlier or later",
+      "now": "Last entry 20:00; shut on some Tue-Thu dates, see site",
+      "source": "https://www.teamlab.art/e/borderless-azabudai/"
+    },
+    {
+      "file": "places.json",
+      "id": "sarutahiko-coffee-ebisu",
+      "field": "hours",
+      "was": null,
+      "now": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          480,
+          1350
+        ],
+        [
+          [
+            5
+          ],
+          480,
+          1410
+        ],
+        [
+          [
+            6
+          ],
+          600,
+          1410
+        ],
+        [
+          [
+            0
+          ],
+          600,
+          1350
+        ]
+      ],
+      "source": "https://brand.sarutahiko.jp/shop"
+    },
+    {
+      "file": "places.json",
+      "id": "sarutahiko-coffee-ebisu",
+      "field": "hoursNote",
+      "was": "Mon–Thu 8:00–22:30, Fri to 23:30; weekend not confirmed",
+      "now": "Day before a public holiday 10:00–23:30",
+      "source": "https://brand.sarutahiko.jp/shop"
+    },
+    {
+      "file": "places.json",
+      "id": "sarutahiko-coffee-ebisu",
+      "field": "sources",
+      "was": [
+        {
+          "url": "https://brand.sarutahiko.jp/shop",
+          "checked": "2026-12-30",
+          "for": [
+            "place"
+          ]
+        }
+      ],
+      "now": [
+        {
+          "url": "https://brand.sarutahiko.jp/shop",
+          "checked": "2026-12-30",
+          "for": [
+            "place",
+            "hours"
+          ]
+        }
+      ],
+      "source": "https://brand.sarutahiko.jp/shop"
+    },
+    {
+      "file": "places.json",
+      "id": "ginza-bairin",
+      "field": "hoursNote",
+      "was": "Last order 20:00; closed 1 to 5 January",
+      "now": "Last order 20:00; no regular closing day",
+      "source": "https://www.ginzabairin.com/"
+    }
+  ],
+  "blanked": [
+    {
+      "file": "pack.json",
+      "field": "events[2].to",
+      "why": "The Metropolitan Police page gives the start of the Shibuya road closure (about 21:00 on 31 December 2026) but no end time, only 'into the early hours of 1 January 2027'. 1620 (03:00) is not on the page. The schema needs an end time, so it is cut to 1440 (midnight), which the page's wording does cover."
+    },
+    {
+      "file": "places.json",
+      "field": "shibuya-sky.hours",
+      "why": "The operator's pages (shibuya-scramble-square.com/sky/ and /sky/ticket/) are drawn by script and showed no hours in three tries; the only source is the tourism board's page, not the operator's"
+    },
+    {
+      "file": "places.json",
+      "field": "shibuya-sky.cost",
+      "why": "No price could be read on the operator's own ticket page today; the stored 2,700 comes from the tourism board's page only"
+    },
+    {
+      "file": "places.json",
+      "field": "shibuya-sky.hoursNote",
+      "why": "Last entry and 1 January closure came from the same tourism board page as the blanked hours, not the operator's"
+    },
+    {
+      "file": "pack.json",
+      "field": "fares.transit",
+      "why": "tokyometro.jp answered 403 to the researcher, the checker and a third try; the fare bands were never seen on an official page"
+    }
+  ],
+  "confirmed": 259
+}

@@ -130,5 +130,6 @@ def walker(g):
     """The little traveller that walks the day's route."""
     c = '#ffd23f'; lathe([(.3, .12), (.42, .25), (.46, .6), (.42, 1.1), (.33, 1.45), (.16, 1.62), (.01, 1.66)], mat(c, .5), g, n=24); [cyl(.12, .18, '#d9a015', g, (x, 0, 0), n=12) for x in (-.17, .17)]; [ball(.055, INK, g, (x, -.37, 1.22)) for x in (-.14, .14)]
     lathe([(.4, 1.3), (.42, 1.42), (.34, 1.62), (.12, 1.82), (.01, 1.84)], '#ef2f86', g, n=20); ball(.12, W, g, (0, 0, 1.9)); soft((.62, .38, .72), mat('#1f7fd6', .8), g, (0, .5, .42)); soft((.46, .16, .34), mat('#4fb4f5', .8), g, (0, .72, .48))
-reset()
-ship([P('palace', W0(palace, .75)), P('hanok', W0(hanok)), P('tower', W0(namsan, .85)), P('skyscraper', W0(lotte, .75)), P('torii', W0(torii, .8)), P('latticeTower', W0(tokyo, .75)), P('wheel', W0(wheel, .9)), P('campus', W0(campus, .85)), P('slope', W0(slope, .95)), P('plane', W0(plane)), *[P(f.__name__, f) for f in (cafe, eatery, shop, club, hall, hotel, airport, station, museum, bath, temple, arena, beach, park, mountain, hill, bridge, spot, market, flatA, flatB, flatC, treeA, treeB, cherry, walker)]], sys.argv[-1] + '/city.glb')
+if __name__ == '__main__':
+    reset()
+    ship([P('palace', W0(palace, .75)), P('hanok', W0(hanok)), P('tower', W0(namsan, .85)), P('skyscraper', W0(lotte, .75)), P('torii', W0(torii, .8)), P('latticeTower', W0(tokyo, .75)), P('wheel', W0(wheel, .9)), P('campus', W0(campus, .85)), P('slope', W0(slope, .95)), P('plane', W0(plane)), *[P(f.__name__, f) for f in (cafe, eatery, shop, club, hall, hotel, airport, station, museum, bath, temple, arena, beach, park, mountain, hill, bridge, spot, market, flatA, flatB, flatC, treeA, treeB, cherry, walker)]], sys.argv[-1] + '/city.glb')

@@ -1,0 +1,434 @@
+{
+  "id": "tokyo",
+  "name": "Tokyo",
+  "countryCode": "JP",
+  "center": {
+    "lat": 35.6818,
+    "lng": 139.76498
+  },
+  "radiusKm": 25,
+  "timezone": "Asia/Tokyo",
+  "currency": "JPY",
+  "areas": [
+    "Tokyo"
+  ],
+  "checked": "2026-12-30",
+  "holidays": {
+    "dates": {},
+    "source": null
+  },
+  "rush": [
+    {
+      "key": "mlit",
+      "short": "MLIT",
+      "name": "Ministry of Land, Infrastructure, Transport and Tourism, urban rail crowding survey FY2025: busiest hour on 31 Tokyo-area sections",
+      "am": [
+        439,
+        540
+      ],
+      "pm": null,
+      "source": {
+        "url": "https://www.mlit.go.jp/report/press/content/002015141.pdf",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "normals": [
+    {
+      "key": "jma",
+      "short": "JMA",
+      "name": "Japan Meteorological Agency 1991–2020 normals, Tokyo; wet days are days with 1.0 mm or more, snow days are days snow was seen falling",
+      "source": {
+        "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662&year=&month=&day=&view=",
+        "checked": "2026-12-30"
+      },
+      "wetDaysSource": {
+        "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662&year=&month=&day=&view=a1",
+        "checked": "2026-12-30"
+      },
+      "months": {
+        "1": {
+          "hi": 9.8,
+          "lo": 1.2,
+          "wetDays": 4.5,
+          "snowDays": 2.8
+        },
+        "2": {
+          "hi": 10.9,
+          "lo": 2.1,
+          "wetDays": 5.2,
+          "snowDays": 3.5
+        },
+        "3": {
+          "hi": 14.2,
+          "lo": 5,
+          "wetDays": 9.2,
+          "snowDays": 1.4
+        },
+        "4": {
+          "hi": 19.4,
+          "lo": 9.8,
+          "wetDays": 9.5,
+          "snowDays": 0.1
+        },
+        "5": {
+          "hi": 23.6,
+          "lo": 14.6,
+          "wetDays": 10.1,
+          "snowDays": 0
+        },
+        "6": {
+          "hi": 26.1,
+          "lo": 18.5,
+          "wetDays": 11.6,
+          "snowDays": 0
+        },
+        "7": {
+          "hi": 29.9,
+          "lo": 22.4,
+          "wetDays": 10.5,
+          "snowDays": 0
+        },
+        "8": {
+          "hi": 31.3,
+          "lo": 23.5,
+          "wetDays": 7.9,
+          "snowDays": 0
+        },
+        "9": {
+          "hi": 27.5,
+          "lo": 20.3,
+          "wetDays": 11,
+          "snowDays": 0
+        },
+        "10": {
+          "hi": 22,
+          "lo": 14.8,
+          "wetDays": 10.5,
+          "snowDays": 0
+        },
+        "11": {
+          "hi": 16.7,
+          "lo": 8.8,
+          "wetDays": 7.4,
+          "snowDays": 0
+        },
+        "12": {
+          "hi": 12,
+          "lo": 3.8,
+          "wetDays": 5.2,
+          "snowDays": 0.6
+        }
+      }
+    }
+  ],
+  "blossomMonths": {
+    "months": [
+      3,
+      4
+    ],
+    "source": {
+      "url": "https://www.data.jma.go.jp/sakura/data/sakura004_06.html",
+      "checked": "2026-12-30"
+    }
+  },
+  "events": [
+    {
+      "date": "2026-12-30",
+      "from": 630,
+      "to": 960,
+      "lat": 35.63205,
+      "lng": 139.7978,
+      "radiusKm": 2,
+      "title": "Comic Market 109, day 2",
+      "short": "Comiket",
+      "detail": "The winter fan-comic fair fills Tokyo Big Sight, and the Yurikamome and Rinkai lines to Ariake are packed before opening and after closing.",
+      "sources": [
+        {
+          "url": "https://www.comiket.co.jp/",
+          "checked": "2026-12-30",
+          "says": "Comic Market 109 runs 29-31 December 2026 at Tokyo Big Sight"
+        },
+        {
+          "url": "https://www.comiket.co.jp/info-a/C109/C109Info.html",
+          "checked": "2026-12-30",
+          "says": "Circle halls open 10:30-16:00 on all three days"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "from": 630,
+      "to": 960,
+      "lat": 35.63205,
+      "lng": 139.7978,
+      "radiusKm": 2,
+      "title": "Comic Market 109, day 3",
+      "short": "Comiket",
+      "detail": "Last day of the winter fan-comic fair at Tokyo Big Sight, with crowded trains to and from Ariake.",
+      "sources": [
+        {
+          "url": "https://www.comiket.co.jp/",
+          "checked": "2026-12-30",
+          "says": "Comic Market 109 runs 29-31 December 2026 at Tokyo Big Sight"
+        },
+        {
+          "url": "https://www.comiket.co.jp/info-a/C109/C109Info.html",
+          "checked": "2026-12-30",
+          "says": "Circle halls open 10:30-16:00 on all three days"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "from": 1260,
+      "to": 1440,
+      "lat": 35.6595,
+      "lng": 139.7005,
+      "radiusKm": 1,
+      "title": "New Year's Eve around Shibuya Station",
+      "short": "Shibuya New Year",
+      "detail": "Police close the road between the scramble crossing and Miyamasuzaka-shita to vehicles from about 21:00 into the early hours of 1 January; no end time is published.",
+      "sources": [
+        {
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/about_mpd/shokai/ichiran/kankatsu/shibuya/about_ps/Shibuya_Station.html",
+          "checked": "2026-12-30",
+          "says": "Traffic measures around Shibuya Station from the night of 31 December 2026 to the early hours of 1 January 2027, roads closed to vehicles from about 21:00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "from": 1320,
+      "to": 1620,
+      "lat": 35.67611,
+      "lng": 139.69917,
+      "radiusKm": 1.5,
+      "title": "New Year's Eve at Meiji Jingu",
+      "short": "Meiji Jingu midnight",
+      "detail": "The shrine stays open through the night and names 22:00 to 03:00 as one of its busiest times of the year.",
+      "sources": [
+        {
+          "url": "https://www.meijijingu.or.jp/hatsumoude/",
+          "checked": "2026-12-30",
+          "says": "Open from 6:40 on 31 December straight through to 18:30 on 1 January; busiest 22:00 on 31 December to 03:00 on 1 January"
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q287165",
+          "checked": "2026-12-30",
+          "says": "Coordinates of Meiji Jingu, the shrine itself"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "from": 600,
+      "to": 1110,
+      "lat": 35.67611,
+      "lng": 139.69917,
+      "radiusKm": 1.5,
+      "title": "New Year visits to Meiji Jingu",
+      "short": "Meiji Jingu hatsumode",
+      "detail": "The shrine expects its heaviest New Year crowds from 10:00 until the gates close at 18:30, so Harajuku and Omotesando are slow to get through.",
+      "sources": [
+        {
+          "url": "https://www.meijijingu.or.jp/hatsumoude/",
+          "checked": "2026-12-30",
+          "says": "Gate hours for the 2027 New Year (18:30 closing on this day) and that 1-3 January are busiest from 10:00"
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q287165",
+          "checked": "2026-12-30",
+          "says": "Coordinates of Meiji Jingu, the shrine itself"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "from": 600,
+      "to": 1080,
+      "lat": 35.67611,
+      "lng": 139.69917,
+      "radiusKm": 1.5,
+      "title": "New Year visits to Meiji Jingu",
+      "short": "Meiji Jingu hatsumode",
+      "detail": "The shrine expects its heaviest New Year crowds from 10:00 until the gates close at 18:00, so Harajuku and Omotesando are slow to get through.",
+      "sources": [
+        {
+          "url": "https://www.meijijingu.or.jp/hatsumoude/",
+          "checked": "2026-12-30",
+          "says": "Gate hours for the 2027 New Year (18:00 closing on this day) and that 1-3 January are busiest from 10:00"
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q287165",
+          "checked": "2026-12-30",
+          "says": "Coordinates of Meiji Jingu, the shrine itself"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "from": 600,
+      "to": 1080,
+      "lat": 35.67611,
+      "lng": 139.69917,
+      "radiusKm": 1.5,
+      "title": "New Year visits to Meiji Jingu",
+      "short": "Meiji Jingu hatsumode",
+      "detail": "The shrine expects its heaviest New Year crowds from 10:00 until the gates close at 18:00, so Harajuku and Omotesando are slow to get through.",
+      "sources": [
+        {
+          "url": "https://www.meijijingu.or.jp/hatsumoude/",
+          "checked": "2026-12-30",
+          "says": "Gate hours for the 2027 New Year (18:00 closing on this day) and that 1-3 January are busiest from 10:00"
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q287165",
+          "checked": "2026-12-30",
+          "says": "Coordinates of Meiji Jingu, the shrine itself"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "from": 570,
+      "to": 850,
+      "lat": 35.67997,
+      "lng": 139.75468,
+      "radiusKm": 1.5,
+      "title": "New Year greeting at the Imperial Palace",
+      "short": "Palace greeting",
+      "detail": "Visitors queue at the palace's main gate from 9:30 to 14:10 for five balcony appearances, crowding the plaza and nearby stations.",
+      "sources": [
+        {
+          "url": "https://www.kunaicho.go.jp/event/sanga/sanga01.html",
+          "checked": "2026-12-30",
+          "says": "New Year general visit on 2 January 2027, entry by the Main Gate 9:30-14:10, five appearances from about 10:10 to about 14:20"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-07",
+      "from": 545,
+      "to": 970,
+      "lat": 35.6818,
+      "lng": 139.76498,
+      "radiusKm": 7,
+      "title": "Tokyo Marathon 2027",
+      "short": "Tokyo Marathon",
+      "detail": "Roads along the course from the Metropolitan Government Building through Asakusa, Ginza and Hibiya to Tokyo Station are given over to runners for most of the day.",
+      "sources": [
+        {
+          "url": "http://www.marathon.tokyo/en/about/outline/",
+          "checked": "2026-12-30",
+          "says": "Sunday 7 March 2027; wheelchair start 9:05, marathon start 9:10, cut-off 16:10; course from the Tokyo Metropolitan Government Building to Tokyo Station/Gyoko-dori"
+        }
+      ]
+    }
+  ],
+  "fares": {
+    "transit": null,
+    "taxi": {
+      "operator": "Tokyo 23 wards, Musashino and Mitaka, standard taxi (upper-limit fare)",
+      "round": 100,
+      "bands": [
+        {
+          "label": "day",
+          "from": 300,
+          "to": 1320,
+          "flag": 500,
+          "flagM": 1000,
+          "stepM": 232,
+          "step": 100
+        },
+        {
+          "label": "night",
+          "from": 1320,
+          "to": 300,
+          "pct": 20
+        }
+      ],
+      "note": "Upper-limit meter for standard cars in force since 20 April 2026; below 10 km/h the meter also adds 100 yen every 85 seconds, and expressway tolls and booking fees are extra. The 22:00–05:00 surcharge is as Nihon Kotsu states it.",
+      "source": {
+        "url": "https://wwwtb.mlit.go.jp/kanto/content/000369955.pdf",
+        "checked": "2026-12-30"
+      },
+      "nightSource": {
+        "url": "https://www.nihon-kotsu-taxi.jp/reserve/fee/",
+        "checked": "2026-12-30"
+      }
+    },
+    "cycle": {
+      "name": "NOLL (formerly Docomo Bike Share)",
+      "firstMinutes": 10,
+      "firstFee": 99,
+      "everyMinutes": 10,
+      "fee": 99,
+      "note": "Single-ride price on standard bikes in the Tokyo-wide area from 10:00 on 5 January 2027; rides started before then cost 165 yen per 30 minutes, and the new bikes are listed at 120 yen per 10 minutes outside the launch campaign.",
+      "source": {
+        "url": "https://docomo-cycle.jp/tokyo/",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitNote": "Tokyo Metro's fare page could not be opened when this was checked, so no table is given."
+  },
+  "lastTransit": {
+    "minutes": 1445,
+    "note": "JR Yamanote Line inner loop from Tokyo Station on weekdays: 00:05 is the last train that runs on to Osaki, and the final four (to 00:38) stop at Ikebukuro. Metro last trains were not confirmed.",
+    "source": {
+      "url": "https://timetables.jreast.co.jp/2701/timetable/tt1039/1039120.html",
+      "checked": "2026-12-30"
+    }
+  },
+  "lines": {},
+  "landmarks": [
+    {
+      "match": "tokyo\\s*sky\\s*tree|\\bskytree\\b|スカイツリー",
+      "part": "skytree",
+      "room": 1.15,
+      "name": "Tokyo Skytree"
+    },
+    {
+      "match": "tokyo\\s+tower\\b|東京タワー",
+      "part": "tokyoTower",
+      "room": 1.15,
+      "name": "Tokyo Tower"
+    },
+    {
+      "match": "shibuya\\s+sky\\b|scramble\\s+square|渋谷スカイ|スクランブルスクエア",
+      "part": "shibuyaSky",
+      "room": 1.15,
+      "name": "Shibuya Sky"
+    },
+    {
+      "match": "shibuya\\s+(scramble\\s+)?crossing|shibuya\\s+scramble\\b|scramble\\s+crossing|スクランブル交差点",
+      "part": "shibuyaCrossing",
+      "room": 1.3,
+      "name": "Shibuya Crossing"
+    },
+    {
+      "match": "sens[oō][- ]?ji\\b|asakusa\\s+(kannon|temple)|kaminari[- ]?mon\\b|浅草寺|雷門",
+      "part": "sensoji",
+      "room": 1.4,
+      "name": "Senso-ji"
+    },
+    {
+      "match": "meiji[- ]?(jing[uū]|shrine)|明治神宮",
+      "part": "meijiJingu",
+      "room": 1.5,
+      "name": "Meiji Jingu"
+    },
+    {
+      "match": "imperial\\s+palace|\\bk[oō]kyo\\b|nij[uū]bashi|皇居|二重橋",
+      "part": "imperialPalace",
+      "room": 1.35,
+      "name": "Imperial Palace"
+    },
+    {
+      "match": "\\btokyo\\s+station\\b|marunouchi\\s+station\\s+building|東京駅",
+      "part": "tokyoStation",
+      "room": 1.6,
+      "name": "Tokyo Station"
+    }
+  ]
+}

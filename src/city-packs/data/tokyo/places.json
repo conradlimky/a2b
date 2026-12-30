@@ -1,0 +1,2756 @@
+[
+  {
+    "id": "senso-ji",
+    "name": "Senso-ji",
+    "local": "浅草寺",
+    "kind": "sight",
+    "area": "Asakusa",
+    "lat": 35.71456,
+    "lng": 139.79664,
+    "address": "Asakusa 2-chome, Taito City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        390,
+        1020
+      ]
+    ],
+    "hoursNote": "Main hall; opens 6:00 from April to September",
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.senso-ji.jp/",
+    "sources": [
+      {
+        "url": "https://www.senso-ji.jp/guide/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours"
+        ]
+      },
+      {
+        "url": "https://www.senso-ji.jp/english/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meiji-jingu",
+    "name": "Meiji Jingu",
+    "local": "明治神宮",
+    "kind": "sight",
+    "area": "Harajuku",
+    "lat": 35.67611,
+    "lng": 139.69917,
+    "address": "Yoyogi Kamizono-cho, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        400,
+        960
+      ]
+    ],
+    "hoursNote": "Sunrise to sunset; longer outside December and January",
+    "minutes": 60,
+    "cost": {
+      "amount": 0
+    },
+    "indoor": false,
+    "website": "https://www.meijijingu.or.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.meijijingu.or.jp/en/visit/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokyo-skytree",
+    "name": "Tokyo Skytree",
+    "local": "東京スカイツリー",
+    "kind": "sight",
+    "area": "Oshiage",
+    "lat": 35.71005,
+    "lng": 139.81071,
+    "address": "Oshiage 1-chome, Sumida City, Tokyo",
+    "hours": null,
+    "hoursNote": "Seen 30 Dec 2026: 9:00-22:30, last entry 21:30",
+    "minutes": 90,
+    "cost": {
+      "amount": 1800,
+      "note": "Tembo Deck, lowest online price; 500 more at the counter"
+    },
+    "indoor": true,
+    "website": "https://en.tokyo-skytree.jp/",
+    "sources": [
+      {
+        "url": "https://en.tokyo-skytree.jp/ticket/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      },
+      {
+        "url": "https://en.tokyo-skytree.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokyo-tower",
+    "name": "Tokyo Tower",
+    "local": "東京タワー",
+    "kind": "sight",
+    "area": "Shiba Park",
+    "lat": 35.65861,
+    "lng": 139.74556,
+    "address": "Shiba Park, Minato City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1380
+      ]
+    ],
+    "hoursNote": "Main Deck; last entry 22:30",
+    "minutes": 75,
+    "cost": {
+      "amount": 1500,
+      "note": "Main Deck"
+    },
+    "indoor": true,
+    "website": "https://www.tokyotower.co.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.tokyotower.co.jp/fee/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokyo-metropolitan-government-observatories",
+    "name": "Tokyo Metropolitan Government Building Observatories",
+    "local": "東京都庁展望室",
+    "kind": "sight",
+    "area": "Shinjuku",
+    "lat": 35.6895,
+    "lng": 139.69171,
+    "address": "Nishi-Shinjuku 2-chome, Shinjuku City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        570,
+        1320
+      ]
+    ],
+    "hoursNote": "South deck entry to 21:30; shut 1st and 3rd Tuesdays",
+    "minutes": 45,
+    "cost": {
+      "amount": 0
+    },
+    "indoor": true,
+    "website": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou",
+    "sources": [
+      {
+        "url": "https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokyo-national-museum",
+    "name": "Tokyo National Museum",
+    "local": "東京国立博物館",
+    "kind": "sight",
+    "area": "Ueno",
+    "lat": 35.71904,
+    "lng": 139.77597,
+    "address": "Ueno Park, Taito City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        570,
+        1020
+      ],
+      [
+        [
+          5,
+          6
+        ],
+        570,
+        1200
+      ]
+    ],
+    "hoursNote": "Closed Mon (Tue after a holiday); entry ends 30 min before",
+    "minutes": 150,
+    "cost": {
+      "amount": 1000,
+      "note": "Collection exhibitions"
+    },
+    "indoor": true,
+    "website": "https://www.tnm.jp/?lang=en",
+    "sources": [
+      {
+        "url": "https://www.tnm.jp/modules/r_free_page/index.php?id=113&lang=en",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "national-museum-of-nature-and-science",
+    "name": "National Museum of Nature and Science",
+    "local": "国立科学博物館",
+    "kind": "sight",
+    "area": "Ueno",
+    "lat": 35.7159,
+    "lng": 139.77669,
+    "address": "Ueno Park, Taito City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1020
+      ]
+    ],
+    "hoursNote": "Closed Mon (Tue after a holiday); last entry 16:30",
+    "minutes": 120,
+    "cost": {
+      "amount": 630,
+      "note": "Permanent exhibitions"
+    },
+    "indoor": true,
+    "website": "https://www.kahaku.go.jp/english/",
+    "sources": [
+      {
+        "url": "https://www.kahaku.go.jp/english/riyou/nyukan-annai/index.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "national-museum-of-western-art",
+    "name": "National Museum of Western Art",
+    "local": "国立西洋美術館",
+    "kind": "sight",
+    "area": "Ueno",
+    "lat": 35.71555,
+    "lng": 139.77594,
+    "address": "Ueno Park, Taito City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        570,
+        1050
+      ],
+      [
+        [
+          5,
+          6
+        ],
+        570,
+        1200
+      ]
+    ],
+    "hoursNote": "Closed Mon (Tue after a holiday); entry ends 30 min before",
+    "minutes": 90,
+    "cost": {
+      "amount": 500,
+      "note": "Permanent collection"
+    },
+    "indoor": true,
+    "website": "https://www.nmwa.go.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.nmwa.go.jp/en/visit/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "edo-tokyo-museum",
+    "name": "Edo-Tokyo Museum",
+    "local": "江戸東京博物館",
+    "kind": "sight",
+    "area": "Ryogoku",
+    "lat": 35.69645,
+    "lng": 139.79608,
+    "address": "Yokoami 1-chome, Sumida City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        570,
+        1050
+      ],
+      [
+        [
+          6
+        ],
+        570,
+        1170
+      ]
+    ],
+    "hoursNote": "Closed Mon (next weekday after a holiday)",
+    "minutes": 120,
+    "cost": {
+      "amount": 800,
+      "note": "Permanent exhibition"
+    },
+    "indoor": true,
+    "website": "https://www.edo-tokyo-museum.or.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.edo-tokyo-museum.or.jp/en/information/hours/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "place"
+        ]
+      },
+      {
+        "url": "https://www.edo-tokyo-museum.or.jp/en/information/guide/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "national-art-center-tokyo",
+    "name": "The National Art Center, Tokyo",
+    "local": "国立新美術館",
+    "kind": "sight",
+    "area": "Roppongi",
+    "lat": 35.66528,
+    "lng": 139.72634,
+    "address": "Roppongi, Minato City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        600,
+        1080
+      ]
+    ],
+    "hoursNote": "Closed Tue (next working day after a holiday)",
+    "minutes": 90,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.nact.jp/english/",
+    "sources": [
+      {
+        "url": "https://www.nact.jp/english/information/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mori-art-museum",
+    "name": "Mori Art Museum",
+    "local": "森美術館",
+    "kind": "sight",
+    "area": "Roppongi",
+    "lat": 35.66043,
+    "lng": 139.72926,
+    "address": "Roppongi Hills Mori Tower, Roppongi 6-chome, Minato City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        600,
+        1320
+      ],
+      [
+        [
+          2
+        ],
+        600,
+        1020
+      ]
+    ],
+    "hoursNote": "Last entry 30 min before closing",
+    "minutes": 90,
+    "cost": {
+      "amount": 2800,
+      "note": "Weekday at the door, show running to 28 Mar 2027"
+    },
+    "indoor": true,
+    "website": "https://www.mori.art.museum/en/",
+    "sources": [
+      {
+        "url": "https://art-view.roppongihills.com/en/info/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghibli-museum",
+    "name": "Ghibli Museum, Mitaka",
+    "local": "三鷹の森ジブリ美術館",
+    "kind": "sight",
+    "area": "Mitaka",
+    "lat": 35.69623,
+    "lng": 139.57043,
+    "address": "Shimorenjaku 1-chome, Mitaka, Tokyo",
+    "hours": null,
+    "hoursNote": "10:00-18:00 on open days; timed tickets, book ahead",
+    "minutes": 120,
+    "cost": {
+      "amount": 1000,
+      "note": "Advance booking only"
+    },
+    "indoor": true,
+    "website": "https://www.ghibli-museum.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.ghibli-museum.jp/en/tickets/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      },
+      {
+        "url": "https://www.ghibli-museum.jp/en/hours-and-directions/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zojo-ji",
+    "name": "Zojo-ji",
+    "local": "増上寺",
+    "kind": "sight",
+    "area": "Shiba Park",
+    "lat": 35.65728,
+    "lng": 139.74834,
+    "address": "Shiba Park 4-chome, Minato City, Tokyo",
+    "hours": null,
+    "hoursNote": "Treasure gallery keeps its own hours, 700 yen",
+    "minutes": 40,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.zojoji.or.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.zojoji.or.jp/en/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kanda-myojin",
+    "name": "Kanda Myojin",
+    "local": "神田明神",
+    "kind": "sight",
+    "area": "Akihabara",
+    "lat": 35.70194,
+    "lng": 139.76774,
+    "address": "Soto-Kanda 2-chome, Chiyoda City, Tokyo",
+    "hours": null,
+    "minutes": 30,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.kandamyoujin.or.jp/",
+    "sources": [
+      {
+        "url": "https://www.kandamyoujin.or.jp/access/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hie-shrine",
+    "name": "Hie Shrine",
+    "local": "日枝神社",
+    "kind": "sight",
+    "area": "Akasaka",
+    "lat": 35.67468,
+    "lng": 139.73988,
+    "address": "Nagatacho 2-chome, Chiyoda City, Tokyo",
+    "hours": null,
+    "minutes": 30,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.hiejinja.net/",
+    "sources": [
+      {
+        "url": "https://www.hiejinja.net/english/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nezu-shrine",
+    "name": "Nezu Shrine",
+    "local": "根津神社",
+    "kind": "sight",
+    "area": "Nezu",
+    "lat": 35.71997,
+    "lng": 139.76066,
+    "address": "Nezu 1-chome, Bunkyo City, Tokyo",
+    "hours": null,
+    "minutes": 40,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.nedujinja.or.jp/",
+    "sources": [
+      {
+        "url": "https://www.nedujinja.or.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gotoku-ji",
+    "name": "Gotoku-ji",
+    "local": "豪徳寺",
+    "kind": "sight",
+    "area": "Setagaya",
+    "lat": 35.64774,
+    "lng": 139.64715,
+    "address": "Gotokuji 2-chome, Setagaya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        360,
+        1020
+      ]
+    ],
+    "hoursNote": "Temple office 8:00-15:00",
+    "minutes": 45,
+    "cost": null,
+    "indoor": false,
+    "website": "https://gotokuji.jp/",
+    "sources": [
+      {
+        "url": "https://gotokuji.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sengaku-ji",
+    "name": "Sengaku-ji",
+    "local": "泉岳寺",
+    "kind": "sight",
+    "area": "Takanawa",
+    "lat": 35.63866,
+    "lng": 139.74002,
+    "address": "Takanawa, Minato City, Tokyo",
+    "hours": null,
+    "hoursNote": "Ako retainers museum 9:00-15:30, 500 yen",
+    "minutes": 40,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.sengakuji.or.jp/",
+    "sources": [
+      {
+        "url": "https://www.sengakuji.or.jp/worship/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akasaka-palace",
+    "name": "State Guest House Akasaka Palace",
+    "local": "迎賓館赤坂離宮",
+    "kind": "sight",
+    "area": "Yotsuya",
+    "lat": 35.68031,
+    "lng": 139.72921,
+    "address": "Moto-Akasaka 2-chome, Minato City, Tokyo",
+    "hours": null,
+    "hoursNote": "10:00-17:00 on public opening days; check the schedule",
+    "minutes": 90,
+    "cost": {
+      "amount": 1800,
+      "note": "Main building and garden"
+    },
+    "indoor": true,
+    "website": "https://www.geihinkan.go.jp/en/akasaka/",
+    "sources": [
+      {
+        "url": "https://www.geihinkan.go.jp/en/akasaka/visit/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shibuya-sky",
+    "name": "Shibuya Sky",
+    "local": "渋谷スカイ",
+    "kind": "sight",
+    "area": "Shibuya",
+    "lat": 35.65846,
+    "lng": 139.70226,
+    "address": "Shibuya Scramble Square, Shibuya 2-chome, Shibuya City, Tokyo",
+    "hours": null,
+    "minutes": 75,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.shibuya-scramble-square.com/sky/",
+    "sources": [
+      {
+        "url": "https://www.gotokyo.org/en/spot/1749/index.html",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shibuya-scramble-crossing",
+    "name": "Shibuya Scramble Crossing",
+    "local": "渋谷スクランブル交差点",
+    "kind": "sight",
+    "area": "Shibuya",
+    "lat": 35.6595,
+    "lng": 139.70054,
+    "address": "Dogenzakashita, in front of Shibuya Station, Shibuya City, Tokyo",
+    "hours": null,
+    "minutes": 20,
+    "cost": null,
+    "indoor": false,
+    "website": null,
+    "sources": [
+      {
+        "url": "https://www.gotokyo.org/en/spot/78/index.html",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokyo-station-marunouchi-building",
+    "name": "Tokyo Station Marunouchi Building",
+    "local": "東京駅丸の内駅舎",
+    "kind": "sight",
+    "area": "Marunouchi",
+    "lat": 35.6818,
+    "lng": 139.76498,
+    "address": "Marunouchi 1-chome, Chiyoda City, Tokyo",
+    "hours": null,
+    "minutes": 30,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.tokyostationcity.com/en/",
+    "sources": [
+      {
+        "url": "https://www.tokyostationcity.com/en/learning/station_building/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shinjuku-gyoen",
+    "name": "Shinjuku Gyoen National Garden",
+    "local": "新宿御苑",
+    "kind": "outdoor",
+    "area": "Shinjuku",
+    "lat": 35.68507,
+    "lng": 139.70955,
+    "address": "Naitomachi, Shinjuku City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        990
+      ]
+    ],
+    "hoursNote": "Winter times, entry to 16:00; later Mar 15-Sep; shut Mon",
+    "minutes": 90,
+    "cost": {
+      "amount": 500
+    },
+    "indoor": false,
+    "website": "https://fng.or.jp/shinjuku/en/",
+    "sources": [
+      {
+        "url": "https://fng.or.jp/shinjuku/en/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "imperial-palace-east-gardens",
+    "name": "East Gardens of the Imperial Palace",
+    "local": "皇居東御苑",
+    "kind": "outdoor",
+    "area": "Marunouchi",
+    "lat": 35.6875,
+    "lng": 139.7575,
+    "address": "Chiyoda, Chiyoda City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4,
+          6
+        ],
+        540,
+        960
+      ]
+    ],
+    "hoursNote": "Nov-Feb times; later Mar-Oct; entry ends 30 min before",
+    "minutes": 75,
+    "cost": {
+      "amount": 0
+    },
+    "indoor": false,
+    "website": "https://www.kunaicho.go.jp/e-event/higashigyoen02.html",
+    "sources": [
+      {
+        "url": "https://www.kunaicho.go.jp/e-event/higashigyoen02.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rikugien",
+    "name": "Rikugien Gardens",
+    "local": "六義園",
+    "kind": "outdoor",
+    "area": "Komagome",
+    "lat": 35.7334,
+    "lng": 139.7463,
+    "address": "Hon-Komagome 6-chome, Bunkyo City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1020
+      ]
+    ],
+    "hoursNote": "Last entry 16:30; closed 29 Dec to 1 Jan",
+    "minutes": 60,
+    "cost": {
+      "amount": 300
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/teien/en/rikugien/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/teien/en/rikugien/outline.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hama-rikyu",
+    "name": "Hama-rikyu Gardens",
+    "local": "浜離宮恩賜庭園",
+    "kind": "outdoor",
+    "area": "Shiodome",
+    "lat": 35.66018,
+    "lng": 139.76382,
+    "address": "Hamarikyu-teien, Chuo City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1020
+      ]
+    ],
+    "hoursNote": "Last entry 16:30; closed 29 Dec to 1 Jan",
+    "minutes": 75,
+    "cost": {
+      "amount": 300
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/teien/en/hama-rikyu/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/teien/en/hama-rikyu/outline.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koishikawa-korakuen",
+    "name": "Koishikawa Korakuen",
+    "local": "小石川後楽園",
+    "kind": "outdoor",
+    "area": "Suidobashi",
+    "lat": 35.70536,
+    "lng": 139.74915,
+    "address": "Koraku 1-chome, Bunkyo City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1020
+      ]
+    ],
+    "hoursNote": "Last entry 16:30; closed 29 Dec to 1 Jan",
+    "minutes": 60,
+    "cost": {
+      "amount": 300
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/teien/en/koishikawa/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/teien/en/koishikawa/outline.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kiyosumi-gardens",
+    "name": "Kiyosumi Gardens",
+    "local": "清澄庭園",
+    "kind": "outdoor",
+    "area": "Kiyosumi-Shirakawa",
+    "lat": 35.67994,
+    "lng": 139.79772,
+    "address": "Kiyosumi, Koto City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1020
+      ]
+    ],
+    "hoursNote": "Last entry 16:30; closed 29 Dec to 1 Jan",
+    "minutes": 45,
+    "cost": {
+      "amount": 150
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/teien/en/kiyosumi/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/teien/en/kiyosumi/outline.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ueno-park",
+    "name": "Ueno Park",
+    "local": "上野恩賜公園",
+    "kind": "outdoor",
+    "area": "Ueno",
+    "lat": 35.71529,
+    "lng": 139.77383,
+    "address": "Ueno Park, Taito City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0,
+        1440
+      ]
+    ],
+    "hoursNote": "Park is always open; facilities inside keep their own hours",
+    "minutes": 60,
+    "cost": {
+      "amount": 0,
+      "note": "Some facilities inside charge"
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/park/ueno/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/park/ueno/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yoyogi-park",
+    "name": "Yoyogi Park",
+    "local": "代々木公園",
+    "kind": "outdoor",
+    "area": "Harajuku",
+    "lat": 35.67141,
+    "lng": 139.69517,
+    "address": "Yoyogi Kamizono-cho, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0,
+        1440
+      ]
+    ],
+    "hoursNote": "Park is always open; facilities inside keep their own hours",
+    "minutes": 60,
+    "cost": {
+      "amount": 0,
+      "note": "Some facilities inside charge"
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/park/yoyogi/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/park/yoyogi/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inokashira-park",
+    "name": "Inokashira Park",
+    "local": "井の頭恩賜公園",
+    "kind": "outdoor",
+    "area": "Kichijoji",
+    "lat": 35.69592,
+    "lng": 139.57433,
+    "address": "Inokashira, Mitaka and Gotenyama, Musashino, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0,
+        1440
+      ]
+    ],
+    "hoursNote": "Park is always open; facilities inside keep their own hours",
+    "minutes": 75,
+    "cost": {
+      "amount": 0,
+      "note": "Some facilities inside charge"
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/park/inokashira/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/park/inokashira/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kasai-rinkai-park",
+    "name": "Kasai Rinkai Park",
+    "local": "葛西臨海公園",
+    "kind": "outdoor",
+    "area": "Kasai",
+    "lat": 35.64221,
+    "lng": 139.85948,
+    "address": "Rinkai-cho 6-chome, Edogawa City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0,
+        1440
+      ]
+    ],
+    "hoursNote": "Park is always open; facilities inside keep their own hours",
+    "minutes": 120,
+    "cost": {
+      "amount": 0,
+      "note": "Some facilities inside charge"
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-park.or.jp/park/kasairinkai/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-park.or.jp/park/kasairinkai/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "odaiba-seaside-park",
+    "name": "Odaiba Seaside Park",
+    "local": "お台場海浜公園",
+    "kind": "outdoor",
+    "area": "Odaiba",
+    "lat": 35.63108,
+    "lng": 139.77735,
+    "address": "Daiba 1-chome, Minato City, Tokyo",
+    "hours": null,
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.tptc.co.jp/park/01_02",
+    "sources": [
+      {
+        "url": "https://www.tptc.co.jp/park/01_02",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ueno-zoo",
+    "name": "Ueno Zoo",
+    "local": "恩賜上野動物園",
+    "kind": "activity",
+    "area": "Ueno",
+    "lat": 35.71402,
+    "lng": 139.77393,
+    "address": "Ueno Park, Taito City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        570,
+        1020
+      ]
+    ],
+    "hoursNote": "Closed Mon (Tue after a holiday); tickets until 16:00",
+    "minutes": 150,
+    "cost": {
+      "amount": 600
+    },
+    "indoor": false,
+    "website": "https://www.tokyo-zoo.net/zoo/ueno/",
+    "sources": [
+      {
+        "url": "https://www.tokyo-zoo.net/ueno/visitor-info/tickets/index.html",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost"
+        ]
+      },
+      {
+        "url": "https://www.tokyo-zoo.net/zoo/ueno/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sumida-aquarium",
+    "name": "Sumida Aquarium",
+    "local": "すみだ水族館",
+    "kind": "activity",
+    "area": "Oshiage",
+    "lat": 35.7101,
+    "lng": 139.80933,
+    "address": "Tokyo Skytree Town Solamachi floors 5-6, Oshiage, Sumida City, Tokyo",
+    "hours": null,
+    "hoursNote": "Hours change by day; entry ends 1 hour before closing",
+    "minutes": 90,
+    "cost": {
+      "amount": 2700
+    },
+    "indoor": true,
+    "website": "https://en.sumida-aquarium.com/",
+    "sources": [
+      {
+        "url": "https://en.sumida-aquarium.com/about/price/?stt_lang=en",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      },
+      {
+        "url": "https://en.sumida-aquarium.com/about/access/?stt_lang=en",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sunshine-aquarium",
+    "name": "Sunshine Aquarium",
+    "local": "サンシャイン水族館",
+    "kind": "activity",
+    "area": "Ikebukuro",
+    "lat": 35.72914,
+    "lng": 139.72027,
+    "address": "Sunshine City, Higashi-Ikebukuro 3-chome, Toshima City, Tokyo",
+    "hours": null,
+    "hoursNote": "Hours change by day; last entry 30 min before closing",
+    "minutes": 90,
+    "cost": {
+      "amount": 2600,
+      "note": "Lowest price; 2,600-3,200 depending on the day"
+    },
+    "indoor": true,
+    "website": "https://sunshinecity.jp/en/aquarium/",
+    "sources": [
+      {
+        "url": "https://sunshinecity.jp/en/aquarium/ticket/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teamlab-planets",
+    "name": "teamLab Planets Tokyo",
+    "local": "チームラボプラネッツ TOKYO",
+    "kind": "activity",
+    "area": "Toyosu",
+    "lat": 35.64938,
+    "lng": 139.78973,
+    "address": "Toyosu, Koto City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        480,
+        1320
+      ]
+    ],
+    "hoursNote": "Last entry 21:00; closes 20:30 on 31 Dec-2 Jan",
+    "minutes": 120,
+    "cost": {
+      "amount": 3800,
+      "note": "Timed ticket; price changes by date"
+    },
+    "indoor": true,
+    "website": "https://www.teamlab.art/e/planets/",
+    "sources": [
+      {
+        "url": "https://www.teamlab.art/e/planets/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teamlab-borderless",
+    "name": "teamLab Borderless",
+    "local": "チームラボボーダレス",
+    "kind": "activity",
+    "area": "Azabudai",
+    "lat": 35.66088,
+    "lng": 139.74066,
+    "address": "Azabudai Hills, Minato City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        510,
+        1260
+      ]
+    ],
+    "hoursNote": "Last entry 20:00; shut on some Tue-Thu dates, see site",
+    "minutes": 150,
+    "cost": {
+      "amount": 3400,
+      "note": "Timed ticket; price changes by date"
+    },
+    "indoor": true,
+    "website": "https://www.teamlab.art/e/borderless-azabudai/",
+    "sources": [
+      {
+        "url": "https://www.teamlab.art/e/borderless-azabudai/",
+        "checked": "2026-12-30",
+        "for": [
+          "hours",
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warner-bros-studio-tour-tokyo",
+    "name": "Warner Bros. Studio Tour Tokyo - The Making of Harry Potter",
+    "local": "ワーナー ブラザース スタジオツアー東京 - メイキング・オブ・ハリー・ポッター",
+    "kind": "activity",
+    "area": "Nerima",
+    "lat": 35.74562,
+    "lng": 139.64575,
+    "address": "Kasugacho 1-chome, Nerima City, Tokyo",
+    "hours": null,
+    "hoursNote": "Hours change through the year",
+    "minutes": 240,
+    "cost": {
+      "amount": 6600,
+      "note": "Lowest price; changes through the year"
+    },
+    "indoor": true,
+    "website": "https://www.wbstudiotour.jp/en/",
+    "sources": [
+      {
+        "url": "https://www.wbstudiotour.jp/en/tickets/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      },
+      {
+        "url": "https://www.wbstudiotour.jp/en/plan-your-visit/location/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tokyo-joypolis",
+    "name": "Tokyo Joypolis",
+    "local": "東京ジョイポリス",
+    "kind": "activity",
+    "area": "Odaiba",
+    "lat": 35.62851,
+    "lng": 139.77516,
+    "address": "Odaiba, Minato City, Tokyo",
+    "hours": null,
+    "minutes": 180,
+    "cost": {
+      "amount": 6000,
+      "note": "Passport: entry and unlimited rides"
+    },
+    "indoor": true,
+    "website": "https://tokyo-joypolis.com/",
+    "sources": [
+      {
+        "url": "https://tokyo-joypolis.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost",
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tsukiji-outer-market",
+    "name": "Tsukiji Outer Market",
+    "local": "築地場外市場",
+    "kind": "food",
+    "area": "Tsukiji",
+    "lat": 35.66388,
+    "lng": 139.77077,
+    "address": "Tsukiji 4 to 6-chome, Chuo City, Tokyo",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours and closing days",
+    "minutes": 90,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.tsukiji.or.jp/english/",
+    "sources": [
+      {
+        "url": "https://www.tsukiji.or.jp/english/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ichiran-shibuya-spainzaka",
+    "name": "Ichiran Shibuya Spain-zaka",
+    "local": "一蘭 渋谷スペイン坂店",
+    "kind": "food",
+    "area": "Shibuya",
+    "lat": 35.66096,
+    "lng": 139.6987,
+    "address": "Basement of Udagawacho 13-7, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0,
+        1440
+      ]
+    ],
+    "hoursNote": "Open 24 hours; surcharge after 22:00",
+    "minutes": 40,
+    "cost": {
+      "amount": 1180,
+      "note": "Classic tonkotsu ramen, no extras"
+    },
+    "indoor": true,
+    "website": "https://ichiran.com/shop/tokyo/shibuya-spain/",
+    "sources": [
+      {
+        "url": "https://ichiran.com/shop/tokyo/shibuya-spain/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours",
+          "cost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maisen-aoyama",
+    "name": "Tonkatsu Maisen Aoyama",
+    "local": "とんかつ まい泉 青山本店",
+    "kind": "food",
+    "area": "Omotesando",
+    "lat": 35.66797,
+    "lng": 139.71153,
+    "address": "Jingumae 4-8-5, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1320
+      ]
+    ],
+    "hoursNote": "Last order 21:00; closed 1 and 2 January",
+    "minutes": 60,
+    "cost": null,
+    "indoor": true,
+    "website": "https://mai-sen.com/shop/shop-9960/",
+    "sources": [
+      {
+        "url": "https://mai-sen.com/shop/shop-9960/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kanda-yabu-soba",
+    "name": "Kanda Yabu Soba",
+    "local": "かんだやぶそば",
+    "kind": "food",
+    "area": "Kanda",
+    "lat": 35.69703,
+    "lng": 139.76869,
+    "address": "Kanda-Awajicho 2-10, Chiyoda City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        690,
+        1200
+      ]
+    ],
+    "hoursNote": "Last order 20:00; closed Wednesdays",
+    "minutes": 50,
+    "cost": {
+      "amount": 1320,
+      "note": "Seiro soba; tempura soba is 2,860"
+    },
+    "indoor": true,
+    "website": "https://www.yabusoba.net/",
+    "sources": [
+      {
+        "url": "https://www.yabusoba.net/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      },
+      {
+        "url": "https://www.yabusoba.net/menu/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "udon-shin",
+    "name": "Udon Shin",
+    "local": "うどん 慎",
+    "kind": "food",
+    "area": "Shinjuku",
+    "lat": 35.68648,
+    "lng": 139.69701,
+    "address": "Yoyogi 2-20-16, Shibuya City, a short walk south of Shinjuku Station",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1320
+      ]
+    ],
+    "hoursNote": "Last order 22:00; shut over the New Year break",
+    "minutes": 60,
+    "cost": {
+      "amount": 950,
+      "note": "Plain kake udon; tempura bowls cost two to three times that"
+    },
+    "indoor": true,
+    "website": "https://www.udonshin.com/",
+    "sources": [
+      {
+        "url": "https://www.udonshin.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      },
+      {
+        "url": "https://udonshin.com/index.php/menu/",
+        "checked": "2026-12-30",
+        "for": [
+          "cost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menya-musashi-shinjuku",
+    "name": "Menya Musashi Shinjuku",
+    "local": "麺屋武蔵 新宿総本店",
+    "kind": "food",
+    "area": "Shinjuku",
+    "lat": 35.69552,
+    "lng": 139.69867,
+    "address": "Nishi-Shinjuku 7-2-6, Shinjuku City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1320
+      ]
+    ],
+    "hoursNote": "No regular closing day",
+    "minutes": 40,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.menya634.co.jp/storelist/shinjuku/",
+    "sources": [
+      {
+        "url": "https://www.menya634.co.jp/storelist/shinjuku/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sushi-no-midori-shibuya",
+    "name": "Sushi no Midori Shibuya",
+    "local": "梅丘寿司の美登利 渋谷店",
+    "kind": "food",
+    "area": "Shibuya",
+    "lat": 35.65793,
+    "lng": 139.69816,
+    "address": "4th floor of Shibuya Mark City East, Dogenzaka 1-12-3, Shibuya City",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1260
+      ]
+    ],
+    "hoursNote": "Last order 20:30; closed 1 January",
+    "minutes": 75,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.sushinomidori.co.jp/shop.php?name=shibuya",
+    "sources": [
+      {
+        "url": "https://www.sushinomidori.co.jp/shop.php?name=shibuya",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gyukatsu-motomura-shibuya",
+    "name": "Gyukatsu Motomura Shibuya",
+    "local": "牛かつ もと村 渋谷本店",
+    "kind": "food",
+    "area": "Shibuya",
+    "lat": 35.65698,
+    "lng": 139.70402,
+    "address": "Basement of Shibuya 3-18-10, five minutes from Shibuya Station's south exit",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1320
+      ]
+    ],
+    "hoursNote": "Last order 21:30; no regular closing day",
+    "minutes": 50,
+    "cost": {
+      "amount": 2110,
+      "note": "Set meals run from 2,110 to 3,290"
+    },
+    "indoor": true,
+    "website": "https://www.gyukatsu-motomura.com/shop/shibuya",
+    "sources": [
+      {
+        "url": "https://www.gyukatsu-motomura.com/shop/shibuya",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours",
+          "cost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nemuro-hanamaru-kitte",
+    "name": "Nemuro Hanamaru KITTE Marunouchi",
+    "local": "回転寿司 根室花まる KITTE丸の内店",
+    "kind": "food",
+    "area": "Marunouchi",
+    "lat": 35.67986,
+    "lng": 139.76478,
+    "address": "5th floor of KITTE (JP Tower), Marunouchi 2-7-2, beside Tokyo Station",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1320
+      ]
+    ],
+    "hoursNote": "Last order 21:30; closed 1 January 2027",
+    "minutes": 60,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.sushi-hanamaru.com/store/details/s11.html",
+    "sources": [
+      {
+        "url": "https://www.sushi-hanamaru.com/store/details/s11.html",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ginza-bairin",
+    "name": "Ginza Bairin",
+    "local": "銀座梅林 本店",
+    "kind": "food",
+    "area": "Ginza",
+    "lat": 35.66955,
+    "lng": 139.76279,
+    "address": "Ginza 7-chome, Chuo City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        690,
+        1260
+      ]
+    ],
+    "hoursNote": "Last order 20:00; no regular closing day",
+    "minutes": 50,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.ginzabairin.com/",
+    "sources": [
+      {
+        "url": "https://www.ginzabairin.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tsukishima-monja-street",
+    "name": "Tsukishima Monja Street",
+    "local": "月島もんじゃストリート",
+    "kind": "food",
+    "area": "Tsukishima",
+    "lat": 35.66428,
+    "lng": 139.78246,
+    "address": "Nishinaka-dori, Tsukishima 1 to 3-chome, Chuo City, Tokyo",
+    "hours": null,
+    "hoursNote": "Each monjayaki shop keeps its own hours",
+    "minutes": 75,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.monja.gr.jp/",
+    "sources": [
+      {
+        "url": "https://www.monja.gr.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sunamachi-ginza",
+    "name": "Sunamachi Ginza Shopping Street",
+    "local": "砂町銀座商店街",
+    "kind": "food",
+    "area": "Sunamachi",
+    "lat": 35.67969,
+    "lng": 139.83131,
+    "address": "Kitasuna 4-chome, Koto City, Tokyo",
+    "hours": null,
+    "hoursNote": "Each stall keeps its own hours",
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://sunamachi-ginza.com/",
+    "sources": [
+      {
+        "url": "https://sunamachi-ginza.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toyosu-senkyaku-banrai",
+    "name": "Toyosu Senkyaku Banrai",
+    "local": "豊洲 千客万来",
+    "kind": "food",
+    "area": "Toyosu",
+    "lat": 35.64561,
+    "lng": 139.78367,
+    "address": "Toyosu 6-5-1, Koto City, next to Toyosu Market",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 90,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.toyosu-senkyakubanrai.jp/",
+    "sources": [
+      {
+        "url": "https://www.toyosu-senkyakubanrai.jp/access/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starbucks-reserve-roastery-tokyo",
+    "name": "Starbucks Reserve Roastery Tokyo",
+    "local": "スターバックス リザーブ ロースタリー 東京",
+    "kind": "cafe",
+    "area": "Nakameguro",
+    "lat": 35.64917,
+    "lng": 139.69267,
+    "address": "Aobadai 2-19-23, Meguro City, by the Meguro River",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        480,
+        1320
+      ]
+    ],
+    "hoursNote": "8:00 to 20:00 from 31 December to 3 January",
+    "minutes": 60,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.starbucks.co.jp/reserve/roastery/",
+    "sources": [
+      {
+        "url": "https://www.starbucks.co.jp/reserve/roastery/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cafe-de-lambre",
+    "name": "Cafe de l'Ambre",
+    "local": "カフェ・ド・ランブル",
+    "kind": "cafe",
+    "area": "Ginza",
+    "lat": 35.66793,
+    "lng": 139.76229,
+    "address": "Ginza 8-10-15, Chuo City, Tokyo",
+    "hours": [
+      [
+        [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1200
+      ],
+      [
+        [
+          0
+        ],
+        660,
+        1080
+      ]
+    ],
+    "hoursNote": "Closed Mondays; holidays to 18:00; last order 1 h before",
+    "minutes": 45,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.cafedelambre.com/",
+    "sources": [
+      {
+        "url": "https://www.cafedelambre.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blue-bottle-hiroo",
+    "name": "Blue Bottle Coffee Hiroo",
+    "local": "ブルーボトルコーヒー 広尾カフェ",
+    "kind": "cafe",
+    "area": "Hiroo",
+    "lat": 35.65068,
+    "lng": 139.72193,
+    "address": "Hiroo 5-4-16, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        480,
+        1140
+      ]
+    ],
+    "minutes": 40,
+    "cost": null,
+    "indoor": true,
+    "website": "https://store.bluebottlecoffee.jp/pages/hiroo",
+    "sources": [
+      {
+        "url": "https://store.bluebottlecoffee.jp/pages/hiroo",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sarutahiko-coffee-ebisu",
+    "name": "Sarutahiko Coffee Ebisu",
+    "local": "猿田彦珈琲 恵比寿本店",
+    "kind": "cafe",
+    "area": "Ebisu",
+    "lat": 35.64749,
+    "lng": 139.71105,
+    "address": "Ebisu 1-6-6, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        480,
+        1350
+      ],
+      [
+        [
+          5
+        ],
+        480,
+        1410
+      ],
+      [
+        [
+          6
+        ],
+        600,
+        1410
+      ],
+      [
+        [
+          0
+        ],
+        600,
+        1350
+      ]
+    ],
+    "hoursNote": "Day before a public holiday 10:00–23:30",
+    "minutes": 40,
+    "cost": null,
+    "indoor": true,
+    "website": "https://brand.sarutahiko.jp/shop",
+    "sources": [
+      {
+        "url": "https://brand.sarutahiko.jp/shop",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fuglen-tokyo",
+    "name": "Fuglen Tokyo",
+    "local": "フグレン トウキョウ",
+    "kind": "cafe",
+    "area": "Tomigaya",
+    "lat": 35.66664,
+    "lng": 139.69243,
+    "address": "Tomigaya 1-16-11, Shibuya City, near Yoyogi Park",
+    "hours": null,
+    "minutes": 45,
+    "cost": null,
+    "indoor": true,
+    "website": "https://fuglencoffee.jp/pages/shop-location",
+    "sources": [
+      {
+        "url": "https://fuglencoffee.jp/pages/shop-location",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ameyoko",
+    "name": "Ameyoko",
+    "local": "アメ横",
+    "kind": "shop",
+    "area": "Ueno",
+    "lat": 35.71006,
+    "lng": 139.77454,
+    "address": "Along the rail viaduct between Ueno and Okachimachi stations, Taito City",
+    "hours": null,
+    "hoursNote": "Each stall keeps its own hours",
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.ameyoko.net/",
+    "sources": [
+      {
+        "url": "https://www.ameyoko.net/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nakamise-dori",
+    "name": "Nakamise Shopping Street",
+    "local": "仲見世通り",
+    "kind": "shop",
+    "area": "Asakusa",
+    "lat": 35.71205,
+    "lng": 139.7965,
+    "address": "Between Kaminarimon gate and Senso-ji, Asakusa 1-chome, Taito City",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 40,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.asakusa-nakamise.jp/",
+    "sources": [
+      {
+        "url": "https://www.asakusa-nakamise.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "takeshita-street",
+    "name": "Takeshita Street",
+    "local": "竹下通り",
+    "kind": "shop",
+    "area": "Harajuku",
+    "lat": 35.67125,
+    "lng": 139.70481,
+    "address": "Straight out of Harajuku Station's Takeshita exit, Jingumae 1-chome",
+    "hours": null,
+    "hoursNote": "Pedestrian-only 11:00–18:00; shop hours vary",
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.takeshita-street.com/",
+    "sources": [
+      {
+        "url": "https://www.takeshita-street.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ginza-itoya",
+    "name": "Ginza Itoya",
+    "local": "銀座 伊東屋 本店",
+    "kind": "shop",
+    "area": "Ginza",
+    "lat": 35.67296,
+    "lng": 139.76743,
+    "address": "Ginza 2-7-15, Chuo City, Tokyo",
+    "hours": [
+      [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        600,
+        1200
+      ],
+      [
+        [
+          0
+        ],
+        600,
+        1140
+      ]
+    ],
+    "hoursNote": "Holidays to 19:00; closed 1 January",
+    "minutes": 60,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.ito-ya.co.jp/ginza/",
+    "sources": [
+      {
+        "url": "https://www.ito-ya.co.jp/ginza/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ginza-six",
+    "name": "Ginza Six",
+    "local": "GINZA SIX",
+    "kind": "shop",
+    "area": "Ginza",
+    "lat": 35.66953,
+    "lng": 139.76405,
+    "address": "Ginza 6-10-1, Chuo City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        630,
+        1230
+      ]
+    ],
+    "hoursNote": "Shops; restaurants 11:00–23:00; some differ",
+    "minutes": 90,
+    "cost": null,
+    "indoor": true,
+    "website": "https://ginza6.tokyo/",
+    "sources": [
+      {
+        "url": "https://ginza6.tokyo/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akihabara-radio-kaikan",
+    "name": "Akihabara Radio Kaikan",
+    "local": "秋葉原ラジオ会館",
+    "kind": "shop",
+    "area": "Akihabara",
+    "lat": 35.69788,
+    "lng": 139.77195,
+    "address": "Sotokanda 1-15-16, Chiyoda City, outside Akihabara Station",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        600,
+        1200
+      ]
+    ],
+    "hoursNote": "Basement restaurant stays open later",
+    "minutes": 60,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.akihabara-radiokaikan.co.jp/",
+    "sources": [
+      {
+        "url": "https://www.akihabara-radiokaikan.co.jp/access/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nakano-broadway",
+    "name": "Nakano Broadway",
+    "local": "中野ブロードウェイ",
+    "kind": "shop",
+    "area": "Nakano",
+    "lat": 35.70924,
+    "lng": 139.66569,
+    "address": "Nakano 5-52-15, Nakano City, five minutes north of Nakano Station",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 90,
+    "cost": null,
+    "indoor": true,
+    "website": "https://nakano-broadway.com/",
+    "sources": [
+      {
+        "url": "https://nakano-broadway.com/access/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kappabashi",
+    "name": "Kappabashi Kitchen Street",
+    "local": "かっぱ橋道具街",
+    "kind": "shop",
+    "area": "Asakusa",
+    "lat": 35.71448,
+    "lng": 139.78891,
+    "address": "Kappabashi Dogugai-dori, Matsugaya and Nishi-Asakusa, Taito City",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.kappabashi.or.jp/",
+    "sources": [
+      {
+        "url": "https://www.kappabashi.or.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mega-don-quijote-shibuya",
+    "name": "MEGA Don Quijote Shibuya",
+    "local": "MEGAドン・キホーテ渋谷本店",
+    "kind": "shop",
+    "area": "Shibuya",
+    "lat": 35.66045,
+    "lng": 139.69784,
+    "address": "Udagawacho 28-6, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        0,
+        1440
+      ]
+    ],
+    "hoursNote": "Open 24 hours, no closing day",
+    "minutes": 45,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.donki.com/en/store/shop_detail.php?shop_id=442",
+    "sources": [
+      {
+        "url": "https://www.donki.com/en/store/shop_detail.php?shop_id=442",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daikanyama-t-site",
+    "name": "Daikanyama T-Site",
+    "local": "代官山 T-SITE",
+    "kind": "shop",
+    "area": "Daikanyama",
+    "lat": 35.64928,
+    "lng": 139.69982,
+    "address": "Sarugakucho 17-5, Shibuya City, Tokyo",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        540,
+        1320
+      ]
+    ],
+    "hoursNote": "Bookshop; other shops differ; closed 1 January",
+    "minutes": 60,
+    "cost": null,
+    "indoor": true,
+    "website": "https://store.tsite.jp/daikanyama/",
+    "sources": [
+      {
+        "url": "https://store.tsite.jp/daikanyama/access/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reload-shimokitazawa",
+    "name": "Reload Shimokitazawa",
+    "local": "reload",
+    "kind": "shop",
+    "area": "Shimokitazawa",
+    "lat": 35.66311,
+    "lng": 139.66966,
+    "address": "Kitazawa 3-19-20, Setagaya City, four minutes from Shimokitazawa Station",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 60,
+    "cost": null,
+    "indoor": false,
+    "website": "https://reload-shimokita.com/",
+    "sources": [
+      {
+        "url": "https://reload-shimokita.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yanaka-ginza",
+    "name": "Yanaka Ginza",
+    "local": "谷中銀座商店街",
+    "kind": "shop",
+    "area": "Yanaka",
+    "lat": 35.72767,
+    "lng": 139.76532,
+    "address": "Yanaka 3-chome, Taito City, Tokyo",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 45,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.yanakaginza.com/",
+    "sources": [
+      {
+        "url": "https://www.yanakaginza.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "omoide-yokocho",
+    "name": "Omoide Yokocho",
+    "local": "思い出横丁",
+    "kind": "night",
+    "area": "Shinjuku",
+    "lat": 35.69307,
+    "lng": 139.6995,
+    "address": "Beside the west exit of Shinjuku Station, Nishi-Shinjuku 1-chome",
+    "hours": null,
+    "hoursNote": "Each bar keeps its own hours",
+    "minutes": 75,
+    "cost": null,
+    "indoor": false,
+    "website": "https://www.shinjuku-omoide.com/",
+    "sources": [
+      {
+        "url": "https://www.shinjuku-omoide.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shinjuku-golden-gai",
+    "name": "Shinjuku Golden Gai",
+    "local": "新宿ゴールデン街",
+    "kind": "night",
+    "area": "Shinjuku",
+    "lat": 35.6939,
+    "lng": 139.70501,
+    "address": "Kabukicho 1-chome, Shinjuku City, Tokyo",
+    "hours": null,
+    "hoursNote": "Each bar keeps its own hours",
+    "minutes": 90,
+    "cost": null,
+    "indoor": false,
+    "website": "https://goldengai.jp/",
+    "sources": [
+      {
+        "url": "https://goldengai.jp/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shibuya-yokocho",
+    "name": "Shibuya Yokocho",
+    "local": "渋谷横丁",
+    "kind": "night",
+    "area": "Shibuya",
+    "lat": 35.66078,
+    "lng": 139.70179,
+    "address": "Ground floor of Miyashita Park South, Jingumae 6-20-10, Shibuya City",
+    "hours": [
+      [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        660,
+        1740
+      ]
+    ],
+    "hoursNote": "Until 5:00; some shops differ; open all year",
+    "minutes": 90,
+    "cost": null,
+    "indoor": true,
+    "website": "https://shibuya-yokocho.com/",
+    "sources": [
+      {
+        "url": "https://shibuya-yokocho.com/info/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "hours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ebisu-yokocho",
+    "name": "Ebisu Yokocho",
+    "local": "恵比寿横丁",
+    "kind": "night",
+    "area": "Ebisu",
+    "lat": 35.64815,
+    "lng": 139.71074,
+    "address": "Ebisu 1-chome, Shibuya City, a few minutes from Ebisu Station",
+    "hours": null,
+    "hoursNote": "Each shop keeps its own hours",
+    "minutes": 90,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.ebisu-yokocho.com/",
+    "sources": [
+      {
+        "url": "https://www.ebisu-yokocho.com/top.html",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shinjuku-pit-inn",
+    "name": "Shinjuku Pit Inn",
+    "local": "新宿ピットイン",
+    "kind": "night",
+    "area": "Shinjuku",
+    "lat": 35.69065,
+    "lng": 139.70733,
+    "address": "Basement of Shinjuku 2-12-4, Shinjuku City, Tokyo",
+    "hours": null,
+    "hoursNote": "Day set 14:00–16:30; night set from 19:30",
+    "minutes": 150,
+    "cost": {
+      "amount": 3300,
+      "note": "Evening set from this price with one drink; weekday afternoon set 2,200"
+    },
+    "indoor": true,
+    "website": "http://pit-inn.com/",
+    "sources": [
+      {
+        "url": "http://pit-inn.com/",
+        "checked": "2026-12-30",
+        "for": [
+          "place",
+          "cost"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blue-note-tokyo",
+    "name": "Blue Note Tokyo",
+    "local": "ブルーノート東京",
+    "kind": "night",
+    "area": "Aoyama",
+    "lat": 35.66111,
+    "lng": 139.71611,
+    "address": "Minami-Aoyama 6-3-16, Minato City, eight minutes from Omotesando Station",
+    "hours": null,
+    "hoursNote": "Show times and charge differ by act",
+    "minutes": 150,
+    "cost": null,
+    "indoor": true,
+    "website": "https://www.bluenote.co.jp/jp/",
+    "sources": [
+      {
+        "url": "https://www.bluenote.co.jp/jp/access/",
+        "checked": "2026-12-30",
+        "for": [
+          "place"
+        ]
+      }
+    ]
+  }
+]

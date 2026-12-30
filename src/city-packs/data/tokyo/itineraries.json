@@ -1,0 +1,507 @@
+[
+  {
+    "days": 1,
+    "title": "1 day in Tokyo",
+    "summary": "The headline sights in one loop: Senso-ji in the morning, the brick front of Tokyo Station and sushi for lunch, Meiji Jingu's forest, then Shibuya's crossing and the view from Shibuya Sky before dinner.",
+    "checked": "2026-12-30",
+    "avoidStart": [],
+    "plan": [
+      {
+        "title": "Asakusa, Marunouchi, Harajuku and Shibuya",
+        "stops": [
+          {
+            "place": "senso-ji",
+            "start": "09:00",
+            "minutes": 75,
+            "mode": "transit",
+            "note": "Walk in through Nakamise on the way to the main hall."
+          },
+          {
+            "place": "tokyo-station-marunouchi-building",
+            "start": "10:50",
+            "minutes": 30,
+            "mode": "walk",
+            "note": "See the brick front from the Marunouchi square."
+          },
+          {
+            "place": "nemuro-hanamaru-kitte",
+            "start": "11:30",
+            "minutes": 60,
+            "mode": "transit",
+            "note": "Lunch: conveyor-belt sushi; go early to beat the queue."
+          },
+          {
+            "place": "meiji-jingu",
+            "start": "13:10",
+            "minutes": 70,
+            "mode": "walk",
+            "note": "The walk on to Shibuya passes Harajuku."
+          },
+          {
+            "place": "shibuya-scramble-crossing",
+            "start": "15:00",
+            "minutes": 20,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "shibuya-sky",
+            "start": "15:45",
+            "minutes": 90,
+            "mode": "walk",
+            "note": "Book a timed ticket ahead; check the day's hours on its site."
+          },
+          {
+            "place": "gyukatsu-motomura-shibuya",
+            "start": "17:30",
+            "minutes": 50,
+            "mode": "walk",
+            "note": "Dinner."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "days": 3,
+    "title": "3 days in Tokyo",
+    "summary": "Day one covers the headline sights from Asakusa to Shibuya. Day two is Ueno's museum and park, Skytree and Akihabara. Day three runs from Tsukiji and Ginza to Tokyo Tower and ends in Shinjuku's alleys.",
+    "checked": "2026-12-30",
+    "avoidStart": [
+      0,
+      2
+    ],
+    "plan": [
+      {
+        "title": "Asakusa, Marunouchi, Harajuku and Shibuya",
+        "stops": [
+          {
+            "place": "senso-ji",
+            "start": "09:00",
+            "minutes": 75,
+            "mode": "transit",
+            "note": "Walk in through Nakamise on the way to the main hall."
+          },
+          {
+            "place": "tokyo-station-marunouchi-building",
+            "start": "10:50",
+            "minutes": 30,
+            "mode": "walk",
+            "note": "See the brick front from the Marunouchi square."
+          },
+          {
+            "place": "nemuro-hanamaru-kitte",
+            "start": "11:30",
+            "minutes": 60,
+            "mode": "transit",
+            "note": "Lunch: conveyor-belt sushi; go early to beat the queue."
+          },
+          {
+            "place": "meiji-jingu",
+            "start": "13:10",
+            "minutes": 70,
+            "mode": "walk",
+            "note": "The walk on to Shibuya passes Harajuku."
+          },
+          {
+            "place": "shibuya-scramble-crossing",
+            "start": "15:00",
+            "minutes": 20,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "shibuya-sky",
+            "start": "15:45",
+            "minutes": 90,
+            "mode": "walk",
+            "note": "Book a timed ticket ahead; check the day's hours on its site."
+          },
+          {
+            "place": "gyukatsu-motomura-shibuya",
+            "start": "17:30",
+            "minutes": 50,
+            "mode": "walk",
+            "note": "Dinner."
+          }
+        ]
+      },
+      {
+        "title": "Ueno, Skytree and Akihabara",
+        "stops": [
+          {
+            "place": "tokyo-national-museum",
+            "start": "09:30",
+            "minutes": 120,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ueno-park",
+            "start": "11:40",
+            "minutes": 35,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ameyoko",
+            "start": "12:30",
+            "minutes": 60,
+            "mode": "transit",
+            "note": "Lunch from the market's food stalls."
+          },
+          {
+            "place": "tokyo-skytree",
+            "start": "14:00",
+            "minutes": 90,
+            "mode": "transit",
+            "note": "Check the day's hours before you go."
+          },
+          {
+            "place": "kanda-myojin",
+            "start": "16:00",
+            "minutes": 30,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "akihabara-radio-kaikan",
+            "start": "16:45",
+            "minutes": 55,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "kanda-yabu-soba",
+            "start": "17:50",
+            "minutes": 50,
+            "mode": "walk",
+            "note": "Dinner: last order is 20:00."
+          }
+        ]
+      },
+      {
+        "title": "Tsukiji, Ginza, Tokyo Tower and Shinjuku at night",
+        "stops": [
+          {
+            "place": "tsukiji-outer-market",
+            "start": "09:00",
+            "minutes": 75,
+            "mode": "walk",
+            "note": "Breakfast as you go; shops keep their own hours."
+          },
+          {
+            "place": "hama-rikyu",
+            "start": "10:30",
+            "minutes": 75,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ginza-bairin",
+            "start": "12:05",
+            "minutes": 50,
+            "mode": "transit",
+            "note": "Lunch."
+          },
+          {
+            "place": "teamlab-borderless",
+            "start": "13:20",
+            "minutes": 150,
+            "mode": "walk",
+            "note": "Timed ticket: book ahead."
+          },
+          {
+            "place": "tokyo-tower",
+            "start": "16:00",
+            "minutes": 75,
+            "mode": "transit",
+            "note": ""
+          },
+          {
+            "place": "omoide-yokocho",
+            "start": "17:55",
+            "minutes": 75,
+            "mode": "walk",
+            "note": "Dinner in the alley; bars keep their own hours."
+          },
+          {
+            "place": "shinjuku-golden-gai",
+            "start": "19:25",
+            "minutes": 75,
+            "mode": "walk",
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "days": 5,
+    "title": "5 days in Tokyo",
+    "summary": "The three-day plan, then two easier days: Shinjuku's free view, a cat temple and the shops and cafes of Shimokitazawa, Nakameguro and Daikanyama; and a bay day of gardens, teamLab Planets, Toyosu and Odaiba.",
+    "checked": "2026-12-30",
+    "avoidStart": [
+      0,
+      2
+    ],
+    "plan": [
+      {
+        "title": "Asakusa, Marunouchi, Harajuku and Shibuya",
+        "stops": [
+          {
+            "place": "senso-ji",
+            "start": "09:00",
+            "minutes": 75,
+            "mode": "transit",
+            "note": "Walk in through Nakamise on the way to the main hall."
+          },
+          {
+            "place": "tokyo-station-marunouchi-building",
+            "start": "10:50",
+            "minutes": 30,
+            "mode": "walk",
+            "note": "See the brick front from the Marunouchi square."
+          },
+          {
+            "place": "nemuro-hanamaru-kitte",
+            "start": "11:30",
+            "minutes": 60,
+            "mode": "transit",
+            "note": "Lunch: conveyor-belt sushi; go early to beat the queue."
+          },
+          {
+            "place": "meiji-jingu",
+            "start": "13:10",
+            "minutes": 70,
+            "mode": "walk",
+            "note": "The walk on to Shibuya passes Harajuku."
+          },
+          {
+            "place": "shibuya-scramble-crossing",
+            "start": "15:00",
+            "minutes": 20,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "shibuya-sky",
+            "start": "15:45",
+            "minutes": 90,
+            "mode": "walk",
+            "note": "Book a timed ticket ahead; check the day's hours on its site."
+          },
+          {
+            "place": "gyukatsu-motomura-shibuya",
+            "start": "17:30",
+            "minutes": 50,
+            "mode": "walk",
+            "note": "Dinner."
+          }
+        ]
+      },
+      {
+        "title": "Ueno, Skytree and Akihabara",
+        "stops": [
+          {
+            "place": "tokyo-national-museum",
+            "start": "09:30",
+            "minutes": 120,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ueno-park",
+            "start": "11:40",
+            "minutes": 35,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ameyoko",
+            "start": "12:30",
+            "minutes": 60,
+            "mode": "transit",
+            "note": "Lunch from the market's food stalls."
+          },
+          {
+            "place": "tokyo-skytree",
+            "start": "14:00",
+            "minutes": 90,
+            "mode": "transit",
+            "note": "Check the day's hours before you go."
+          },
+          {
+            "place": "kanda-myojin",
+            "start": "16:00",
+            "minutes": 30,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "akihabara-radio-kaikan",
+            "start": "16:45",
+            "minutes": 55,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "kanda-yabu-soba",
+            "start": "17:50",
+            "minutes": 50,
+            "mode": "walk",
+            "note": "Dinner: last order is 20:00."
+          }
+        ]
+      },
+      {
+        "title": "Tsukiji, Ginza, Tokyo Tower and Shinjuku at night",
+        "stops": [
+          {
+            "place": "tsukiji-outer-market",
+            "start": "09:00",
+            "minutes": 75,
+            "mode": "walk",
+            "note": "Breakfast as you go; shops keep their own hours."
+          },
+          {
+            "place": "hama-rikyu",
+            "start": "10:30",
+            "minutes": 75,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ginza-bairin",
+            "start": "12:05",
+            "minutes": 50,
+            "mode": "transit",
+            "note": "Lunch."
+          },
+          {
+            "place": "teamlab-borderless",
+            "start": "13:20",
+            "minutes": 150,
+            "mode": "walk",
+            "note": "Timed ticket: book ahead."
+          },
+          {
+            "place": "tokyo-tower",
+            "start": "16:00",
+            "minutes": 75,
+            "mode": "transit",
+            "note": ""
+          },
+          {
+            "place": "omoide-yokocho",
+            "start": "17:55",
+            "minutes": 75,
+            "mode": "walk",
+            "note": "Dinner in the alley; bars keep their own hours."
+          },
+          {
+            "place": "shinjuku-golden-gai",
+            "start": "19:25",
+            "minutes": 75,
+            "mode": "walk",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "title": "Shinjuku views, Setagaya and Nakameguro",
+        "stops": [
+          {
+            "place": "tokyo-metropolitan-government-observatories",
+            "start": "09:30",
+            "minutes": 45,
+            "mode": "walk",
+            "note": "Shut on the first and third Tuesday of the month."
+          },
+          {
+            "place": "udon-shin",
+            "start": "11:00",
+            "minutes": 60,
+            "mode": "transit",
+            "note": "Lunch; expect a queue."
+          },
+          {
+            "place": "gotoku-ji",
+            "start": "12:40",
+            "minutes": 45,
+            "mode": "transit",
+            "note": ""
+          },
+          {
+            "place": "reload-shimokitazawa",
+            "start": "13:50",
+            "minutes": 60,
+            "mode": "transit",
+            "note": ""
+          },
+          {
+            "place": "starbucks-reserve-roastery-tokyo",
+            "start": "15:15",
+            "minutes": 60,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "daikanyama-t-site",
+            "start": "16:30",
+            "minutes": 45,
+            "mode": "walk",
+            "note": ""
+          },
+          {
+            "place": "ebisu-yokocho",
+            "start": "17:35",
+            "minutes": 90,
+            "mode": "walk",
+            "note": "Dinner; each shop keeps its own hours."
+          }
+        ]
+      },
+      {
+        "title": "A slower day by the bay",
+        "stops": [
+          {
+            "place": "kiyosumi-gardens",
+            "start": "10:00",
+            "minutes": 50,
+            "mode": "transit",
+            "note": ""
+          },
+          {
+            "place": "teamlab-planets",
+            "start": "11:20",
+            "minutes": 120,
+            "mode": "walk",
+            "note": "Timed ticket: book ahead."
+          },
+          {
+            "place": "toyosu-senkyaku-banrai",
+            "start": "13:35",
+            "minutes": 75,
+            "mode": "transit",
+            "note": "Late lunch."
+          },
+          {
+            "place": "odaiba-seaside-park",
+            "start": "15:15",
+            "minutes": 90,
+            "mode": "transit",
+            "note": ""
+          },
+          {
+            "place": "tsukishima-monja-street",
+            "start": "17:15",
+            "minutes": 75,
+            "mode": "walk",
+            "note": "Dinner: monjayaki."
+          }
+        ]
+      }
+    ]
+  }
+]
