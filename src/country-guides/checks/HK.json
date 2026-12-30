@@ -1,0 +1,103 @@
+{
+  "country": "HK",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[HKeMobility].url",
+      "was": "https://www.hkemobility.gov.hk/en/",
+      "now": "https://www.hkemobility.gov.hk/?l=1",
+      "source": "https://www.gov.hk/en/nonresidents/visitinghk/usefulinfo/handytools.htm"
+    },
+    {
+      "field": "apps[MyObservatory].english",
+      "was": null,
+      "now": true,
+      "source": "https://apps.apple.com/hk/app/myobservatory/id361319719?l=en-GB"
+    },
+    {
+      "field": "apps[MyObservatory].source.url",
+      "was": "https://www.hko.gov.hk/en/myobservatory.htm",
+      "now": "https://apps.apple.com/hk/app/myobservatory/id361319719?l=en-GB",
+      "source": "https://apps.apple.com/hk/app/myobservatory/id361319719?l=en-GB"
+    },
+    {
+      "field": "apps[Octopus for Tourists].does",
+      "was": "Octopus on iPhone, top-up, refund",
+      "now": "Octopus on iPhone or Huawei",
+      "source": "https://octopus.com.hk/dl/tourist-app/index.html"
+    },
+    {
+      "field": "apps[Octopus for Tourists].source.url",
+      "was": "https://apps.apple.com/hk/app/id1505492952?l=en-GB",
+      "now": "https://www.octopus.com.hk/en/consumer/tourist/usages/index.html",
+      "source": "https://www.octopus.com.hk/en/consumer/tourist/usages/index.html"
+    },
+    {
+      "field": "apps[PayMe].does",
+      "was": "Local wallet; sign-up needs HKID",
+      "now": "Pay friends and local shops",
+      "source": "https://payme.hsbc.com.hk/en/personal"
+    },
+    {
+      "field": "apps[PayMe].source.url",
+      "was": "https://apps.apple.com/hk/app/id1184264977?l=en-GB",
+      "now": "https://payme.hsbc.com.hk/en/personal",
+      "source": "https://payme.hsbc.com.hk/en/personal"
+    },
+    {
+      "field": "apps[AlipayHK].does",
+      "was": "QR wallet for shops and transport",
+      "now": "Local QR wallet for shops",
+      "source": "https://www.alipayhk.com/en/how-it-works/register"
+    },
+    {
+      "field": "apps[AlipayHK].source.url",
+      "was": "https://apps.apple.com/hk/app/id1210638245?l=en-GB",
+      "now": "https://www.alipayhk.com/en/how-it-works/register",
+      "source": "https://www.alipayhk.com/en/how-it-works/register"
+    },
+    {
+      "field": "essentials.entry.value",
+      "was": "Visa-free, 90 days; no arrival card",
+      "now": "Visa-free, 90 days",
+      "source": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+    },
+    {
+      "field": "essentials.payment.value",
+      "was": "Octopus and cards widely; small shops, taxis want cash",
+      "now": "Octopus and cards widely; some small shops cash only",
+      "source": "https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/index.html"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps[HKeMobility].english",
+      "why": "hkemobility.gov.hk refuses connections from here (HTTP 567, Access Restricted); gov.hk describes the tool in English but does not say the app has an English version"
+    },
+    {
+      "field": "apps[Cityline].english",
+      "why": "cityline.com and cityline.com/en/ both served Chinese text only; no maker page confirming an English version was readable"
+    },
+    {
+      "field": "apps[AlipayHK].foreignNumber",
+      "why": "AlipayHK register and account-setup pages only say a phone number receives an SMS code; they do not say whether non-Hong Kong numbers work"
+    },
+    {
+      "field": "apps[AlipayHK].foreignCard",
+      "why": "no AlipayHK page read states which cards can be linked"
+    },
+    {
+      "field": "apps[PayMe].foreignCard / foreignNumber",
+      "why": "PayMe pages state only that it is for anyone aged 12 and above and designed for use in Hong Kong; HKID, number and card rules are not on any page that could be read"
+    },
+    {
+      "field": "apps[Octopus for Tourists].foreignNumber",
+      "why": "Octopus tourist pages say nothing about phone numbers"
+    },
+    {
+      "field": "apps[*].foreignCard / foreignNumber (Google Maps, MTR Mobile, App1933, Citybus, Citymapper, Uber, foodpanda, Keeta, OpenRice, WhatsApp, Google Translate, Klook, Cityline, HKTVmall, MyObservatory, HKeMobility)",
+      "why": "left null by the researcher; no maker page read states payment-card or phone-number rules"
+    }
+  ],
+  "confirmed": 64
+}

@@ -1,0 +1,49 @@
+{
+  "country": "JP",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "apps[smartEX].source.url",
+      "was": "https://smart-ex.jp/en/beginner/",
+      "now": "https://smart-ex.jp/en/faq/category/detail/?id=449",
+      "source": "https://smart-ex.jp/en/faq/category/detail/?id=449"
+    },
+    {
+      "field": "apps[Welcome Suica Mobile].url",
+      "was": "https://www.jreast.co.jp/multi/en/welcomesuica/welcomesuica_mobile.html",
+      "now": "https://www.jreast.co.jp/en/multi/wsmlp/",
+      "source": "https://apps.apple.com/us/app/id6738336566"
+    },
+    {
+      "field": "apps[Welcome Suica Mobile].english",
+      "was": null,
+      "now": true,
+      "source": "https://apps.apple.com/us/app/id6738336566"
+    },
+    {
+      "field": "apps[Welcome Suica Mobile].foreignNumber",
+      "was": null,
+      "now": true,
+      "source": "https://apps.apple.com/us/app/id6738336566"
+    },
+    {
+      "field": "apps[Welcome Suica Mobile].source.url",
+      "was": "https://www.japan.travel/en/plan/ic-card/",
+      "now": "https://apps.apple.com/us/app/id6738336566",
+      "source": "https://apps.apple.com/us/app/id6738336566"
+    },
+    {
+      "field": "essentials.emergency[Police].source.url",
+      "was": "https://www.japan.travel/en/plan/emergencies/",
+      "now": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
+      "source": "https://www.jnto.go.jp/emergency/eng/mi_guide.html"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps[smartEX].foreignCard",
+      "why": "JR's own pages list card brands and warn that issuers may limit overseas settlement; none says cards issued abroad are accepted"
+    }
+  ],
+  "confirmed": 74
+}

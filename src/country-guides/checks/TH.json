@@ -1,0 +1,28 @@
+{
+  "country": "TH",
+  "checked": "2026-12-30",
+  "corrected": [
+    {
+      "field": "holidays.dates[2026-12-31]",
+      "was": null,
+      "now": "New Year's Eve",
+      "source": "https://image.mfa.go.th/mfa/0/cytpq1APon/holiday/Annex_JKM_Holidays_in_2026.pdf"
+    }
+  ],
+  "blanked": [
+    {
+      "field": "apps[LINE MAN].english",
+      "why": "lmwn.com/lineman has a short English section about food delivery but nowhere says the app itself runs in English"
+    }
+  ],
+  "confirmed": 62,
+  "notes": [
+    "Holidays 2027: all 22 dates match Bank of Thailand Notification 37/2569 (announced 2026-08-17), read as PDF. It is the bank holiday list: 3 May (Labour Day substitute) is a bank and private-sector day, not a government office holiday; no cabinet special holidays for 2027 were found.",
+    "holidays.extraSources is a field added by the checker because holidays.source holds one link and the 2027 notice cannot cite 31 Dec 2026.",
+    "Entry: 30 days visa-free for Singapore also confirmed on the Thai foreign ministry summary effective 15 Sep 2026 (https://image.mfa.go.th/mfa/0/GuK2XatnjK/ข่าว_ปชสพ_จาก_FB/26-08-69/VISA_Exemption_and_VoA_2026.pdf). TDAC timing is confirmed only on Singapore MFA; the official tdac.immigration.go.th page is a script app that could not be read, so the source stays Singapore MFA, which states both halves.",
+    "Emergency numbers 191, 1155, 1669, 199 match Singapore MFA and Canada travel.gc.ca; both call 1669 medical assistance. No Thai government page listing all four was opened.",
+    "Plugs: worldstandards.eu (not official) says C and O are the standards and most sockets also take A and B; 230 V, 50 Hz.",
+    "MuvMi and ViaBus maker pages are live but undated; MuvMi App Store listing exists. Shopee (the obvious missing shopping app) was not added: shopee.co.th could not be read.",
+    "SRT D-Ticket: the maker page is the booking site and does not name a mobile app; english true rests on its Thai/English switch."
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "code": "HK",
+  "name": "Hong Kong",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "The first day of January",
+      "2027-02-06": "Lunar New Year's Day",
+      "2027-02-08": "The third day of Lunar New Year",
+      "2027-02-09": "The fourth day of Lunar New Year",
+      "2027-03-26": "Good Friday",
+      "2027-03-27": "The day following Good Friday",
+      "2027-03-29": "Easter Monday",
+      "2027-04-05": "Ching Ming Festival",
+      "2027-05-01": "Labour Day",
+      "2027-05-13": "The Birthday of the Buddha",
+      "2027-06-09": "Tuen Ng Festival",
+      "2027-07-01": "Hong Kong Special Administrative Region Establishment Day",
+      "2027-09-16": "The day following the Chinese Mid-Autumn Festival",
+      "2027-10-01": "National Day",
+      "2027-10-08": "Chung Yeung Festival",
+      "2027-12-25": "Christmas Day",
+      "2027-12-27": "The first weekday after Christmas Day"
+    },
+    "source": {
+      "url": "https://www.gov.hk/en/about/abouthk/holiday/2027.htm",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, places and turn-by-turn directions",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "HKeMobility",
+      "local": "香港出行易",
+      "for": "transit",
+      "does": "Government route planner, all transport",
+      "url": "https://www.hkemobility.gov.hk/?l=1",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.gov.hk/en/nonresidents/visitinghk/usefulinfo/handytools.htm",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MTR Mobile",
+      "for": "transit",
+      "does": "MTR routes and next-train times",
+      "url": "https://www.mtr.com.hk/mtrmobile/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.mtr.com.hk/mtrmobile/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "App1933",
+      "for": "transit",
+      "does": "KMB bus routes, arrival times",
+      "url": "https://www.kmb.hk/en/app1933.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/id1170003707?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Citybus",
+      "local": "城巴",
+      "for": "transit",
+      "does": "Citybus routes and arrival times",
+      "url": "https://www.citybus.com.hk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/id472242340?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Citymapper",
+      "for": "transit",
+      "does": "Compares transit routes in real time",
+      "url": "https://citymapper.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/id469463298?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Book taxis and premium rides",
+      "url": "https://www.uber.com/hk/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/hk/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "foodpanda",
+      "for": "food",
+      "does": "Food and grocery delivery",
+      "url": "https://www.foodpanda.hk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/id758103884?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Keeta",
+      "for": "food",
+      "does": "Food delivery",
+      "url": "https://www.keeta-global.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/id1662451643?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "OpenRice",
+      "for": "food",
+      "does": "Restaurant reviews and table booking",
+      "url": "https://www.openrice.com/en/hongkong",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.openrice.com/en/hongkong",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Octopus for Tourists",
+      "for": "pay",
+      "does": "Octopus on iPhone or Huawei",
+      "url": "https://octopus.com.hk/dl/tourist-app/index.html",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.octopus.com.hk/en/consumer/tourist/usages/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AlipayHK",
+      "for": "pay",
+      "does": "Local QR wallet for shops",
+      "url": "https://www.alipayhk.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.alipayhk.com/en/how-it-works/register",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "PayMe",
+      "for": "pay",
+      "does": "Pay friends and local shops",
+      "url": "https://payme.hsbc.com.hk/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://payme.hsbc.com.hk/en/personal",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "WhatsApp",
+      "for": "chat",
+      "does": "Messaging and calls",
+      "url": "https://www.whatsapp.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.whatsapp.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Text, camera and conversation translation",
+      "url": "https://translate.google.com/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Klook",
+      "for": "tickets",
+      "does": "Attraction tickets, tours and transport",
+      "url": "https://www.klook.com/en-HK/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/id961850126?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Cityline",
+      "for": "tickets",
+      "does": "Show, sport and cinema tickets",
+      "url": "https://www.cityline.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.cityline.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "HKTVmall",
+      "for": "shop",
+      "does": "Online shopping with local delivery",
+      "url": "https://www.hktvmall.com/hktv/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.hktvmall.com/hktv/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MyObservatory",
+      "for": "weather",
+      "does": "Observatory forecasts, rain and warnings",
+      "url": "https://www.hko.gov.hk/en/myobservatory.htm",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://apps.apple.com/hk/app/myobservatory/id361319719?l=en-GB",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "999",
+        "source": {
+          "url": "https://www.gov.hk/en/nonresidents/visitinghk/usefulinfo/emergency.htm",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Emergency SMS for speech or hearing impaired",
+        "number": "992",
+        "source": {
+          "url": "https://www.gov.hk/en/nonresidents/visitinghk/usefulinfo/emergency.htm",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "G"
+      ],
+      "volts": 220,
+      "hz": "50",
+      "source": {
+        "url": "https://www.dsd.gov.hk/rdforum/2014/abouthk.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free, 90 days",
+      "source": {
+        "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Octopus and cards widely; some small shops cash only",
+      "source": {
+        "url": "https://www.cedars.hku.hk/ssi/international-student-support/payment-methods",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not expected; restaurants often add 10% service",
+      "source": {
+        "url": "https://www.cathaypacific.com/cx/en_HK/inspiration/travel/guide-tipping-hong-kong.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Meets WHO guidelines; old building pipes can affect it",
+      "source": {
+        "url": "https://www.wsd.gov.hk/en/core-businesses/water-quality/my-drinking-water-quality/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Prepaid SIMs need real-name ID registration first",
+      "source": {
+        "url": "https://www.ofca.gov.hk/en/consumer_focus/guide/hot_topics/sim_registration/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://www.hkengage.gov.hk/en/essentials/living/a-beginners-guide-to-driving-in-hong-kong",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Octopus: card, or iPhone via Octopus for Tourists",
+      "source": {
+        "url": "https://www.octopus.com.hk/en/consumer/tourist/usages/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "No VAT or sales tax, so nothing to refund",
+      "source": {
+        "url": "https://www.customs.gov.hk/en/cargo_clearance/index.html",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

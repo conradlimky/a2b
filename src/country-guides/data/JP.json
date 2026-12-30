@@ -1,0 +1,448 @@
+{
+  "code": "JP",
+  "name": "Japan",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2027-01-01": "New Year's Day",
+      "2027-01-11": "Coming of Age Day",
+      "2027-02-11": "National Foundation Day",
+      "2027-02-23": "Emperor's Birthday",
+      "2027-03-21": "Vernal Equinox Day",
+      "2027-03-22": "Vernal Equinox Day (substitute holiday)",
+      "2027-04-29": "Showa Day",
+      "2027-05-03": "Constitution Memorial Day",
+      "2027-05-04": "Greenery Day",
+      "2027-05-05": "Children's Day",
+      "2027-07-19": "Marine Day",
+      "2027-08-11": "Mountain Day",
+      "2027-09-20": "Respect for the Aged Day",
+      "2027-09-23": "Autumnal Equinox Day",
+      "2027-10-11": "Sports Day",
+      "2027-11-03": "Culture Day",
+      "2027-11-23": "Labour Thanksgiving Day"
+    },
+    "source": {
+      "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "checked": "2026-12-30"
+    }
+  },
+  "apps": [
+    {
+      "name": "Yahoo! Norikae Annai",
+      "local": "Yahoo!乗換案内",
+      "for": "transit",
+      "does": "Train routes, timetables and delays",
+      "url": "https://transit.yahoo.co.jp/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://transit.yahoo.co.jp/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Japan Travel by NAVITIME",
+      "for": "transit",
+      "does": "Door-to-door transit routes and timetables",
+      "url": "https://japantravel.navitime.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://japantravel.navitime.com/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, places and turn-by-turn directions",
+      "url": "https://www.google.com/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "smartEX",
+      "for": "transit",
+      "does": "Book Tokaido, Sanyo, Kyushu Shinkansen seats",
+      "url": "https://smart-ex.jp/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://smart-ex.jp/en/faq/category/detail/?id=449",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "GO",
+      "local": "ゴー",
+      "for": "taxi",
+      "does": "Hail and pay for taxis",
+      "url": "https://go.goinc.jp/en",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://go.goinc.jp/en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "S.RIDE",
+      "for": "taxi",
+      "does": "Call or reserve a taxi",
+      "url": "https://www.sride.jp/en/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.sride.jp/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Uber",
+      "for": "taxi",
+      "does": "Request a taxi in big cities",
+      "url": "https://www.uber.com/jp/en/ride/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.uber.com/jp/en/ride/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Tabelog",
+      "local": "食べログ",
+      "for": "food",
+      "does": "Restaurant ratings and table booking",
+      "url": "https://tabelog.com/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://tabelog.com/en/help/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Hot Pepper Gourmet",
+      "local": "ホットペッパーグルメ",
+      "for": "food",
+      "does": "Restaurant search, booking and coupons",
+      "url": "https://www.hotpepper.jp/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.hotpepper.jp/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "PayPay",
+      "local": "ペイペイ",
+      "for": "pay",
+      "does": "Pay in shops by QR code",
+      "url": "https://paypay.ne.jp/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://paypay.ne.jp/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Welcome Suica Mobile",
+      "for": "pay",
+      "does": "Visitor transit card on a phone",
+      "url": "https://www.jreast.co.jp/en/multi/wsmlp/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://apps.apple.com/us/app/id6738336566",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "LINE",
+      "local": "ライン",
+      "for": "chat",
+      "does": "Messaging and calls",
+      "url": "https://line.me/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://help.line.me/line/?contentId=20000104",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "VoiceTra",
+      "local": "ボイストラ",
+      "for": "translate",
+      "does": "Speech translation between 33 languages",
+      "url": "https://voicetra.nict.go.jp/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://voicetra.nict.go.jp/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "asoview!",
+      "local": "アソビュー",
+      "for": "tickets",
+      "does": "Book leisure activities and outings",
+      "url": "https://www.asoview.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.asoview.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Mercari",
+      "local": "メルカリ",
+      "for": "shop",
+      "does": "Second-hand marketplace",
+      "url": "https://jp.mercari.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://jp.mercari.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Rakuten Ichiba",
+      "local": "楽天市場",
+      "for": "shop",
+      "does": "Online shopping mall",
+      "url": "https://www.rakuten.co.jp/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.rakuten.co.jp/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "tenki.jp",
+      "for": "weather",
+      "does": "Forecasts, rain radar, seasonal outlooks",
+      "url": "https://tenki.jp/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://tenki.jp/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Japan Meteorological Agency",
+      "local": "気象庁",
+      "for": "weather",
+      "does": "Official forecasts, warnings, quake reports",
+      "url": "https://www.jma.go.jp/jma/indexe.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.jma.go.jp/jma/indexe.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "NERV Disaster Prevention",
+      "local": "特務機関NERV防災",
+      "for": "safety",
+      "does": "Real-time quake, tsunami, weather alerts",
+      "url": "https://nerv.app/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://nerv.app/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Safety tips",
+      "for": "safety",
+      "does": "Disaster alerts for visitors",
+      "url": "https://www.jnto.go.jp/safety-tips/eng/app.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.jnto.go.jp/safety-tips/eng/app.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Sakura Mobile",
+      "for": "sim",
+      "does": "Travel eSIM, SIM and pocket Wi-Fi",
+      "url": "https://www.sakuramobile.jp/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.sakuramobile.jp/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Japan Wi-Fi auto-connect",
+      "for": "other",
+      "does": "Joins free Wi-Fi spots automatically",
+      "url": "https://www.ntt-bp.net/jw-auto/en/index.html",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ntt-bp.net/jw-auto/en/index.html",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Visit Japan Web",
+      "for": "other",
+      "does": "Arrival, customs and tax-free forms",
+      "url": "https://services.digital.go.jp/en/visit-japan-web/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": true,
+      "source": {
+        "url": "https://services.digital.go.jp/en/visit-japan-web/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "110",
+        "source": {
+          "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "119",
+        "source": {
+          "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "119",
+        "source": {
+          "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Japan Visitor Hotline (24 hours)",
+        "number": "050 3816 2787",
+        "source": {
+          "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "B"
+      ],
+      "volts": 100,
+      "hz": "50/60",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/japan/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free for short visits, up to 90 days",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/j/japan/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Cards in most big-city shops and taxis; cash still common",
+      "source": {
+        "url": "https://www.japan.travel/en/plan/",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not practised; restaurants may add a service charge",
+      "source": {
+        "url": "https://www.japan.travel/en/plan/",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Tap water is safe to drink",
+      "source": {
+        "url": "https://www.japan.travel/en/plan/",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "SIM at airports or electronics shops; unlocked phone needed",
+      "source": {
+        "url": "https://www.japan.travel/en/plan/wifi-and-connectivity/",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://www.japan.travel/en/plan/getting-around/cars/",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Suica or PASMO; Welcome Suica for visitors has no deposit",
+      "source": {
+        "url": "https://www.japan.travel/en/plan/ic-card/",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "Pay tax, refund on leaving; ¥5,000+ per shop a day, 90 days",
+      "source": {
+        "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}

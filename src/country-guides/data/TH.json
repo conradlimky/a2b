@@ -1,0 +1,367 @@
+{
+  "code": "TH",
+  "name": "Thailand",
+  "checked": "2026-12-30",
+  "mapApp": "google",
+  "holidays": {
+    "dates": {
+      "2026-12-31": "New Year's Eve",
+      "2027-01-01": "New Year's Day",
+      "2027-02-21": "Makha Bucha Day",
+      "2027-02-22": "Makha Bucha Day (substitute)",
+      "2027-04-06": "Chakri Memorial Day",
+      "2027-04-13": "Songkran Festival",
+      "2027-04-14": "Songkran Festival",
+      "2027-04-15": "Songkran Festival",
+      "2027-05-01": "National Labour Day",
+      "2027-05-03": "National Labour Day (substitute, bank holiday)",
+      "2027-05-04": "Coronation Day",
+      "2027-05-20": "Visakha Bucha Day",
+      "2027-06-03": "Queen Suthida's Birthday",
+      "2027-07-18": "Asarnha Bucha Day",
+      "2027-07-19": "Asarnha Bucha Day (substitute)",
+      "2027-07-28": "King Vajiralongkorn's Birthday",
+      "2027-08-12": "Queen Sirikit the Queen Mother's Birthday and Mother's Day",
+      "2027-10-13": "King Bhumibol Memorial Day",
+      "2027-10-23": "King Chulalongkorn Memorial Day",
+      "2027-10-25": "King Chulalongkorn Memorial Day (substitute)",
+      "2027-12-05": "King Bhumibol's Birthday, National Day and Father's Day",
+      "2027-12-06": "King Bhumibol's Birthday, National Day and Father's Day (substitute)",
+      "2027-12-10": "Constitution Day",
+      "2027-12-31": "New Year's Eve"
+    },
+    "source": {
+      "url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/EngPDF/25690175.pdf",
+      "checked": "2026-12-30"
+    },
+    "extraSources": [
+      {
+        "url": "https://image.mfa.go.th/mfa/0/cytpq1APon/holiday/Annex_JKM_Holidays_in_2026.pdf",
+        "checked": "2026-12-30",
+        "says": "Thai foreign ministry mission list of 2026 official holidays: Thursday 31 December 2026, New Year's Eve, is a Thai national holiday"
+      }
+    ]
+  },
+  "apps": [
+    {
+      "name": "LINE",
+      "local": "ไลน์",
+      "for": "chat",
+      "does": "Messages and free voice calls",
+      "url": "https://line.me/en/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://line.me/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "LINE MAN",
+      "local": "ไลน์แมน",
+      "for": "food",
+      "does": "Food delivery, rides and groceries",
+      "url": "https://lmwn.com/lineman/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://lmwn.com/lineman/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Wongnai",
+      "local": "วงใน",
+      "for": "food",
+      "does": "Restaurant reviews and listings",
+      "url": "https://www.wongnai.com/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.wongnai.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Grab",
+      "for": "taxi",
+      "does": "Rides, food and grocery delivery",
+      "url": "https://www.grab.com/th/en/",
+      "english": true,
+      "foreignCard": true,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.grab.com/th/en/blog/visa-tourists/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Bolt",
+      "for": "taxi",
+      "does": "Ride-hailing in 13 Thai cities",
+      "url": "https://bolt.eu/en-th/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://bolt.eu/en-th/cities/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "MuvMi",
+      "local": "มูฟมี",
+      "for": "taxi",
+      "does": "Shared electric tuk-tuk rides",
+      "url": "https://www.muvmi.co/en/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.muvmi.co/en/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "ViaBus",
+      "for": "transit",
+      "does": "Live bus tracking",
+      "url": "https://www.viabus.co/",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.viabus.co/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "SRT D-Ticket",
+      "for": "transit",
+      "does": "Book State Railway train tickets",
+      "url": "https://dticket.railway.co.th/DTicketPublicWeb/home/Home",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://dticket.railway.co.th/DTicketPublicWeb/home/Home",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Hungry Hub",
+      "for": "food",
+      "does": "Restaurant and buffet deals, Bangkok",
+      "url": "https://web.hungryhub.com/en/?locale=en",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://web.hungryhub.com/en/?locale=en",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Lazada",
+      "local": "ลาซาด้า",
+      "for": "shop",
+      "does": "Online marketplace, nationwide delivery",
+      "url": "https://www.lazada.co.th/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.lazada.co.th/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Thaiticketmajor",
+      "local": "ไทยทิคเก็ตเมเจอร์",
+      "for": "tickets",
+      "does": "Concert and show tickets",
+      "url": "https://www.thaiticketmajor.com/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.thaiticketmajor.com/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Thai Weather",
+      "for": "weather",
+      "does": "Weather department's forecast app",
+      "url": "https://www.tmd.go.th/en/service/applications",
+      "english": null,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.tmd.go.th/en/service/applications",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Thailand Tourist Police",
+      "for": "safety",
+      "does": "SOS and reports to police",
+      "url": "https://thailand.go.th/issue-focus-detail/explore-thailand-worry-free-with-the-new-tourist-police-app",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://thailand.go.th/issue-focus-detail/explore-thailand-worry-free-with-the-new-tourist-police-app",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "AIS Tourist SIM",
+      "for": "sim",
+      "does": "Tourist SIM and eSIM plans",
+      "url": "https://www.ais.th/en/consumers/package/international/tourist-plan",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.ais.th/en/consumers/package/international/tourist-plan",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Maps",
+      "for": "maps",
+      "does": "Maps, places and navigation",
+      "url": "https://www.google.com/intl/en/maps/about/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://www.google.com/intl/en/maps/about/",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "name": "Google Translate",
+      "for": "translate",
+      "does": "Translate text, camera and speech",
+      "url": "https://translate.google.com/intl/en/about/languages/",
+      "english": true,
+      "foreignCard": null,
+      "foreignNumber": null,
+      "source": {
+        "url": "https://translate.google.com/intl/en/about/languages/",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "essentials": {
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "191",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/t/thailand/travel-page/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Tourist Police",
+        "number": "1155",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/t/thailand/travel-page/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Ambulance",
+        "number": "1669",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/t/thailand/travel-page/",
+          "checked": "2026-12-30"
+        }
+      },
+      {
+        "label": "Fire",
+        "number": "199",
+        "source": {
+          "url": "https://www.mfa.gov.sg/countries-regions/t/thailand/travel-page/",
+          "checked": "2026-12-30"
+        }
+      }
+    ],
+    "plugs": {
+      "types": [
+        "A",
+        "B",
+        "C",
+        "O"
+      ],
+      "volts": 230,
+      "hz": "50",
+      "source": {
+        "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/thailand/",
+        "checked": "2026-12-30"
+      }
+    },
+    "entry": {
+      "value": "Visa-free 30 days; TDAC online within 3 days before arrival",
+      "source": {
+        "url": "https://www.mfa.gov.sg/countries-regions/t/thailand/travel-page/",
+        "checked": "2026-12-30"
+      }
+    },
+    "payment": {
+      "value": "Thai PromptPay QR is linked with Singapore's NETS QR",
+      "source": {
+        "url": "https://www.bot.or.th/en/financial-innovation/digital-finance/digital-payment/cross-border-payment.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "tipping": {
+      "value": "Not required; round up, or about 10% if no service charge",
+      "source": {
+        "url": "https://thethaiger.com/hot-news/tourism/top-ten-tips-to-tipping-in-thailand",
+        "checked": "2026-12-30"
+      }
+    },
+    "water": {
+      "value": "Don't drink tap water; use sealed bottles, skip ice",
+      "source": {
+        "url": "https://www.cdc.gov/yellow-book/hcp/asia/thailand.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "sim": {
+      "value": "Tourist SIM or eSIM (AIS); register it before use",
+      "source": {
+        "url": "https://www.ais.th/en/consumers/package/international/tourist-plan",
+        "checked": "2026-12-30"
+      }
+    },
+    "driving": {
+      "value": "Left",
+      "source": {
+        "url": "https://travel.gc.ca/destinations/thailand",
+        "checked": "2026-12-30"
+      }
+    },
+    "transitCard": {
+      "value": "Tap a Visa or Mastercard at MRT Yellow Line gates",
+      "source": {
+        "url": "https://ebm.co.th/en/ticket-emv/",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxFree": {
+      "value": "VAT refund: 2,000+ baht per shop per day; leave in 60 days",
+      "source": {
+        "url": "https://www.rd.go.th/english/56339.html",
+        "checked": "2026-12-30"
+      }
+    }
+  }
+}
