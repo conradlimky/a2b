@@ -190,7 +190,7 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": ["https://127.0.0.1:3000", "http://localhost:3000/**", "http://localhost:3200/**"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -493,6 +493,28 @@
       // formatted with uppercase keywords, indent 2, max width 180, trailing commas,
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
+    }
+  },
+
+  // The live database (D135). `npx supabase config diff` / `config push` with this ref use these.
+  "remotes": {
+    "production": {
+      "project_id": "ntigyvljugqnnxvpiegm",
+      "auth": {
+        "site_url": "https://a2b-planner.vercel.app",
+        "additional_redirect_urls": ["https://a2b-planner.vercel.app/**", "https://a2b-seven.vercel.app/**"],
+        "minimum_password_length": 8,
+        "email": {
+          "enable_confirmations": true,
+          "max_frequency": "1m0s",
+          "otp_length": 8
+        },
+        // as the project came: only what's above is ours
+        "sms": { "enable_confirmations": true },
+        "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
+      },
+      "db": { "pooler": { "default_pool_size": 15, "max_client_conn": 200 } },
+      "storage": { "vector": { "enabled": false } }
     }
   }
 }

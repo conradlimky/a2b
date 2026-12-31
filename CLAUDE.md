@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D134) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D135) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -18,7 +18,7 @@ A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b
 | Regenerate seed SQL from the TS seeds | `npm run seed:sql` (CI fails if `supabase/seed.sql` is stale) |
 | City packs: rewrite the index after adding or changing a data file (also run by `predev`/`prebuild`; `--check` fails when stale) · check a city or a country guide · screenshots of a city's 3-day trip (server already on :3100) | `npm run citypacks:index` · `node scripts/citypack/check.mjs <city>` / `--country <CC>` / `--table` · `node scripts/citypack/shots.mjs <city>` |
 | Regenerate DB types after a migration | `npm run db:types` |
-| RLS, collaboration, budget, checklist, email-import, rate-limit and notification, guide and journal guards, photo edits, push subscriptions (pgTAP, 144 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
+| RLS, collaboration, budget, checklist, email-import, rate-limit and notification, guide and journal guards, photo edits, push subscriptions (pgTAP, 147 tests) | `npx supabase test db` (`supabase/tests/database/*.test.sql`) |
 | Collaboration and push e2e on the local Supabase stack (opt-in, builds on :3200; push uses `PUSH_PROVIDER=mock`) | `npm run e2e:supabase` |
 | RLS / planner RPC / Trip Log checks | `docker exec -i $(docker ps --filter name=supabase_db_a2b -q) psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/checks/rls_check.sql` (also `planner_check.sql`, `triplog_check.sql`) |
 
@@ -33,6 +33,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Whose accounts (D132): the demo users exist only in builds with `A2B_SAMPLE_TRIP=1` (tests, e2e) and the Supabase seed; `private/account.json` names the owner here (never copy it into a tracked file); Vercel has none. `src/data/fixture/accounts.ts` runs on every load.
 - Explore (D133): one `GuideCard` per city of ours or published guide; `guideGroups` / `stepDays` in `src/features/guides/groups.ts`. Our own guides carry `season`; published ones don't.
 - Data source: `NEXT_PUBLIC_DATA_SOURCE=fixture` (default, demo backend in the browser, no keys) or `supabase` (local stack via `.env.local`). Demo users: you/maya/ken/priya `@a2b.test`; the Supabase seed password is in `scripts/gen-seed-sql.ts`.
+- Live database (D135): the Vercel production site runs on hosted Supabase. A schema change goes live with `npx supabase db push --remote=ntigyvljugqnnxvpiegm` (`--dry-run` first; needs `--yes`) **before** the code that needs it is pushed to `main`; sign-in settings with `config diff` / `config push` and the same `--remote`. It holds real trips: never `db reset` or seed it. New SQL functions are callable by `anon` and `authenticated` until revoked **by name** (`from public, anon, authenticated`). `demoUsers()` must return the same array each time (it is read as a store).
 - Item logic (new place item, move, hours text) is pure in `src/domain/item-ops.ts`; item writes are optimistic via `useAddPlace` / `useUpdateItem` / `useMoveItem` / `useDeleteItem` (cache first, rollback on error). Places UI lives in `src/features/places/` (search hook with 250 ms debounce + session tokens, link/coords parser, Add box, details drawer).
 - Trip-shaping logic (new trip, date changes) is pure in `src/domain/trip-ops.ts` and shared by both backends; Supabase applies it through the `create_trip` / `apply_trip_changes` RPCs. After changing the schema: new migration → `npx supabase db reset` → `npm run db:types`.
 - Pages that need a user wrap their content in `<RequireAuth>` (`src/features/account/`); inside, `useUser()` gives the signed-in user. Render props can't cross from server pages into client components.

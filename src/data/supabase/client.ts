@@ -16,7 +16,8 @@ export function db(): DB {
       "invalid",
       "Supabase isn't configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local.",
     );
-  return (client = createBrowserClient<Database>(url, key));
+  // /auth/callback swaps the link's code for a session itself: a code works once
+  return (client = createBrowserClient<Database>(url, key, { auth: { detectSessionInUrl: false } }));
 }
 
 export function fail(error: PostgrestError | null) {

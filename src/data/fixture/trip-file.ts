@@ -18,7 +18,7 @@ export function checkTripFile(raw: string): { file: TripFile; replaces: string |
   return file && { file, replaces: s.trips.find((t) => t.trip.id === file.bundle.trip.id)?.trip.title ?? null };
 }
 
-export function openTripFile(f: TripFile): void {
+export function openTripFile(f: TripFile): string {
   const s = load();
   const id = f.bundle.trip.id;
   const old = s.trips.find((t) => t.trip.id === id);
@@ -31,4 +31,5 @@ export function openTripFile(f: TripFile): void {
     trips: old ? s.trips.map((t) => (t === old ? b : t)) : [...s.trips, b],
     journals: { ...s.journals, [id]: { ...f.journal, shareToken: s.journals?.[id]?.shareToken ?? null } },
   }, [id]);
+  return id;
 }

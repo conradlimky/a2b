@@ -43,6 +43,9 @@ const authError = (e: { message: string } | null) => {
   if (e) throw new RepoError("invalid", e.message);
 };
 
+/** one list for good: React reads it as a store, and a new one each time would never settle */
+const NO_USERS: AuthUser[] = [];
+
 const auth: AuthApi = {
   kind: "supabase",
   async accessToken() {
@@ -95,7 +98,7 @@ const auth: AuthApi = {
   async signOut() {
     authError((await db().auth.signOut()).error);
   },
-  demoUsers: () => [],
+  demoUsers: () => NO_USERS,
 };
 
 const repo: TripRepository = {

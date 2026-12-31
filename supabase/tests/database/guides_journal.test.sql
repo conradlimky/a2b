@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(21);
+select plan(24);
 
 create function pg_temp.claims(p_email text) returns text language sql as $$
   select json_build_object('sub', id::text, 'role', 'authenticated')::text from auth.users where email = p_email
@@ -27,6 +27,9 @@ set local role authenticated;
 select matches(public.publish_guide(current_setting('a2b.seoul')::uuid, 'Seventeen winter days'), '^winter-by-the-han-river-[0-9a-f]{6}$',
   'the owner publishes; the slug comes from the title');
 select is((select day_count from public.guides where trip_id = current_setting('a2b.seoul')::uuid), 17, 'all 17 days');
+select throws_ok($$select public.guide_content(current_setting('a2b.seoul')::uuid)$$, '42501', null, 'nobody signed in builds a guide directly, not even its owner');
+select is(has_function_privilege('anon', 'public.set_trip_sharing(uuid, boolean)', 'execute'), false, 'signed out, sharing can''t be changed');
+select is(has_function_privilege('anon', 'public.get_shared_trip(text)', 'execute'), true, 'signed out, a shared link still opens');
 select is((select stop_count from public.guides where trip_id = current_setting('a2b.seoul')::uuid),
   (select count(*)::int from public.items i join public.day_plans p on p.id = i.day_plan_id
     where i.trip_id = current_setting('a2b.seoul')::uuid and p.is_primary and i.type = 'place' and i.reservation_id is null),

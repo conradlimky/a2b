@@ -25,6 +25,9 @@ const TOYS: Toy[] = [
 const safeNext = (n: string | null) =>
   n && n.startsWith("/") && !n.startsWith("//") ? n : "/";
 
+/** the local stack catches its emails in Mailpit instead of sending them */
+const LOCAL_MAIL = /127\.0\.0\.1|localhost/.test(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+
 const NO_USERS: AuthUser[] = [];
 const noSubscribe = () => () => {};
 
@@ -104,12 +107,12 @@ function EmailForm({ onDone }: { onDone: () => void }) {
       } else if (mode === "signUp") {
         const r = await auth().signUp(email, password, name);
         if (r.confirmEmail)
-          setNotice(`${t("confirmSent", { email })} ${t("localMail")}`);
+          setNotice(`${t("confirmSent", { email })}${LOCAL_MAIL ? ` ${t("localMail")}` : ""}`);
         else onDone();
       } else {
         await auth().sendMagicLink(email, `${location.origin}/auth/callback`);
         if (fixture) onDone();
-        else setNotice(`${t("linkSent", { email })} ${t("localMail")}`);
+        else setNotice(`${t("linkSent", { email })}${LOCAL_MAIL ? ` ${t("localMail")}` : ""}`);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : String(err));
