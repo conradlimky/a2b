@@ -2,7 +2,7 @@
 
 ## City packs (D123–D131): status, 31 Dec 2026 — PAUSED, waiting for the owner
 
-On `main` and live since 31 Dec 2026. **Do not start research again until the owner says so** (weekly usage hit 99% on 30 Dec during batch 1; one city costs roughly 2 million agent tokens). Before any batch: `claude -p "/usage" --strict-mcp-config --no-session-persistence | grep '^Current'`, and nothing new at 95% or more.
+On `main` and live since 31 Dec 2026. **On hold until the owner says "resume ultracode"** (weekly usage hit 99% on 30 Dec during batch 1; one city costs roughly 2 million agent tokens). Before any batch: `claude -p "/usage" --strict-mcp-config --no-session-persistence | grep '^Current'`, and nothing new at 95% or more.
 
 - **Finished and committed**: the app works for any city (lazy packs, fares as tables, pack places and built-in 1/3/5-day plans, per-day city, per-city landmarks, travel-guide card; `npm run check` green, 622 tests); **Tokyo** complete (76 places, plans, 8 landmarks, checked); **all 20 country guides** (CN HK ID JP KR MY TH TW VN PH MO KH AU GB FR IT ES NL AE US), each re-checked.
 - **Half-done, committed as work in progress** (batch 1 was stopped at about 40 minutes):
