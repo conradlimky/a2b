@@ -513,7 +513,11 @@
         "sms": { "enable_confirmations": true },
         "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
       },
-      "db": { "pooler": { "default_pool_size": 15, "max_client_conn": 200 } },
+      "db": {
+        // real trips live here: never the demo accounts and trips, not even through the GitHub link
+        "seed": { "enabled": false, "sql_paths": [] },
+        "pooler": { "default_pool_size": 15, "max_client_conn": 200 }
+      },
       "storage": { "vector": { "enabled": false } }
     }
   }
