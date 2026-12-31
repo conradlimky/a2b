@@ -18,7 +18,7 @@ On `main` and live since 31 Dec 2026. **On hold until the owner says "resume ult
 ## Status
 - **City packs (D123–D131)**: code and Tokyo done, other cities paused, 31 Dec 2026. See "City packs" below; order and what's left in `PLAN.md` §9.
 - **31 Dec 2026**: demo accounts only in tests (D132); one guide card with a day slider and season toggle (D133); "+" adds a place by name alone (D134); price and shop fields on bought things. **Major, open: place search is refused on `vercel.app`** (`PLAN.md` §7).
-- **31 Dec 2026**: the live site keeps trips online in hosted Supabase (D135), so phone and laptop show the same trips; a trip file opens into an online account. Open: friends can't get sign-up emails until an SMTP service is added.
+- **31 Dec 2026**: the live site keeps trips online in hosted Supabase (D135), so phone and laptop show the same trips; a trip file opens into an online account. GitHub and Vercel are connected to the Supabase project (`a2b`); the owner's trip is in. Open: friends can't get sign-up emails until an SMTP service is added.
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
 - **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).
