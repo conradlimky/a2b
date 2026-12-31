@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D135) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D136) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -102,6 +102,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Things on lists (D101, D102): the suitcase (`src/features/packing/`) and the cart (`src/features/shopping/`) are views of checklists: `packingLists`/`shoppingLists`, `slotOf`, `parseCount` in `src/domain/packing.ts`; shared list writes `useGoodsList`, models by name `goodFor`/`tintFor` and `makeThing` in `src/features/goods/`. New kind of thing → a rule in `goods.ts` and, for shops and prices, an entry in `src/providers/shopping/guide.ts` (`src` when the price has a source; patterns match from the start of a word, end them with `\b` when needed).
 - **Lists in a hand-made order are dragged** (owner's rule): wrap rows in `SortableList` / `SortableRow` (`src/components/SortableList.tsx`: grip for the mouse, `LONG_PRESS_MS` press on touch, keyboard, announcements) and save with a fractional key (`move` in `useGoodsList`). Lists ordered by date, place or size keep that order.
 - **Whatever a person typed in can be renamed and deleted where it's shown** (D117): `RenameButton` + `NameInput` from `src/components/Rename.tsx`. From a dropdown menu, open the field in `onCloseAutoFocus` (with `preventDefault`), or the closing menu takes the focus back. A field with `data-own-escape` keeps Escape from closing the stop's drawer.
+- A new country or city always comes with its shopping guide and shop branches (D136, `docs/city-packs/SPEC.md`); never add a price without a source.
 - Shopping advice (D115): pure `neededFor` / `onTheWay` / `shopRun` (fewest shops for the whole list, D122; shown by `src/features/today/OnTheWay.tsx`) in `src/features/shopping/advice.ts`; shop places in a pack's optional `shops.json` (loaded with the pack, read with `shopBranches()` from `src/city-packs/shops.ts`; OpenStreetMap, not every branch: never write "nearest"); hire prices in the shopping guide (`hire(place)`).
 - A bought thing's price and shop are typed on its card only (`src/features/shopping/OwnFields.tsx`; a row shows them as text). In a shopping row and on its card, tapping the name renames it; the row's pencil opens the card (viewers tap the name). They are saved as `amount` / `currency` and `shop`, free text.
 - Product links (D116): `ProductLink` on a list item, always through `cleanLink()` (`src/domain/product-link.ts`) before it's shown or saved; `providers().preview` → `/api/preview` → `src/server/link-preview.ts` (public https only, checked at connect time: keep that when editing). A picture is an https address or a small `data:` JPEG of your own.

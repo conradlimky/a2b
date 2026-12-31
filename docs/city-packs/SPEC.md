@@ -1,4 +1,4 @@
-# City packs and country guides: data contract (D123–D131)
+# City packs, country guides and shopping guides: data contract (D123–D131, D136)
 
 This is what every research, checking, art and code agent works to. If something here is wrong, fix this file in the same commit. Reader maps of the code as it stood before this work are in `tmp/citypacks/map/*.md` (not tracked).
 
@@ -18,8 +18,9 @@ src/city-packs/data/<city>/pack.json          facts about the city
 src/city-packs/data/<city>/places.json        60+ places
 src/city-packs/data/<city>/itineraries.json   1, 3 and 5 days
 src/city-packs/data/<city>/check.json         what the checker changed (see below)
-src/city-packs/data/<city>/shops.json         optional: { source, branches: { "<shop name>": [[lat, lng], …] } }, the chains named in src/providers/shopping/guide.ts
+src/city-packs/data/<city>/shops.json         { source, branches: { "<shop name>": [[lat, lng], …] } }, the shops named in the country's shopping guide (D136)
 src/country-guides/data/<CC>.json             holidays, local apps, essentials (CC = ISO code, upper case)
+src/country-guides/shopping/<CC>.json         shopping guide: shops, prices, tips, refund, hire (D136; planned, no file or loader yet)
 art/cities/<city>.py → public/models/cities/<city>.glb   5–8 landmarks
 ```
 `<city>` is the id in `src/lib/cities.ts` (lower case, no spaces: `tokyo`, `hongkong`, `kualalumpur`).
@@ -150,6 +151,26 @@ A plan must be possible: each stop inside its opening hours for every allowed st
 }
 ```
 Each `value` is ≤ 60 characters. 12–25 apps per country, the ones locals really use first; include the worldwide ones (Google Maps, Grab, Uber) only where they are what people there use.
+
+## Shopping guide: `src/country-guides/shopping/<CC>.json` (D136)
+Every country we add, now or later, gets one, and every city gets its `shops.json`. Until the first is written, Korea and Japan live in `src/providers/shopping/guide.ts`, where 40 of the 47 price ranges are estimates without a source.
+```jsonc
+{
+  "code": "JP", "currency": "JPY", "checked": "2026-12-30",
+  "refund": { "min": 5000, "how": ["≤ 2 short lines, ours"], "source": {…} },   // or null; must agree with the country guide's taxFree
+  "shops": { "donki": { "name": "Don Quijote", "local": "ドン・キホーテ", "source": {…} } },   // the chain's own page
+  "entries": [ {
+    "id": "sheet-mask",
+    "match": "sheet ?masks?|face ?masks?",   // regex source, read from the start of a word, case ignored; end with \\b when needed
+    "shops": ["donki"],                       // 1–3 ids from "shops" that really sell it
+    "price": { "low": 300, "high": 1800, "per": "a pack", "source": {…} },   // null without a page that shows it: NEVER an estimate
+    "deals": [ { "text": "≤ 80 characters, ours", "source": {…} } ]
+  } ],
+  "hire": [ { "match": "konjiam", "notes": ["…"], "price": { "amount": 55000, "per": "6 h: …", "source": {…} }, "source": {…} } ]
+}
+```
+At least 25 entries: beauty, medicine, clothes and shoes, outdoor and winter gear (where people go for it), snacks and drinks, electronics, stationery, souvenirs, and what that country is known for. The first entry that matches wins, so the narrow ones go first. A price is what shops there charge today, from the shop's or maker's own page, else a dated price survey or article.
+A city's `shops.json` gives branches (OpenStreetMap, through `geocode.mjs`) of the shops in its country's guide, near where visitors go; it needn't have every branch, so the app never says "nearest".
 
 ## check.json (written by the checker, never by the researcher)
 ```jsonc

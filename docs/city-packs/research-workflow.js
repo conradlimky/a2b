@@ -2,7 +2,7 @@ export const meta = {
   name: 'city-pack-research',
   description: 'Research, check and model city packs and country guides to docs/city-packs/SPEC.md',
   phases: [
-    { title: 'Research', detail: 'facts, places and landmark models per city; country guides' },
+    { title: 'Research', detail: 'facts, places, shop branches and landmark models per city; country and shopping guides' },
     { title: 'Assemble', detail: 'merge places, write 1/3/5-day itineraries' },
     { title: 'Check', detail: 'a separate agent re-checks every fact, time and coordinate' },
     { title: 'Seal', detail: 'apply corrections, re-check itineraries, write check.json' },
@@ -10,7 +10,8 @@ export const meta = {
 }
 const ROOT = '/Users/conradlimky/Desktop/projects/a2b'
 const TODAY = '2026-12-30'
-const { cities = [], countries = [], template = false } = args
+// shopping = the countries whose shopping guide (D136) is to be written: every country with a city in this run that has none yet
+const { cities = [], countries = [], shopping = [], template = false } = args
 
 const RULES = `You are one of several agents building "city packs" for A2B, a trip planner, in ${ROOT} (work there; other agents are writing other files in the same folder right now).
 FIRST read ${ROOT}/docs/city-packs/SPEC.md completely: it is the contract for every file you write.
@@ -74,7 +75,7 @@ YOUR TASK for ${c.name} (${c.id}), in ${ROOT}/src/city-packs/data/${c.id}/:
 const checkPackPrompt = (c) => `${RULES}
 
 YOU ARE THE CHECKER, a different agent from the one who researched this. Do not trust its sources: for each fact open the official page yourself (find it yourself if the given link is weak, dead or not official).
-YOUR TASK: re-check every fact in ${ROOT}/src/city-packs/data/${c.id}/pack.json for ${c.name}: each fare number and band (transit, taxi incl. night surcharge hours, bike), each rush window, the 12 months of normals (compare at least hi and lo for every month against the weather service's table), blossom months, every event's date/time/place for the right year, last trains, line names/colours, the centre and radius (is anything important outside? does it swallow another big city?), and any local holidays.
+YOUR TASK: re-check every fact in ${ROOT}/src/city-packs/data/${c.id}/pack.json for ${c.name}: each fare number and band (transit, taxi incl. night surcharge hours, bike), each rush window, the 12 months of normals (compare at least hi and lo for every month against the weather service's table), blossom months, every event's date/time/place for the right year, last trains, line names/colours, the shop branches in shops.json beside it (each chain really has a shop there; use "file": "shops.json" for these), the centre and radius (is anything important outside? does it swallow another big city?), and any local holidays.
 Do NOT edit pack.json. Write ${ROOT}/src/city-packs/data/${c.id}/check.pack.json: { "corrected": [ { "file": "pack.json", "id": "<json path, e.g. fares.taxi.bands[0].flag>", "field": "<short name>", "was": <old>, "now": <new>, "source": "<url>" } ], "blanked": [ { "file": "pack.json", "field": "<json path>", "why": "<why it cannot be confirmed>" } ], "confirmed": <how many facts you confirmed unchanged>, "notes": "<anything the next agent must know>" }.
 "blanked" is for facts you could not confirm on any official page (they will be set to null) — be strict: a fact only stays if you saw it.`
 
@@ -92,7 +93,7 @@ Be strict: hours or a price you could not see on an official page today are "bla
 const sealPrompt = (c) => `${RULES}
 
 YOUR TASK for ${c.name} (${c.id}), in ${ROOT}/src/city-packs/data/${c.id}/: the checkers have written check.pack.json, check.places1.json and check.places2.json (any that is missing means that checker failed: say so in your report and carry on).
-1. Apply every "corrected" entry to pack.json / places.json (keep the data in the spec's shape; add the checker's source to that fact's sources with checked ${TODAY}), set every "blanked" fact to null (remove a blanked event from the list), and remove "removed" places. If places.json then has fewer than 60 places, research and add replacements under the rules (these new ones you must verify carefully yourself).
+1. Apply every "corrected" entry to pack.json / places.json / shops.json (keep the data in the spec's shape; add the checker's source to that fact's sources with checked ${TODAY}), set every "blanked" fact to null (remove a blanked event from the list), and remove "removed" places. If places.json then has fewer than 60 places, research and add replacements under the rules (these new ones you must verify carefully yourself).
 2. Re-run node scripts/citypack/check.mjs ${c.id} --blanks and repair itineraries.json so every plan is still possible (changed hours, removed places); set "checked" to ${TODAY}.
 3. Write check.json exactly as the spec says: { "city": "${c.id}", "checked": "${TODAY}", "corrected": [...all three lists joined...], "blanked": [...joined, plus removed places as { "file": "places.json", "field": "<id>", "why": … }], "confirmed": <sum> }. Then delete check.pack.json, check.places1.json, check.places2.json.
 4. The final command must print OK: node scripts/citypack/check.mjs ${c.id} --blanks
@@ -113,11 +114,41 @@ YOU ARE THE CHECKER, a different agent from the researcher. Re-check ${ROOT}/src
 You MAY edit the file directly (you are the only one writing it now). Also write ${ROOT}/src/country-guides/checks/${g.cc}.json: { "country": "${g.cc}", "checked": "${TODAY}", "corrected": [ { "field": "…", "was": …, "now": …, "source": "…" } ], "blanked": [ { "field": "…", "why": "…" } ], "confirmed": <n> }.
 Finish with node scripts/citypack/check.mjs --country ${g.cc} --blanks printing OK. Report corrected=<n> blanked=<n> ok=<true|false>.`
 
+const shoppingPrompt = (g) => `${RULES}
+
+YOUR TASK: write ${ROOT}/src/country-guides/shopping/${g.cc}.json, the shopping guide for ${g.name}, exactly in the SPEC's "Shopping guide" shape (at least 25 entries).
+- Shops: the chains and markets visitors and locals really use for each kind of thing, each with its own page as source.
+- Prices: only from a page you read today that shows them. No page, no price: null. Do NOT estimate, and do not carry over the ranges in ${ROOT}/src/providers/shopping/guide.ts, which are mostly estimates (its shops, trigger words and sourced prices are a starting point for KR and JP; re-check them).
+- Deals, refund and hire (ski, hiking, traditional dress and the like, at named places): sourced, or left out.
+- Test your "match" patterns on ten ordinary product names each way: what should match does, and things like "slippers" don't match "lip".
+Finish by validating the file is JSON. Report entries=<n> priced=<n> null=<n>.`
+
+const shoppingCheckPrompt = (g) => `${RULES}
+
+YOU ARE THE CHECKER, a different agent from the researcher. Re-check ${ROOT}/src/country-guides/shopping/${g.cc}.json (${g.name}) against pages you open yourself: every price range, shop, deal, hire price and the refund rule (it must agree with ${ROOT}/src/country-guides/data/${g.cc}.json). Set to null any price you could not see on a page; remove a shop that has closed or doesn't sell the thing.
+You MAY edit the file directly. Also write ${ROOT}/src/country-guides/checks/${g.cc}.shopping.json in the same shape as the country guide's check file. Report corrected=<n> blanked=<n> priced=<n>.`
+
+const shopsPrompt = (c) => `${RULES}
+
+YOUR TASK: write ${ROOT}/src/city-packs/data/${c.id}/shops.json for ${c.name}: branches of the shops named in ${ROOT}/src/country-guides/shopping/${c.cc}.json, in the shape of ${ROOT}/src/city-packs/data/seoul/shops.json. Use each shop's exact "name". Coordinates only through geocode.mjs (--near ${c.lat},${c.lng}); up to 8 branches a chain, in the areas visitors go to; leave out a chain with none in the city. If the country has no shopping guide, write nothing and say so.`
+
+// a city's branches need its country's shopping guide first
+const shoppingRun = async (g) => {
+  await agent(shoppingPrompt(g), { label: `shopping:${g.cc}`, phase: 'Research' })
+  const report = await agent(shoppingCheckPrompt(g), { label: `check-shopping:${g.cc}`, phase: 'Check' })
+  return { shopping: g.cc, report }
+}
+const shoppingDone = new Map(shopping.map((g) => [g.cc, shoppingRun(g).catch((e) => ({ shopping: g.cc, report: `failed: ${e.message}` }))]))
+
 const cityRun = async (c) => {
   await parallel([
     () => agent(packPrompt(c), { label: `facts:${c.id}`, phase: 'Research' }),
     () => agent(placesPrompt(c, 'a'), { label: `places-a:${c.id}`, phase: 'Research' }),
     () => agent(placesPrompt(c, 'b'), { label: `places-b:${c.id}`, phase: 'Research' }),
+    async () => {
+      await shoppingDone.get(c.cc)
+      return agent(shopsPrompt(c), { label: `shops:${c.id}`, phase: 'Research' })
+    },
     ...(c.art === false ? [] : [() => agent(artPrompt(c), { label: `art:${c.id}`, phase: 'Research' })]),
   ])
   await agent(assemblePrompt(c), { label: `assemble:${c.id}`, phase: 'Assemble' })
@@ -134,5 +165,5 @@ const guideRun = async (g) => {
   const report = await agent(guideCheckPrompt(g), { label: `check-guide:${g.cc}`, phase: 'Check' })
   return { country: g.cc, report }
 }
-const out = await parallel([...cities.map((c) => () => cityRun(c)), ...countries.map((g) => () => guideRun(g))])
+const out = await parallel([...cities.map((c) => () => cityRun(c)), ...countries.map((g) => () => guideRun(g)), ...[...shoppingDone.values()].map((p) => () => p)])
 return out
