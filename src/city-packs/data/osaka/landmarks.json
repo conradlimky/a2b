@@ -1,0 +1,10 @@
+[
+  {"match": "(osaka[- ]?j[oō]\\b|osaka castle)(?![- ]?hall)|大阪城(?!ホール)", "part": "osakaCastle", "room": 1.45, "name": "Osaka Castle"},
+  {"match": "ts[uū]tenkaku|\\bshinsekai\\b|通天閣|新世界", "part": "tsutenkaku", "room": 1.15, "name": "Tsutenkaku"},
+  {"match": "umeda sky|floating garden|k[uū]ch[uū] teien|梅田スカイビル|空中庭園", "part": "umedaSky", "room": 1.25, "name": "Umeda Sky Building"},
+  {"match": "d[oō]t[oō]n?bori|dotombori|ebisu[- ]?bashi|\\bglico\\b|道頓堀|戎橋", "part": "dotonbori", "room": 1.3, "name": "Dotonbori"},
+  {"match": "kaiy[uū]kan|osaka aquarium|海遊館", "part": "kaiyukan", "room": 1.3, "name": "Osaka Aquarium Kaiyukan"},
+  {"match": "abeno harukas|\\bharukas\\b|あべのハルカス", "part": "abenoHarukas", "room": 1.15, "name": "Abeno Harukas"},
+  {"match": "sumiyoshi[- ]?(taisha|grand shrine|shrine)|住吉大社", "part": "sumiyoshiTaisha", "room": 1.4, "name": "Sumiyoshi Taisha"},
+  {"match": "universal studios|\\busj\\b|super nintendo world|ユニバーサル", "part": "universalStudios", "room": 1.2, "name": "Universal Studios Japan"}
+]

@@ -22,7 +22,8 @@ function read(path) {
 }
 const key = (id) => (/^[a-z_$][\w$]*$/i.test(id) ? id : JSON.stringify(id));
 
-const cities = list(CITY).filter((id) => existsSync(join(CITY, id, "pack.json")));
+// A city reaches the app only once the checker has been through it (check.json); Seoul predates that.
+const cities = list(CITY).filter((id) => existsSync(join(CITY, id, "pack.json")) && (id === "seoul" || existsSync(join(CITY, id, "check.json"))));
 const has = (file) => cities.filter((id) => existsSync(join(CITY, id, file)));
 const guides = list(COUNTRY).filter((f) => /^[A-Z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2));
 

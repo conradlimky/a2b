@@ -1,0 +1,10 @@
+[
+  { "match": "sky ?100( hong kong)?( observation deck)?|international commerce cent(re|er)|\\bICC\\b|天際100|環球貿易廣場", "part": "sky100", "room": 1.15, "name": "Sky100" },
+  { "match": "bank of china( tower)?|\\bBOC tower\\b|中銀大廈|中银大厦", "part": "bankOfChina", "room": 1.15, "name": "Bank of China Tower" },
+  { "match": "tian tan( buddha)?|big buddha|giant buddha|ngong ping( 360| village| piazza)?|po lin( monastery)?|天壇大佛|昂坪|寶蓮", "part": "bigBuddha", "room": 1.45, "name": "Tian Tan Buddha" },
+  { "match": "wong tai sin( temple)?|sik sik yuen( wong tai sin temple)?|黃大仙|黄大仙", "part": "wongTaiSin", "room": 1.4, "name": "Wong Tai Sin Temple" },
+  { "match": "((central|tsim sha tsui|wan chai|tst) )?star ferry( pier| terminal)?( \\([^)]*\\))?|天星小輪|天星碼頭", "part": "starFerry", "room": 1.45, "name": "Star Ferry" },
+  { "match": "((tsim sha tsui|tst|kowloon[- ]canton railway|former kowloon[- ]canton railway) )?clock tower|鐘樓|钟楼", "part": "clockTower", "room": 1.15, "name": "Clock Tower" },
+  { "match": "victoria peak|(the )?peak tower|(the )?peak tram( (lower|upper|central|garden road) (terminus|station))?|sky terrace( 428)?|\\bthe peak\\b|太平山|山頂", "part": "peakTower", "room": 1.35, "name": "Victoria Peak" },
+  { "match": "victoria harbou?r|aqua ?luna|dukling|\\bjunk\\b( boat)?|symphony of lights|avenue of stars|tsim sha tsui promenade|維多利亞港|维多利亚港|星光大道", "part": "junk", "room": 1.4, "name": "Victoria Harbour" }
+]

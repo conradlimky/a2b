@@ -59,3 +59,4 @@ tmp/
 
 # the owner's own trip: only this computer's dev build carries it (next.config.ts)
 /private/
+__pycache__/

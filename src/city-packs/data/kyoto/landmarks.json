@@ -1,0 +1,9 @@
+[
+  { "match": "fushimi[ -]?inari|senbon[ -]?torii|thousand torii|伏見稲荷", "part": "fushimiInari", "room": 1.35, "name": "Fushimi Inari Taisha" },
+  { "match": "kinkaku[ -]?ji|golden pavilion|rokuon[ -]?ji|金閣", "part": "kinkakuji", "room": 1.35, "name": "Kinkaku-ji" },
+  { "match": "kiyomizu([ -]?dera)?( temple)?|清水寺", "part": "kiyomizudera", "room": 1.45, "name": "Kiyomizu-dera" },
+  { "match": "kyoto tower|京都タワー", "part": "kyotoTower", "room": 1.15, "name": "Kyoto Tower" },
+  { "match": "\\bt[oō]-?ji\\b( temple| pagoda)?|ky[oō]-?[oō]-?gokoku-?ji|東寺", "part": "toji", "room": 1.15, "name": "To-ji" },
+  { "match": "(arashiyama |sagano )?bamboo (grove|forest|path)|\\bchikurin\\b|竹林", "part": "bambooGrove", "room": 1.35, "name": "Arashiyama Bamboo Grove" },
+  { "match": "nij[oō][ -]?j[oō]|nij[oō] castle|二条城", "part": "nijoCastle", "room": 1.35, "name": "Nijo Castle" }
+]

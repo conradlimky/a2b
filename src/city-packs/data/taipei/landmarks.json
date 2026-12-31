@@ -1,0 +1,10 @@
+[
+  { "match": "taipei\\s*101|台北\\s*101|臺北\\s*101", "part": "taipei101", "room": 1.15, "name": "Taipei 101" },
+  { "match": "chiang\\s*kai[- ]?shek\\s+memorial(\\s+hall)?|\\bcks\\s+memorial(\\s+hall)?|liberty\\s+square|中正紀念堂|自由廣場", "part": "chiangKaiShek", "room": 1.35, "name": "Chiang Kai-shek Memorial Hall" },
+  { "match": "national\\s+palace\\s+museum|故宮(博物院)?|故宫", "part": "palaceMuseum", "room": 1.45, "name": "National Palace Museum" },
+  { "match": "((mengjia|monga|bangka|wanhua)\\s+)?(long|lung)\\s*shan\\s+temple|龍山寺", "part": "longshan", "room": 1.4, "name": "Longshan Temple" },
+  { "match": "(the\\s+)?grand\\s+hotel(\\s+taipei)?\\b|yuanshan\\s+grand\\s+hotel|圓山大飯店", "part": "grandHotel", "room": 1.4, "name": "The Grand Hotel" },
+  { "match": "(the\\s+)?(ximen\\s+)?\\bred\\s+house\\b(\\s+theat(er|re))?|西門紅樓", "part": "redHouse", "room": 1.45, "name": "The Red House" },
+  { "match": "elephant\\s+(mountain|mt\\.?|hill|peak|trail)|\\bxiangshan\\b(\\s+(hiking\\s+)?trail)?|象山", "part": "elephantMountain", "room": 1.4, "name": "Elephant Mountain" },
+  { "match": "\\bjiu\\s*fen\\b(\\s+old\\s+street)?|\\bchiufen\\b|九份(老街)?|a-?mei\\s+tea\\s*house|shuqi\\s+road", "part": "jiufen", "room": 1.35, "name": "Jiufen" }
+]

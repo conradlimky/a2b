@@ -1,0 +1,509 @@
+{
+  "id": "taipei",
+  "name": "Taipei",
+  "countryCode": "TW",
+  "center": {
+    "lat": 25.04772,
+    "lng": 121.51712
+  },
+  "radiusKm": 36,
+  "timezone": "Asia/Taipei",
+  "currency": "TWD",
+  "areas": [
+    "Taipei",
+    "New Taipei",
+    "Keelung"
+  ],
+  "checked": "2026-12-30",
+  "holidays": {
+    "dates": {},
+    "source": null
+  },
+  "rush": [
+    {
+      "key": "metro",
+      "short": "Taipei Metro",
+      "name": "Taipei Metro, Bannan Line service page: weekday peak hours",
+      "am": [
+        420,
+        540
+      ],
+      "pm": [
+        1020,
+        1170
+      ],
+      "source": {
+        "url": "https://english.metro.taipei/cp.aspx?n=7CD020ABBEA76F02&s=1C44C7A14AE7DB3B",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "normals": [
+    {
+      "key": "cwa",
+      "short": "CWA",
+      "name": "Central Weather Administration 1991–2020 monthly means, Taipei station; wet days are days with 0.1 mm or more; no snow-day figure is published",
+      "source": {
+        "url": "https://www.cwa.gov.tw/V8/E/C/Statistics/MonthlyMean/MOD/Taiwan_meantxmax.html",
+        "checked": "2026-12-30"
+      },
+      "loSource": {
+        "url": "https://www.cwa.gov.tw/V8/E/C/Statistics/MonthlyMean/MOD/Taiwan_meantxmin.html",
+        "checked": "2026-12-30"
+      },
+      "wetDaysSource": {
+        "url": "https://www.cwa.gov.tw/V8/E/C/Statistics/MonthlyMean/MOD/Taiwan_precpday.html",
+        "checked": "2026-12-30"
+      },
+      "thresholdSource": {
+        "url": "https://www.cwa.gov.tw/V8/E/C/Statistics/monthlydata.html",
+        "checked": "2026-12-30"
+      },
+      "months": {
+        "1": {
+          "hi": 19.4,
+          "lo": 14.2,
+          "wetDays": 13.5,
+          "snowDays": null
+        },
+        "2": {
+          "hi": 20.3,
+          "lo": 14.4,
+          "wetDays": 12.9,
+          "snowDays": null
+        },
+        "3": {
+          "hi": 22.7,
+          "lo": 16.0,
+          "wetDays": 14.5,
+          "snowDays": null
+        },
+        "4": {
+          "hi": 26.4,
+          "lo": 19.3,
+          "wetDays": 14.4,
+          "snowDays": null
+        },
+        "5": {
+          "hi": 29.7,
+          "lo": 22.6,
+          "wetDays": 14.8,
+          "snowDays": null
+        },
+        "6": {
+          "hi": 32.7,
+          "lo": 25.1,
+          "wetDays": 15.6,
+          "snowDays": null
+        },
+        "7": {
+          "hi": 34.8,
+          "lo": 26.6,
+          "wetDays": 12.0,
+          "snowDays": null
+        },
+        "8": {
+          "hi": 34.2,
+          "lo": 26.4,
+          "wetDays": 14.6,
+          "snowDays": null
+        },
+        "9": {
+          "hi": 31.5,
+          "lo": 25.0,
+          "wetDays": 13.4,
+          "snowDays": null
+        },
+        "10": {
+          "hi": 27.6,
+          "lo": 22.4,
+          "wetDays": 12.7,
+          "snowDays": null
+        },
+        "11": {
+          "hi": 24.8,
+          "lo": 19.7,
+          "wetDays": 12.3,
+          "snowDays": null
+        },
+        "12": {
+          "hi": 21.0,
+          "lo": 16.0,
+          "wetDays": 12.6,
+          "snowDays": null
+        }
+      }
+    }
+  ],
+  "blossomMonths": {
+    "months": [
+      2,
+      3
+    ],
+    "source": {
+      "url": "https://www.flowersfestival.taipei/article.html?id=20",
+      "checked": "2026-12-30"
+    }
+  },
+  "events": [
+    {
+      "date": "2026-12-31",
+      "from": 1140,
+      "to": 1620,
+      "lat": 25.04104,
+      "lng": 121.5661,
+      "radiusKm": 1.5,
+      "title": "Taipei New Year's Eve countdown party, Xinyi",
+      "short": "NYE countdown",
+      "detail": "The city's countdown concert in front of City Hall runs from 19:00 to 03:00 with roads around it closed in three stages; some exits at Taipei City Hall, Sun Yat-sen Memorial Hall and Taipei 101 stations shut during the evening.",
+      "sources": [
+        {
+          "url": "https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&sms=72544237BBE4C5F6&s=E65F3A6276655636",
+          "checked": "2026-12-30",
+          "says": "The party is on 31 December 2026 from 19:00 to 03:00 on 1 January, with three stages of road control in Xinyi District"
+        },
+        {
+          "url": "https://www.metro.taipei/News_Content.aspx?n=30CCEFD2A45592BF&s=1BD03F198AB6D4DA&sms=72544237BBE4C5F6",
+          "checked": "2026-12-30",
+          "says": "The party is on the plaza in front of Taipei City Hall; the metro runs 42 hours without closing from 06:00 on 31 December, and named station exits close from 21:30"
+        },
+        {
+          "url": "https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&sms=72544237BBE4C5F6&s=9DF8DC87755C2B4E",
+          "checked": "2026-12-30",
+          "says": "Taipei City Hall Bus Station is closed to boarding from 19:00 on 31 December until 04:00 on 1 January"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "from": 0,
+      "to": 900,
+      "lat": 25.04001,
+      "lng": 121.51199,
+      "radiusKm": 1,
+      "title": "New Year's Day flag-raising ceremony, Presidential Office",
+      "short": "Flag raising",
+      "detail": "Roads around the Presidential Office are closed in stages until 15:00 for the New Year's Day flag-raising, and 39 bus routes are diverted; the page does not give the ceremony's own hour.",
+      "sources": [
+        {
+          "url": "https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&sms=72544237BBE4C5F6&s=78C22882D7529FE3",
+          "checked": "2026-12-30",
+          "says": "Roads around the Presidential Office are controlled from 10:00 on 29 December 2026 to 15:00 on 1 January 2027 for the flag-raising ceremony; 39 bus routes detour"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "from": 450,
+      "to": 550,
+      "lat": 25.04104,
+      "lng": 121.5661,
+      "radiusKm": 1.5,
+      "title": "Taipei New Year's Day flag-raising run",
+      "short": "New Year run",
+      "detail": "Ren'ai Road Section 4 between Yixian Road and Dunhua South Road is closed from 07:30 to 09:10 for the city's New Year's Day run, and 14 bus routes are diverted.",
+      "sources": [
+        {
+          "url": "https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&sms=72544237BBE4C5F6&s=5F7A6CD36D073E43",
+          "checked": "2026-12-30",
+          "says": "Traffic control on Ren'ai Road Section 4 from 07:30 to 09:10 on Friday 1 January 2027 for the run; 14 bus routes affected"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "from": 300,
+      "to": 570,
+      "lat": 25.04001,
+      "lng": 121.51199,
+      "radiusKm": 2,
+      "title": "Standard Chartered Taipei Charity Marathon",
+      "short": "Charity marathon",
+      "detail": "Runners set off from the Presidential Office from 05:00 (the last, 3 km, start is at 09:30) and finish at Dajia Riverside Park, so roads between the two are closed through the morning; the organiser gives closure hours only as images.",
+      "sources": [
+        {
+          "url": "https://www.scbmarathon.com/rules-and-regulations.html",
+          "checked": "2026-12-30",
+          "says": "Race day is 10 January 2027; starts at 05:00 (marathon), 05:20 (half), 06:15 (12 km) and 09:30 (3 km); venue at the Presidential Office, finish at Dajia Riverside Park"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "from": 540,
+      "to": 1020,
+      "lat": 25.05452,
+      "lng": 121.61731,
+      "radiusKm": 1,
+      "title": "Taipei Game Show 2027, Thursday",
+      "short": "Game Show",
+      "detail": "The game fair's public zone is open 09:00 to 17:00 at Nangang Exhibition Center Hall 1, and the Bannan and Wenhu line trains to Nangang are full around opening and closing.",
+      "sources": [
+        {
+          "url": "https://tgs.tca.org.tw/?p=tickets_b2c",
+          "checked": "2026-12-30",
+          "says": "The show runs 21 to 24 January 2027 at Taipei Nangang Exhibition Center Hall 1, public zone 09:00 to 17:00 each day"
+        },
+        {
+          "url": "https://tgs.tca.org.tw/",
+          "checked": "2026-12-30",
+          "says": "Taipei Game Show 2027 is on 21 to 24 January on floors 1 and 4 of Nangang Exhibition Center Hall 1"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "from": 540,
+      "to": 1020,
+      "lat": 25.05452,
+      "lng": 121.61731,
+      "radiusKm": 1,
+      "title": "Taipei Game Show 2027, Friday",
+      "short": "Game Show",
+      "detail": "The game fair's public zone is open 09:00 to 17:00 at Nangang Exhibition Center Hall 1, and the Bannan and Wenhu line trains to Nangang are full around opening and closing.",
+      "sources": [
+        {
+          "url": "https://tgs.tca.org.tw/?p=tickets_b2c",
+          "checked": "2026-12-30",
+          "says": "The show runs 21 to 24 January 2027 at Taipei Nangang Exhibition Center Hall 1, public zone 09:00 to 17:00 each day"
+        },
+        {
+          "url": "https://tgs.tca.org.tw/",
+          "checked": "2026-12-30",
+          "says": "Taipei Game Show 2027 is on 21 to 24 January on floors 1 and 4 of Nangang Exhibition Center Hall 1"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "from": 540,
+      "to": 1020,
+      "lat": 25.05452,
+      "lng": 121.61731,
+      "radiusKm": 1,
+      "title": "Taipei Game Show 2027, Saturday",
+      "short": "Game Show",
+      "detail": "The game fair's public zone is open 09:00 to 17:00 at Nangang Exhibition Center Hall 1, and the Bannan and Wenhu line trains to Nangang are full around opening and closing.",
+      "sources": [
+        {
+          "url": "https://tgs.tca.org.tw/?p=tickets_b2c",
+          "checked": "2026-12-30",
+          "says": "The show runs 21 to 24 January 2027 at Taipei Nangang Exhibition Center Hall 1, public zone 09:00 to 17:00 each day"
+        },
+        {
+          "url": "https://tgs.tca.org.tw/",
+          "checked": "2026-12-30",
+          "says": "Taipei Game Show 2027 is on 21 to 24 January on floors 1 and 4 of Nangang Exhibition Center Hall 1"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "from": 540,
+      "to": 1020,
+      "lat": 25.05452,
+      "lng": 121.61731,
+      "radiusKm": 1,
+      "title": "Taipei Game Show 2027, Sunday",
+      "short": "Game Show",
+      "detail": "The game fair's public zone is open 09:00 to 17:00 at Nangang Exhibition Center Hall 1, and the Bannan and Wenhu line trains to Nangang are full around opening and closing.",
+      "sources": [
+        {
+          "url": "https://tgs.tca.org.tw/?p=tickets_b2c",
+          "checked": "2026-12-30",
+          "says": "The show runs 21 to 24 January 2027 at Taipei Nangang Exhibition Center Hall 1, public zone 09:00 to 17:00 each day"
+        },
+        {
+          "url": "https://tgs.tca.org.tw/",
+          "checked": "2026-12-30",
+          "says": "Taipei Game Show 2027 is on 21 to 24 January on floors 1 and 4 of Nangang Exhibition Center Hall 1"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-21",
+      "from": 330,
+      "to": 750,
+      "lat": 25.18948,
+      "lng": 121.68575,
+      "radiusKm": 5,
+      "title": "New Taipei City Wan Jin Shi Marathon",
+      "short": "Wan Jin Shi",
+      "detail": "About 12,000 runners start at Green Bay in Wanli at 06:00 and 06:20 and the coast road towards Jinshan and Shimen is given over to the race until about midday.",
+      "sources": [
+        {
+          "url": "https://wanjinshi-marathon.com.tw/%E7%AB%B6%E8%B3%BD%E8%A6%8F%E7%A8%8B/",
+          "checked": "2026-12-30",
+          "says": "Sunday 21 March 2027, 05:30 to 12:30, at the Pacific Construction second car park in Wanli; marathon 06:00 (6,500 runners), 10 km 06:20 (5,500)"
+        }
+      ]
+    }
+  ],
+  "fares": {
+    "transit": {
+      "operator": "Taipei Metro",
+      "payment": "EasyCard or single-journey token",
+      "table": {
+        "kind": "bands",
+        "bands": [
+          [
+            5,
+            20
+          ],
+          [
+            8,
+            25
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            14,
+            35
+          ],
+          [
+            17,
+            40
+          ],
+          [
+            20,
+            45
+          ],
+          [
+            23,
+            50
+          ],
+          [
+            27,
+            55
+          ],
+          [
+            31,
+            60
+          ],
+          [
+            40,
+            65
+          ]
+        ]
+      },
+      "note": "Adult fare by distance travelled, read off the operator's station-to-station fare file (17,424 pairs; a few pairs sit just over a band edge, such as 8.14 km for 25); a stored-value card pays the same as a single-journey ticket, and buses, the airport line and the New Taipei light rail are priced separately.",
+      "source": {
+        "url": "https://data.gov.tw/en/datasets/128418",
+        "checked": "2026-12-30"
+      },
+      "tableSource": {
+        "url": "https://data.taipei/api/dataset/4acb4911-0360-4063-808d-fcee629508b3/resource/893c2f2a-dcfd-407b-b871-394a14105532/download",
+        "checked": "2026-12-30"
+      },
+      "paymentSource": {
+        "url": "https://english.metro.taipei/cp.aspx?n=BECC2E7AC426F659&s=98639C1CC8FAE752",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxi": {
+      "operator": "Taipei, New Taipei and Keelung, metered taxi",
+      "round": 5,
+      "bands": [
+        {
+          "label": "day",
+          "from": 360,
+          "to": 1380,
+          "flag": 85,
+          "flagM": 1250,
+          "stepM": 200,
+          "step": 5
+        },
+        {
+          "label": "night",
+          "from": 1380,
+          "to": 360,
+          "flag": 105,
+          "flagM": 1250,
+          "stepM": 200,
+          "step": 5
+        }
+      ],
+      "note": "Meter in force until 31 March 2027: the night rate is the day meter plus 20 a trip, set by boarding time, and below 5 km/h the meter also adds 5 every 60 seconds. From 1 April 2027 the flag fall is 100 and the night extra 30; the Lunar New Year extra is 50 a trip on 1 to 10 February 2027.",
+      "source": {
+        "url": "https://pto.gov.taipei/News_Content.aspx?n=6B4D38874E971F4B&sms=87415A8B9CE81B16&s=8E2C782694D6EFED",
+        "checked": "2026-12-30"
+      },
+      "changes": {
+        "date": "2027-04-01",
+        "bands": [
+          {
+            "label": "day",
+            "from": 360,
+            "to": 1380,
+            "flag": 100,
+            "flagM": 1250,
+            "stepM": 200,
+            "step": 5
+          },
+          {
+            "label": "night",
+            "from": 1380,
+            "to": 360,
+            "flag": 130,
+            "flagM": 1250,
+            "stepM": 200,
+            "step": 5
+          }
+        ],
+        "source": {
+          "url": "https://pto.gov.taipei/News_Content.aspx?n=D065CCB1467288C8&sms=72544237BBE4C5F6&s=610F0C9F15FA9133",
+          "checked": "2026-12-30"
+        }
+      }
+    },
+    "cycle": {
+      "name": "YouBike 2.0",
+      "firstMinutes": 30,
+      "firstFee": 10,
+      "everyMinutes": 30,
+      "fee": 10,
+      "note": "Price for a one-off rental in the first four hours (20 per half hour from four to eight hours, 40 after that); one-off renters get no city ride subsidy and a 3,000 deposit is held on the card until the bike is back.",
+      "source": {
+        "url": "https://en.youbike.com.tw/region/taipei/rate",
+        "checked": "2026-12-30"
+      }
+    }
+  },
+  "lastTransit": {
+    "minutes": 1476,
+    "note": "Last trains from Taipei Main Station on the operator's station sheet, the same on weekdays and holidays: 00:36 towards Tamsui, 00:45 towards Guangci/Fengtian Temple and 00:49 both ways on the Bannan Line.",
+    "source": {
+      "url": "https://web.metro.taipei/img/ALL/TTPDF/051.pdf",
+      "checked": "2026-12-30"
+    }
+  },
+  "lines": {
+    "BR": {
+      "name": "Wenhu Line",
+      "colour": "#b57a25"
+    },
+    "R": {
+      "name": "Tamsui-Xinyi Line",
+      "colour": "#d90023"
+    },
+    "G": {
+      "name": "Songshan-Xindian Line",
+      "colour": "#107547"
+    },
+    "O": {
+      "name": "Zhonghe-Xinlu Line",
+      "colour": "#f5a818"
+    },
+    "BL": {
+      "name": "Bannan Line",
+      "colour": "#0a59ae"
+    }
+  },
+  "linesSource": {
+    "url": "https://data.gov.tw/dataset/131733",
+    "checked": "2026-12-30"
+  },
+  "landmarks": []
+}

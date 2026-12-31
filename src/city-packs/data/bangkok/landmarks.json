@@ -1,0 +1,10 @@
+[
+  { "match": "wat\\s+phra\\s+k(a|e)ew|temple\\s+of\\s+the\\s+emerald\\s+buddha|\\bemerald\\s+buddha\\b|(the\\s+)?\\bgrand\\s+palace\\b|phra\\s+borom\\s+maha\\s+ratcha\\s+wang|วัดพระแก้ว|วัดพระศรีรัตนศาสดาราม|พระบรมมหาราชวัง", "part": "grandPalace", "room": 1.35, "name": "Grand Palace" },
+  { "match": "\\bwat\\s+pho?\\b|wat\\s+phra\\s+chetuphon|(temple\\s+of\\s+the\\s+)?reclining\\s+buddha|วัดโพธิ์|วัดพระเชตุพน", "part": "watPho", "room": 1.5, "name": "Wat Pho" },
+  { "match": "\\bwat\\s+arun\\b(\\s+ratchawararam)?|temple\\s+of\\s+(the\\s+)?dawn|วัดอรุณ", "part": "watArun", "room": 1.3, "name": "Wat Arun" },
+  { "match": "(king\\s+power\\s+)?maha\\s*nakhon(\\s+(sky\\s*walk|tower|observation\\s+deck|rooftop))?|มหานคร", "part": "mahanakhon", "room": 1.15, "name": "King Power Mahanakhon" },
+  { "match": "(the\\s+)?\\bgiant\\s+swing\\b|sao\\s+ching\\s*cha|\\bwat\\s+suthat\\b(\\s+thepwararam)?|เสาชิงช้า|วัดสุทัศน์", "part": "giantSwing", "room": 1.15, "name": "Giant Swing" },
+  { "match": "(the\\s+)?\\bgolden\\s+mount(ain)?\\b(\\s+temple)?|\\bwat\\s+sa\\s*ket\\b|phu\\s*khao\\s+thong|ภูเขาทอง|วัดสระเกศ", "part": "goldenMount", "room": 1.4, "name": "Golden Mount (Wat Saket)" },
+  { "match": "(chatuchak|jatujak|\\bjj\\b)(\\s+weekend)?\\s+market|ตลาด(นัด)?จตุจักร", "part": "chatuchak", "room": 1.4, "name": "Chatuchak Weekend Market" },
+  { "match": "jim\\s+thompson('?s)?(\\s+(house|museum|house\\s+museum))?|จิม\\s*ทอมป์สัน", "part": "jimThompson", "room": 1.5, "name": "Jim Thompson House" }
+]

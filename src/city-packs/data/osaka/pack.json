@@ -1,0 +1,393 @@
+{
+  "id": "osaka",
+  "name": "Osaka",
+  "countryCode": "JP",
+  "center": {
+    "lat": 34.6937,
+    "lng": 135.5023
+  },
+  "radiusKm": 20,
+  "timezone": "Asia/Tokyo",
+  "currency": "JPY",
+  "areas": [
+    "Osaka Prefecture"
+  ],
+  "checked": "2026-12-30",
+  "holidays": {
+    "dates": {},
+    "source": null
+  },
+  "rush": [
+    {
+      "key": "mlit",
+      "short": "MLIT",
+      "name": "Ministry of Land, Infrastructure, Transport and Tourism, urban rail crowding survey FY2025: busiest hour on 20 Osaka-area sections (earliest starts 7:16, latest ends 8:59)",
+      "am": [
+        436,
+        539
+      ],
+      "pm": null,
+      "source": {
+        "url": "https://www.mlit.go.jp/report/press/content/002015141.pdf",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "normals": [
+    {
+      "key": "jma",
+      "short": "JMA",
+      "name": "Japan Meteorological Agency 1991–2020 normals, Osaka; wet days are days with 1.0 mm or more, snow days are days snow was seen falling",
+      "source": {
+        "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772&year=&month=&day=&view=",
+        "checked": "2026-12-30"
+      },
+      "wetDaysSource": {
+        "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772&year=&month=&day=&view=a1",
+        "checked": "2026-12-30"
+      },
+      "months": {
+        "1": {
+          "hi": 9.7,
+          "lo": 3.0,
+          "wetDays": 5.6,
+          "snowDays": 4.7
+        },
+        "2": {
+          "hi": 10.5,
+          "lo": 3.2,
+          "wetDays": 6.3,
+          "snowDays": 5.5
+        },
+        "3": {
+          "hi": 14.2,
+          "lo": 6.0,
+          "wetDays": 9.1,
+          "snowDays": 1.9
+        },
+        "4": {
+          "hi": 19.9,
+          "lo": 10.9,
+          "wetDays": 9.2,
+          "snowDays": 0
+        },
+        "5": {
+          "hi": 24.9,
+          "lo": 16.0,
+          "wetDays": 9.5,
+          "snowDays": 0
+        },
+        "6": {
+          "hi": 28.0,
+          "lo": 20.3,
+          "wetDays": 11.3,
+          "snowDays": 0
+        },
+        "7": {
+          "hi": 31.8,
+          "lo": 24.6,
+          "wetDays": 10.0,
+          "snowDays": 0
+        },
+        "8": {
+          "hi": 33.7,
+          "lo": 25.8,
+          "wetDays": 7.2,
+          "snowDays": 0
+        },
+        "9": {
+          "hi": 29.5,
+          "lo": 21.9,
+          "wetDays": 9.5,
+          "snowDays": 0
+        },
+        "10": {
+          "hi": 23.7,
+          "lo": 16.0,
+          "wetDays": 8.3,
+          "snowDays": 0
+        },
+        "11": {
+          "hi": 17.8,
+          "lo": 10.2,
+          "wetDays": 6.2,
+          "snowDays": 0
+        },
+        "12": {
+          "hi": 12.3,
+          "lo": 5.3,
+          "wetDays": 6.1,
+          "snowDays": 1.8
+        }
+      }
+    }
+  ],
+  "blossomMonths": {
+    "months": [
+      3,
+      4
+    ],
+    "source": {
+      "url": "https://www.data.jma.go.jp/sakura/data/sakura003_06.html",
+      "checked": "2026-12-30"
+    },
+    "fullBloomSource": {
+      "url": "https://www.data.jma.go.jp/sakura/data/sakura004_06.html",
+      "checked": "2026-12-30"
+    }
+  },
+  "events": [
+    {
+      "date": "2027-01-09",
+      "from": 360,
+      "to": 1320,
+      "lat": 34.65528,
+      "lng": 135.50235,
+      "radiusKm": 1,
+      "title": "Toka Ebisu at Imamiya Ebisu Shrine, eve day",
+      "short": "Toka Ebisu",
+      "detail": "Imamiya Ebisu Shrine's three-day festival for luck in business draws dense crowds to the lanes between Namba and Ebisucho; the shrine publishes no festival hours, so the window shown is its ordinary gate hours.",
+      "sources": [
+        {
+          "url": "https://www.imamiya-ebisu.jp/archives/4981",
+          "checked": "2026-12-30",
+          "says": "Toka Ebisu in Reiwa 9 is held over three days: Saturday 9, Sunday 10 and Monday (holiday) 11 January 2027"
+        },
+        {
+          "url": "https://www.imamiya-ebisu.jp/",
+          "checked": "2026-12-30",
+          "says": "Toka Ebisu is the shrine's most important rite, with visits on 9-11 January; ordinary gate hours are 6:00-17:00 with the south side gate open until 22:00. No festival hours are given"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "from": 360,
+      "to": 1320,
+      "lat": 34.65528,
+      "lng": 135.50235,
+      "radiusKm": 1,
+      "title": "Toka Ebisu at Imamiya Ebisu Shrine, main day",
+      "short": "Toka Ebisu",
+      "detail": "Imamiya Ebisu Shrine's three-day festival for luck in business draws dense crowds to the lanes between Namba and Ebisucho; the shrine publishes no festival hours, so the window shown is its ordinary gate hours.",
+      "sources": [
+        {
+          "url": "https://www.imamiya-ebisu.jp/archives/4981",
+          "checked": "2026-12-30",
+          "says": "Toka Ebisu in Reiwa 9 is held over three days: Saturday 9, Sunday 10 and Monday (holiday) 11 January 2027"
+        },
+        {
+          "url": "https://www.imamiya-ebisu.jp/",
+          "checked": "2026-12-30",
+          "says": "Toka Ebisu is the shrine's most important rite, with visits on 9-11 January; ordinary gate hours are 6:00-17:00 with the south side gate open until 22:00. No festival hours are given"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "from": 360,
+      "to": 1320,
+      "lat": 34.65528,
+      "lng": 135.50235,
+      "radiusKm": 1,
+      "title": "Toka Ebisu at Imamiya Ebisu Shrine, last day",
+      "short": "Toka Ebisu",
+      "detail": "Imamiya Ebisu Shrine's three-day festival for luck in business draws dense crowds to the lanes between Namba and Ebisucho; the shrine publishes no festival hours, so the window shown is its ordinary gate hours.",
+      "sources": [
+        {
+          "url": "https://www.imamiya-ebisu.jp/archives/4981",
+          "checked": "2026-12-30",
+          "says": "Toka Ebisu in Reiwa 9 is held over three days: Saturday 9, Sunday 10 and Monday (holiday) 11 January 2027"
+        },
+        {
+          "url": "https://www.imamiya-ebisu.jp/",
+          "checked": "2026-12-30",
+          "says": "Toka Ebisu is the shrine's most important rite, with visits on 9-11 January; ordinary gate hours are 6:00-17:00 with the south side gate open until 22:00. No festival hours are given"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "from": 680,
+      "to": 940,
+      "lat": 34.6478,
+      "lng": 135.51329,
+      "radiusKm": 6,
+      "title": "Osaka International Women's Marathon 2027",
+      "short": "Women's Marathon",
+      "detail": "The race starts at Yanmar Stadium Nagai at 12:15, and roads between Nagai, Osaka Castle and Midosuji close in stages from about 11:20 to about 15:40.",
+      "sources": [
+        {
+          "url": "https://www.osaka-marathon.jp/",
+          "checked": "2026-12-30",
+          "says": "Sunday 31 January 2027, start 12:15 at Yanmar Stadium Nagai"
+        },
+        {
+          "url": "https://www.osaka-marathon.jp/traffic_restrictions/",
+          "checked": "2026-12-30",
+          "says": "Traffic restrictions on 31 January from about 11:20 to about 15:40, including Abiko-suji, Tamatsukuri-suji, Chuo-dori, part of Midosuji and Osaka Castle Park"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "from": 435,
+      "to": 995,
+      "lat": 34.68738,
+      "lng": 135.52584,
+      "radiusKm": 6,
+      "title": "Osaka Marathon 2027",
+      "short": "Osaka Marathon",
+      "detail": "Runners start in waves from 9:15 in front of the Osaka Prefectural Government Office and finish in Osaka Castle Park by 16:15, with roads in central Osaka closed from about 7:15 to about 16:35.",
+      "sources": [
+        {
+          "url": "https://www.pref.osaka.lg.jp/hodo/fumin/o070110/prs_51210.html",
+          "checked": "2026-12-30",
+          "says": "Osaka Marathon 2027 on Sunday 28 February 2027; traffic control in Osaka City from about 7:15 to about 16:35, and crossing the course is restricted for people on foot and on bicycles"
+        },
+        {
+          "url": "https://osaka-marathon.com/2027/info/gist",
+          "checked": "2026-12-30",
+          "says": "First wave starts 9:15 in front of the Osaka Prefectural Government Office, finish in Osaka Castle Park, seven-hour limit ending 16:15"
+        }
+      ]
+    }
+  ],
+  "fares": {
+    "transit": {
+      "operator": "Osaka Metro",
+      "payment": "IC card",
+      "table": {
+        "kind": "bands",
+        "bands": [
+          [
+            3,
+            190
+          ],
+          [
+            7,
+            240
+          ],
+          [
+            13,
+            290
+          ],
+          [
+            19,
+            340
+          ],
+          [
+            30,
+            390
+          ]
+        ]
+      },
+      "note": "Adult ordinary fare on Osaka Metro subway lines and the New Tram by shortest-route distance, barrier-free charge included; trips through the Cosmosquare to Yumeshima section add 90 yen, and JR and the private railways charge separately.",
+      "source": {
+        "url": "https://subway.osakametro.co.jp/guide/fare/fare/price.php",
+        "checked": "2026-12-30"
+      },
+      "surchargeSource": {
+        "url": "https://subway.osakametro.co.jp/guide/fare/various_fares/kasan/kasan_unchin.php",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxi": {
+      "operator": "Osaka City and Hokusetsu areas, standard taxi (upper-limit fare)",
+      "round": 100,
+      "bands": [
+        {
+          "label": "day",
+          "from": 300,
+          "to": 1320,
+          "flag": 600,
+          "flagM": 1200,
+          "stepM": 231,
+          "step": 100
+        },
+        {
+          "label": "night",
+          "from": 1320,
+          "to": 300,
+          "pct": 20
+        }
+      ],
+      "note": "Upper-limit meter for standard cars in force since 5 November 2025; some companies charge a little less, at 10 km/h or slower the meter also adds 100 yen every 85 seconds, and expressway tolls and booking fees are extra. The 22:00–05:00 surcharge of 20% is the Kinki bureau's general rule for its region.",
+      "source": {
+        "url": "https://wwwtb.mlit.go.jp/kinki/content/000359487.pdf",
+        "checked": "2026-12-30"
+      },
+      "nightSource": {
+        "url": "https://wwwtb.mlit.go.jp/kinki/content/unntinnseidokouji080701.pdf",
+        "checked": "2026-12-30"
+      }
+    },
+    "cycle": {
+      "name": "Docomo Bike Share, Osaka",
+      "firstMinutes": 10,
+      "firstFee": 99,
+      "everyMinutes": 10,
+      "fee": 99,
+      "note": "Single-ride price through the app on standard assisted bikes, in force in Osaka since 1 December 2026; the new bikes without a control panel are listed at 120 yen per 10 minutes outside the launch campaign.",
+      "source": {
+        "url": "https://docomo-cycle.jp/osaka/",
+        "checked": "2026-12-30"
+      }
+    }
+  },
+  "lastTransit": {
+    "minutes": 1448,
+    "note": "Osaka Metro Midosuji Line southbound from Umeda, every day: the last train, to Nakamozu, leaves at 00:08 (timetable of 14 October 2025). Other lines and JR were not checked.",
+    "source": {
+      "url": "https://kensaku.osakametro.co.jp/timetable/ja/subway/dia/station/29089/1019/1/",
+      "checked": "2026-12-30"
+    }
+  },
+  "lines": {
+    "M": {
+      "name": "Midosuji Line",
+      "colour": "#DB260A"
+    },
+    "T": {
+      "name": "Tanimachi Line",
+      "colour": "#AA1B86"
+    },
+    "Y": {
+      "name": "Yotsubashi Line",
+      "colour": "#0073BD"
+    },
+    "C": {
+      "name": "Chuo Line",
+      "colour": "#00A53C"
+    },
+    "S": {
+      "name": "Sennichimae Line",
+      "colour": "#EB74A8"
+    },
+    "K": {
+      "name": "Sakaisuji Line",
+      "colour": "#B24321"
+    },
+    "N": {
+      "name": "Nagahori Tsurumi-ryokuchi Line",
+      "colour": "#BBD300"
+    },
+    "I": {
+      "name": "Imazatosuji Line",
+      "colour": "#F49F00"
+    },
+    "P": {
+      "name": "New Tram",
+      "colour": "#00A6E2"
+    }
+  },
+  "linesSource": {
+    "url": "https://subway.osakametro.co.jp/guide/routemap.php",
+    "checked": "2026-12-30"
+  },
+  "linesColourSource": {
+    "url": "https://subway.osakametro.co.jp/common/css/common.css",
+    "checked": "2026-12-30"
+  },
+  "landmarks": []
+}

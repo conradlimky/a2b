@@ -1,0 +1,420 @@
+{
+  "id": "kyoto",
+  "name": "Kyoto",
+  "countryCode": "JP",
+  "center": {
+    "lat": 35.00502,
+    "lng": 135.76557
+  },
+  "radiusKm": 20,
+  "timezone": "Asia/Tokyo",
+  "currency": "JPY",
+  "areas": [
+    "Kyoto Prefecture",
+    "Kyoto"
+  ],
+  "checked": "2026-12-30",
+  "holidays": {
+    "dates": {},
+    "source": null
+  },
+  "rush": [
+    {
+      "key": "mlit",
+      "short": "MLIT",
+      "name": "Ministry of Land, Infrastructure, Transport and Tourism, urban rail crowding survey FY2025: busiest hour on the Karasuma Line (Kyoto to Gojo) and the Tozai Line (Yamashina to Misasagi)",
+      "am": [
+        450,
+        510
+      ],
+      "pm": null,
+      "source": {
+        "url": "https://www.mlit.go.jp/report/press/content/002015142.pdf",
+        "checked": "2026-12-30"
+      }
+    }
+  ],
+  "normals": [
+    {
+      "key": "jma",
+      "short": "JMA",
+      "name": "Japan Meteorological Agency 1991–2020 normals, Kyoto; wet days are days with 1.0 mm or more, snow days are days snow was seen falling",
+      "source": {
+        "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=61&block_no=47759&year=&month=&day=&view=",
+        "checked": "2026-12-30"
+      },
+      "wetDaysSource": {
+        "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=61&block_no=47759&year=&month=&day=&view=a1",
+        "checked": "2026-12-30"
+      },
+      "months": {
+        "1": {
+          "hi": 9.1,
+          "lo": 1.5,
+          "wetDays": 6.4,
+          "snowDays": 16.3
+        },
+        "2": {
+          "hi": 10,
+          "lo": 1.6,
+          "wetDays": 7.3,
+          "snowDays": 14.2
+        },
+        "3": {
+          "hi": 14.1,
+          "lo": 4.3,
+          "wetDays": 9.5,
+          "snowDays": 6.8
+        },
+        "4": {
+          "hi": 20.1,
+          "lo": 9.2,
+          "wetDays": 9.4,
+          "snowDays": 0.4
+        },
+        "5": {
+          "hi": 25.1,
+          "lo": 14.5,
+          "wetDays": 9.7,
+          "snowDays": 0
+        },
+        "6": {
+          "hi": 28.1,
+          "lo": 19.2,
+          "wetDays": 11.5,
+          "snowDays": 0
+        },
+        "7": {
+          "hi": 32,
+          "lo": 23.6,
+          "wetDays": 11.6,
+          "snowDays": 0
+        },
+        "8": {
+          "hi": 33.7,
+          "lo": 24.7,
+          "wetDays": 8.3,
+          "snowDays": 0
+        },
+        "9": {
+          "hi": 29.2,
+          "lo": 20.7,
+          "wetDays": 9.8,
+          "snowDays": 0
+        },
+        "10": {
+          "hi": 23.4,
+          "lo": 14.4,
+          "wetDays": 8.2,
+          "snowDays": 0
+        },
+        "11": {
+          "hi": 17.3,
+          "lo": 8.4,
+          "wetDays": 6.3,
+          "snowDays": 0
+        },
+        "12": {
+          "hi": 11.6,
+          "lo": 3.5,
+          "wetDays": 6.6,
+          "snowDays": 6.9
+        }
+      }
+    }
+  ],
+  "blossomMonths": {
+    "months": [
+      3,
+      4
+    ],
+    "source": {
+      "url": "https://www.data.jma.go.jp/sakura/data/sakura003_06.html",
+      "checked": "2026-12-30"
+    },
+    "fullBloomSource": {
+      "url": "https://www.data.jma.go.jp/sakura/data/sakura004_06.html",
+      "checked": "2026-12-30"
+    }
+  },
+  "events": [
+    {
+      "date": "2026-12-31",
+      "from": 1320,
+      "to": 1440,
+      "lat": 34.9672,
+      "lng": 135.77339,
+      "radiusKm": 1.5,
+      "title": "New Year's Eve at Fushimi Inari Taisha",
+      "short": "Fushimi Inari midnight",
+      "detail": "Police turn the lanes around the shrine over to walkers from 22:00 as people gather for the first visit of the year.",
+      "sources": [
+        {
+          "url": "https://www.pref.kyoto.jp/fukei/kotu/kisei_k/rinji_kisei/documents/hushimiinari.pdf",
+          "checked": "2026-12-30",
+          "says": "Streets around the shrine are for walkers only from 22:00 on 31 December 2026 to 18:00 on 1 January 2027"
+        },
+        {
+          "url": "https://inari.jp/",
+          "checked": "2026-12-30",
+          "says": "Shrine's New Year 2027 notice: prayer and amulet counters open from midnight on 1 January, car park shut 30 December to 6 January"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "from": 1260,
+      "to": 1440,
+      "lat": 35.00364,
+      "lng": 135.77853,
+      "radiusKm": 1.2,
+      "title": "New Year's Eve at Yasaka Shrine",
+      "short": "Yasaka New Year",
+      "detail": "Roads beside the shrine close to vehicles from 21:00 and more Gion streets become walkers-only from 23:00, so Shijo-dori and Gion are slow to cross.",
+      "sources": [
+        {
+          "url": "https://www.pref.kyoto.jp/fukei/kotu/kisei_k/rinji_kisei/documents/yasakajinja1.pdf",
+          "checked": "2026-12-30",
+          "says": "Vehicle closures from 21:00 on 31 December 2026 to 17:00 on 1 January 2027, and pedestrian-only streets from 23:00 to 04:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "from": 0,
+      "to": 1080,
+      "lat": 34.9672,
+      "lng": 135.77339,
+      "radiusKm": 1.5,
+      "title": "New Year visits to Fushimi Inari Taisha",
+      "short": "Fushimi Inari hatsumode",
+      "detail": "The lanes around the shrine stay closed to cars until 18:00, and the JR and Keihan stations beside it are very crowded.",
+      "sources": [
+        {
+          "url": "https://www.pref.kyoto.jp/fukei/kotu/kisei_k/rinji_kisei/documents/hushimiinari.pdf",
+          "checked": "2026-12-30",
+          "says": "Streets around the shrine are for walkers only from 22:00 on 31 December 2026 to 18:00 on 1 January 2027"
+        },
+        {
+          "url": "https://inari.jp/",
+          "checked": "2026-12-30",
+          "says": "Shrine's New Year 2027 notice: prayer and amulet counters open from midnight on 1 January, car park shut 30 December to 6 January"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "from": 0,
+      "to": 1020,
+      "lat": 35.00364,
+      "lng": 135.77853,
+      "radiusKm": 1.2,
+      "title": "New Year visits to Yasaka Shrine",
+      "short": "Yasaka hatsumode",
+      "detail": "Roads beside the shrine stay closed to vehicles until 17:00 on New Year's Day.",
+      "sources": [
+        {
+          "url": "https://www.pref.kyoto.jp/fukei/kotu/kisei_k/rinji_kisei/documents/yasakajinja1.pdf",
+          "checked": "2026-12-30",
+          "says": "Vehicle closures from 21:00 on 31 December 2026 to 17:00 on 1 January 2027"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "from": 480,
+      "to": 1080,
+      "lat": 34.9672,
+      "lng": 135.77339,
+      "radiusKm": 1.5,
+      "title": "New Year visits to Fushimi Inari Taisha",
+      "short": "Fushimi Inari hatsumode",
+      "detail": "The lanes around the shrine are closed to cars from 8:00 to 18:00 for New Year crowds.",
+      "sources": [
+        {
+          "url": "https://www.pref.kyoto.jp/fukei/kotu/kisei_k/rinji_kisei/documents/hushimiinari.pdf",
+          "checked": "2026-12-30",
+          "says": "Streets around the shrine are for walkers only 8:00-18:00 on 2 and 3 January 2027"
+        },
+        {
+          "url": "https://inari.jp/",
+          "checked": "2026-12-30",
+          "says": "Shrine's New Year 2027 notice: prayer and amulet counters open from midnight on 1 January, car park shut 30 December to 6 January"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "from": 480,
+      "to": 1080,
+      "lat": 34.9672,
+      "lng": 135.77339,
+      "radiusKm": 1.5,
+      "title": "New Year visits to Fushimi Inari Taisha",
+      "short": "Fushimi Inari hatsumode",
+      "detail": "The lanes around the shrine are closed to cars from 8:00 to 18:00 for New Year crowds.",
+      "sources": [
+        {
+          "url": "https://www.pref.kyoto.jp/fukei/kotu/kisei_k/rinji_kisei/documents/hushimiinari.pdf",
+          "checked": "2026-12-30",
+          "says": "Streets around the shrine are for walkers only 8:00-18:00 on 2 and 3 January 2027"
+        },
+        {
+          "url": "https://inari.jp/",
+          "checked": "2026-12-30",
+          "says": "Shrine's New Year 2027 notice: prayer and amulet counters open from midnight on 1 January, car park shut 30 December to 6 January"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-21",
+      "from": 535,
+      "to": 900,
+      "lat": 35.02526,
+      "lng": 135.76234,
+      "radiusKm": 8,
+      "title": "Kyoto Marathon 2027",
+      "short": "Kyoto Marathon",
+      "detail": "The course from Takebishi Stadium Kyoto to the front of Heian Shrine closes roads across the west and north of the city, and buses are rerouted.",
+      "sources": [
+        {
+          "url": "https://kyoto-marathon.com/info/",
+          "checked": "2026-12-30",
+          "says": "Sunday 21 February 2027; wheelchair start 8:55, marathon start 9:00, marathon ends 15:00; from Takebishi Stadium Kyoto to Heian Shrine"
+        },
+        {
+          "url": "https://kyoto-marathon.com/traffic/",
+          "checked": "2026-12-30",
+          "says": "Large-scale traffic controls around the course on 21 February; closure times are not listed on the page"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-17",
+      "from": 540,
+      "to": 680,
+      "lat": 35.0025,
+      "lng": 135.75972,
+      "radiusKm": 1.5,
+      "title": "Gion Matsuri, Saki Matsuri float procession",
+      "short": "Gion Matsuri floats",
+      "detail": "The floats leave Shijo-Karasuma at 9:00 and turn along Shijo, Kawaramachi and Oike; the times are the lead float's on the 2026 schedule, the latest one published.",
+      "sources": [
+        {
+          "url": "https://ja.kyoto.travel/event/major/",
+          "checked": "2026-12-30",
+          "says": "Kyoto City Tourism Association gives the float processions as 17 July (Saki Matsuri) and 24 July (Ato Matsuri), with no year: the standing dates, not a 2027 notice"
+        },
+        {
+          "url": "https://ja.kyoto.travel/event/major/gion/letsgo.php",
+          "checked": "2026-12-30",
+          "says": "2026 edition: leaves Shijo-Karasuma 9:00, Shijo-Kawaramachi 9:35, Kawaramachi-Oike 10:20, Shinmachi-Oike 11:20"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-16",
+      "from": 1200,
+      "to": 1250,
+      "lat": 35.02526,
+      "lng": 135.76234,
+      "radiusKm": 6,
+      "title": "Gozan no Okuribi bonfires",
+      "short": "Gozan Okuribi",
+      "detail": "Five hillside fires are lit one after another from 20:00 and burn for about half an hour each, filling the Kamo riverbanks and northern streets with watchers.",
+      "sources": [
+        {
+          "url": "https://ja.kyoto.travel/event/major/okuribi/",
+          "checked": "2026-12-30",
+          "says": "Kyoto City Tourism Association gives the date as 16 August with no year (page carries 2026 details): fires lit 20:00, 20:05, 20:10, 20:15 and 20:20, each for about 30 minutes"
+        }
+      ]
+    }
+  ],
+  "fares": {
+    "transit": {
+      "operator": "Kyoto Municipal Subway",
+      "payment": "IC card",
+      "table": {
+        "kind": "bands",
+        "bands": [
+          [
+            3,
+            220
+          ],
+          [
+            7,
+            260
+          ],
+          [
+            11,
+            290
+          ],
+          [
+            15,
+            330
+          ],
+          [
+            31.2,
+            360
+          ]
+        ]
+      },
+      "note": "Adult single fare on the Karasuma and Tozai subway lines by distance zone; city buses, JR, Hankyu, Keihan, Kintetsu, Randen and Eizan trains charge their own fares.",
+      "source": {
+        "url": "https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000330/330095/R06_aramasi2.pdf",
+        "checked": "2026-12-30"
+      },
+      "fareSource": {
+        "url": "https://www.city.kyoto.lg.jp/kotsu/page/0000240757.html",
+        "checked": "2026-12-30"
+      }
+    },
+    "taxi": {
+      "operator": "Kyoto city area, standard taxi (upper-limit fare)",
+      "round": 100,
+      "bands": [
+        {
+          "label": "day",
+          "from": 300,
+          "to": 1320,
+          "flag": 500,
+          "flagM": 900,
+          "stepM": 255,
+          "step": 100
+        },
+        {
+          "label": "night",
+          "from": 1320,
+          "to": 300,
+          "pct": 20
+        }
+      ],
+      "note": "Upper-limit meter for standard cars in force since 6 August 2025; some firms charge less (MK starts at 470 yen), slow traffic adds 100 yen every 95 seconds, and tolls and pick-up fees are extra. The 22:00–05:00 surcharge is as MK Taxi states it.",
+      "source": {
+        "url": "https://wwwtb.mlit.go.jp/kinki/content/000353887.pdf",
+        "checked": "2026-12-30"
+      },
+      "flagDistanceSource": {
+        "url": "https://wwwtb.mlit.go.jp/kinki/content/000379518.pdf",
+        "checked": "2026-12-30"
+      },
+      "nightSource": {
+        "url": "https://www.mk-group.co.jp/kyoto/taxi/",
+        "checked": "2026-12-30"
+      }
+    },
+    "cycle": null,
+    "cycleNote": "Kyoto has no city-run bike share: the city has agreements with four private operators (HELLO CYCLING, Clew, Charichari, Luup), each with its own prices."
+  },
+  "lastTransit": {
+    "minutes": 1427,
+    "note": "Karasuma Line from Kyoto Station, every day: the last train north to Kokusaikaikan leaves at 23:47 and the last south to Takeda at 00:01. JR and private railways were not checked.",
+    "source": {
+      "url": "https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0221.htm",
+      "checked": "2026-12-30"
+    }
+  },
+  "lines": {},
+  "landmarks": []
+}

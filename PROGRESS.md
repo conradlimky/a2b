@@ -1,13 +1,18 @@
 # Progress
 
-## City packs (D123–D131): status, 30 Dec 2026 16:35
+## City packs (D123–D131): status, 31 Dec 2026 — PAUSED, waiting for the owner
 
-Branch `city-packs`, never pushed. How to resume: read `docs/city-packs/SPEC.md` and `PLAN.md` §9, then `node scripts/citypack/check.mjs --table`.
+Branch `city-packs`, never pushed. **Do not start research again until the owner says so** (weekly usage hit 99% on 30 Dec during batch 1; one city costs roughly 2 million agent tokens). Before any batch: `claude -p "/usage" --strict-mcp-config --no-session-persistence | grep '^Current'`, and nothing new at 95% or more.
 
-- **Done and committed**: the data contract, `scripts/citypack/{check,geocode}.mjs`, `art/build-city.sh` (one Blender at a time, `--preview` for a picture); country guides CN, HK, ID, JP, KR, MY, TH, TW, VN (each re-checked, `src/country-guides/checks/`); Tokyo's data and landmarks (`src/city-packs/data/tokyo/`, `public/models/cities/tokyo.glb`).
-- **Half-done, not committed** (agents were writing it): the code that loads packs lazily and uses them (everything modified under `src/`, `e2e/`, `messages/`, `scripts/citypack/index.mjs`): core landed, features and integration in progress; `npm run check` not yet green. Country guides AE, AU, ES, FR, GB, IT, KH, MO, NL, PH, US: a guide is finished only when `src/country-guides/checks/<CC>.json` exists and `check.mjs --country <CC>` prints OK.
-- **Next**: finish and commit the code; look at Tokyo in a hidden browser at 1440 and 390 px; then cities in batches of five in the order of `PLAN.md` §9 (Seoul included: its facts need sources, places and itineraries). Per city: facts + places (two halves) + landmarks → merge and itineraries → three checkers → apply corrections (`check.json`).
-- **Open**: Tokyo Metro's fare table is blank: its site refuses automated requests; confirm the five IC fare bands on tokyometro.jp/ticket/types/regular in a browser.
+- **Finished and committed**: the app works for any city (lazy packs, fares as tables, pack places and built-in 1/3/5-day plans, per-day city, per-city landmarks, travel-guide card; `npm run check` green, 622 tests); **Tokyo** complete (76 places, plans, 8 landmarks, checked); **all 20 country guides** (CN HK ID JP KR MY TH TW VN PH MO KH AU GB FR IT ES NL AE US), each re-checked.
+- **Half-done, committed as work in progress** (batch 1 was stopped at about 40 minutes):
+  - Landmark models built and inside budget for Osaka, Kyoto, Bangkok, Hong Kong, Taipei (`art/cities/*.py`, `public/models/cities/*.glb`, each city's `landmarks.json`). Nobody has looked at their previews yet (`sh art/build-city.sh <city> --preview`).
+  - `pack.json` (facts, **not yet checked by the second agent**) for Osaka, Kyoto, Hong Kong, Taipei. Bangkok has none. No city in the batch has places or itineraries.
+  - Seoul: re-researched facts with sources in `src/city-packs/data/seoul/pack.researched.json`, unchecked; it changes numbers that ten unit tests pin (fares, rush, events), so the live `pack.json` is still the old one. Merging it means checking each difference and updating those tests on purpose.
+  - A city reaches the app only when it has `check.json` (`scripts/citypack/index.mjs`), so none of the above shows up yet.
+- **How to resume**: the research pipeline is the workflow script kept at `docs/city-packs/research-workflow.js` (args: `{ cities: [{ id, name, country, cc, lat, lng, km, note, art }], countries: [] }`; per city: facts + places a/b + landmarks → merge and itineraries → three checkers → apply corrections and write `check.json`). For the six batch-1 cities, skip what exists: pass `art: false` where the `.glb` is there, and have the facts agent start from the existing `pack.json`. Then per city: `npm run citypacks:index`, `node scripts/citypack/check.mjs <city>`, build and run `e2e/citypack.spec.ts`, `node scripts/citypack/shots.mjs <city>`, look at the screenshots at 1440 and 390 px, commit that city.
+- **Then** batches 2–10 in the order of `PLAN.md` §9 (43 cities), and the closing table: `node scripts/citypack/check.mjs --table`.
+- **Open**: Tokyo Metro's fare table is blank (its site refuses automated requests): confirm the five IC fare bands on tokyometro.jp/ticket/types/regular in a browser. E2e was run by the integration agent on 30 Dec (all green), not re-run since.
 
 ## Status
 - **City packs (D123–D131)**: under way on branch `city-packs`, 30 Dec 2026, not yet committed. See "City packs" below; order and what's left in `PLAN.md` §9.

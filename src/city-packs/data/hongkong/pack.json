@@ -1,0 +1,280 @@
+{
+ "id": "hongkong",
+ "name": "Hong Kong",
+ "countryCode": "HK",
+ "center": {
+  "lat": 22.2937,
+  "lng": 114.1705
+ },
+ "radiusKm": 28,
+ "timezone": "Asia/Hong_Kong",
+ "currency": "HKD",
+ "areas": [
+  "Hong Kong"
+ ],
+ "checked": "2026-12-30",
+ "holidays": {
+  "dates": {},
+  "source": null
+ },
+ "rush": [
+  {
+   "key": "td",
+   "short": "Transport Dept",
+   "name": "Transport Department, time-varying tolls: peak time slot at the Cross-Harbour Tunnel and Eastern Harbour Crossing, Monday to Saturday except general holidays",
+   "am": [
+    468,
+    615
+   ],
+   "pm": [
+    998,
+    1140
+   ],
+   "source": {
+    "url": "https://www.td.gov.hk/en/transport_in_hong_kong/tunnels_and_bridges_n/tvt/index.html",
+    "checked": "2026-12-30"
+   }
+  }
+ ],
+ "normals": [
+  {
+   "key": "hko",
+   "short": "HKO",
+   "name": "Hong Kong Observatory 1991–2020 normals, Observatory headquarters; wet days are days with 0.1 mm of rain or more",
+   "source": {
+    "url": "https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm",
+    "checked": "2026-12-30"
+   },
+   "months": {
+    "1": {
+     "hi": 18.7,
+     "lo": 14.6,
+     "wetDays": 5.7,
+     "snowDays": null
+    },
+    "2": {
+     "hi": 19.4,
+     "lo": 15.3,
+     "wetDays": 7.97,
+     "snowDays": null
+    },
+    "3": {
+     "hi": 21.9,
+     "lo": 17.6,
+     "wetDays": 10.5,
+     "snowDays": null
+    },
+    "4": {
+     "hi": 25.6,
+     "lo": 21.1,
+     "wetDays": 11.37,
+     "snowDays": null
+    },
+    "5": {
+     "hi": 28.8,
+     "lo": 24.5,
+     "wetDays": 15.37,
+     "snowDays": null
+    },
+    "6": {
+     "hi": 30.7,
+     "lo": 26.5,
+     "wetDays": 19.33,
+     "snowDays": null
+    },
+    "7": {
+     "hi": 31.6,
+     "lo": 26.9,
+     "wetDays": 18.43,
+     "snowDays": null
+    },
+    "8": {
+     "hi": 31.3,
+     "lo": 26.7,
+     "wetDays": 17.5,
+     "snowDays": null
+    },
+    "9": {
+     "hi": 30.5,
+     "lo": 26.1,
+     "wetDays": 14.9,
+     "snowDays": null
+    },
+    "10": {
+     "hi": 28.1,
+     "lo": 23.9,
+     "wetDays": 7.83,
+     "snowDays": null
+    },
+    "11": {
+     "hi": 24.5,
+     "lo": 20.3,
+     "wetDays": 5.7,
+     "snowDays": null
+    },
+    "12": {
+     "hi": 20.4,
+     "lo": 16.2,
+     "wetDays": 5.3,
+     "snowDays": null
+    }
+   }
+  }
+ ],
+ "blossomMonths": {
+  "months": [],
+  "source": null
+ },
+ "events": [
+  {
+   "date": "2026-12-31",
+   "from": 1080,
+   "to": 1515,
+   "lat": 22.29372,
+   "lng": 114.17046,
+   "radiusKm": 2.5,
+   "title": "New Year's Eve countdown fireworks over Victoria Harbour",
+   "short": "NYE fireworks",
+   "detail": "Fireworks are fired from barges off the Cultural Centre and the Convention Centre; roads close in phases from 14:00 on Hong Kong Island and about 18:00 in Tsim Sha Tsui, and most MTR lines run through the night.",
+   "sources": [
+    {
+     "url": "https://www.info.gov.hk/gia/general/202612/28/P2026122800546.htm",
+     "checked": "2026-12-30",
+     "says": "Transport Department: phased road closures on Hong Kong Island from 2pm and in Kowloon from about 6pm on 31 December for the Victoria Harbour fireworks; most MTR lines run overnight"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202612/28/P2026122800223.htm",
+     "checked": "2026-12-30",
+     "says": "Marine Department: fireworks barges anchor off the Convention and Exhibition Centre and the Cultural Centre; the central harbour is restricted from 10.50pm to about 1.15am on 1 January"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "from": 360,
+   "to": 770,
+   "lat": 22.2824,
+   "lng": 114.18878,
+   "radiusKm": 4,
+   "title": "Standard Chartered Hong Kong Marathon 2027",
+   "short": "HK Marathon",
+   "detail": "Marathon runners start on Nathan Road in Tsim Sha Tsui from 6:00 and finish in Victoria Park within a six-hour limit, so roads along the route are shut and Causeway Bay is crowded through the morning.",
+   "sources": [
+    {
+     "url": "https://www.hkmarathon.com/race-information",
+     "checked": "2026-12-30",
+     "says": "Race day 17 January 2027 (Sunday); marathon starts 6am, 6:25am and 6:50am on Nathan Road, Tsim Sha Tsui; finish in Victoria Park; time limit 6 hours"
+    },
+    {
+     "url": "https://www.brandhk.gov.hk/en/mega-events/what%27s-on-in-hong-kong",
+     "checked": "2026-12-30",
+     "says": "Standard Chartered Hong Kong Marathon 2027 on 17/01/2027, from Nathan Road or the Island Eastern Corridor to Victoria Park"
+    }
+   ]
+  },
+  {
+   "date": "2027-04-09",
+   "from": 480,
+   "to": 1290,
+   "lat": 22.32214,
+   "lng": 114.19736,
+   "radiusKm": 1.5,
+   "title": "Hong Kong Sevens, Friday",
+   "short": "Hong Kong Sevens",
+   "detail": "Rugby sevens fills Kai Tak Stadium from the 8:00 gates to about 21:30, so Kai Tak and Sung Wong Toi stations and the Tuen Ma Line are crowded before the first match at 10:30 and after the last.",
+   "sources": [
+    {
+     "url": "https://hksevens.com/about-us/details",
+     "checked": "2026-12-30",
+     "says": "The 2027 Hong Kong Sevens is at Kai Tak Stadium from Friday 9 to Sunday 11 April 2027, a ten-minute walk from Kai Tak or Sung Wong Toi stations"
+    },
+    {
+     "url": "https://hksevens.com/faqs",
+     "checked": "2026-12-30",
+     "says": "Gates open 8:00, first match 10:30, finish around 21:30 on this day; times may change"
+    }
+   ]
+  },
+  {
+   "date": "2027-04-10",
+   "from": 480,
+   "to": 1260,
+   "lat": 22.32214,
+   "lng": 114.19736,
+   "radiusKm": 1.5,
+   "title": "Hong Kong Sevens, Saturday",
+   "short": "Hong Kong Sevens",
+   "detail": "Rugby sevens fills Kai Tak Stadium from the 8:00 gates to about 21:00, so Kai Tak and Sung Wong Toi stations and the Tuen Ma Line are crowded before the first match at 9:30 and after the last.",
+   "sources": [
+    {
+     "url": "https://hksevens.com/about-us/details",
+     "checked": "2026-12-30",
+     "says": "The 2027 Hong Kong Sevens is at Kai Tak Stadium from Friday 9 to Sunday 11 April 2027, a ten-minute walk from Kai Tak or Sung Wong Toi stations"
+    },
+    {
+     "url": "https://hksevens.com/faqs",
+     "checked": "2026-12-30",
+     "says": "Gates open 8:00, first match 9:30, finish around 21:00 on this day; times may change"
+    }
+   ]
+  },
+  {
+   "date": "2027-04-11",
+   "from": 480,
+   "to": 1200,
+   "lat": 22.32214,
+   "lng": 114.19736,
+   "radiusKm": 1.5,
+   "title": "Hong Kong Sevens, Sunday",
+   "short": "Hong Kong Sevens",
+   "detail": "Rugby sevens fills Kai Tak Stadium from the 8:00 gates to about 20:00, so Kai Tak and Sung Wong Toi stations and the Tuen Ma Line are crowded before the first match at 10:00 and after the last.",
+   "sources": [
+    {
+     "url": "https://hksevens.com/about-us/details",
+     "checked": "2026-12-30",
+     "says": "The 2027 Hong Kong Sevens is at Kai Tak Stadium from Friday 9 to Sunday 11 April 2027, a ten-minute walk from Kai Tak or Sung Wong Toi stations"
+    },
+    {
+     "url": "https://hksevens.com/faqs",
+     "checked": "2026-12-30",
+     "says": "Gates open 8:00, first match 10:00, finish around 20:00 on this day; times may change"
+    }
+   ]
+  }
+ ],
+ "fares": {
+  "transit": null,
+  "transitNote": "MTR publishes its adult Octopus fares as a chart with one price for each pair of stations (mtr.com.hk/en/customer/tickets/octopus_fares.html), not as a price per distance or zone, so no table is given.",
+  "taxi": {
+   "operator": "Hong Kong urban taxi",
+   "round": 0.1,
+   "bands": [
+    {
+     "label": "all day",
+     "from": 0,
+     "to": 1440,
+     "flag": 29,
+     "flagM": 2000,
+     "stepM": 200,
+     "step": 2.1
+    }
+   ],
+   "note": "Urban taxi meter in force since 14 July 2024, with no night surcharge: once the meter reaches $102.5 each 200 m or minute of waiting costs $1.4 instead of $2.1, so long rides come out cheaper than this gives. Tunnel tolls and $6 a bag are extra; New Territories taxis start at $25.5 and Lantau taxis at $24.",
+   "source": {
+    "url": "https://www.td.gov.hk/en/transport_in_hong_kong/public_transport/taxi/taxi_fare_of_hong_kong/index.html",
+    "checked": "2026-12-30"
+   }
+  },
+  "cycle": null
+ },
+ "lastTransit": {
+  "minutes": 1494,
+  "note": "MTR Central station: the last Tsuen Wan Line train leaves at 00:54 and the last Island Line trains at 00:58 and 01:04; the station shuts at 01:14 and gates close 5 minutes before a last train.",
+  "source": {
+   "url": "https://www.mtr.com.hk/en/customer/services/service_hours_search.php?query_type=search&station=1",
+   "checked": "2026-12-30"
+  }
+ },
+ "lines": {},
+ "landmarks": []
+}
