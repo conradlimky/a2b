@@ -51,7 +51,7 @@ test("a trip with no shopping list starts one, with that country's shops", async
   await page.getByRole("tab", { name: "Shopping" }).click();
   await page.getByLabel("Add something to buy").fill("Matcha Kit Kat");
   await page.keyboard.press("Enter");
-  await page.locator('[data-buy="Matcha Kit Kat"]').getByRole("button", { name: /Where to buy/ }).click();
+  await page.locator('[data-buy="Matcha Kit Kat"]').getByRole("button", { name: /^Edit / }).click();
   const card = page.locator("[data-item-card]");
   await expect(card.locator("[data-shops]")).toContainText("Don Quijote");
   await expect(card.locator("[data-refund]")).toContainText("From ¥5,000");
@@ -64,7 +64,7 @@ test("a thing for a stop on the plan says when it's needed, where to hire it, an
   await page.keyboard.press("Enter");
   const row = page.locator('[data-buy="Ski helmet"]');
   await expect(row.locator("[data-for]")).toContainText("for Konjiam Resort, 6 h, Day");
-  await row.getByRole("button", { name: /Where to buy/ }).click();
+  await row.getByRole("button", { name: /^Edit / }).click();
   const card = page.locator("[data-item-card]");
   await expect(card.locator("[data-need]")).toContainText("and one more day");
   await expect(card.locator("[data-hire]")).toContainText("₩55,000");
@@ -83,7 +83,7 @@ test("a product link shows its page's name; a shop without a preview keeps the l
   await expect(first.locator("[data-qty]")).toHaveText("1");
 
   // pasted onto a thing that's already there
-  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: /Where to buy/ }).click();
+  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: /^Edit / }).click();
   const card = page.locator("[data-item-card]");
   await card.getByLabel("Product link").fill("https://closed.example/pants");
   await page.keyboard.press("Enter");
@@ -102,11 +102,11 @@ test("a product link shows its page's name; a shop without a preview keeps the l
   // on a phone the picture, the name and the counter stand side by side
   await page.setViewportSize({ width: 390, height: 844 });
   const box = async (sel: string) => (await page.locator(`[data-buy="Shell pants"] ${sel}`).first().boundingBox())!;
-  const [pic, name, count] = [await box("a"), await box("button[aria-pressed]"), await box('[data-qty]')];
+  const [pic, name, count] = [await box("a"), await box("[data-name]"), await box('[data-qty]')];
   expect(pic.x + pic.width).toBeLessThanOrEqual(name.x);
   expect(name.x + name.width).toBeLessThanOrEqual(count.x);
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: /Where to buy/ }).click();
+  await page.locator('[data-buy="Shell pants"]').getByRole("button", { name: /^Edit / }).click();
   await card.getByRole("button", { name: "Remove link" }).click();
   await expect(card.getByLabel("Product link")).toBeVisible();
 });
@@ -142,25 +142,22 @@ test("things on the shopping list are dragged into your own order", async ({ pag
   await expect.poll(names).toEqual([b, a, c]);
 });
 
-test("a bought thing keeps what it cost and where it was bought, typed in its row or on its card", async ({ page }) => {
+test("a bought thing's price and shop are typed on its card; its row only shows them", async ({ page }) => {
   await signIn(page, "You", SEOUL);
   await page.getByRole("tab", { name: "Shopping" }).click();
   const row = page.locator('[data-buy="Shell pants"]');
-  await expect(row.getByRole("textbox")).toHaveCount(0);
   await row.getByRole("checkbox").check();
-  await row.getByLabel("Price, each: Shell pants").fill("89000");
-  await row.getByLabel("Bought at: Shell pants").fill("Dongmyo flea market, stall 12");
+  await expect(row.getByRole("textbox")).toHaveCount(0);
+  await row.getByRole("button", { name: "Edit Shell pants" }).click();
+  const card = page.locator("[data-item-card]");
+  await expect(card.getByRole("button", { name: /Rename/ })).toHaveText("Rename Shell pants");
+  await card.getByLabel("Your price, each").fill("89000");
+  await card.getByLabel("Bought at").fill("Dongmyo flea market, stall 12");
   await page.keyboard.press("Enter");
-  await expect(row).toContainText("₩89,000");
   await page.reload();
-  await expect(row.getByLabel("Price, each: Shell pants")).toHaveValue("89000");
-  await expect(row.getByLabel("Bought at: Shell pants")).toHaveValue("Dongmyo flea market, stall 12");
-  await row.getByRole("button", { name: /Where to buy/ }).click();
-  const shop = page.locator("[data-item-card]").getByLabel("Bought at");
-  await expect(shop).toHaveValue("Dongmyo flea market, stall 12");
-  await shop.fill("");
-  await page.keyboard.press("Enter");
-  await expect(row.getByLabel("Bought at: Shell pants")).toHaveValue("");
+  await expect(row).toContainText("₩89,000");
+  await expect(row).toContainText("at Dongmyo flea market, stall 12");
+  await expect(row.getByRole("textbox")).toHaveCount(0);
   await page.setViewportSize({ width: 360, height: 800 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });

@@ -226,7 +226,7 @@ test.describe("collaboration", () => {
     await page.getByRole("tab", { name: "Shopping" }).click();
     await page.getByLabel("Add something to buy").fill("Umbrella, 3000");
     await page.keyboard.press("Enter");
-    await page.locator('[data-buy="Umbrella"]').getByRole("button", { name: /Where to buy/ }).click();
+    await page.locator('[data-buy="Umbrella"]').getByRole("button", { name: "Edit Umbrella" }).click();
     const price = page.getByLabel("Your price, each");
     await expect(price).toHaveValue("3000");
 
@@ -234,7 +234,7 @@ test.describe("collaboration", () => {
     await signIn(ken, "Ken", JAPAN);
     await ken.getByRole("tab", { name: "Shopping" }).click();
     await expect(ken.locator("[data-cart-scene=flat], [data-cart-scene=ready]")).toBeVisible();
-    await ken.locator('[data-buy="Umbrella"]').getByRole("button", { name: /Where to buy/ }).click();
+    await ken.locator('[data-buy="Umbrella"]').getByRole("button", { name: "Edit Umbrella" }).click();
     await ken.getByLabel("Your price, each").fill("5000");
     await ken.keyboard.press("Enter");
 

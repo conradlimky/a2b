@@ -1,10 +1,10 @@
 "use client";
-/** The shopping list beside the 3D cart (M25). Tapping a thing opens its card: shops, price, deals, tax refund. */
-import { ExternalLink, Trash2 } from "lucide-react";
+/** The shopping list beside the 3D cart (M25). Tapping a name renames it; the pencil opens its card: shops, price, deals, tax refund. */
+import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { NativeSelect } from "@/components/form";
-import { NameInput, RenameButton } from "@/components/Rename";
+import { NameInput } from "@/components/Rename";
 import { SortableList, SortableRow } from "@/components/SortableList";
 import { Button } from "@/components/ui/button";
 import { stillToBuy } from "@/domain/checklist-ops";
@@ -19,7 +19,6 @@ import { cn } from "@/lib/utils";
 import { cleanLink } from "@/domain/product-link";
 import { ProductImage } from "./ProductCard";
 import { neededFor, type Need } from "./advice";
-import { OwnPrice, OwnShop } from "./OwnFields";
 import { useCartUi, useFromDay, useShopping, type ShoppingApi } from "./use-shopping";
 
 export function Shopping({ view }: { view: TripView }) {
@@ -63,7 +62,7 @@ export function Shopping({ view }: { view: TripView }) {
       {editable && <AddBox label={t("add")} hint={t("addHint")} button={t("addButton")} max={2100} onAdd={(x) => void shop.add(x)} />}
       {!editable && items.length === 0 && <p className="text-mute">{t("nothing")}</p>}
       {items.length > 0 && <Rows title={left.length ? t("toBuy") : t("allBought")} items={left} shop={shop} forDay={(i) => neededFor(view.bundle, i.text, from)} />}
-      {bought.length > 0 && <Rows title={t("inBag")} items={bought} shop={shop} currency={view.bundle.trip.currency} />}
+      {bought.length > 0 && <Rows title={t("inBag")} items={bought} shop={shop} />}
     </div>
   );
 }
@@ -71,11 +70,15 @@ export function Shopping({ view }: { view: TripView }) {
 /** wraps within the name's width, never widens it */
 const small = "block w-0 min-w-full text-pretty text-[13px] font-medium opacity-80";
 
-/** `currency` = these are bought: each has fields for what it cost and where */
-function Rows({ title, items, shop, currency, forDay }: { title: string; items: ChecklistItem[]; shop: ShoppingApi; currency?: string; forDay?: (i: ChecklistItem) => Need | null }) {
+function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistItem[]; shop: ShoppingApi; forDay?: (i: ChecklistItem) => Need | null }) {
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
+  const tr = useTranslations("rename");
   const open = useCartUi((s) => s.open);
+  const edit = (i: ChecklistItem) => {
+    useCartUi.getState().set({ open: i.id });
+    usePlannerUi.getState().setMobileView("map");
+  };
   const [naming, setNaming] = useState<string | null>(null);
   return (
     <section aria-label={title} className="panel-flat p-4">
@@ -100,15 +103,14 @@ function Rows({ title, items, shop, currency, forDay }: { title: string; items: 
               ) : (
               <button
                 type="button"
-                aria-pressed={open === i.id}
-                className={cn("min-h-11 max-w-full flex-[1_1_auto] rounded-lg px-1 text-left sm:px-1.5 font-semibold [overflow-wrap:anywhere] hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}
-                onClick={() => {
-                  useCartUi.getState().set({ open: i.id });
-                  usePlannerUi.getState().setMobileView("map");
-                }}
+                data-name
+                data-rename={shop.editable || undefined}
+                aria-pressed={shop.editable ? undefined : open === i.id}
+                className={cn("min-h-11 max-w-full flex-[1_1_auto] rounded-lg px-1 text-left sm:px-1.5 font-semibold [overflow-wrap:anywhere] hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink")}
+                onClick={() => (shop.editable ? setNaming(i.id) : edit(i))}
               >
-                <span className="sr-only">{t("open", { name: "" })}</span>
-                {i.text}
+                <span className="sr-only">{shop.editable ? tr("button", { name: "" }) : t("open", { name: "" })}</span>
+                <span className={cn(i.done && "line-through")}>{i.text}</span>
                 {/* on a phone the price is here and the stop only read out, so the buttons fit beside it */}
                 {(need || price) && (
                   <span className={cn(small, !need && "sm:hidden")} data-for={need ? "" : undefined}>
@@ -116,7 +118,7 @@ function Rows({ title, items, shop, currency, forDay }: { title: string; items: 
                     {need && t.rich("forStop", { name: need.stop, n: need.day, stop: (x) => <span className="max-sm:sr-only">{x}</span> })}
                   </span>
                 )}
-                {i.shop && !(currency && shop.editable) && <span className={small}>{t("at", { shop: i.shop })}</span>}
+                {i.shop && <span className={small}>{t("at", { shop: i.shop })}</span>}
               </button>
               )}
               <span className="ml-auto flex shrink-0 items-center">
@@ -124,7 +126,9 @@ function Rows({ title, items, shop, currency, forDay }: { title: string; items: 
                 {shop.editable ? (
                   <>
                     <Stepper name={i.text} qty={qtyOf(i)} onChange={(n) => shop.count(i, n)} />
-                    <RenameButton name={i.text} onClick={() => setNaming(i.id)} />
+                    <Button variant="ghost" size="icon" className={cn("size-10", open === i.id && "bg-pop text-pop-ink")} aria-pressed={open === i.id} aria-label={t("edit", { name: i.text })} onClick={() => edit(i)}>
+                      <Pencil />
+                    </Button>
                     <Button variant="ghost" size="icon" className="size-10" aria-label={tg("remove", { name: i.text })} onClick={() => shop.remove(i)}>
                       <Trash2 />
                     </Button>
@@ -133,14 +137,6 @@ function Rows({ title, items, shop, currency, forDay }: { title: string; items: 
                   <span className="num font-extrabold">{qtyOf(i)}</span>
                 )}
               </span>
-              {currency && shop.editable && (
-                <div className="flex w-full flex-wrap gap-x-4 gap-y-1.5 px-1 pb-2 sm:px-1.5">
-                  <OwnPrice item={i} label={t("paid")} of={i.text} fallback={currency} onSave={(amount, currency) => shop.save(i, { amount, currency })} />
-                  <div className="min-w-[min(100%,14rem)] flex-1">
-                    <OwnShop item={i} label={t("boughtAt")} of={i.text} onSave={(name) => shop.save(i, { shop: name })} />
-                  </div>
-                </div>
-              )}
             </div>
           </SortableRow>
           );

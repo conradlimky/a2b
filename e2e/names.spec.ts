@@ -7,13 +7,13 @@ test("things to buy and to pack are renamed in place; Escape and an empty name k
   await page.getByLabel(/^Add something/).fill("Gloves for hiking");
   await page.keyboard.press("Enter");
   const row = (name: string) => page.locator(`[data-buy="${name}"]`);
-  const pencil = (name: string) => row(name).getByRole("button", { name: `Rename ${name}` });
-  await pencil("Gloves for hiking").click();
+  const title = (name: string) => row(name).getByRole("button", { name: `Rename ${name}` });
+  await title("Gloves for hiking").click();
   await page.keyboard.type("Ski gloves");
   await page.keyboard.press("Enter");
-  await expect(pencil("Ski gloves")).toBeFocused();
+  await expect(title("Ski gloves")).toBeFocused();
   for (const way of ["Escape", "Backspace"]) {
-    await pencil("Ski gloves").click();
+    await title("Ski gloves").click();
     if (way === "Escape") await page.keyboard.type("Nope");
     await page.keyboard.press(way);
     await page.keyboard.press("Enter");
@@ -21,7 +21,7 @@ test("things to buy and to pack are renamed in place; Escape and an empty name k
     await page.keyboard.press("Escape");
   }
   // and on its card
-  await row("Ski gloves").getByRole("button", { name: /Where to buy/ }).click();
+  await row("Ski gloves").getByRole("button", { name: "Edit Ski gloves" }).click();
   const card = page.locator("[data-item-card]");
   await card.getByRole("button", { name: "Rename Ski gloves" }).click();
   await page.keyboard.type("Warm gloves");

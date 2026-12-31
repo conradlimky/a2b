@@ -5,7 +5,7 @@ import { Check, MapPin, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { countryOfTrip } from "@/country-guides";
-import { NameInput, RenameButton } from "@/components/Rename";
+import { NameInput } from "@/components/Rename";
 import { Button } from "@/components/ui/button";
 import { qtyOf } from "@/domain/packing";
 import type { ChecklistItem } from "@/domain/types";
@@ -31,6 +31,7 @@ const MapLink = ({ href, label }: { href: string; label: string }) => (
 export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop: ShoppingApi; item: ChecklistItem; onHeight: (px: number) => void }) {
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
+  const tr = useTranslations("rename");
   const { trip } = view.bundle;
   const country = countryOfTrip(trip);
   const { data: tip } = useQuery({ queryKey: ["shopping", country, item.text], queryFn: () => providers().shopping.tip({ text: item.text, country }), staleTime: Infinity });
@@ -76,9 +77,17 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
         {naming ? (
           <NameInput name={item.text} onSave={(text) => shop.save(item, { text })} onClose={() => setNaming(false)} className="flex-1" />
         ) : (
-          <h2 className="a2b-title min-w-0 flex-1 text-[20px] [overflow-wrap:anywhere]">{item.text}</h2>
+          <h2 className="a2b-title min-w-0 flex-1 text-[20px] [overflow-wrap:anywhere]">
+            {shop.editable ? (
+              <button type="button" data-rename className="min-h-11 max-w-full rounded-lg px-1.5 text-left hover:bg-pop hover:text-pop-ink" onClick={() => setNaming(true)}>
+                <span className="sr-only">{tr("button", { name: "" })}</span>
+                {item.text}
+              </button>
+            ) : (
+              item.text
+            )}
+          </h2>
         )}
-        {shop.editable && !naming && <RenameButton name={item.text} onClick={() => setNaming(true)} />}
         {shop.editable && <Stepper name={item.text} qty={qtyOf(item)} onChange={(n) => shop.count(item, n)} />}
         {shop.editable && (
           <Button
