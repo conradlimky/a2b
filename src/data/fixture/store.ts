@@ -11,6 +11,8 @@ import { DEFAULT_PREFS, type AppNotification } from "@/domain/notifications";
 import type { Guide } from "@/domain/guides";
 import type { Journal } from "@/domain/journal";
 import { DEMO_GUIDES } from "@/seed/guides";
+import accounts from "@/seed/data/accounts.json";
+import { realAccounts } from "./accounts";
 import { seedUpdate, SEOUL_VERSION } from "./seed-update";
 
 /** bumped when the shape changes (v2: M4 attachments; v3: M5 comments, activity, sharing); older state is replaced by the seed */
@@ -61,7 +63,7 @@ export const defaultProfile = (u: AuthUser, homeCurrency = "SGD"): Profile => ({
 
 export function freshState(): FixtureState {
   const users = DEMO_USERS.map(({ id, email, name }) => ({ id, email, name }));
-  return {
+  return realAccounts({
     version: 5,
     users,
     profiles: Object.fromEntries(
@@ -73,7 +75,7 @@ export function freshState(): FixtureState {
     guides: DEMO_GUIDES,
     journals: {},
     seoulVersion: SEOUL_VERSION,
-  };
+  }, accounts);
 }
 
 const hasStorage = () => typeof window !== "undefined" && !!window.localStorage;
@@ -109,6 +111,7 @@ export function load(): FixtureState {
   }
   const mine = tabUser();
   if (s && mine !== undefined) s = { ...s, sessionUserId: mine };
+  if (s) s = realAccounts(s, accounts);
   state = s ?? freshState();
   // pin this tab to whoever it started as, so another tab's sign-in doesn't switch it
   if (mine === undefined) {
@@ -168,10 +171,10 @@ export function save(next: FixtureState, trips: string[] | null = null): void {
   channel()?.postMessage({ type: "saved", trips });
 }
 
-/** Put the demo data back as shipped (keeps who is signed in). */
+/** Put the trips back as shipped (keeps the accounts and who is signed in). */
 export function resetFixture(): void {
-  const keep = load().sessionUserId;
-  save({ ...freshState(), sessionUserId: keep });
+  const { users, profiles, sessionUserId } = load();
+  save({ ...freshState(), users, profiles, sessionUserId });
 }
 
 /** For tests. */

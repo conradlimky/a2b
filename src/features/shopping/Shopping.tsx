@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { cleanLink } from "@/domain/product-link";
 import { ProductImage } from "./ProductCard";
 import { neededFor, type Need } from "./advice";
+import { OwnPrice, OwnShop } from "./OwnFields";
 import { useCartUi, useFromDay, useShopping, type ShoppingApi } from "./use-shopping";
 
 export function Shopping({ view }: { view: TripView }) {
@@ -62,7 +63,7 @@ export function Shopping({ view }: { view: TripView }) {
       {editable && <AddBox label={t("add")} hint={t("addHint")} button={t("addButton")} max={2100} onAdd={(x) => void shop.add(x)} />}
       {!editable && items.length === 0 && <p className="text-mute">{t("nothing")}</p>}
       {items.length > 0 && <Rows title={left.length ? t("toBuy") : t("allBought")} items={left} shop={shop} forDay={(i) => neededFor(view.bundle, i.text, from)} />}
-      {bought.length > 0 && <Rows title={t("inBag")} items={bought} shop={shop} />}
+      {bought.length > 0 && <Rows title={t("inBag")} items={bought} shop={shop} currency={view.bundle.trip.currency} />}
     </div>
   );
 }
@@ -70,7 +71,8 @@ export function Shopping({ view }: { view: TripView }) {
 /** wraps within the name's width, never widens it */
 const small = "block w-0 min-w-full text-pretty text-[13px] font-medium opacity-80";
 
-function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistItem[]; shop: ShoppingApi; forDay?: (i: ChecklistItem) => Need | null }) {
+/** `currency` = these are bought: each has fields for what it cost and where */
+function Rows({ title, items, shop, currency, forDay }: { title: string; items: ChecklistItem[]; shop: ShoppingApi; currency?: string; forDay?: (i: ChecklistItem) => Need | null }) {
   const t = useTranslations("cart");
   const tg = useTranslations("goods");
   const open = useCartUi((s) => s.open);
@@ -114,7 +116,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
                     {need && t.rich("forStop", { name: need.stop, n: need.day, stop: (x) => <span className="max-sm:sr-only">{x}</span> })}
                   </span>
                 )}
-                {i.shop && <span className={small}>{t("at", { shop: i.shop })}</span>}
+                {i.shop && !(currency && shop.editable) && <span className={small}>{t("at", { shop: i.shop })}</span>}
               </button>
               )}
               <span className="ml-auto flex shrink-0 items-center">
@@ -131,6 +133,14 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
                   <span className="num font-extrabold">{qtyOf(i)}</span>
                 )}
               </span>
+              {currency && shop.editable && (
+                <div className="flex w-full flex-wrap gap-x-4 gap-y-1.5 px-1 pb-2 sm:px-1.5">
+                  <OwnPrice item={i} label={t("paid")} of={i.text} fallback={currency} onSave={(amount, currency) => shop.save(i, { amount, currency })} />
+                  <div className="min-w-[min(100%,14rem)] flex-1">
+                    <OwnShop item={i} label={t("boughtAt")} of={i.text} onSave={(name) => shop.save(i, { shop: name })} />
+                  </div>
+                </div>
+              )}
             </div>
           </SortableRow>
           );

@@ -2,7 +2,7 @@
 
 ## City packs (D123–D131): status, 31 Dec 2026 — PAUSED, waiting for the owner
 
-Branch `city-packs`, never pushed. **Do not start research again until the owner says so** (weekly usage hit 99% on 30 Dec during batch 1; one city costs roughly 2 million agent tokens). Before any batch: `claude -p "/usage" --strict-mcp-config --no-session-persistence | grep '^Current'`, and nothing new at 95% or more.
+On `main` and live since 31 Dec 2026. **Do not start research again until the owner says so** (weekly usage hit 99% on 30 Dec during batch 1; one city costs roughly 2 million agent tokens). Before any batch: `claude -p "/usage" --strict-mcp-config --no-session-persistence | grep '^Current'`, and nothing new at 95% or more.
 
 - **Finished and committed**: the app works for any city (lazy packs, fares as tables, pack places and built-in 1/3/5-day plans, per-day city, per-city landmarks, travel-guide card; `npm run check` green, 622 tests); **Tokyo** complete (76 places, plans, 8 landmarks, checked); **all 20 country guides** (CN HK ID JP KR MY TH TW VN PH MO KH AU GB FR IT ES NL AE US), each re-checked.
 - **Half-done, committed as work in progress** (batch 1 was stopped at about 40 minutes):
@@ -12,10 +12,12 @@ Branch `city-packs`, never pushed. **Do not start research again until the owner
   - A city reaches the app only when it has `check.json` (`scripts/citypack/index.mjs`), so none of the above shows up yet.
 - **How to resume**: the research pipeline is the workflow script kept at `docs/city-packs/research-workflow.js` (args: `{ cities: [{ id, name, country, cc, lat, lng, km, note, art }], countries: [] }`; per city: facts + places a/b + landmarks → merge and itineraries → three checkers → apply corrections and write `check.json`). For the six batch-1 cities, skip what exists: pass `art: false` where the `.glb` is there, and have the facts agent start from the existing `pack.json`. Then per city: `npm run citypacks:index`, `node scripts/citypack/check.mjs <city>`, build and run `e2e/citypack.spec.ts`, `node scripts/citypack/shots.mjs <city>`, look at the screenshots at 1440 and 390 px, commit that city.
 - **Then** batches 2–10 in the order of `PLAN.md` §9 (43 cities), and the closing table: `node scripts/citypack/check.mjs --table`.
+- **Future work (D133)**: guide plans of other lengths and for each season; the slider and toggle on Explore open up as plans land (`season` on a plan, `src/features/guides/groups.ts`).
 - **Open**: Tokyo Metro's fare table is blank (its site refuses automated requests): confirm the five IC fare bands on tokyometro.jp/ticket/types/regular in a browser. E2e was run by the integration agent on 30 Dec (all green), not re-run since.
 
 ## Status
-- **City packs (D123–D131)**: under way on branch `city-packs`, 30 Dec 2026, not yet committed. See "City packs" below; order and what's left in `PLAN.md` §9.
+- **City packs (D123–D131)**: code and Tokyo done, other cities paused, 31 Dec 2026. See "City packs" below; order and what's left in `PLAN.md` §9.
+- **31 Dec 2026**: demo accounts only in tests (D132); one guide card with a day slider and season toggle (D133); "+" adds a place by name alone (D134); price and shop fields on bought things. **Major, open: place search is refused on `vercel.app`** (`PLAN.md` §7).
 - **M0 Scaffold**: done 9 Dec 2026, committed (`ec3235d`).
 - **M1 Auth + trips**: done 9 Dec 2026, committed (`9ba941f`).
 - **M2 Places + map**: done 9 Dec 2026, committed (`670718d`).

@@ -23,7 +23,7 @@ interface Option {
 
 const round = (n: number) => n.toFixed(5).replace(/0+$/, "").replace(/\.$/, "");
 
-/** "Add a place" box for one day plan or list: search, paste a map link, type lat, lng, or drop a pin. */
+/** "Add a place" box for one day plan or list: search, paste a map link, type lat, lng, drop a pin, or add just a name with "+" (no pin, D134). */
 export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string; target: Target; targetLabel: string; bias: LatLng | null }) {
   const t = useTranslations("places");
   const tc = useTranslations("common");
@@ -74,10 +74,16 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
     toast.success(t("added", { name, target: targetLabel }), { id: "a2b-undo", action: { label: t("undo"), onClick: () => del.mutate(id) } });
   }
 
+  const showEmpty = text.trim().length >= 2 && !search.pending && !search.loading && !options.length && !search.failed && p?.kind !== "unresolved";
+  const typed = p ? "" : text.trim();
+  const nameOnly: Option = { key: "name", icon: "place", title: typed, run: async () => ({ name: typed, lat: null, lng: null }) };
+
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") setActive((a) => Math.min(options.length - 1, a + 1));
     else if (e.key === "ArrowUp") setActive((a) => Math.max(0, a - 1));
     else if (e.key === "Enter" && options[active]) void choose(options[active]);
+    // only once the search has had its say, so a quick Enter doesn't lose the pin
+    else if (e.key === "Enter" && typed && (search.failed || showEmpty)) void choose(nameOnly);
     else if (e.key === "Escape") {
       setOpen(false);
       setText("");
@@ -93,10 +99,10 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
       </button>
     );
 
-  const showEmpty = text.trim().length >= 2 && !search.pending && !search.loading && !options.length && !search.failed && p?.kind !== "unresolved";
   return (
     <div className="mt-2 grid gap-1.5">
-      <div className="relative">
+      <div className="flex items-start gap-1.5">
+      <div className="relative min-w-0 flex-1">
         <input
           role="combobox"
           aria-expanded={options.length > 0}
@@ -144,6 +150,11 @@ export function AddPlace({ tripId, target, targetLabel, bias }: { tripId: string
             })}
           </ul>
         )}
+      </div>
+        <button type="button" disabled={!typed} onClick={() => void choose(nameOnly)} aria-label={t("addName")} title={t("addName")}
+          className="inline-grid size-11 shrink-0 place-items-center rounded-lg bg-action text-action-ink hover:opacity-90 disabled:opacity-40">
+          <Plus aria-hidden className="size-5" />
+        </button>
       </div>
       {p?.kind === "unresolved" && <p className="text-[13px] text-warn">{t(p.provider === "google" ? "shortLink" : "noPlaceLink")}</p>}
       {search.failed && (

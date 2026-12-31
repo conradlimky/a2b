@@ -35,6 +35,7 @@ const summary = (city: PackMeta, i: Listed): GuideSummary => ({
   dayCount: i.days,
   stopCount: i.stops,
   publishedAt: `${i.checked}T00:00:00.000Z`,
+  season: "any",
 });
 
 /** Every city that has plans, with them shortest first; loads nothing. */

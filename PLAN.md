@@ -171,6 +171,9 @@ The owner's own itinerary is not in this repository. The tests use a made-up tri
 | D129 | **Landmarks per city**: 5–8 original models in `public/models/cities/<city>.glb` from `art/cities/<city>.py`, at most 200 KB and 20,000 triangles a file, fetched only when a stop in that city is one of them. Replaces D99's "under 2 MB in all" with "a trip downloads the shared set plus its own cities". Seoul's stay in `city.glb`. One Blender job at a time (`sh art/build-city.sh <city>`). |
 | D130 | **Research rules**: built-in web search and fetch only (no pay-per-call search tools), official sites first, one page at a time, coordinates through `scripts/citypack/geocode.mjs` (Wikidata, then OpenStreetMap, a second apart, answers kept). A second agent re-checks every fare, holiday, opening time and coordinate and that each itinerary is possible; what it changed is in `check.json`. Nothing is read from `private/`. |
 | D131 | **Public holidays belong to the country**, listed once in its guide for 30 Dec 2026 – 31 Dec 2027; a pack adds only its own (state or city). |
+| D132 | **Demo accounts only in tests.** `next.config.ts` picks the accounts like the trip (D113): the four demo users with `A2B_SAMPLE_TRIP=1`, the owner's own from git-ignored `private/account.json` on their computer, none on Vercel. `realAccounts()` also cleans browsers that saved the demo: Maya, Ken, Priya and the Japan trip go, "You" becomes the owner with the same id, and an account that has a trip of its own stays. |
+| D133 | **One card per guide on Explore**: length on a slider, season on a toggle, both limited to plans that exist (Tokyo 1, 3, 5 days, all year; Seoul 2 days, winter). Later: other lengths and season versions per city. A plan's season is "any" until it's written for one. |
+| D134 | **A stop can be just a name**: the "+" beside the Add box saves what was typed with no coordinates, so it has no pin, travel times or weather until it gets a location. It is there because place search (Photon) can refuse a whole site, as it does `vercel.app`. |
 | D116 | **Product links** *(owner's request)*: a pasted link is read once by our own server for the title and picture the page publishes for link previews, nothing else. Shops that refuse keep a plain link with your own photo. | Not scraping: one page, asked for by a person, only its preview tags. The server opens public https pages only, checked at the connection and at every redirect. |
 
 ---
@@ -395,6 +398,8 @@ The owner chose, from three clickable mockups: the suitcase for the whole app, w
 ---
 
 ## 7. Risks and open questions
+
+**MAJOR, open: place search does not work on the live site.** Photon refuses requests from `vercel.app` addresses, so on Vercel only our own cities' places, pasted map links, dropped pins and typed names (D134) can be added. Ways out, all the owner's call: a domain of their own, asking Photon through our server, or another provider (Kakao, Google; needs an account).
 
 1. **Korea routing** (D2, D110): walking, cycling and driving follow OpenStreetMap; transit uses the seeded routes, else estimates. Kakao/ODsay need accounts.
 2. **Google ToS caching**: with the Google set, only `place_id` is stored permanently; other fields refresh after 30 days; Google tiles are never cached offline.

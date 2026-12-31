@@ -141,3 +141,26 @@ test("things on the shopping list are dragged into your own order", async ({ pag
   await page.reload();
   await expect.poll(names).toEqual([b, a, c]);
 });
+
+test("a bought thing keeps what it cost and where it was bought, typed in its row or on its card", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  const row = page.locator('[data-buy="Shell pants"]');
+  await expect(row.getByRole("textbox")).toHaveCount(0);
+  await row.getByRole("checkbox").check();
+  await row.getByLabel("Price, each: Shell pants").fill("89000");
+  await row.getByLabel("Bought at: Shell pants").fill("Dongmyo flea market, stall 12");
+  await page.keyboard.press("Enter");
+  await expect(row).toContainText("₩89,000");
+  await page.reload();
+  await expect(row.getByLabel("Price, each: Shell pants")).toHaveValue("89000");
+  await expect(row.getByLabel("Bought at: Shell pants")).toHaveValue("Dongmyo flea market, stall 12");
+  await row.getByRole("button", { name: /Where to buy/ }).click();
+  const shop = page.locator("[data-item-card]").getByLabel("Bought at");
+  await expect(shop).toHaveValue("Dongmyo flea market, stall 12");
+  await shop.fill("");
+  await page.keyboard.press("Enter");
+  await expect(row.getByLabel("Bought at: Shell pants")).toHaveValue("");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});

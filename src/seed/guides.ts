@@ -1,4 +1,4 @@
-/** A demo guide by Maya (not from a trip), so Explore and recommendations have something to show. */
+/** The sample guide (not from a trip), so Explore and recommendations have something to show. */
 import type { Guide, GuideStop } from "@/domain/guides";
 import { guideStopCount } from "@/domain/guides";
 import type { ItemKind } from "@/domain/types";
@@ -65,7 +65,7 @@ export const DEMO_GUIDES: (Guide & { authorId: string })[] = [{
   slug: "seoul-in-two-winter-days",
   tripId: null,
   authorId: maya.id,
-  authorName: maya.name,
+  authorName: "A2B",
   title: content.title,
   destinationLabel: content.destinationLabel,
   cityPack: content.cityPack,
@@ -73,5 +73,6 @@ export const DEMO_GUIDES: (Guide & { authorId: string })[] = [{
   dayCount: content.days.length,
   stopCount: guideStopCount(content),
   publishedAt: "2026-11-20T09:00:00.000Z",
+  season: "winter",
   content,
 }];

@@ -43,6 +43,9 @@ export interface GuideContent {
   days: GuideDay[];
 }
 
+/** what a guide of our own is written for; "any" = nothing in it needs a season */
+export type Season = "any" | "spring" | "summer" | "autumn" | "winter";
+
 export interface GuideSummary {
   id: string;
   slug: string;
@@ -54,6 +57,8 @@ export interface GuideSummary {
   dayCount: number;
   stopCount: number;
   publishedAt: string;
+  /** only on our own guides */
+  season?: Season;
 }
 export interface Guide extends GuideSummary {
   tripId: string | null;

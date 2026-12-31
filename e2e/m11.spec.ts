@@ -38,7 +38,8 @@ test.describe("M11 guides, ideas, journal", () => {
 
     await signOut(page);
     await page.goto("/explore");
-    await expect(page.locator("[data-guide-card]")).toHaveCount(2);
+    await expect(page.locator("[data-guide-card]:not([data-city-guide])")).toHaveCount(1);
+    await expect(page.locator('[data-city-guide="seoul"]').getByRole("slider")).toBeDisabled();
     await page.getByRole("searchbox", { name: "Search guides" }).fill("han river");
     await expect(page.locator("[data-guide-card]")).toHaveCount(1);
     await page.getByRole("link", { name: "Winter by the Han River" }).click();

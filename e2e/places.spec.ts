@@ -89,3 +89,29 @@ test("search keeps to the day's prefecture in Japan until it's told otherwise, a
   await page.getByRole("button", { name: /^Add a place to Day 1/ }).click();
   await expect(where).toHaveValue("world");
 });
+
+test("+ adds what was typed as a stop without a pin, found or not (D134)", async ({ page }) => {
+  await signIn(page, "You");
+  await BUSAN_TRIP(page);
+  await page.getByRole("button", { name: "Add a place to Day 1" }).click();
+  const box = page.getByRole("combobox", { name: "Add a place to Day 1" });
+  const plus = page.getByRole("button", { name: "Add this name without a pin" });
+  await expect(plus).toBeDisabled();
+  await box.fill("Grandma's noodle stall");
+  await plus.click();
+  await expect(box).toHaveValue("");
+  await box.fill("Zzyzx rooftop");
+  await expect(page.getByText(/^Nothing found/)).toBeVisible();
+  await box.press("Enter");
+  const day1 = page.locator("section[id^=day-]").first();
+  for (const name of ["Grandma's noodle stall", "Zzyzx rooftop"]) await expect(day1.getByRole("button", { name, exact: true })).toBeVisible();
+  await expect(page.locator("[data-map-pin]")).toHaveCount(0);
+  await page.reload();
+  await day1.getByRole("button", { name: "Zzyzx rooftop", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("textbox", { name: "Name" })).toHaveValue("Zzyzx rooftop");
+  await page.keyboard.press("Escape");
+  // a phone: the button stays beside the box
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Add a place to Day 1" }).click();
+  await expect(plus).toBeInViewport();
+});

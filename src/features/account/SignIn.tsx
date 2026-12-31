@@ -34,15 +34,15 @@ function Card({ children }: { children: React.ReactNode }) {
   );
 }
 
-function DemoAccounts({ onDone }: { onDone: () => void }) {
+// local accounts live in localStorage, so read them only on the client
+const readUsers = () => auth().demoUsers();
+const useLocalUsers = () => useSyncExternalStore(noSubscribe, readUsers, () => NO_USERS);
+
+function LocalAccounts({ onDone }: { onDone: () => void }) {
   const t = useTranslations("auth");
-  // local accounts live in localStorage, so read them only on the client
-  const users = useSyncExternalStore(
-    noSubscribe,
-    () => auth().demoUsers(),
-    () => NO_USERS,
-  );
+  const users = useLocalUsers();
   const known = ["you", "maya", "ken", "priya"];
+  if (!users.length) return null;
   return (
     <Card>
       <h2 className="a2b-title text-[20px]">{t("demoTitle")}</h2>
@@ -85,6 +85,7 @@ type Mode = "signIn" | "signUp" | "magicLink";
 function EmailForm({ onDone }: { onDone: () => void }) {
   const t = useTranslations("auth");
   const fixture = auth().kind === "fixture";
+  const others = useLocalUsers().length > 0;
   const [mode, setMode] = useState<Mode>(fixture ? "signUp" : "signIn");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -120,7 +121,7 @@ function EmailForm({ onDone }: { onDone: () => void }) {
   return (
     <Card>
       {fixture ? (
-        <h2 className="a2b-title text-[20px]">{t("localTitle")}</h2>
+        <h2 className="a2b-title text-[20px]">{t(others ? "localTitle" : "firstTitle")}</h2>
       ) : (
         <Segmented<Mode>
           label={t("signIn")}
@@ -207,7 +208,7 @@ export function SignIn() {
           <Toys toys={TOYS} width={7.8} height={5.2} className="relative h-[200px] w-full lg:h-[420px]" />
         </div>
         <main className="grid gap-5">
-          {auth().kind === "fixture" && <DemoAccounts onDone={done} />}
+          {auth().kind === "fixture" && <LocalAccounts onDone={done} />}
           <EmailForm onDone={done} />
         </main>
       </div>

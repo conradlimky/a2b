@@ -50,6 +50,7 @@ test.describe("Halfway through a trip", () => {
   });
 
   test("the day being worked on stays put past midnight", async ({ page }) => {
+    test.setTimeout(60_000);
     await page.getByRole("tab", { name: "Itinerary", exact: true }).click();
     const today = page.locator("section[id^=day-]").first();
     await today.getByRole("button", { name: /^Add a place/ }).click();

@@ -10,7 +10,7 @@ type Methods = Pick<TripRepository, "publishGuide" | "unpublishGuide" | "guideFo
 const all = () => load().guides ?? DEMO_GUIDES;
 const summary = (g: StoredGuide): GuideSummary => ({
   id: g.id, slug: g.slug, title: g.title, destinationLabel: g.destinationLabel, cityPack: g.cityPack, authorName: g.authorName,
-  summary: g.summary, dayCount: g.dayCount, stopCount: g.stopCount, publishedAt: g.publishedAt,
+  summary: g.summary, dayCount: g.dayCount, stopCount: g.stopCount, publishedAt: g.publishedAt, season: g.season,
 });
 
 export const guideMethods: Methods = {

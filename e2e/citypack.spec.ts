@@ -56,8 +56,14 @@ for (const city of COMPLETE) {
     await page.setViewportSize({ width: 1400, height: 900 });
     await signIn(page, "Maya", "/explore");
     const card = page.locator(`[data-city-guide="${city}"]`);
-    await expect(card.getByRole("heading", { name: pack.name, exact: true })).toBeVisible();
-    await card.getByRole("link", { name: /^3 days/ }).click();
+    const slider = card.getByRole("slider", { name: `Days in ${pack.name}` });
+    await slider.press("Home");
+    await expect(slider).toHaveValue("1");
+    await slider.press("ArrowRight"); // there is no 2-day plan
+    await expect(slider).toHaveValue("3");
+    await expect(card.getByRole("radio", { checked: true })).toHaveAccessibleName("All year");
+    await expect(card.getByRole("radio", { name: "Winter" })).toBeDisabled();
+    await card.getByRole("link").click();
     await expect(page).toHaveURL(new RegExp(`/guides/a2b-${city}-3-days$`));
     await expect(day(page, 1)).toContainText(names[0]);
 

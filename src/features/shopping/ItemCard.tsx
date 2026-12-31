@@ -4,11 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, MapPin, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { TextInput } from "@/components/form";
 import { countryOfTrip } from "@/country-guides";
 import { NameInput, RenameButton } from "@/components/Rename";
 import { Button } from "@/components/ui/button";
-import { parseAmount } from "@/domain/budget";
 import { qtyOf } from "@/domain/packing";
 import type { ChecklistItem } from "@/domain/types";
 import { Money } from "@/features/budget/MoneyText";
@@ -19,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { mapAppFor } from "@/providers/directions";
 import { providers } from "@/providers/registry";
 import { neededFor, onTheWay } from "./advice";
+import { OwnPrice, OwnShop } from "./OwnFields";
 import { ProductCard } from "./ProductCard";
 import { shopStops } from "./stops";
 import { useCartUi, useFromDay, type ShoppingApi } from "./use-shopping";
@@ -147,7 +146,12 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
             {tip.price.per}
           </p>
         )}
-        {shop.editable && <OwnPrice key={item.id} item={item} fallback={trip.currency} onSave={(amount, currency) => shop.save(item, { amount, currency })} />}
+        {shop.editable && (
+          <div key={item.id} className="grid gap-2">
+            <OwnPrice item={item} label={t("yourPrice")} fallback={trip.currency} onSave={(amount, currency) => shop.save(item, { amount, currency })} />
+            <OwnShop item={item} label={t(item.done ? "boughtAt" : "buyAt")} onSave={(name) => shop.save(item, { shop: name })} />
+          </div>
+        )}
         {!item.link && product}
         {stops.length > 0 && (
           <div>
@@ -196,26 +200,5 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
         </Button>
       )}
     </div>
-  );
-}
-
-function OwnPrice({ item, fallback, onSave }: { item: ChecklistItem; fallback: string; onSave: (amount: number | null, currency: string | null) => void }) {
-  const t = useTranslations("cart");
-  // only what's typed here; untouched, the field follows the saved price
-  const [typed, setTyped] = useState<string | null>(null);
-  const currency = item.currency ?? fallback;
-  const commit = () => {
-    if (typed == null) return;
-    setTyped(null);
-    const n = typed.trim() === "" ? null : parseAmount(typed);
-    if (n != null && !(n >= 0 && Number.isFinite(n))) return;
-    if (n !== item.amount) onSave(n, n == null ? null : currency);
-  };
-  return (
-    <label className="flex items-center gap-2 text-[14px] font-semibold">
-      <span className="flex-1">{t("yourPrice")}</span>
-      <TextInput inputMode="decimal" value={typed ?? item.amount ?? ""} onChange={(e) => setTyped(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} className="w-28 text-right" />
-      <span className="num text-mute">{currency}</span>
-    </label>
   );
 }
