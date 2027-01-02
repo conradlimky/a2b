@@ -17,6 +17,7 @@ import type { TripView } from "@/features/planner/derive";
 import { cn } from "@/lib/utils";
 import { cleanLink } from "@/domain/product-link";
 import { ProductImage } from "./ProductCard";
+import { Suggestions } from "./Suggestions";
 import { neededFor, type Need } from "./advice";
 import { useCartUi, useFromDay, useShopping, type ShoppingApi } from "./use-shopping";
 
@@ -74,6 +75,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
   const tg = useTranslations("goods");
   const tr = useTranslations("rename");
   const open = useCartUi((s) => s.open);
+  const named = useCartUi((s) => s.named);
   const edit = (i: ChecklistItem) => useCartUi.getState().edit(i.id);
   const [naming, setNaming] = useState<string | null>(null);
   return (
@@ -85,7 +87,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
           const link = cleanLink(i.link);
           const price = i.amount != null && i.currency ? { amount: i.amount * qtyOf(i), currency: i.currency } : null;
           return (
-          <SortableRow key={i.id} id={i.id} name={i.text} editable={shop.editable} className="flex min-h-12 items-center gap-1 py-1 sm:gap-2" data-buy={i.text}>
+          <SortableRow key={i.id} id={i.id} name={i.text} editable={shop.editable} className="flex min-h-12 flex-wrap items-center gap-1 py-1 sm:gap-2" data-buy={i.text}>
             <input key={String(i.done)} type="checkbox" className="size-5 shrink-0 accent-[var(--action)]" defaultChecked={i.done} disabled={!shop.editable} aria-label={t("tick", { name: i.text })} onChange={(e) => shop.save(i, { done: e.target.checked })} />
             {link && (
               <a href={link.url} target="_blank" rel="noreferrer noopener" aria-label={t("productPage", { name: i.text })} className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg sm:size-11 border border-line text-action hover:border-edge">
@@ -95,7 +97,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
             {/* a long name takes the whole line, with the buttons under it */}
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-1 sm:gap-x-2">
               {naming === i.id ? (
-                <NameInput name={i.text} onSave={(text) => shop.save(i, { text })} onClose={() => setNaming(null)} className="min-w-[min(100%,8rem)] flex-1" />
+                <NameInput name={i.text} onSave={(text) => (shop.save(i, { text }), useCartUi.setState({ named: i.id }))} onClose={() => setNaming(null)} className="min-w-[min(100%,8rem)] flex-1" />
               ) : (
               <button
                 type="button"
@@ -134,6 +136,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
                 )}
               </span>
             </div>
+            {named === i.id && open !== i.id && shop.editable && !link && <Suggestions item={i} onPick={(link) => shop.save(i, { link })} />}
           </SortableRow>
           );
         })}

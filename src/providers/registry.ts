@@ -19,6 +19,7 @@ import { mockPlaces } from "./places/mock";
 import { photonPlaces } from "./places/photon";
 import type { PlacesProvider } from "./places/types";
 import { mockPreview, pagePreview, type PreviewProvider } from "./preview";
+import { mockProducts, shopProducts, type ProductSearch } from "./products";
 import { mockRouting } from "./routing/mock";
 import { osrmRouting } from "./routing/osrm";
 import type { RoutingProvider } from "./routing/types";
@@ -47,6 +48,8 @@ export interface Providers {
   shopping: ShoppingProvider;
   /** a pasted product link's name and picture */
   preview: PreviewProvider;
+  /** product pages for a thing's name, from its brand's own shop */
+  products: ProductSearch;
   /** deep-link directions; which app for a country is `mapAppFor` (no key either way) */
   directions(kind: DirectionsId): DirectionsLinkProvider;
 }
@@ -76,6 +79,7 @@ export function createProviders(set: ProviderSet = providerSet()): Providers {
     mailbox: mockMailbox,
     shopping: guideShopping,
     preview: live && process.env.NEXT_PUBLIC_PREVIEW_PROVIDER !== "mock" ? pagePreview : mockPreview,
+    products: live && process.env.NEXT_PUBLIC_PREVIEW_PROVIDER !== "mock" ? shopProducts : mockProducts,
     directions: directionsFor,
   };
 }

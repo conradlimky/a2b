@@ -1,3 +1,4 @@
+import { postOwn } from "../own-api";
 import type { Preview, PreviewProvider } from "./types";
 export type { Preview, PreviewProvider } from "./types";
 
@@ -10,14 +11,5 @@ export const mockPreview: PreviewProvider = {
 /** read by our own server (`/api/preview`): a browser may not open another site's page */
 export const pagePreview: PreviewProvider = {
   id: "page",
-  async read(url) {
-    try {
-      const { auth } = await import("@/data");
-      const token = await auth().accessToken().catch(() => null);
-      const r = await fetch("/api/preview", { method: "POST", headers: { "content-type": "application/json", ...(token && { authorization: `Bearer ${token}` }) }, body: JSON.stringify({ url }), signal: AbortSignal.timeout(12_000) });
-      return r.ok ? ((await r.json()) as Preview) : null;
-    } catch {
-      return null;
-    }
-  },
+  read: (url) => postOwn<Preview>("/api/preview", { url }),
 };

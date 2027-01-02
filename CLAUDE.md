@@ -5,7 +5,7 @@
 Re-read this file, `PLAN.md` and `PROGRESS.md` at the start of every session. Update `PROGRESS.md` and this file at the end of every milestone.
 
 ## What this is
-A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D136) and milestones live in `PLAN.md`.
+A collaborative trip planner (Wanderlog-class), grown from the prototype `../a2b trip planner.html`. The plan, data model, decisions (D1–D137) and milestones live in `PLAN.md`.
 
 ## Commands
 | Task | Command |
@@ -106,6 +106,7 @@ Node 26 (`.nvmrc`, used by CI; `engines` allows 22+ so hosts without 26 still bu
 - Shopping advice (D115): pure `neededFor` / `onTheWay` / `shopRun` (fewest shops for the whole list, D122; shown by `src/features/today/OnTheWay.tsx`) in `src/features/shopping/advice.ts`; shop places in a pack's optional `shops.json` (loaded with the pack, read with `shopBranches()` from `src/city-packs/shops.ts`; OpenStreetMap, not every branch: never write "nearest"); hire prices in the shopping guide (`hire(place)`).
 - A bought thing's price and shop are typed on its card only (`src/features/shopping/OwnFields.tsx`; a row shows them as text). In a shopping row and on its card, tapping the name renames it; the row's pencil opens the card (viewers tap the name). Open the card from the list with `useCartUi`'s `edit()` and shut it with `close()`: a phone then goes back to the list. They are saved as `amount` / `currency` and `shop`, free text.
 - Product links (D116): `ProductLink` on a list item, always through `cleanLink()` (`src/domain/product-link.ts`) before it's shown or saved; `providers().preview` → `/api/preview` → `src/server/link-preview.ts` (public https only, checked at connect time: keep that when editing). A picture is an https address or a small `data:` JPEG of your own.
+- Product suggestions (D137): `providers().products` → `/api/products` → `src/server/product-search.ts`; brands and their shops in `src/providers/products/brands.ts` (Shopify or Cafe24). Before adding a brand, search its shop for a real product and check it's the brand's own. English words for Korean shops go in `KOREAN`. Routes that read other sites start with `ownPagesOnly()` and open pages only through `readPublic` / `linkPreview`. Scraping is allowed for this project (owner, 03/01/27).
 - Pages outside the planner use `PageHead` / `PageCard` (`src/design/PageHead.tsx`, ground from `PAGE` in `places.ts`, optional 3D `toys`). A quick second write must start from the newest cached copy, not from props (`latest` in `useGoodsList`).
 - On the road (D118): `usePerDay()` (`src/features/budget/use-per-day.ts`) is what's left for each day still to come. No helper sentences in the UI: labels and errors only (descriptions a dialog needs are `sr-only`). All sections must fit the bar at 1440 px (`e2e/midtrip.spec.ts`), so a new button there has to make its own room.
 - Find (D119): pure `findInTrip` in `src/features/find/search.ts`, box `Find.tsx`. To open a section at one thing use `goToStop` / `goToDay` / `goToRow` (`src/features/planner/go-to.ts`; rows carry their id in `data-row`), never a scroll of your own.

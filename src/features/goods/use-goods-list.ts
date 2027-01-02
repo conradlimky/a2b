@@ -54,7 +54,8 @@ export function useGoodsList(bundle: TripBundle, pick: (b: TripBundle) => Checkl
       if (item && to >= 0) save(item, { sortKey: keyForIndex(rest, to) });
     },
     remove: (item: ChecklistItem) => del.mutate(item.id, { onError }),
-    async addItem(fields: Partial<ChecklistItem> & { text: string }) {
+    /** the new thing's id */
+    async addItem(fields: Partial<ChecklistItem> & { text: string }): Promise<string | undefined> {
       if (!fields.text.trim()) return;
       try {
         const key = `${tripId} ${fresh.kind}`;
@@ -74,6 +75,7 @@ export function useGoodsList(bundle: TripBundle, pick: (b: TripBundle) => Checkl
         given.set(id, sortKey);
         const item: ChecklistItem = { id: crypto.randomUUID(), done: false, assigneeId: null, amount: null, currency: null, sortKey, ...fields };
         saveItem.mutate({ checklistId: id, item }, { onError });
+        return item.id;
       } catch (e) {
         onError(e as Error);
       }

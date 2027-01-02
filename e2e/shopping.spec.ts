@@ -161,3 +161,35 @@ test("a bought thing's price and shop are typed on its card; its row only shows 
   await page.setViewportSize({ width: 360, height: 800 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
+
+test("a thing with a brand in its name gets its product pages suggested; one tap saves one, and a no is remembered", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  const add = async (name: string) => {
+    await page.getByLabel("Add something to buy").fill(name);
+    await page.keyboard.press("Enter");
+    return page.locator(`[data-buy="${name}"]`);
+  };
+  const plain = await add("Wool blanket");
+  await expect(plain).toBeVisible();
+  await expect(page.locator("[data-suggestions]")).toHaveCount(0);
+
+  const cream = await add("NONFICTION Santal Cream");
+  const offers = cream.locator("[data-suggestions]");
+  await expect(offers.getByRole("listitem")).toHaveCount(3);
+  await offers.getByRole("button", { name: "Use this page: Santal Cream Hand Cream" }).click();
+  await expect(offers).toHaveCount(0);
+  await expect(cream.getByRole("link", { name: /Open the product page/ })).toHaveAttribute("href", "https://shop.example/products/2");
+
+  // renaming asks again; a no stays a no, on the card too
+  await plain.locator("[data-name]").click();
+  await page.keyboard.type("COSRX snail cream");
+  await page.keyboard.press("Enter");
+  const snail = page.locator('[data-buy="COSRX snail cream"]');
+  await snail.getByRole("button", { name: "No, thanks" }).click();
+  await expect(snail.locator("[data-suggestions]")).toHaveCount(0);
+  await snail.getByRole("button", { name: "Edit COSRX snail cream" }).click();
+  const card = page.locator("[data-item-card]");
+  await expect(card.getByLabel("Product link")).toBeVisible();
+  await expect(card.locator("[data-suggestions]")).toHaveCount(0);
+});

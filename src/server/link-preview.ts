@@ -47,18 +47,20 @@ export function openable(text: string): URL | null {
   return u.port || isIP(u.hostname.replace(/^\[|\]$/g, "")) ? null : u;
 }
 
+const HTML = /^(text\/html|application\/xhtml\+xml)/i;
 type Got = { next: string } | { body: Buffer; type: string } | null;
 
-function load(url: URL, signal: AbortSignal): Promise<Got> {
+/** `type` = what the page may be; `whole` = read past the head too */
+function load(url: URL, signal: AbortSignal, type = HTML, whole = false): Promise<Got> {
   return new Promise((ok, no) => {
-    const req = get(url, { lookup: publicLookup, signal, agent: false, headers: { "user-agent": "Mozilla/5.0 (compatible; LinkPreview/1.0)", accept: "text/html", "accept-language": "en,ko;q=0.8,ja;q=0.7" } }, (res: IncomingMessage) => {
+    const req = get(url, { lookup: publicLookup, signal, agent: false, headers: { "user-agent": "Mozilla/5.0 (compatible; LinkPreview/1.0)", accept: type === HTML ? "text/html" : "application/json", "accept-language": "en,ko;q=0.8,ja;q=0.7" } }, (res: IncomingMessage) => {
       const status = res.statusCode ?? 0;
-      const type = res.headers["content-type"] ?? "";
+      const sent = res.headers["content-type"] ?? "";
       if (status >= 300 && status < 400 && res.headers.location) {
         res.destroy();
         return ok({ next: res.headers.location });
       }
-      if (status !== 200 || !/^(text\/html|application\/xhtml\+xml)/i.test(type)) {
+      if (status !== 200 || !type.test(sent)) {
         res.destroy();
         return ok(null);
       }
@@ -69,13 +71,13 @@ function load(url: URL, signal: AbortSignal): Promise<Got> {
       let size = 0;
       const finish = () => {
         res.destroy();
-        ok({ body: Buffer.concat(parts), type });
+        ok({ body: Buffer.concat(parts), type: sent });
       };
       page.on("data", (d: Buffer) => {
         parts.push(d);
         size += d.length;
         // everything we want is in the head
-        if (size > MAX_BYTES || d.includes("</head>")) finish();
+        if (size > MAX_BYTES || (!whole && d.includes("</head>"))) finish();
       });
       page.on("end", finish);
       page.on("error", no);
@@ -86,7 +88,7 @@ function load(url: URL, signal: AbortSignal): Promise<Got> {
 }
 
 const ENTITY = new Map([["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", '"'], ["apos", "'"], ["nbsp", " "]]);
-const decode = (s: string) =>
+export const decode = (s: string) =>
   s.replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(\w+));/gi, (all, dec, hex, name) => {
     if (name) return ENTITY.get(name.toLowerCase()) ?? all;
     const n = dec ? Number(dec) : parseInt(hex, 16);
@@ -117,18 +119,22 @@ function textOf(body: Buffer, type: string): string {
   }
 }
 
-export async function linkPreview(text: string): Promise<Preview | null> {
-  const signal = AbortSignal.timeout(TIMEOUT_MS);
+async function follow(text: string, signal: AbortSignal, type?: RegExp, whole?: boolean): Promise<{ text: string; url: URL } | null> {
   let url = openable(text);
-  try {
-    for (let hop = 0; url && hop <= MAX_HOPS; hop++) {
-      const got = await load(url, signal);
-      if (!got) return null;
-      if ("body" in got) return readHead(textOf(got.body, got.type), url);
-      url = URL.canParse(got.next, url.href) ? openable(new URL(got.next, url.href).href) : null;
-    }
-  } catch {
-    /* refused, too slow, not public: no preview */
+  for (let hop = 0; url && hop <= MAX_HOPS; hop++) {
+    const got = await load(url, signal, type, whole);
+    if (!got) return null;
+    if ("body" in got) return { text: textOf(got.body, got.type), url };
+    url = URL.canParse(got.next, url.href) ? openable(new URL(got.next, url.href).href) : null;
   }
   return null;
+}
+
+/** a whole public page (up to MAX_BYTES), with the same checks; throws when it can't be reached */
+export const readPublic = (text: string, signal: AbortSignal, type?: RegExp) => follow(text, signal, type, true);
+
+export async function linkPreview(text: string): Promise<Preview | null> {
+  // refused, too slow, not public: no preview
+  const page = await follow(text, AbortSignal.timeout(TIMEOUT_MS)).catch(() => null);
+  return page && readHead(page.text, page.url);
 }

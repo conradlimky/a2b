@@ -19,6 +19,7 @@ import { providers } from "@/providers/registry";
 import { neededFor, onTheWay } from "./advice";
 import { OwnPrice, OwnShop } from "./OwnFields";
 import { ProductCard } from "./ProductCard";
+import { Suggestions } from "./Suggestions";
 import { shopStops } from "./stops";
 import { useCartUi, useFromDay, type ShoppingApi } from "./use-shopping";
 
@@ -161,6 +162,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
             <OwnShop item={item} label={t(item.done ? "boughtAt" : "buyAt")} onSave={(name) => shop.save(item, { shop: name })} />
           </div>
         )}
+        {!item.link && shop.editable && <Suggestions item={item} onPick={(link) => shop.save(item, { link })} />}
         {!item.link && product}
         {stops.length > 0 && (
           <div>
