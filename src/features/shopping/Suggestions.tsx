@@ -5,7 +5,7 @@ import { ExternalLink, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { siteOf, type ProductLink } from "@/domain/product-link";
+import { cleanLink, siteOf, type ProductLink } from "@/domain/product-link";
 import type { ChecklistItem } from "@/domain/types";
 import { splitBrand } from "@/providers/products/brands";
 import { providers } from "@/providers/registry";
@@ -28,7 +28,9 @@ export function Suggestions({ item, onPick }: { item: ChecklistItem; onPick: (li
   const [no, setNo] = useState(turnedDown);
   const wanted = !no.includes(name) && !!splitBrand(item.text);
   const { data } = useQuery({ queryKey: ["products", item.text], queryFn: () => providers().products.find(item.text), enabled: wanted, staleTime: Infinity, retry: false });
-  if (!wanted || !data?.length) return null;
+  // a link to that shop is already the answer; one to another shop may be swapped
+  const has = cleanLink(item.link);
+  if (!wanted || !data?.length || (has && data.some((p) => siteOf(p.url) === siteOf(has.url)))) return null;
   const dismiss = () => {
     const all = [...turnedDown(), name].slice(-200);
     try {

@@ -181,6 +181,27 @@ test("a thing with a brand in its name gets its product pages suggested; one tap
   await expect(offers).toHaveCount(0);
   await expect(cream.getByRole("link", { name: /Open the product page/ })).toHaveAttribute("href", "https://shop.example/products/2");
 
+  // what was on the list before gets them too, when the list is opened again
+  const old = await add("Anua heartleaf toner");
+  await expect(old.locator("[data-suggestions]")).toBeVisible();
+  await page.reload();
+  await page.getByRole("tab", { name: "Shopping" }).click();
+  await expect(old.locator("[data-suggestions]").getByRole("listitem")).toHaveCount(3);
+  await expect(offers).toHaveCount(0);
+
+  // one with a link to another shop is offered the brand's own in its card only
+  await page.getByLabel("Add something to buy").fill("Laneige lip mask https://other.example/mask");
+  await page.keyboard.press("Enter");
+  const mask = page.locator('[data-buy="Laneige lip mask"]');
+  await expect(mask).toBeVisible();
+  await expect(mask.locator("[data-suggestions]")).toHaveCount(0);
+  await mask.getByRole("button", { name: "Edit Laneige lip mask" }).click();
+  const open = page.locator("[data-item-card]");
+  await open.locator("[data-suggestions]").getByRole("button", { name: /^Use this page: lip mask Perfume/ }).click();
+  await expect(open.locator("[data-suggestions]")).toHaveCount(0);
+  await expect(mask.getByRole("link", { name: /Open the product page/ })).toHaveAttribute("href", "https://shop.example/products/1");
+  await open.getByRole("button", { name: "Close" }).click();
+
   // renaming asks again; a no stays a no, on the card too
   await plain.locator("[data-name]").click();
   await page.keyboard.type("COSRX snail cream");

@@ -54,6 +54,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
     return () => ro.disconnect();
   }, [onHeight]);
   const product = <ProductCard item={item} editable={shop.editable} onSave={(link) => shop.save(item, { link })} />;
+  const suggestions = shop.editable && <Suggestions key={`pages-${item.id}`} item={item} onPick={(link) => shop.save(item, { link })} />;
   const choose = (name: string) => shop.save(item, { shop: item.shop === name ? null : name });
   const goods = tip && (tip.shops.length > 0 || tip.price);
 
@@ -110,6 +111,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
       </div>
       <div className="grid auto-rows-min gap-3 overflow-y-auto px-2 pb-1" tabIndex={0} role="region" aria-label={t("open", { name: item.text })}>
         {item.link && product}
+        {item.link && suggestions}
         {need && (
           <div data-need>
             <h3 className="text-[13px] font-bold text-mute">{t("for")}</h3>
@@ -162,7 +164,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
             <OwnShop item={item} label={t(item.done ? "boughtAt" : "buyAt")} onSave={(name) => shop.save(item, { shop: name })} />
           </div>
         )}
-        {!item.link && shop.editable && <Suggestions item={item} onPick={(link) => shop.save(item, { link })} />}
+        {!item.link && suggestions}
         {!item.link && product}
         {stops.length > 0 && (
           <div>

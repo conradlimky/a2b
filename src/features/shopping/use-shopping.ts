@@ -19,9 +19,7 @@ interface CartUi {
   open: string | null;
   /** the open card was opened from the list, which a phone goes back to */
   fromList: boolean;
-  /** the thing just named, whose product pages are suggested under it on the list */
-  named: string | null;
-  set(x: Partial<Pick<CartUi, "listId" | "open" | "named">>): void;
+  set(x: Partial<Pick<CartUi, "listId" | "open">>): void;
   edit(id: string): void;
   close(): void;
 }
@@ -29,7 +27,6 @@ export const useCartUi = create<CartUi>((set, get) => ({
   listId: null,
   open: null,
   fromList: false,
-  named: null,
   set: (x) => set({ ...x, fromList: false }),
   edit: (id) => {
     set({ open: id, fromList: true });
@@ -54,18 +51,14 @@ export function useShopping(bundle: TripBundle) {
         const { text: name, amount, currency } = parsePriced(text.slice(0, 120), bundle.trip.currency);
         return { ...parseCount(name), amount, currency };
       };
-      if (!link) {
-        const named = await goods.addItem(said(typed));
-        if (named) useCartUi.setState({ named });
-        return;
-      }
+      if (!link) return goods.addItem(said(typed));
       const wait = toast.loading(t("reading"));
       const found = await providers().preview.read(link.url);
       if (found) toast.dismiss(wait);
       else toast(t("noPreview", { site: siteOf(link.url) }), { id: wait });
       // a page's title is only a name: "2 Pack, 3000" there is no count or price of yours
       const what = link.text ? said(link.text) : { text: (found?.title ?? siteOf(link.url)).slice(0, 120) };
-      await goods.addItem({ ...what, link: { url: link.url, title: found?.title ?? null, image: found?.image ?? null } });
+      return goods.addItem({ ...what, link: { url: link.url, title: found?.title ?? null, image: found?.image ?? null } });
     },
   };
 }
