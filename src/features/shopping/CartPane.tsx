@@ -39,7 +39,7 @@ export function CartPane({ view }: { view: TripView }) {
         <ul className="absolute inset-0 grid auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 pb-40 min-[1200px]:grid-cols-3">
           {shop.items.map((i) => (
             <li key={i.id} className="grid">
-              <button type="button" data-cart-item={i.text} aria-pressed={open === i.id} onClick={() => set({ open: open === i.id ? null : i.id })} className={cn("panel min-h-20 p-3 text-left font-extrabold hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}>
+              <button type="button" data-cart-item={i.text} aria-pressed={open === i.id} onClick={() => (open === i.id ? useCartUi.getState().close() : set({ open: i.id }))} className={cn("panel min-h-20 p-3 text-left font-extrabold hover:bg-pop hover:text-pop-ink", open === i.id && "bg-pop text-pop-ink", i.done && "line-through")}>
                 {i.text} {qtyOf(i) > 1 && <span className="num opacity-75">{qtyOf(i)}</span>}
               </button>
             </li>
@@ -54,7 +54,8 @@ export function CartPane({ view }: { view: TripView }) {
             onPointerLeave={() => setHot(null)}
             onClick={(e) => {
               const id = scene?.at(e) ?? null;
-              set({ open: id === open ? null : id });
+              if (id && id !== open) set({ open: id });
+              else useCartUi.getState().close();
               setHot(null);
             }}
           />

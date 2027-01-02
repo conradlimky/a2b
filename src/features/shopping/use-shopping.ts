@@ -10,15 +10,33 @@ import { liveIndex } from "@/domain/today";
 import type { TripBundle } from "@/domain/types";
 import { useGoodsList } from "@/features/goods/use-goods-list";
 import type { TripView } from "@/features/planner/derive";
+import { usePlannerUi } from "@/features/planner/ui-store";
 import { useNow } from "@/features/today/use-now";
 import { providers } from "@/providers/registry";
 
 interface CartUi {
   listId: string | null;
   open: string | null;
+  /** the open card was opened from the list, which a phone goes back to */
+  fromList: boolean;
   set(x: Partial<Pick<CartUi, "listId" | "open">>): void;
+  edit(id: string): void;
+  close(): void;
 }
-export const useCartUi = create<CartUi>((set) => ({ listId: null, open: null, set: (x) => set(x) }));
+export const useCartUi = create<CartUi>((set, get) => ({
+  listId: null,
+  open: null,
+  fromList: false,
+  set: (x) => set({ ...x, fromList: false }),
+  edit: (id) => {
+    set({ open: id, fromList: true });
+    usePlannerUi.getState().setMobileView("map");
+  },
+  close: () => {
+    if (get().fromList) usePlannerUi.getState().setMobileView("plan");
+    set({ open: null, fromList: false });
+  },
+}));
 
 export function useShopping(bundle: TripBundle) {
   const t = useTranslations("cart");

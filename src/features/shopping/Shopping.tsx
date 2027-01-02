@@ -14,7 +14,6 @@ import { Money } from "@/features/budget/MoneyText";
 import { AddBox } from "@/features/goods/AddBox";
 import { Stepper } from "@/features/goods/Stepper";
 import type { TripView } from "@/features/planner/derive";
-import { usePlannerUi } from "@/features/planner/ui-store";
 import { cn } from "@/lib/utils";
 import { cleanLink } from "@/domain/product-link";
 import { ProductImage } from "./ProductCard";
@@ -75,10 +74,7 @@ function Rows({ title, items, shop, forDay }: { title: string; items: ChecklistI
   const tg = useTranslations("goods");
   const tr = useTranslations("rename");
   const open = useCartUi((s) => s.open);
-  const edit = (i: ChecklistItem) => {
-    useCartUi.getState().set({ open: i.id });
-    usePlannerUi.getState().setMobileView("map");
-  };
+  const edit = (i: ChecklistItem) => useCartUi.getState().edit(i.id);
   const [naming, setNaming] = useState<string | null>(null);
   return (
     <section aria-label={title} className="panel-flat p-4">

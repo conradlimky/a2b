@@ -159,3 +159,39 @@ test("Shopping rows keep to one line of buttons, with the price and day under th
   await expect(row).toContainText(/₩20,000 · for .*Day \d/);
   expect((await row.boundingBox())!.height).toBeLessThan(60);
 });
+
+test("editing from the shopping list comes back to the list, where it was; from the cart it stays in the cart", async ({ page }) => {
+  await signIn(page, "You", SEOUL);
+  await page.getByRole("tab", { name: "Shopping", exact: true }).click();
+  const list = page.locator("[data-shopping]");
+  const card = page.locator("[data-item-card]");
+  const row = page.locator('[data-buy="Power bank"]');
+  const scrolled = () => page.locator("#main").evaluate((e) => e.scrollTop);
+  const edit = row.getByRole("button", { name: "Edit Power bank" });
+  await edit.scrollIntoViewIfNeeded();
+  const before = await scrolled();
+  expect(before).toBeGreaterThan(100);
+
+  await edit.tap();
+  await card.getByLabel("Your price, each").fill("30000");
+  await card.getByRole("button", { name: "Close" }).tap();
+  await expect(list).toBeVisible();
+  await expect(row).toContainText("30,000");
+  expect(Math.abs((await scrolled()) - before)).toBeLessThan(60);
+
+  await edit.tap();
+  await card.getByRole("button", { name: "Bought it" }).tap();
+  await expect(list).toBeVisible();
+  await expect(row.getByRole("checkbox")).toBeChecked();
+
+  await edit.tap();
+  await card.getByRole("button", { name: "Remove Power bank" }).tap();
+  await expect(list).toBeVisible();
+  await expect(row).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Cart", exact: true }).tap();
+  await page.locator('[data-cart-item="Headlamp"]').tap();
+  await card.getByRole("button", { name: "Close" }).tap();
+  await expect(card).toHaveCount(0);
+  await expect(list).toBeHidden();
+});

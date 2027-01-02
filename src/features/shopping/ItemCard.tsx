@@ -97,13 +97,13 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
             aria-label={tg("remove", { name: item.text })}
             onClick={() => {
               shop.remove(item);
-              useCartUi.getState().set({ open: null });
+              useCartUi.getState().close();
             }}
           >
             <Trash2 />
           </Button>
         )}
-        <button type="button" className="grid size-10 place-items-center rounded-full hover:bg-pop hover:text-pop-ink" aria-label={t("close")} onClick={() => useCartUi.getState().set({ open: null })}>
+        <button type="button" className="grid size-10 place-items-center rounded-full hover:bg-pop hover:text-pop-ink" aria-label={t("close")} onClick={() => useCartUi.getState().close()}>
           <X aria-hidden className="size-5" />
         </button>
       </div>
@@ -202,7 +202,7 @@ export function ItemCard({ view, shop, item, onHeight }: { view: TripView; shop:
           variant={item.done ? "outline" : "default"}
           onClick={() => {
             shop.save(item, { done: !item.done });
-            useCartUi.getState().set({ open: null });
+            useCartUi.getState().close();
           }}
         >
           {t(item.done ? "markNot" : "markBought")}
